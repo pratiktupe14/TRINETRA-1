@@ -1,0 +1,33 @@
+# TRINETRA Phase 3.2.1 Cryptographic Checkpoint Integrity Report
+Generated: 2026-11-24T08:21:50+05:30
+Execution Mode: SAFE_MODE=True (Strict Read-Only)
+
+================================================================================
+CRITICAL CHECKPOINT DIGEST AUDIT
+================================================================================
+
+1. Production World Model:
+   Path: artifacts/world_model/best_model.pt
+   Expected SHA-256: 78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+   Actual SHA-256:   78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+   Status: MATCH (BIT-IDENTICAL, PRESERVED)
+
+2. Candidate C Model (Phase 2.3 Corrected):
+   Path: artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt
+   Expected SHA-256: 77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+   Actual SHA-256:   77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+   Status: MATCH (BIT-IDENTICAL, PRESERVED)
+
+3. Candidate C State Scaler:
+   Path: artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib
+   Expected SHA-256: 91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+   Actual SHA-256:   91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+   Status: MATCH (BIT-IDENTICAL, PRESERVED)
+
+================================================================================
+GOVERNANCE INVARIANT ENFORCEMENT:
+- SAFE_MODE = True
+- ZERO promotion of Candidate C to production.
+- ZERO overwriting of production or Candidate C checkpoints.
+- ZERO live telemetry execution.
+================================================================================
