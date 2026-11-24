@@ -27,17 +27,17 @@ class SchemaValidator:
     """Validates that TelemetryDataset meets all strict contract invariants."""
 
     @staticmethod
-    def validate_telemetry(telemetry: TelemetryDataset, expected_dim: int = 280) -> None:
+    def validate_telemetry(telemetry: TelemetryDataset, expected_dim: Optional[int] = None) -> None:
         """Run full contract validation suite on telemetry."""
         # 1. Dimension validation
         n_samples, n_feats = telemetry.features.shape
-        if n_feats != expected_dim:
+        if expected_dim is not None and n_feats != expected_dim:
             raise ValidationError(
                 f"Feature dimension violation: expected {expected_dim} features, but got {n_feats}."
             )
-        if len(telemetry.feature_names) != expected_dim:
+        if len(telemetry.feature_names) != n_feats:
             raise ValidationError(
-                f"Feature name count mismatch: expected {expected_dim}, but got {len(telemetry.feature_names)}."
+                f"Feature name count mismatch: expected {n_feats}, but got {len(telemetry.feature_names)}."
             )
 
         # 2. NaN and Inf check

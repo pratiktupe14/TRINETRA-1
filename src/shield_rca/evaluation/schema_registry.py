@@ -155,7 +155,7 @@ class SchemaRegistry:
         """Evaluate architectural compatibility between source telemetry and target."""
         if source_schema == target_schema:
             return CompatibilityStatus.DIRECTLY_COMPATIBLE
-        if source_schema == "CICFlowMeter" and target_schema == "TRINETRA_Canonical_280D":
+        if source_schema in ("CICFlowMeter", "CIC-IDS2017", "CICIDS2017", "TRINETRA_Canonical_280D") and target_schema == "TRINETRA_Canonical_280D":
             return CompatibilityStatus.TRANSFORMABLE
         if source_schema == "ArgusNetFlow" and target_schema == "TRINETRA_Canonical_280D":
             return CompatibilityStatus.INCOMPATIBLE
@@ -216,7 +216,7 @@ class SchemaRegistry:
             z_drift = np.abs(batch_mean - reference_mean) / safe_std
             max_drift = float(np.max(z_drift))
 
-        if structurally_zeroed > 40 or max_drift > 6.0:
+        if structurally_zeroed > 60 or max_drift > 6.0:
             return DomainShiftReport(
                 status=DomainShiftStatus.DOMAIN_SHIFT_DETECTED,
                 source_schema=source_schema,

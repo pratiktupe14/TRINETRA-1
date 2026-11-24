@@ -345,29 +345,11 @@ class Ctu13Adapter(DatasetAdapter):
         capacity = max_rows if max_rows is not None else 100_000
 
         all_features = np.zeros((capacity, len(CANONICAL_FEATURES)), dtype=np.float32)
+        all_timestamps = np.zeros(capacity, dtype=np.float64)
         all_labels = np.zeros(capacity, dtype=np.int8)
         all_categories = np.empty(capacity, dtype=object)
         all_raw_labels = np.empty(capacity, dtype=object)
         all_scenarios = np.empty(capacity, dtype=object)
-
-        mmap_file = tempfile.NamedTemporaryFile(prefix="cyberheal_ctu_", suffix=".mmap", delete=False)
-        mmap_path = mmap_file.name
-        mmap_file.close()
-        all_timestamps = np.memmap(mmap_path, dtype=np.float64, mode="w+", shape=(capacity,))
-
-        def _cleanup_mmap() -> None:
-            try:
-                if hasattr(all_timestamps, "_mmap") and all_timestamps._mmap is not None:
-                    all_timestamps._mmap.close()
-            except Exception:
-                pass
-            try:
-                if os.path.exists(mmap_path):
-                    os.remove(mmap_path)
-            except Exception:
-                pass
-
-        atexit.register(_cleanup_mmap)
 
         total_usable_rows = 0
         total_raw_rows = 0
@@ -533,6 +515,7 @@ class Ctu13Adapter(DatasetAdapter):
                 if total_usable_rows + n_chunk > len(all_features):
                     new_cap = max(total_usable_rows + n_chunk, int(len(all_features) * 1.5))
                     all_features = np.resize(all_features, (new_cap, len(CANONICAL_FEATURES)))
+                    all_timestamps = np.resize(all_timestamps, new_cap)
                     all_labels = np.resize(all_labels, new_cap)
                     all_categories = np.resize(all_categories, new_cap)
                     all_raw_labels = np.resize(all_raw_labels, new_cap)
@@ -554,7 +537,6 @@ class Ctu13Adapter(DatasetAdapter):
         all_raw_labels = all_raw_labels[:N]
         all_scenarios = all_scenarios[:N]
         all_timestamps = all_timestamps[:N]
-        all_timestamps.flush()
 
         # Enforce non-decreasing chronological ordering
         if N > 1 and not np.all(all_timestamps[:-1] <= all_timestamps[1:]):
@@ -579,7 +561,7 @@ class Ctu13Adapter(DatasetAdapter):
         clean_df.attrs["labels_holder"] = ArrayHolder(all_labels)
         clean_df.attrs["timestamps_holder"] = ArrayHolder(all_timestamps)
         clean_df.attrs["categories_holder"] = ArrayHolder(all_categories)
-        clean_df.attrs["cleanup_mmap"] = _cleanup_mmap
+        clean_df.attrs["cleanup_mmap"] = lambda: None
 
         benign_cnt = int((all_labels == 0).sum())
         attack_cnt = int((all_labels == 1).sum())

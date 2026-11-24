@@ -73,10 +73,114 @@ class RedesignedTemporalEngine:
         self.robust_z_threshold = robust_z_threshold
         self.min_dt = min_dt_seconds
         self._profiles: Dict[str, TemporalProfile] = {}
+        self.baseline_medians: Optional[np.ndarray] = None
+        self.baseline_mads: Optional[np.ndarray] = None
+        self.baseline_safe_scales: Optional[np.ndarray] = None
+        self.baseline_feature_dim: Optional[int] = None
+        self._last_normalized_vector: Optional[np.ndarray] = None
+        self._last_vector_timestamp: Optional[float] = None
 
     def reset(self) -> None:
         """Reset all temporal state tracking."""
         self._profiles.clear()
+        self._last_normalized_vector = None
+        self._last_vector_timestamp = None
+
+    def fit_baseline_normalizer(
+        self,
+        training_states: np.ndarray,
+        feature_names: Optional[List[str]] = None,
+    ) -> None:
+        """Fit robust scale normalizer on benign training states (R^{N x D}).
+
+        Computes per-feature medians and MADs.
+        scale_floor = max(0.05 * abs(median), 0.10) to guard against zero-variance.
+        safe_scale = max(1.4826 * mad, scale_floor).
+        """
+        states = np.asarray(training_states, dtype=np.float64)
+        if states.ndim == 1:
+            states = states.reshape(-1, 1)
+        meds = np.median(states, axis=0)
+        mads = np.median(np.abs(states - meds), axis=0)
+        scale_floors = np.maximum(0.05 * np.abs(meds), 0.10)
+        safe_scales = np.maximum(1.4826 * mads, scale_floors)
+        self.baseline_medians = meds
+        self.baseline_mads = mads
+        self.baseline_safe_scales = safe_scales
+        self.baseline_feature_dim = states.shape[1]
+
+    def normalize_vector(self, state_vector: np.ndarray) -> np.ndarray:
+        """Normalize a state vector to robust Z-scores clipped to [-10, 10]."""
+        vec = np.asarray(state_vector, dtype=np.float64)
+        if self.baseline_medians is not None and self.baseline_safe_scales is not None:
+            if len(vec) != len(self.baseline_medians):
+                raise ValueError(
+                    f"Vector dimension mismatch: expected {len(self.baseline_medians)}, got {len(vec)}"
+                )
+            z = (vec - self.baseline_medians) / self.baseline_safe_scales
+            return np.clip(z, -10.0, 10.0)
+        return np.clip(vec, -10.0, 10.0)
+
+    def update_and_evaluate_vector(
+        self,
+        state_vector: np.ndarray,
+        timestamp: float,
+        dt: Optional[float] = None,
+        entity_key: str = "aggregate_network",
+    ) -> SignalEvidence:
+        """Evaluate temporal progression on full multivariate network state vector.
+
+        Calculates:
+        - Scale-normalized rate of change: || \\Delta \\tilde{S}_t ||_2 / (sqrt(D) * max(dt, min_dt))
+        - State deviation norm: || \\tilde{S}_t ||_2 / sqrt(D)
+        - Multi-window persistence and acceleration
+        """
+        vec = np.asarray(state_vector, dtype=np.float64)
+        if np.isnan(vec).any() or np.isinf(vec).any():
+            return SignalEvidence(
+                signal_type=SignalType.SIGNAL_C_TEMPORAL_PROGRESSION,
+                status=SignalStatus.UNAVAILABLE,
+                score=0.0,
+                severity=SeverityLevel.NONE,
+                confidence=0.0,
+                is_anomalous=False,
+                contradicts_threat=False,
+                provenance="TemporalEngine_NaNGuard",
+                timestamp=timestamp,
+                summary=f"Invalid state vector for {entity_key}: NaN/Inf detected",
+            )
+
+        norm_vec = self.normalize_vector(vec)
+        dim = max(1, len(norm_vec))
+        dim_norm = math.sqrt(dim)
+
+        if dt is not None and dt > 0:
+            eff_dt = max(self.min_dt, dt)
+        elif self._last_vector_timestamp is not None:
+            eff_dt = max(self.min_dt, timestamp - self._last_vector_timestamp)
+        else:
+            eff_dt = 1.0
+
+        if self._last_normalized_vector is not None:
+            delta_vec = norm_vec - self._last_normalized_vector
+            rate_of_change = float(np.linalg.norm(delta_vec) / (dim_norm * eff_dt))
+        else:
+            rate_of_change = 0.0
+
+        self._last_normalized_vector = norm_vec.copy()
+        self._last_vector_timestamp = timestamp
+
+        state_deviation = float(np.linalg.norm(norm_vec) / dim_norm)
+
+        ev = self.update_and_evaluate(
+            entity_key=entity_key,
+            statistic_value=rate_of_change,
+            timestamp=timestamp,
+            statistic_name="normalized_state_rate",
+        )
+        ev.details["state_deviation"] = round(state_deviation, 4)
+        ev.details["vector_dim"] = dim
+        return ev
 
     def update_and_evaluate(
         self,

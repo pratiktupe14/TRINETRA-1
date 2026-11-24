@@ -64,6 +64,10 @@ class MetricReport:
     total_alerts: int
     false_alerts_per_100k_flows: float
     is_negative_control: bool = False
+    recall_at_1pct_fpr: Optional[float] = None
+    recall_at_05pct_fpr: Optional[float] = None
+    recall_at_01pct_fpr: Optional[float] = None
+    pr_auc_lift: Optional[float] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -133,10 +137,27 @@ class MetricEngine:
 
         roc_auc = None
         pr_auc = None
+        recall_at_1pct_fpr = None
+        recall_at_05pct_fpr = None
+        recall_at_01pct_fpr = None
+        pr_auc_lift = None
+
         if len(np.unique(y_true)) > 1:
             try:
                 roc_auc = float(roc_auc_score(y_true, y_score))
                 pr_auc = float(average_precision_score(y_true, y_score))
+                if prevalence > 0:
+                    pr_auc_lift = round(float(pr_auc / prevalence), 2)
+
+                fpr_arr, tpr_arr, _ = roc_curve(y_true, y_score)
+                idx_1 = np.where(fpr_arr <= 0.010)[0]
+                recall_at_1pct_fpr = round(float(tpr_arr[idx_1[-1]]), 4) if len(idx_1) > 0 else 0.0
+
+                idx_05 = np.where(fpr_arr <= 0.005)[0]
+                recall_at_05pct_fpr = round(float(tpr_arr[idx_05[-1]]), 4) if len(idx_05) > 0 else 0.0
+
+                idx_01 = np.where(fpr_arr <= 0.001)[0]
+                recall_at_01pct_fpr = round(float(tpr_arr[idx_01[-1]]), 4) if len(idx_01) > 0 else 0.0
             except Exception:
                 pass
 
@@ -165,6 +186,10 @@ class MetricEngine:
             specificity=round(specificity, 4),
             roc_auc=round(roc_auc, 4) if roc_auc is not None else None,
             pr_auc=round(pr_auc, 4) if pr_auc is not None else None,
+            recall_at_1pct_fpr=recall_at_1pct_fpr,
+            recall_at_05pct_fpr=recall_at_05pct_fpr,
+            recall_at_01pct_fpr=recall_at_01pct_fpr,
+            pr_auc_lift=pr_auc_lift,
             total_alerts=total_alerts,
             false_alerts_per_100k_flows=round(false_alerts_100k, 2),
             is_negative_control=is_neg,
