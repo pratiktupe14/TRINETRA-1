@@ -1,0 +1,50 @@
+================================================================================
+TRINETRA PHASE 3.3.1 CHECKPOINT INTEGRITY REPORT (PRE-EXECUTION)
+Timestamp: 2026-11-25T05:55:51Z
+================================================================================
+Checkpoint: prod_model
+  Path:     artifacts\world_model\best_model.pt
+  Expected: 78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+  Actual:   78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+  Status:   MATCH (BIT-IDENTICAL)
+--------------------------------------------------------------------------------
+Checkpoint: candidate_model
+  Path:     artifacts\world_model\candidates\cic_ids2017\phase2_3_temporal_residual_corrected\candidate_model.pt
+  Expected: 77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+  Actual:   77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+  Status:   MATCH (BIT-IDENTICAL)
+--------------------------------------------------------------------------------
+Checkpoint: candidate_scaler
+  Path:     artifacts\world_model\candidates\cic_ids2017\phase2_3_temporal_residual_corrected\state_scaler.joblib
+  Expected: 91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+  Actual:   91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+  Status:   MATCH (BIT-IDENTICAL)
+--------------------------------------------------------------------------------
+Overall Gate A Verification: PASS (ALL BIT-IDENTICAL)
+================================================================================
+
+================================================================================
+TRINETRA PHASE 3.3.1 CHECKPOINT INTEGRITY REPORT (POST-EXECUTION)
+Timestamp: 2026-11-25T05:56:20Z
+================================================================================
+Checkpoint: prod_model
+  Path:     artifacts\world_model\best_model.pt
+  Expected: 78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+  Actual:   78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+  Status:   MATCH (BIT-IDENTICAL)
+--------------------------------------------------------------------------------
+Checkpoint: candidate_model
+  Path:     artifacts\world_model\candidates\cic_ids2017\phase2_3_temporal_residual_corrected\candidate_model.pt
+  Expected: 77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+  Actual:   77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+  Status:   MATCH (BIT-IDENTICAL)
+--------------------------------------------------------------------------------
+Checkpoint: candidate_scaler
+  Path:     artifacts\world_model\candidates\cic_ids2017\phase2_3_temporal_residual_corrected\state_scaler.joblib
+  Expected: 91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+  Actual:   91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+  Status:   MATCH (BIT-IDENTICAL)
+--------------------------------------------------------------------------------
+Overall Gate A Verification: PASS (ALL BIT-IDENTICAL)
+================================================================================
+
