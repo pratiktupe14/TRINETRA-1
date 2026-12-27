@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "ContainmentLifecycleState": {
+      "enum": [
+        "REGISTERED",
+        "SUSPECTED",
+        "INVESTIGATION_PENDING",
+        "CONTAINMENT_PROPOSED",
+        "GUARDIAN_REVIEW",
+        "APPROVAL_PENDING",
+        "APPROVED",
+        "CONTAINMENT_REQUESTED",
+        "VERIFICATION_PENDING",
+        "CONTAINED",
+        "CONTAINMENT_FAILED",
+        "RECOVERY_ASSESSMENT",
+        "REINTEGRATION_PROPOSED",
+        "REINTEGRATION_APPROVED",
+        "REINTEGRATION_REQUESTED",
+        "REINTEGRATED",
+        "ESCALATED"
+      ],
+      "title": "ContainmentLifecycleState",
+      "type": "string"
+    },
+    "DeviceEnrollmentClass": {
+      "enum": [
+        "OBSERVED_DEVICE",
+        "AUTHORIZED_MONITORED_DEVICE",
+        "REGISTERED_MANAGED_DEVICE",
+        "ISOLATED_LAB_DEVICE",
+        "UNVERIFIED_DEVICE"
+      ],
+      "title": "DeviceEnrollmentClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "managed_endpoint_id": {
+      "title": "Managed Endpoint Id",
+      "type": "string"
+    },
+    "device_inventory_ref": {
+      "default": "",
+      "title": "Device Inventory Ref",
+      "type": "string"
+    },
+    "display_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
+    },
+    "os_family": {
+      "default": "UNKNOWN",
+      "title": "Os Family",
+      "type": "string"
+    },
+    "management_provider": {
+      "default": "trinetra_simulation_adapter",
+      "title": "Management Provider",
+      "type": "string"
+    },
+    "provider_device_id": {
+      "default": "",
+      "title": "Provider Device Id",
+      "type": "string"
+    },
+    "enrollment_class": {
+      "$ref": "#/$defs/DeviceEnrollmentClass",
+      "default": "OBSERVED_DEVICE"
+    },
+    "owner_authorized": {
+      "default": false,
+      "title": "Owner Authorized",
+      "type": "boolean"
+    },
+    "is_trinetra_host": {
+      "default": false,
+      "title": "Is Trinetra Host",
+      "type": "boolean"
+    },
+    "monitoring_scope": {
+      "default": "PASSIVE_READ_ONLY",
+      "title": "Monitoring Scope",
+      "type": "string"
+    },
+    "containment_scope": {
+      "default": "NONE",
+      "title": "Containment Scope",
+      "type": "string"
+    },
+    "device_role": {
+      "default": "STANDARD_ENDPOINT",
+      "title": "Device Role",
+      "type": "string"
+    },
+    "verified_ts": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified Ts"
+    },
+    "last_heartbeat_ts": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Heartbeat Ts"
+    },
+    "containment_state": {
+      "$ref": "#/$defs/ContainmentLifecycleState",
+      "default": "REGISTERED"
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "title": "TRINETRA v2.0 Managed Endpoint Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

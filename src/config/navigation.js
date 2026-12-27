@@ -46,6 +46,9 @@ import {
   RefreshCw,
   Sliders,
   ShieldPlus,
+  Lock,
+  ShieldOff,
+  Link2,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -114,6 +117,8 @@ export const NAV_GROUPS = [
       { id: 'file_integrity', label: 'File Integrity', icon: FileCheck2, description: 'SHA-256 baseline integrity monitoring for authorized directories' },
       { id: 'security_posture', label: 'Security Posture', icon: Shield, description: 'Read-only Antivirus & Firewall status discovery' },
       { id: 'endpoint_events', label: 'Endpoint Events', icon: ScrollText, description: 'Sanitized endpoint events & causal statistical anomalies' },
+      { id: 'managed_endpoints', label: 'Managed Endpoints', icon: Lock, description: 'Enrolled endpoints & management provider capabilities' },
+      { id: 'device_trust_containment', label: 'Device Trust Intel', icon: ShieldCheck, description: 'Evidence-based device trust & lateral movement intelligence' },
     ],
   },
   {
@@ -142,6 +147,9 @@ export const NAV_GROUPS = [
       { id: 'system_integrity_config', label: 'System Integrity & Config', icon: Sliders, description: 'Redacted config baselines & OS repair adapter readiness' },
       { id: 'system_healing_centre', label: 'System Healing Centre', icon: ShieldPlus, description: 'RCA hypotheses & 24-check Guardian recovery proposals' },
       { id: 'recovery_history_audit', label: 'Recovery History & Audit', icon: History, description: 'Fixture vs simulated executions, verification & rollbacks' },
+      { id: 'endpoint_isolation_centre', label: 'Endpoint Isolation Centre', icon: ShieldOff, description: '25-check Guardian-governed containment proposals' },
+      { id: 'recovery_reintegration', label: 'Recovery & Reintegration', icon: Link2, description: 'Recovery assessments & approved device reintegration' },
+      { id: 'containment_history_audit', label: 'Containment Audit', icon: ScrollText, description: 'Containment lifecycle history & verification evidence' },
     ],
   },
   {

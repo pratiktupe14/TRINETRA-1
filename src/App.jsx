@@ -56,6 +56,11 @@ const ServiceRecoveryPage = lazy(() => import('./pages/system_recovery/ServiceRe
 const SystemIntegrityConfigPage = lazy(() => import('./pages/system_recovery/SystemIntegrityConfigPage'));
 const SystemHealingCentrePage = lazy(() => import('./pages/system_recovery/SystemHealingCentrePage'));
 const RecoveryHistoryAuditPage = lazy(() => import('./pages/system_recovery/RecoveryHistoryAuditPage'));
+const ManagedEndpointsPage = lazy(() => import('./pages/containment/ManagedEndpointsPage'));
+const DeviceTrustContainmentPage = lazy(() => import('./pages/containment/DeviceTrustContainmentPage'));
+const EndpointIsolationCentrePage = lazy(() => import('./pages/containment/EndpointIsolationCentrePage'));
+const RecoveryReintegrationPage = lazy(() => import('./pages/containment/RecoveryReintegrationPage'));
+const ContainmentHistoryAuditPage = lazy(() => import('./pages/containment/ContainmentHistoryAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -454,6 +459,16 @@ export default function App() {
         return <SystemHealingCentrePage refreshSignal={refreshSignal} />;
       case 'recovery_history_audit':
         return <RecoveryHistoryAuditPage refreshSignal={refreshSignal} />;
+      case 'managed_endpoints':
+        return <ManagedEndpointsPage refreshSignal={refreshSignal} />;
+      case 'device_trust_containment':
+        return <DeviceTrustContainmentPage refreshSignal={refreshSignal} />;
+      case 'endpoint_isolation_centre':
+        return <EndpointIsolationCentrePage refreshSignal={refreshSignal} />;
+      case 'recovery_reintegration':
+        return <RecoveryReintegrationPage refreshSignal={refreshSignal} />;
+      case 'containment_history_audit':
+        return <ContainmentHistoryAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

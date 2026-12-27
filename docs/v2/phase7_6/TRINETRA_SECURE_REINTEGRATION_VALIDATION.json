@@ -1,0 +1,11 @@
+{
+  "phase": "7.6",
+  "reintegration_result": {
+    "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+    "peer_http_status": 200,
+    "management_http_status": 200,
+    "reintegrated_verified": true,
+    "duration_ms": 9.29
+  },
+  "auto_reconnect_on_timer": false
+}

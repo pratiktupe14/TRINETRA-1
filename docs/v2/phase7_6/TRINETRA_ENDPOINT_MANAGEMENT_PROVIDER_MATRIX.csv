@@ -1,0 +1,6 @@
+provider_id,provider_name,overall_state,host_isolation_enabled,request_containment,verify_containment,request_reintegration,verify_reintegration,notes
+trinetra_simulation_adapter,TRINETRA Simulation Containment Adapter,AVAILABLE,false,AVAILABLE,AVAILABLE,AVAILABLE,AVAILABLE,Complete simulated lifecycle
+trinetra_owned_fixture_adapter,TRINETRA Owned Application Fixture Lab Adapter,LAB_ONLY,false,LAB_ONLY,LAB_ONLY,LAB_ONLY,LAB_ONLY,ACTUAL_APPLICATION_FIXTURE_CONTAINMENT only
+windows_host_adapter,Local Windows Host Management,INSUFFICIENT_PERMISSIONS,false,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,Physical-host isolation disabled; Defender AV != EDR
+defender_for_endpoint,Microsoft Defender for Endpoint (EDR),LICENSE_REQUIRED,false,LICENSE_REQUIRED,LICENSE_REQUIRED,LICENSE_REQUIRED,LICENSE_REQUIRED,Requires enterprise license & tenant onboarding
+enterprise_nac_provider,Enterprise NAC / Network Segmentation,UNCONFIGURED,false,UNCONFIGURED,UNCONFIGURED,UNCONFIGURED,UNCONFIGURED,No external NAC configured
