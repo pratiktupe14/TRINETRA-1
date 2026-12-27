@@ -122,6 +122,24 @@ class SecurityEventMeta(BaseModel):
     category: str = Field(default="GENERAL", max_length=64)
     summary: str = Field(..., max_length=512)
 
+    @field_validator("summary")
+    @classmethod
+    def _minimize_sensitive_data(cls, v: str) -> str:
+        low = v.lower()
+        for tok in ("password=", "passwd=", "bearer ", "keystroke", "browser_cookie", "private_key", "secret_key="):
+            if tok in low:
+                raise ValueError(f"Sensitive data pattern '{tok.strip()}' disallowed in endpoint telemetry summary.")
+        return v
+
+
+class InstalledSoftwareMeta(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(..., min_length=1, max_length=256)
+    version: str = Field(default="UNKNOWN", max_length=128)
+    publisher: str = Field(default="UNKNOWN", max_length=256)
+    ecosystem: Literal["OS_APP", "PYTHON", "NODE", "SYSTEM_PACKAGE", "UNKNOWN"] = "UNKNOWN"
+
 
 class ResourceUtilization(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -152,6 +170,7 @@ class EndpointStateRecord(BaseModel):
     network_connections: list[NetworkConnectionMeta] = Field(default_factory=list)
     antivirus_status: AntivirusStatus = Field(default_factory=AntivirusStatus)
     firewall_status: FirewallStatus = Field(default_factory=FirewallStatus)
+    installed_software: list[InstalledSoftwareMeta] = Field(default_factory=list)
     security_events: list[SecurityEventMeta] = Field(default_factory=list)
     resource_utilization: ResourceUtilization = Field(default_factory=ResourceUtilization)
     missing_features: list[str] = Field(default_factory=list)

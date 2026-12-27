@@ -63,8 +63,15 @@ class DefensiveExecutionAdapter(ABC):
     def discover_capabilities(self) -> AdapterCapability:
         """Read-only probe reporting platform availability without side effects."""
 
-    def execute_simulation(self, action: ResponseActionContract) -> AdapterExecutionResult:
+    def execute_simulation(
+        self,
+        action: ResponseActionContract,
+        *,
+        granted_permissions: frozenset[str] | set[str] | None = None,
+        timeout_s: float = 5.0,
+    ) -> AdapterExecutionResult:
         """Execute strictly inside isolated simulation state; never touch the host OS."""
+        t0 = time.perf_counter()
         if not is_safe_mode_enforced():
             return AdapterExecutionResult(
                 execution_id=f"AEX-{uuid.uuid4().hex[:8].upper()}",
@@ -75,6 +82,28 @@ class DefensiveExecutionAdapter(ABC):
                 success=False,
                 error="SAFE_MODE=True invariant violated.",
             )
+        if timeout_s <= 0.0:
+            return AdapterExecutionResult(
+                execution_id=f"AEX-{uuid.uuid4().hex[:8].upper()}",
+                adapter_name=self.adapter_name,
+                action_id=action.action_id,
+                idempotency_key=action.idempotency_key,
+                execution_mode="REJECTED_FAIL_CLOSED",
+                success=False,
+                error="Adapter execution timeout exceeded.",
+            )
+        if action.required_permissions and granted_permissions is not None:
+            missing = [p for p in action.required_permissions if p not in granted_permissions]
+            if missing:
+                return AdapterExecutionResult(
+                    execution_id=f"AEX-{uuid.uuid4().hex[:8].upper()}",
+                    adapter_name=self.adapter_name,
+                    action_id=action.action_id,
+                    idempotency_key=action.idempotency_key,
+                    execution_mode="REJECTED_FAIL_CLOSED",
+                    success=False,
+                    error=f"Missing required permissions: {', '.join(missing)}.",
+                )
         if action.action_type not in self.supported_actions:
             return AdapterExecutionResult(
                 execution_id=f"AEX-{uuid.uuid4().hex[:8].upper()}",
@@ -95,6 +124,16 @@ class DefensiveExecutionAdapter(ABC):
                 success=False,
                 error="Real host execution adapters are disabled in Phase 7.0 (simulation/lab only).",
             )
+        if (time.perf_counter() - t0) > timeout_s:
+            return AdapterExecutionResult(
+                execution_id=f"AEX-{uuid.uuid4().hex[:8].upper()}",
+                adapter_name=self.adapter_name,
+                action_id=action.action_id,
+                idempotency_key=action.idempotency_key,
+                execution_mode="REJECTED_FAIL_CLOSED",
+                success=False,
+                error="Adapter execution timed out.",
+            )
         return AdapterExecutionResult(
             execution_id=f"AEX-{uuid.uuid4().hex[:8].upper()}",
             adapter_name=self.adapter_name,
@@ -110,6 +149,15 @@ class DefensiveExecutionAdapter(ABC):
                 "action": action.action_type.value,
                 "real_os_mutated": False,
             },
+        )
+
+    def verify_simulation(self, result: AdapterExecutionResult) -> bool:
+        """Independent simulation verification hook (never trusts self-report alone)."""
+        return bool(
+            result.success
+            and result.execution_mode == "SIMULATION"
+            and result.state_after.get("real_os_mutated") is False
+            and result.state_after.get("applied") is True
         )
 
     def rollback_simulation(self, prior: AdapterExecutionResult) -> AdapterExecutionResult:

@@ -2,40 +2,32 @@
 
 **Project:** TRINETRA v2.0 (`develop` branch, baseline `64ec092`)  
 **Safety Posture:** `SAFE_MODE=True` | **Zero host mutations | Zero model training or promotion**  
-**Final Acceptance Gate Classification:** **`READY WITH DOCUMENTED LIMITATIONS`**
+**Final Acceptance Gate Classification:** **`B. READY WITH DOCUMENTED LIMITATIONS`**
 
 ---
 
-## 1. Summary of Completed Phase 7.0 Foundation
-- **Architecture & Virtualization Audit:** Audited existing v1.0 components for reuse without duplicating agents; verified laptop virtualization read-only (`HypervisorPresent=True`, `vmcompute` Running, `wsl.exe` present, `vmms`/Docker/VBox not installed, `WinDefend` & `mpssvc` running untouched).
-- **Typed v2.0 Foundation Package (`src/shield_rca/v2/`):**
-  - `endpoint_schema.py` — Versioned `2.0.0` `EndpointStateRecord` strictly separate from `280-D` network state (`network_280d_compatible = False`)
-  - `action_contract.py` — 13 typed `ResponseActionType` values, canonical SHA-256 `plan_hash`, and explicit `ActionLifecycleState` FSM
-  - `execution_adapters.py` — `8` pluggable adapter interfaces with read-only capability discovery, simulation + rollback stubs, and `real_execution_enabled = False`
-  - `guardian_v2.py` — `GuardianV2PolicyEngine` (`2.0.0-foundation`) with `ExecutionMode` tiers, emergency-stop latch, execution-disable flag, idempotency fencing, and Phase 7.0 host-mode blocking
-  - `agent_foundation.py` — `12` planned v2.0 responsibility mappings (all marked `PLANNED_NOT_OPERATIONAL`)
-- **Verification:** `575 passed, 0 failed, 0 skipped` (`107.24s`), `npm run build` (`1,619` modules in `6.20s`), `START_TRINETRA.bat -CheckOnly` (`Exit 0`), `9/9` protected SHA-256 artifacts verified bit-identical.
+## 1. Implemented Capabilities vs. Planned Capabilities
+- **Implemented (Phase 7.0 Foundation under `src/shield_rca/v2/`):**
+  - `endpoint_schema.py` — Versioned `2.0.0` `EndpointStateRecord` (incl. `InstalledSoftwareMeta` and sensitive-data minimization validator), strictly separate from `280-D` network state (`network_280d_compatible = False`)
+  - `action_contract.py` — `13` typed `ResponseActionType` values, canonical SHA-256 `plan_hash`, idempotency key, and explicit `ActionLifecycleState` FSM
+  - `execution_adapters.py` — `8` pluggable adapter interfaces with read-only capability discovery, permission validation, timeout handling, `verify_simulation()`, simulation/rollback stubs, and `real_execution_enabled = False`
+  - `guardian_v2.py` — `GuardianV2PolicyEngine` (`2.0.0-foundation`) with `5` `ExecutionMode` tiers, emergency-stop latch, execution-disable flag, `ood_detected`/experimental/uncertain blocking, idempotency fencing, sanitized decision audit log, and Phase 7.0 host-mode lockdown
+  - `agent_foundation.py` — `12` planned v2.0 responsibility mappings onto existing/future agents (all `PLANNED_NOT_OPERATIONAL`)
+- **Planned Only (NOT Operational):** Live endpoint collectors (`7.1`), real Defender/firewall/isolation/OS/backup/code-patch adapters (`7.2–7.7`), Action-Conditioned World Model training (`7.8`), autonomous coordination (`7.9`), and new UI views.
 
----
+## 2. Existing Components Reused & Files Changed
+- **Reused:** `is_safe_mode_enforced()`, `GuardianSafetyEngine`, `ExecutionFence`, `IncidentApprovalStore`, `SafeSimulationEnvironment`, `DisposableCyberLab`, `ResearchModelRegistry`, `cyberheal.db` v2, and all `18` existing React pages.
+- **New Files:** `src/shield_rca/v2/{__init__,endpoint_schema,action_contract,execution_adapters,guardian_v2,agent_foundation}.py`, `tests/test_phase7_0_foundation.py`, `12` deliverables under `docs/v2/`, and `7` SVG diagrams (`docs/v2/trinetra_v2_five_layer_architecture.svg` + `6` under `docs/v2/diagrams/`).
+- **Existing Files Modified:** None in v1.0 production code, World Models, API routes, or frontend modules (zero backend API breaking changes; zero frontend changes).
 
-## 2. All 12 Deliverables & Diagram (`docs/v2/`)
-1. `docs/v2/TRINETRA_PHASE7_0_ARCHITECTURE_AUDIT.md`
-2. `docs/v2/TRINETRA_V2_SYSTEM_ARCHITECTURE.md`
-3. `docs/v2/TRINETRA_V2_ENDPOINT_STATE_SCHEMA.json`
-4. `docs/v2/TRINETRA_V2_AGENT_RESPONSIBILITY_MATRIX.csv`
-5. `docs/v2/TRINETRA_V2_RESPONSE_ACTION_CONTRACT.md`
-6. `docs/v2/TRINETRA_V2_EXECUTION_ADAPTER_DESIGN.md`
-7. `docs/v2/TRINETRA_V2_ISOLATED_LABORATORY_PLAN.md`
-8. `docs/v2/TRINETRA_V2_ACTION_CONDITIONED_WORLD_MODEL_DESIGN.md`
-9. `docs/v2/TRINETRA_V2_GUARDIAN_POLICY_MATRIX.csv`
-10. `docs/v2/TRINETRA_V2_FRONTEND_ARCHITECTURE.md`
-11. `docs/v2/TRINETRA_PHASE7_0_REGRESSION_REPORT.md`
-12. `docs/v2/TRINETRA_PHASE7_0_COMPLETION_REPORT.md`
-- Diagram: `docs/v2/trinetra_v2_five_layer_architecture.svg`
+## 3. Verification Results
+- **Isolated Pytest Suite (`pytest -q`):** **`576 passed, 0 failed, 0 skipped`** (`120.02s`, `42` standard Ridge warnings)
+- **Frontend Production Build (`npm run build`):** **`1,619` modules in `6.20s`** (`0` errors)
+- **Authenticated Playwright UI Check:** **`18/18` modules, `18` screenshots, `0` console/page/API `>=400` errors**
+- **Launcher Preflight (`START_TRINETRA.bat -CheckOnly`):** **`Exit 0`** (`DB_OK version=2 incidents=257 tables=12 chain_valid=True`)
+- **Protected Artifact Integrity:** **`9/9` SHA-256 digests matched** `docs/TRINETRA_V2_LOCAL_ARTIFACT_MANIFEST.json`
 
----
-
-## 3. Documented Limitations
-1. Guest VM lab execution is constrained on the current laptop (`C:` `8.27 GB` free, `RAM` `3.43 GB` free); Phase 7.0 uses the application-level simulation and disposable loopback lab foundation.
-2. All `12` new agent extensions, `8` real host adapters, and action-conditioned World Models are **interfaces/designs only** (`real_execution_enabled = False`, `PLANNED_NOT_OPERATIONAL`).
-3. Stopping cleanly after Phase 7.0 for user review; **Phase 7.1 has not been started.**
+## 4. Documented Limitations & Next Steps
+- **Hardware/Lab:** Guest VM lab execution is constrained (`C:` `8.27 GB` free, `RAM` `3.43 GB` free; `vmms`/Docker/VBox not installed).
+- **Security:** Real host execution remains strictly disabled (`SAFE_MODE=True`, `real_execution_enabled = False`).
+- **Next Step:** Await user review before beginning **Phase 7.1 — Endpoint Intelligence** on `develop`.

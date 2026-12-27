@@ -53,6 +53,11 @@ class GuardianV2PolicyEngine:
         self._execution_disabled = False
         self._seen_idempotency_keys: set[str] = set()
         self._authorized_targets: set[str] = set()
+        self._audit_log: list[dict[str, Any]] = []
+
+    def get_audit_log(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return [dict(item) for item in self._audit_log]
 
     def register_authorized_target(self, target_id: str) -> None:
         with self._lock:
@@ -92,6 +97,7 @@ class GuardianV2PolicyEngine:
         approval_revoked: bool = False,
         expected_plan_hash: str | None = None,
         is_experimental_model: bool = False,
+        ood_detected: bool = False,
         evidence_uncertain: bool = False,
         require_registered_target: bool = True,
     ) -> GuardianV2Decision:
@@ -117,6 +123,7 @@ class GuardianV2PolicyEngine:
             checks["not_duplicate_idempotency"] = action.idempotency_key not in self._seen_idempotency_keys
             is_high_risk = action.action_type in HIGH_RISK_ACTIONS
             checks["experimental_model_blocked"] = not (is_experimental_model and is_high_risk)
+            checks["ood_evidence_blocked"] = not (ood_detected and is_high_risk)
             checks["evidence_certain"] = not (evidence_uncertain and is_high_risk)
             needs_approval = is_high_risk or action.approval_required
             checks["approval_satisfied"] = (not needs_approval) or approval_present
@@ -131,7 +138,7 @@ class GuardianV2PolicyEngine:
             else:
                 reason = f"Blocked by Guardian v2.0 checks: {', '.join(failed)}"
 
-            return GuardianV2Decision(
+            dec = GuardianV2Decision(
                 decision_id=f"G2DEC-{uuid.uuid4().hex[:8].upper()}",
                 action_id=action.action_id,
                 policy_version=GUARDIAN_V2_POLICY_VERSION,
@@ -140,3 +147,5 @@ class GuardianV2PolicyEngine:
                 reason=reason,
                 checks=checks,
             )
+            self._audit_log.append(dec.to_dict())
+            return dec

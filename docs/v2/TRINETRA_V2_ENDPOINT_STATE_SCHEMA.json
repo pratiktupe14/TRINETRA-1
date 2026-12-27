@@ -245,6 +245,46 @@
       "title": "FirewallStatus",
       "type": "object"
     },
+    "InstalledSoftwareMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "UNKNOWN",
+          "maxLength": 128,
+          "title": "Version",
+          "type": "string"
+        },
+        "publisher": {
+          "default": "UNKNOWN",
+          "maxLength": 256,
+          "title": "Publisher",
+          "type": "string"
+        },
+        "ecosystem": {
+          "default": "UNKNOWN",
+          "enum": [
+            "OS_APP",
+            "PYTHON",
+            "NODE",
+            "SYSTEM_PACKAGE",
+            "UNKNOWN"
+          ],
+          "title": "Ecosystem",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "InstalledSoftwareMeta",
+      "type": "object"
+    },
     "NetworkConnectionMeta": {
       "additionalProperties": false,
       "properties": {
@@ -657,6 +697,13 @@
     },
     "firewall_status": {
       "$ref": "#/$defs/FirewallStatus"
+    },
+    "installed_software": {
+      "items": {
+        "$ref": "#/$defs/InstalledSoftwareMeta"
+      },
+      "title": "Installed Software",
+      "type": "array"
     },
     "security_events": {
       "items": {

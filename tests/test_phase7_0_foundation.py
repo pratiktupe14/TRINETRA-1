@@ -29,7 +29,13 @@ from shield_rca.v2 import (
     export_endpoint_state_json_schema,
     validate_transition,
 )
-from shield_rca.v2.endpoint_schema import CollectionPermissionStatus, DeviceIdentity, ProcessMetadata
+from shield_rca.v2.endpoint_schema import (
+    CollectionPermissionStatus,
+    DeviceIdentity,
+    InstalledSoftwareMeta,
+    ProcessMetadata,
+    SecurityEventMeta,
+)
 from shield_rca.v2.execution_adapters import DefenderAntivirusAdapter, WindowsFirewallAdapter
 
 
@@ -175,3 +181,30 @@ def test_agent_extension_registry_and_protected_hashes_and_v1_api():
         r = client.get("/api/v1/health")
         assert r.status_code == 200
         assert r.json()["safe_mode"] is True
+
+
+def test_installed_software_minimization_timeout_permission_ood_and_audit():
+    rec = EndpointStateRecord(
+        device_identity=DeviceIdentity(device_id="dev-002", hostname_hash="f6e5d4c3b2a1"),
+        installed_software=[InstalledSoftwareMeta(name="python", version="3.12.10", ecosystem="PYTHON")],
+    )
+    assert len(rec.installed_software) == 1
+    with pytest.raises(ValidationError):
+        SecurityEventMeta(event_id="E1", source="test", summary="leak password=hunter2")
+
+    fw = WindowsFirewallAdapter()
+    act_perm = _make_action(required_permissions=["FIREWALL_WRITE"])
+    res_perm = fw.execute_simulation(act_perm, granted_permissions=set())
+    assert not res_perm.success and "Missing required permissions" in (res_perm.error or "")
+
+    res_to = fw.execute_simulation(_make_action(), timeout_s=0.0)
+    assert not res_to.success and "timeout" in (res_to.error or "").lower()
+
+    res_ok = fw.execute_simulation(_make_action())
+    assert fw.verify_simulation(res_ok) is True
+
+    g = GuardianV2PolicyEngine()
+    g.register_authorized_target("lab-host-01")
+    d_ood = g.evaluate(_make_action(), approval_present=True, ood_detected=True)
+    assert not d_ood.allowed and "ood_evidence_blocked" in d_ood.reason
+    assert len(g.get_audit_log()) == 1

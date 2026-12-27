@@ -29,6 +29,12 @@
 - Patch Review (`7.4`)
 - Security Test Results (`7.4`)
 
+### PREDICTIVE INTELLIGENCE (`v1.0 Active + Planned: Phase 7.8`)
+- Existing World Model dashboard (`v1.0 Active`)
+- Endpoint State Intelligence (`Planned: 7.1`)
+- Future Cyber Digital Twin (`Planned: 7.8`)
+- Future Counterfactual Response Analysis (`Planned: 7.8`)
+
 ## Integration Rules
 - Reuse existing `AppShell`, light-theme Tailwind palette (`#f8fafc`), `CommandPalette`, and operator-token auth modal.
 - Only render live operational views once the corresponding backend endpoints exist; label unavailable capabilities clearly as `PLANNED` or `UNSUPPORTED`.
