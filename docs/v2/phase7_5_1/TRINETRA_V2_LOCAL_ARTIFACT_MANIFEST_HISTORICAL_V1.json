@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-12-27T07:27:15.586677+00:00",
+  "baseline_version": "v1.0.0",
+  "baseline_commit": "12199be0df478a9b0d95a842de4515b618272f74",
+  "branch": "develop",
+  "safe_mode_enforced": true,
+  "protected_artifacts_count": 9,
+  "mismatches": [],
+  "protected_artifacts": {
+    "artifacts/world_model/best_model.pt": {
+      "size_bytes": 584117,
+      "sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/state_scaler.joblib": {
+      "size_bytes": 7303,
+      "sha256": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt": {
+      "size_bytes": 800446,
+      "sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib": {
+      "size_bytes": 7303,
+      "sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D1_cicids2017/checkpoint_best.pt": {
+      "size_bytes": 3628619,
+      "sha256": "e86c909aabb313e097580767a7f4bb48947c0f8b03d721d112de49ca48c2a55b",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D2_cse_cicids2018/checkpoint_best.pt": {
+      "size_bytes": 3658931,
+      "sha256": "cd83af8f335aae154364e1df7b7fc5480e6ca4b01d1afce23a3d9e8b05f3c34f",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D3_joint_domain_a/checkpoint_best.pt": {
+      "size_bytes": 3654771,
+      "sha256": "4bc157842aaeb181b2d5e2f19f7447ae5c77e7b19045b2552f29cae89efcbcfc",
+      "matches_v1_baseline": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D4_ctu13_domain_b/checkpoint_best.pt": {
+      "size_bytes": 3093555,
+      "sha256": "5ee6bdc4334e64a445660d16b321d4cb35ee0240eb992f30e78b36a9bfdb6c05",
+      "matches_v1_baseline": true
+    },
+    "artifacts/incidents/cyberheal.db": {
+      "size_bytes": 3551232,
+      "sha256": "ee647d7e68ed373d4cf88b5b9531346401282c95e66fe6b71ddec7bd9753d288",
+      "matches_v1_baseline": true
+    }
+  },
+  "operational_db": {
+    "incidents": 257,
+    "tables": 12,
+    "integrity_check": "ok"
+  },
+  "model_registry": {
+    "total_registered_models": 26,
+    "present_artifacts_count": 26,
+    "promoted_candidates_count": 0
+  },
+  "frontend_modules_count": 18,
+  "python_envs": {
+    "cpu_runtime_venv_exists": true,
+    "cuda_training_venv_exists": true
+  }
+}

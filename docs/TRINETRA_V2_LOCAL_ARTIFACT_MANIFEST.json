@@ -48,9 +48,19 @@
       "matches_v1_baseline": true
     },
     "artifacts/incidents/cyberheal.db": {
-      "size_bytes": 3551232,
-      "sha256": "ee647d7e68ed373d4cf88b5b9531346401282c95e66fe6b71ddec7bd9753d288",
-      "matches_v1_baseline": true
+      "size_bytes": 3555328,
+      "sha256": "8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72",
+      "matches_v1_baseline": false,
+      "historical_v1_sha256": "ee647d7e68ed373d4cf88b5b9531346401282c95e66fe6b71ddec7bd9753d288",
+      "historical_v1_size_bytes": 3551232,
+      "reconciliation": {
+        "status": "OPERATOR_APPROVED_UPDATED_BASELINE",
+        "approved_at_utc": "2026-12-27T16:03:21.188413+00:00",
+        "decision_gate": "VERIFIED_EXPECTED_SCHEMA_OR_RECORD_CHANGE",
+        "reason": "12 of 13 SQLite tables identical; 4 previously pending past-expiration human_approvals rows transitioned PENDING -> EXPIRED (APPR-5273F114, APPR-8DBFE51D, APPR-B7150A02, APPR-E52CA428).",
+        "forensic_evidence_ref": "docs/v2/phase7_5_1/TRINETRA_HISTORICAL_DATABASE_COMPARISON.json",
+        "historical_manifest_copy": "docs/v2/phase7_5_1/TRINETRA_V2_LOCAL_ARTIFACT_MANIFEST_HISTORICAL_V1.json"
+      }
     }
   },
   "operational_db": {
@@ -67,5 +77,6 @@
   "python_envs": {
     "cpu_runtime_venv_exists": true,
     "cuda_training_venv_exists": true
-  }
+  },
+  "updated_at_utc": "2026-12-27T16:03:21.188413+00:00"
 }
