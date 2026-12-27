@@ -1,0 +1,57 @@
+{
+  "phase": "7.7",
+  "label": "ACTUAL_AUTHORIZED_FIXTURE_RESTORATION",
+  "experiment_d": {
+    "allowed": true,
+    "guardian": {
+      "decision_id": "BGDEC-90FB8BFC",
+      "plan_id": "DREC-483108D0",
+      "allowed": true,
+      "reason": "Allowed in OWNED_FIXTURE.",
+      "checks": {
+        "1_authorized_scope": true,
+        "2_authorized_destination": true,
+        "3_verified_endpoint": true,
+        "4_supported_provider": true,
+        "5_recovery_point_available": true,
+        "6_manifest_intact": true,
+        "7_content_intact": true,
+        "8_evidence_fresh": true,
+        "9_exact_restoration_scope": true,
+        "10_no_path_traversal": true,
+        "11_symlink_boundary_safe": true,
+        "12_protected_exclusions": true,
+        "13_existing_data_preserved": true,
+        "14_conflicts_assessed": true,
+        "15_required_privileges": true,
+        "16_storage_available": true,
+        "17_human_approval": true,
+        "18_approval_not_expired": true,
+        "19_approval_not_revoked": true,
+        "20_plan_hash_intact": true,
+        "21_idempotent": true,
+        "22_no_backup_deletion": true,
+        "23_rollback_feasible": true,
+        "24_safe_execution_env": true,
+        "25_safe_mode_and_no_estop": true
+      },
+      "evaluated_ts": 1798390473.6307263
+    },
+    "restoration": {
+      "run_id": "RRUN-8AB5EA5E",
+      "verification_status": "VERIFIED_RECOVERED",
+      "restored_count": 2,
+      "restored_files": [
+        "doc.txt",
+        "settings.json"
+      ],
+      "destination": "D:\\TRINETRA\\tmp\\p77_bench_ws\\restored_v1",
+      "errors": [],
+      "rolled_back_staging": false,
+      "label": "ACTUAL_AUTHORIZED_FIXTURE_RESTORATION",
+      "duration_ms": 36.73,
+      "plan_id": "DREC-483108D0",
+      "created_ts": 1798390473.6710021
+    }
+  }
+}

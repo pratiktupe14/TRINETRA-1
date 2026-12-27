@@ -1,0 +1,41 @@
+{
+  "phase": "7.5",
+  "fixture_type": "TRINETRA_OWNED_DISPOSABLE_LOCALHOST_APP",
+  "physical_host_apps_modified": 0,
+  "experiment_a_restart_recovery": {
+    "failure_detected": true,
+    "verification_status": "VERIFIED_RECOVERED",
+    "health_check": {
+      "ok": true,
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "app_id": "FIXAPP-E642E06A",
+        "ownership_token": "OWN-6cd44f37e36345f8",
+        "mode": "safe"
+      }
+    },
+    "duration_ms": 544.03
+  },
+  "experiment_b_config_restore": {
+    "verification_status": "VERIFIED_RECOVERED",
+    "config_matches_baseline": true,
+    "duration_ms": 15.32
+  },
+  "experiment_c_file_integrity_restore": {
+    "verification_status": "VERIFIED_RECOVERED",
+    "restored_sha256": "08ca4d9b010eb6fb423df847503a1104a9e31aa772e248aea5238ca691735aaa",
+    "baseline_sha256": "08ca4d9b010eb6fb423df847503a1104a9e31aa772e248aea5238ca691735aaa",
+    "duration_ms": 35.05
+  },
+  "experiment_d_verification_fail_escalation": {
+    "verification_status": "ROLLBACK_REQUIRED",
+    "health_check": {
+      "ok": false,
+      "status_code": 503,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "duration_ms": 511.78
+  },
+  "unrelated_file_intact": true
+}

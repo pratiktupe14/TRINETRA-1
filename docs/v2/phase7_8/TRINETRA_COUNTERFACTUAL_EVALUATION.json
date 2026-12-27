@@ -1,0 +1,7 @@
+{
+  "phase": "7.8",
+  "paired_controls_included": true,
+  "scenarios_count": 8,
+  "improvement_vs_persistence_pct": 85.27,
+  "label": "SIMULATED_INTERVENTION_NOT_REAL_HOST"
+}

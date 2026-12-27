@@ -1,0 +1,6 @@
+{
+  "phase": "7.3",
+  "validated_by": "tests/test_phase7_3_firewall.py::test_discovery_cached_inventory_drift_and_connection_risk",
+  "config_hash_drift_detected": true,
+  "auto_restore_enabled": false
+}

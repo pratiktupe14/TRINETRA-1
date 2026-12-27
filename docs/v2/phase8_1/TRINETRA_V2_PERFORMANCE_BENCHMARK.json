@@ -1,0 +1,26 @@
+{
+  "phase": "8.1",
+  "host_cpu": "Intel Core i5-12450HX",
+  "total_ram_gb": 15.71,
+  "free_ram_gb_at_audit": 4.09,
+  "c_free_gb_at_audit": 7.37,
+  "d_free_gb_at_audit": 25.47,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "measured_benchmarks": {
+    "phase_7_4_sast_scan_ms": 296.81,
+    "phase_7_4_peak_heap_mb": 0.123,
+    "phase_7_5_os_health_ms": 5042.95,
+    "phase_7_5_provider_discovery_ms": 188.84,
+    "phase_7_5_peak_heap_mb": 0.34,
+    "phase_7_6_provider_discovery_ms": 0.59,
+    "phase_7_6_peak_heap_mb": 0.24,
+    "phase_7_7_v1_backup_ms": 89.42,
+    "phase_7_7_restore_ms": 36.73,
+    "phase_7_7_peak_heap_mb": 0.134,
+    "phase_7_8_paired_lab_eval_ms": 303.24,
+    "phase_7_8_peak_heap_mb": 0.953,
+    "phase_7_9_scenarios_a_to_n_peak_heap_mb": 0.062,
+    "phase_8_0_full_pytest_633_duration_s": 228.79,
+    "phase_8_0_vite_build_duration_s": 9.3
+  }
+}

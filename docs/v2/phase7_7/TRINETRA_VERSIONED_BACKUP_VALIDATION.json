@@ -1,0 +1,37 @@
+{
+  "phase": "7.7",
+  "v1": {
+    "backup_id": "BKP-8294CCCC",
+    "scope_id": "SCOPE-BENCH",
+    "version_number": 1,
+    "backup_dir": "D:\\TRINETRA\\tmp\\p77_bench_ws\\repo\\SCOPE-BENCH\\v1_BKP-8294CCCC",
+    "created_ts": 1798390473.3340197,
+    "file_count": 2,
+    "total_bytes": 436,
+    "files": {
+      "doc.txt": {
+        "sha256": "b39c9dd98436e34ba3f8c3ccea2ab6b3460184b538561e58a70b2d9385f413d2",
+        "size_bytes": 400
+      },
+      "settings.json": {
+        "sha256": "0b2d1d1c3910367c3bdaf75ca2d0558c82bb5553d35673b7d56813d76e753314",
+        "size_bytes": 36
+      }
+    },
+    "manifest_sha256": "c502b365a99542c249c4e5bf9c00ae07ca6fe539e562c2ffa296304fa3c1e3b9",
+    "completion_status": "COMPLETE",
+    "integrity_status": "VERIFIED_INTEGRITY",
+    "duration_ms": 89.42,
+    "label": "ACTUAL_AUTHORIZED_FIXTURE_BACKUP"
+  },
+  "v2_corrupted_check": {
+    "status": "CORRUPTED",
+    "ok": false,
+    "errors": [
+      "hash_mismatch:doc.txt"
+    ],
+    "files_checked": 2,
+    "duration_ms": 20.87
+  },
+  "v1_preserved": true
+}

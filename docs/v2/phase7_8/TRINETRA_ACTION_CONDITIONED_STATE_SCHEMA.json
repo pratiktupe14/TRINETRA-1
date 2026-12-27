@@ -1,0 +1,256 @@
+{
+  "$defs": {
+    "EndpointTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "app_healthy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "App Healthy"
+        },
+        "service_available": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service Available"
+        },
+        "config_aligned": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config Aligned"
+        },
+        "file_integrity_ok": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Integrity Ok"
+        },
+        "cpu_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Percent"
+        },
+        "ram_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Percent"
+        }
+      },
+      "title": "EndpointTwinState",
+      "type": "object"
+    },
+    "NetworkTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "active_flows": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Flows"
+        },
+        "anomaly_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Score"
+        },
+        "peer_reachable": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Reachable"
+        }
+      },
+      "title": "NetworkTwinState",
+      "type": "object"
+    },
+    "OperationalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "criticality": {
+          "default": "LOW",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Criticality",
+          "type": "string"
+        },
+        "incident_state": {
+          "default": "OPEN",
+          "title": "Incident State",
+          "type": "string"
+        },
+        "management_channel_ok": {
+          "default": true,
+          "title": "Management Channel Ok",
+          "type": "boolean"
+        },
+        "authorized_scope": {
+          "default": true,
+          "title": "Authorized Scope",
+          "type": "boolean"
+        }
+      },
+      "title": "OperationalContext",
+      "type": "object"
+    },
+    "SecurityTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "contained": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contained"
+        },
+        "vuln_present": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vuln Present"
+        },
+        "backup_verified": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backup Verified"
+        },
+        "threat_confirmed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threat Confirmed"
+        }
+      },
+      "title": "SecurityTwinState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "twin_id": {
+      "title": "Twin Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "number"
+    },
+    "provenance": {
+      "default": "trinetra_phase7_8_lab",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "network": {
+      "$ref": "#/$defs/NetworkTwinState"
+    },
+    "endpoint": {
+      "$ref": "#/$defs/EndpointTwinState"
+    },
+    "security": {
+      "$ref": "#/$defs/SecurityTwinState"
+    },
+    "context": {
+      "$ref": "#/$defs/OperationalContext"
+    },
+    "missing_mask": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Missing Mask",
+      "type": "object"
+    }
+  },
+  "title": "TRINETRA v2.0 Cyber Digital Twin State Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

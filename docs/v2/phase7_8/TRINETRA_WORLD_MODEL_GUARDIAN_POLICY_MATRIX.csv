@@ -1,0 +1,7 @@
+check,enforcement,status
+Model cannot authorize execution,guardian_required=True,ENFORCED
+Autonomous execution disabled,autonomous_execution_enabled=False,ENFORCED
+Unsupported actions blocked,UNSUPPORTED_ACTION classification,ENFORCED
+Missing-state abstention,>=50% missing -> INSUFFICIENT_EVIDENCE,ENFORCED
+Unauthorized scope abstention,ABSTAIN classification,ENFORCED
+Host execution inaccessible,host_execution_enabled=False,ENFORCED

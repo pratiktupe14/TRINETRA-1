@@ -19,6 +19,15 @@ from api.dashboard_routes import router as dashboard_router
 from api.cyberheal_v42_routes import router as cyberheal_v42_router
 from api.research_routes import router as research_router
 from api.shadow_routes import router as shadow_router
+from api.endpoint_routes import endpoint_router
+from api.malware_routes import malware_router
+from api.firewall_routes import firewall_router
+from api.code_security_routes import code_security_router
+from api.system_recovery_routes import system_recovery_router
+from api.containment_routes import containment_router
+from api.backup_recovery_routes import backup_recovery_router
+from api.action_world_model_routes import action_world_model_router
+from api.cyberheal_v2_routes import cyberheal_v2_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -99,6 +108,15 @@ app.include_router(correlation_router)
 app.include_router(dashboard_router)
 app.include_router(research_router)
 app.include_router(shadow_router)
+app.include_router(endpoint_router)
+app.include_router(malware_router)
+app.include_router(firewall_router)
+app.include_router(code_security_router)
+app.include_router(system_recovery_router)
+app.include_router(containment_router)
+app.include_router(backup_recovery_router)
+app.include_router(action_world_model_router)
+app.include_router(cyberheal_v2_router)
 
 @app.get("/")
 async def root():

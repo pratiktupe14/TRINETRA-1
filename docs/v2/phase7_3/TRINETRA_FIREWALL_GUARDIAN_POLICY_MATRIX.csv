@@ -1,0 +1,25 @@
+check_name,enforced,notes
+safe_mode,YES,Requires SAFE_MODE=True
+not_emergency_stopped,YES,Halts all firewall actions on emergency stop
+endpoint_registered,YES,Endpoint must be explicitly registered
+target_authorized,YES,Blocks PHYSICAL_HOST execution environment
+provider_supported,YES,Unsupported provider fails closed
+evidence_provenance_present,YES,Requires >= 1 evidence reference
+evidence_fresh,YES,Rejects stale evidence
+sufficient_threat_evidence,YES,Requires confidence >= 0.70
+bounded_rule_scope,YES,Rejects wildcards and /0../23 broad CIDRs
+approved_response_type,YES,Allowlisted rule types only
+privileges_satisfied,YES,Requires declared privileges
+acceptable_connectivity_impact,YES,Rejects CRITICAL impact
+protected_mgmt_ports_safe,YES,"Protects inbound 22, 3389, 5985, 5986, 8000, 5173, 53"
+no_policy_conflict,YES,Rejects conflicting rules
+rule_ownership_safe,YES,Only TRINETRA_MANAGED rules permitted
+approval_present,YES,Mandatory human approval
+approval_not_expired,YES,Rejects expired approval
+approval_not_revoked,YES,Rejects revoked approval
+plan_hash_valid,YES,Rejects tampered plan
+not_duplicate_idempotency,YES,Blocks duplicate execution
+rule_expiration_valid,YES,Requires future expiration timestamp
+rollback_feasible,YES,Requires rollback plan
+verification_defined,YES,Requires verification hook
+no_shell_or_model_only,YES,"Blocks shell tokens, experimental-only, OOD-only, unverified lab"

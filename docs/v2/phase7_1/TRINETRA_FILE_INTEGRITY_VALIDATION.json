@@ -1,0 +1,9 @@
+{
+  "phase": "7.1",
+  "validated_by": "tests/test_phase7_1_endpoint.py::test_fim_create_modify_delete_and_scope_protection",
+  "events_verified": ["CREATED", "MODIFIED", "DELETED"],
+  "root_drive_refusal_verified": true,
+  "symlink_follow_enabled": false,
+  "file_contents_persisted": false,
+  "default_exclusions": [".git", ".venv", ".venv_cuda", "node_modules", "__pycache__", ".db", ".pt", ".joblib", ".pcap", ".zip", ".env"]
+}

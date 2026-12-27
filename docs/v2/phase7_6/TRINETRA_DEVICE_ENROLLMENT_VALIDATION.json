@@ -1,0 +1,7 @@
+{
+  "phase": "7.6",
+  "enrolled_endpoint_id": "MEP-BENCH-1",
+  "owner_authorized": true,
+  "enrollment_class": "ISOLATED_LAB_DEVICE",
+  "observed_auto_enrolled": false
+}

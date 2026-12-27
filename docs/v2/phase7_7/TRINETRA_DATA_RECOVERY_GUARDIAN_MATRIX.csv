@@ -1,0 +1,26 @@
+check_id,check_name,enforcement,blocked_condition
+1,authorized_scope,FAIL_CLOSED,Scope not registered or owner_authorized=False
+2,authorized_destination,FAIL_CLOSED,Empty or root drive destination
+3,verified_endpoint,FAIL_CLOSED,Missing endpoint_id
+4,supported_provider,FAIL_CLOSED,provider_supported=False
+5,recovery_point_available,FAIL_CLOSED,Backup missing
+6,manifest_intact,FAIL_CLOSED,Manifest hash mismatch
+7,content_intact,FAIL_CLOSED,Payload SHA-256 mismatch
+8,evidence_fresh,FAIL_CLOSED,Stale evidence
+9,exact_restoration_scope,FAIL_CLOSED,Empty affected_files
+10,no_path_traversal,FAIL_CLOSED,".. in destination or file ref"
+11,symlink_boundary_safe,FAIL_CLOSED,Traversal or symlink escape
+12,protected_exclusions,FAIL_CLOSED,Destination resolves to protected ML/DB artifact
+13,existing_data_preserved,FAIL_CLOSED,conflict_strategy != SEPARATE_DIR_NO_OVERWRITE
+14,conflicts_assessed,FAIL_CLOSED,conflicts_resolved=False
+15,required_privileges,FAIL_CLOSED,privileges_ok=False
+16,storage_available,FAIL_CLOSED,storage_ok=False
+17,human_approval,FAIL_CLOSED,Missing approval_ref
+18,approval_not_expired,FAIL_CLOSED,Expired plan or approval
+19,approval_not_revoked,FAIL_CLOSED,approval_revoked=True
+20,plan_hash_intact,FAIL_CLOSED,plan_hash mismatch
+21,idempotent,FAIL_CLOSED,Reused idempotency_key
+22,no_backup_deletion,FAIL_CLOSED,delete_backups_requested=True
+23,rollback_feasible,FAIL_CLOSED,rollback_feasible=False
+24,safe_execution_env,FAIL_CLOSED,HOST_DISABLED or experimental_model_only
+25,safe_mode_and_no_estop,FAIL_CLOSED,SAFE_MODE=False or emergency stop active

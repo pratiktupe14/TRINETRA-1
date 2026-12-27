@@ -1,0 +1,17 @@
+{
+  "phase": "7.8",
+  "total_records": 128,
+  "n_seeds": 8,
+  "scenarios": 8,
+  "action_counts": {
+    "NO_ACTION": 64,
+    "APPLICATION_RECOVERY": 16,
+    "SERVICE_RECOVERY": 8,
+    "CONFIGURATION_REPAIR": 8,
+    "ENDPOINT_CONTAINMENT": 8,
+    "VERIFIED_DATA_RESTORATION": 8,
+    "SECURE_CODE_PATCH": 8,
+    "FIREWALL_POLICY_CHANGE": 8
+  },
+  "evidence_mix": "SIMULATED_INTERVENTION + UNSUPPORTED_ACTION"
+}

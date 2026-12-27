@@ -1,0 +1,5 @@
+requirement,test_function,status
+Schemas, capability registry & DAG cycle rejection,test_schemas_capabilities_and_dag_cycle_detection,PASS
+All 14 integrated scenarios A-N, Level 4 blocked, restart recovery,test_all_14_integrated_scenarios_level4_and_restart_recovery,PASS
+API overview & HTTP 401 unauthenticated POSTs,test_api_routes_auth_and_overview,PASS
+9/9 protected artifact SHA-256 hashes match manifest,test_all_nine_protected_artifacts_match_manifest,PASS

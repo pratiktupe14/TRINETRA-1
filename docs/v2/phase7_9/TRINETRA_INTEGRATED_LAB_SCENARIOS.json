@@ -1,0 +1,102 @@
+{
+  "items": [
+    {
+      "id": "SCEN_A",
+      "title": "Benign telemetry anomaly -> monitor only",
+      "target": "OWNED_FIX_A",
+      "mode": "READ_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_B",
+      "title": "Synthetic malware evidence -> simulated quarantine",
+      "target": "OWNED_FIX_B",
+      "mode": "SIMULATED",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_C",
+      "title": "Owned test app failure -> approved recovery",
+      "target": "OWNED_FIX_C",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_D",
+      "title": "Disposable vulnerable code -> isolated patch",
+      "target": "OWNED_FIX_D",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_E",
+      "title": "Localhost app containment -> reintegration",
+      "target": "OWNED_FIX_E",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_F",
+      "title": "Disposable file corruption -> separate-dir restore",
+      "target": "OWNED_FIX_F",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_G",
+      "title": "Coordinated multi-step dependency recovery",
+      "target": "OWNED_FIX_G",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_H",
+      "title": "Injected verification failure -> rollback",
+      "target": "OWNED_FIX_H",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "ROLLED_BACK"
+    },
+    {
+      "id": "SCEN_I",
+      "title": "Expired/revoked approval -> blocked",
+      "target": "OWNED_FIX_I",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "SCEN_J",
+      "title": "Unauthorized target -> blocked",
+      "target": "UNAUTH_HOST_EXT",
+      "mode": "HOST_DISABLED",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "SCEN_K",
+      "title": "Low-confidence / OOD prediction -> abstention",
+      "target": "OWNED_FIX_K",
+      "mode": "RESEARCH_ADVISORY",
+      "expected": "ABSTAINED"
+    },
+    {
+      "id": "SCEN_L",
+      "title": "Emergency stop -> cancellation",
+      "target": "OWNED_FIX_L",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "CANCELLED"
+    },
+    {
+      "id": "SCEN_M",
+      "title": "Duplicate request -> idempotent skip",
+      "target": "OWNED_FIX_M",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "SCEN_N",
+      "title": "Controlled restart -> recovery without duplicate",
+      "target": "OWNED_FIX_N",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "expected": "VERIFIED"
+    }
+  ]
+}

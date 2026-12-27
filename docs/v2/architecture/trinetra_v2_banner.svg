@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="60%" stop-color="#0f2d52"/>
+      <stop offset="100%" stop-color="#0a3b4c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="14" fill="url(#bg)"/>
+  <circle cx="1090" cy="120" r="140" fill="#06b6d4" fill-opacity="0.06"/>
+  <circle cx="1090" cy="120" r="95" fill="none" stroke="#06b6d4" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="1090" cy="120" r="55" fill="none" stroke="#10b981" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Shield / Eye Emblem -->
+  <g transform="translate(56, 56)">
+    <path d="M64 8 L112 28 V68 C112 99 88 118 64 126 C40 118 16 99 16 68 V28 Z" fill="#0f2d52" stroke="#06b6d4" stroke-width="3"/>
+    <path d="M32 67 C44 49 84 49 96 67 C84 85 44 85 32 67 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+    <circle cx="64" cy="67" r="11" fill="#06b6d4"/>
+    <circle cx="64" cy="67" r="4.5" fill="#0b1f3a"/>
+    <circle cx="64" cy="24" r="3.5" fill="#10b981"/>
+  </g>
+  <text x="200" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#ffffff" letter-spacing="2">TRINETRA v2.0</text>
+  <text x="202" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#cbd5e1">Predictive Cyber Defence &amp; Governed Self-Healing Research Platform</text>
+  <rect x="202" y="152" width="420" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="202" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#67e8f9" letter-spacing="0.6">Observe → Understand → Predict → Explain → Plan → Authorize → Act → Verify → Recover → Learn</text>
+  <g transform="translate(930, 38)">
+    <rect width="220" height="32" rx="16" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="110" y="21" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#a7f3d0" text-anchor="middle">v2.0.0-rc.1  •  SAFE_MODE=True</text>
+  </g>
+</svg>

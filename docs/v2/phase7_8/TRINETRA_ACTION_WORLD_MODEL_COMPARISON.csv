@@ -1,0 +1,4 @@
+model_id,mae,rmse,notes
+B0_PERSISTENCE,0.05469,0.23385,Current state unchanged baseline
+B2_STATE_ONLY_ABLATION,0.06649,0.18222,No action conditioning
+B2_STATE_PLUS_ACTION_RIDGE,0.00805,0.0625,85.27% vs B0

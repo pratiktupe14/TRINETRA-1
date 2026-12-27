@@ -25,6 +25,63 @@ const ReportsAuditPage = lazy(() => import('./pages/ReportsAuditPage'));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 const SystemHealthPage = lazy(() => import('./pages/SystemHealthPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const EndpointOverviewPage = lazy(() => import('./pages/endpoint/EndpointOverviewPage'));
+const DeviceInventoryPage = lazy(() => import('./pages/endpoint/DeviceInventoryPage'));
+const ProcessMonitoringPage = lazy(() => import('./pages/endpoint/ProcessMonitoringPage'));
+const ServiceHealthPage = lazy(() => import('./pages/endpoint/ServiceHealthPage'));
+const FileIntegrityPage = lazy(() => import('./pages/endpoint/FileIntegrityPage'));
+const SecurityPosturePage = lazy(() => import('./pages/endpoint/SecurityPosturePage'));
+const EndpointEventExplorerPage = lazy(() => import('./pages/endpoint/EndpointEventExplorerPage'));
+const MalwareProtectionPage = lazy(() => import('./pages/malware/MalwareProtectionPage'));
+const MalwareInvestigationPage = lazy(() => import('./pages/malware/MalwareInvestigationPage'));
+const QuarantineCentrePage = lazy(() => import('./pages/malware/QuarantineCentrePage'));
+const ScanHistoryPage = lazy(() => import('./pages/malware/ScanHistoryPage'));
+const FirewallOverviewPage = lazy(() => import('./pages/firewall/FirewallOverviewPage'));
+const FirewallRulesPage = lazy(() => import('./pages/firewall/FirewallRulesPage'));
+const ConnectionIntelligencePage = lazy(() => import('./pages/firewall/ConnectionIntelligencePage'));
+const DefensiveBlockingPage = lazy(() => import('./pages/firewall/DefensiveBlockingPage'));
+const NetworkHealingPage = lazy(() => import('./pages/firewall/NetworkHealingPage'));
+const FirewallAuditPage = lazy(() => import('./pages/firewall/FirewallAuditPage'));
+const CodeSecurityOverviewPage = lazy(() => import('./pages/code_security/CodeSecurityOverviewPage'));
+const RepositoryManagementPage = lazy(() => import('./pages/code_security/RepositoryManagementPage'));
+const VulnerabilityExplorerPage = lazy(() => import('./pages/code_security/VulnerabilityExplorerPage'));
+const DependencySecurityPage = lazy(() => import('./pages/code_security/DependencySecurityPage'));
+const SecretDetectionPage = lazy(() => import('./pages/code_security/SecretDetectionPage'));
+const AiCodeHealingPage = lazy(() => import('./pages/code_security/AiCodeHealingPage'));
+const PatchReviewPage = lazy(() => import('./pages/code_security/PatchReviewPage'));
+const CodeSecurityAuditPage = lazy(() => import('./pages/code_security/CodeSecurityAuditPage'));
+const OsHealthDiagnosticsPage = lazy(() => import('./pages/system_recovery/OsHealthDiagnosticsPage'));
+const ApplicationRecoveryPage = lazy(() => import('./pages/system_recovery/ApplicationRecoveryPage'));
+const ServiceRecoveryPage = lazy(() => import('./pages/system_recovery/ServiceRecoveryPage'));
+const SystemIntegrityConfigPage = lazy(() => import('./pages/system_recovery/SystemIntegrityConfigPage'));
+const SystemHealingCentrePage = lazy(() => import('./pages/system_recovery/SystemHealingCentrePage'));
+const RecoveryHistoryAuditPage = lazy(() => import('./pages/system_recovery/RecoveryHistoryAuditPage'));
+const ManagedEndpointsPage = lazy(() => import('./pages/containment/ManagedEndpointsPage'));
+const DeviceTrustContainmentPage = lazy(() => import('./pages/containment/DeviceTrustContainmentPage'));
+const EndpointIsolationCentrePage = lazy(() => import('./pages/containment/EndpointIsolationCentrePage'));
+const RecoveryReintegrationPage = lazy(() => import('./pages/containment/RecoveryReintegrationPage'));
+const ContainmentHistoryAuditPage = lazy(() => import('./pages/containment/ContainmentHistoryAuditPage'));
+const BackupOverviewPage = lazy(() => import('./pages/backup_recovery/BackupOverviewPage'));
+const BackupManagementPage = lazy(() => import('./pages/backup_recovery/BackupManagementPage'));
+const RansomwareIntelligencePage = lazy(() => import('./pages/backup_recovery/RansomwareIntelligencePage'));
+const RecoveryPointExplorerPage = lazy(() => import('./pages/backup_recovery/RecoveryPointExplorerPage'));
+const AutomatedDataRecoveryPage = lazy(() => import('./pages/backup_recovery/AutomatedDataRecoveryPage'));
+const DisasterRecoveryAuditPage = lazy(() => import('./pages/backup_recovery/DisasterRecoveryAuditPage'));
+const CyberDigitalTwinPage = lazy(() => import('./pages/action_world_model/CyberDigitalTwinPage'));
+const ActionWorldModelPage = lazy(() => import('./pages/action_world_model/ActionWorldModelPage'));
+const DefensiveActionSimulatorPage = lazy(() => import('./pages/action_world_model/DefensiveActionSimulatorPage'));
+const CounterfactualIntelligencePage = lazy(() => import('./pages/action_world_model/CounterfactualIntelligencePage'));
+const PredictiveRecoveryPlanningPage = lazy(() => import('./pages/action_world_model/PredictiveRecoveryPlanningPage'));
+const WorldModelResearchLabPage = lazy(() => import('./pages/action_world_model/WorldModelResearchLabPage'));
+const ActionExperienceExplorerPage = lazy(() => import('./pages/action_world_model/ActionExperienceExplorerPage'));
+const AutonomousDefenceCommandPage = lazy(() => import('./pages/cyberheal_v2/AutonomousDefenceCommandPage'));
+const MultiAgentOrchestrationPage = lazy(() => import('./pages/cyberheal_v2/MultiAgentOrchestrationPage'));
+const CrossDomainIncidentIntelPage = lazy(() => import('./pages/cyberheal_v2/CrossDomainIncidentIntelPage'));
+const UnifiedResponsePlanningPage = lazy(() => import('./pages/cyberheal_v2/UnifiedResponsePlanningPage'));
+const PredictiveActionAssessmentPage = lazy(() => import('./pages/cyberheal_v2/PredictiveActionAssessmentPage'));
+const AutonomyGovernanceCentrePage = lazy(() => import('./pages/cyberheal_v2/AutonomyGovernanceCentrePage'));
+const ControlledExecVerificationPage = lazy(() => import('./pages/cyberheal_v2/ControlledExecVerificationPage'));
+const ReflectiveLearningAnalyticsPage = lazy(() => import('./pages/cyberheal_v2/ReflectiveLearningAnalyticsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -361,6 +418,120 @@ export default function App() {
         );
       case 'settings':
         return <SettingsPage />;
+      case 'endpoint_overview':
+        return <EndpointOverviewPage refreshSignal={refreshSignal} />;
+      case 'device_inventory':
+        return <DeviceInventoryPage refreshSignal={refreshSignal} />;
+      case 'process_monitoring':
+        return <ProcessMonitoringPage refreshSignal={refreshSignal} />;
+      case 'service_health':
+        return <ServiceHealthPage refreshSignal={refreshSignal} />;
+      case 'file_integrity':
+        return <FileIntegrityPage refreshSignal={refreshSignal} />;
+      case 'security_posture':
+        return <SecurityPosturePage refreshSignal={refreshSignal} />;
+      case 'endpoint_events':
+        return <EndpointEventExplorerPage refreshSignal={refreshSignal} />;
+      case 'malware_overview':
+        return <MalwareProtectionPage refreshSignal={refreshSignal} />;
+      case 'malware_investigation':
+        return <MalwareInvestigationPage refreshSignal={refreshSignal} />;
+      case 'quarantine_centre':
+        return <QuarantineCentrePage refreshSignal={refreshSignal} />;
+      case 'scan_history':
+        return <ScanHistoryPage refreshSignal={refreshSignal} />;
+      case 'firewall_overview':
+        return <FirewallOverviewPage refreshSignal={refreshSignal} />;
+      case 'firewall_rules':
+        return <FirewallRulesPage refreshSignal={refreshSignal} />;
+      case 'connection_intel':
+        return <ConnectionIntelligencePage refreshSignal={refreshSignal} />;
+      case 'defensive_blocking':
+        return <DefensiveBlockingPage refreshSignal={refreshSignal} />;
+      case 'network_healing':
+        return <NetworkHealingPage refreshSignal={refreshSignal} />;
+      case 'firewall_audit':
+        return <FirewallAuditPage refreshSignal={refreshSignal} />;
+      case 'code_security_overview':
+        return <CodeSecurityOverviewPage refreshSignal={refreshSignal} />;
+      case 'repository_management':
+        return <RepositoryManagementPage refreshSignal={refreshSignal} />;
+      case 'vulnerability_explorer':
+        return <VulnerabilityExplorerPage refreshSignal={refreshSignal} />;
+      case 'dependency_security':
+        return <DependencySecurityPage refreshSignal={refreshSignal} />;
+      case 'secret_detection':
+        return <SecretDetectionPage refreshSignal={refreshSignal} />;
+      case 'ai_code_healing':
+        return <AiCodeHealingPage refreshSignal={refreshSignal} />;
+      case 'patch_review':
+        return <PatchReviewPage refreshSignal={refreshSignal} />;
+      case 'code_security_audit':
+        return <CodeSecurityAuditPage refreshSignal={refreshSignal} />;
+      case 'os_health_diagnostics':
+        return <OsHealthDiagnosticsPage refreshSignal={refreshSignal} />;
+      case 'application_recovery':
+        return <ApplicationRecoveryPage refreshSignal={refreshSignal} />;
+      case 'service_recovery':
+        return <ServiceRecoveryPage refreshSignal={refreshSignal} />;
+      case 'system_integrity_config':
+        return <SystemIntegrityConfigPage refreshSignal={refreshSignal} />;
+      case 'system_healing_centre':
+        return <SystemHealingCentrePage refreshSignal={refreshSignal} />;
+      case 'recovery_history_audit':
+        return <RecoveryHistoryAuditPage refreshSignal={refreshSignal} />;
+      case 'managed_endpoints':
+        return <ManagedEndpointsPage refreshSignal={refreshSignal} />;
+      case 'device_trust_containment':
+        return <DeviceTrustContainmentPage refreshSignal={refreshSignal} />;
+      case 'endpoint_isolation_centre':
+        return <EndpointIsolationCentrePage refreshSignal={refreshSignal} />;
+      case 'recovery_reintegration':
+        return <RecoveryReintegrationPage refreshSignal={refreshSignal} />;
+      case 'containment_history_audit':
+        return <ContainmentHistoryAuditPage refreshSignal={refreshSignal} />;
+      case 'backup_overview':
+        return <BackupOverviewPage refreshSignal={refreshSignal} />;
+      case 'backup_management':
+        return <BackupManagementPage refreshSignal={refreshSignal} />;
+      case 'ransomware_intelligence':
+        return <RansomwareIntelligencePage refreshSignal={refreshSignal} />;
+      case 'recovery_point_explorer':
+        return <RecoveryPointExplorerPage refreshSignal={refreshSignal} />;
+      case 'automated_data_recovery':
+        return <AutomatedDataRecoveryPage refreshSignal={refreshSignal} />;
+      case 'disaster_recovery_audit':
+        return <DisasterRecoveryAuditPage refreshSignal={refreshSignal} />;
+      case 'cyber_digital_twin':
+        return <CyberDigitalTwinPage refreshSignal={refreshSignal} />;
+      case 'action_world_model':
+        return <ActionWorldModelPage refreshSignal={refreshSignal} />;
+      case 'defensive_action_simulator':
+        return <DefensiveActionSimulatorPage refreshSignal={refreshSignal} />;
+      case 'counterfactual_intelligence':
+        return <CounterfactualIntelligencePage refreshSignal={refreshSignal} />;
+      case 'predictive_recovery_planning':
+        return <PredictiveRecoveryPlanningPage refreshSignal={refreshSignal} />;
+      case 'world_model_research_lab':
+        return <WorldModelResearchLabPage refreshSignal={refreshSignal} />;
+      case 'action_experience_explorer':
+        return <ActionExperienceExplorerPage refreshSignal={refreshSignal} />;
+      case 'autonomous_defence_command':
+        return <AutonomousDefenceCommandPage refreshSignal={refreshSignal} />;
+      case 'multi_agent_orchestration':
+        return <MultiAgentOrchestrationPage refreshSignal={refreshSignal} />;
+      case 'cross_domain_incident_intel':
+        return <CrossDomainIncidentIntelPage refreshSignal={refreshSignal} />;
+      case 'unified_response_planning':
+        return <UnifiedResponsePlanningPage refreshSignal={refreshSignal} />;
+      case 'predictive_action_assessment':
+        return <PredictiveActionAssessmentPage refreshSignal={refreshSignal} />;
+      case 'autonomy_governance_centre':
+        return <AutonomyGovernanceCentrePage refreshSignal={refreshSignal} />;
+      case 'controlled_exec_verification':
+        return <ControlledExecVerificationPage refreshSignal={refreshSignal} />;
+      case 'reflective_learning_analytics':
+        return <ReflectiveLearningAnalyticsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

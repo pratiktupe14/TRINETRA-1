@@ -1,0 +1,5 @@
+provider_id,provider_name,state,immutable,encrypted,notes
+local_versioned_backup,TRINETRA Local Versioned Fixture Backup,AVAILABLE,false,false,"Atomic local SHA-256 snapshots; NOT immutable or ransomware-proof"
+windows_backup_provider,Windows Backup / Bare-Metal Image,INSUFFICIENT_PERMISSIONS,false,false,"Future lab capability; host settings never modified"
+encrypted_external_repo,Encrypted External Repository,UNCONFIGURED,false,true,"No external backup repo or key store configured"
+immutable_cloud_lock,Immutable / Retention-Locked Cloud Storage,UNCONFIGURED,true,true,"Zero automatic cloud connections or unauthorized uploads"

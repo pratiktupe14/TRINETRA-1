@@ -1,0 +1,11 @@
+{
+  "phase": "7.1",
+  "detector": "EndpointAnomalyDetector",
+  "methods": ["rolling_median", "MAD_robust_z", "EWMA"],
+  "warmup_samples_default": 8,
+  "cooldown_seconds_default": 60.0,
+  "z_threshold_default": 3.5,
+  "classification_label": "STATISTICAL_ANOMALY_NOT_CONFIRMED_THREAT",
+  "calibrated_attack_probability": false,
+  "verified_by": "tests/test_phase7_1_endpoint.py::test_anomaly_detector_warmup_and_cooldown"
+}

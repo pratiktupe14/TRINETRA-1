@@ -1,0 +1,15 @@
+{
+  "phase": "7.5",
+  "drift_detected": true,
+  "status": "CONFIGURATION_FAILURE",
+  "missing_required_keys": [
+    "mode",
+    "max_workers"
+  ],
+  "raw_secret_leaked": false,
+  "restoration": {
+    "verification_status": "VERIFIED_RECOVERED",
+    "config_matches_baseline": true,
+    "duration_ms": 15.32
+  }
+}

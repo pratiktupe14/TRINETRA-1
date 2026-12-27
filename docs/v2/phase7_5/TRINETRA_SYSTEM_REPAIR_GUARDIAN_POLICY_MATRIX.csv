@@ -1,0 +1,25 @@
+check_id,check_name,enforcement,blocked_condition
+1,authorized_endpoint,FAIL_CLOSED,Endpoint not authorized
+2,authorized_target,FAIL_CLOSED,Target not registered
+3,supported_capability,FAIL_CLOSED,capability_supported=False
+4,verified_target_identity,FAIL_CLOSED,Unowned or path traversal
+5,evidence_fresh,FAIL_CLOSED,Stale evidence
+6,sufficient_evidence,FAIL_CLOSED,Insufficient failure evidence
+7,bounded_scope,FAIL_CLOSED,Unbounded target scope
+8,required_privileges,FAIL_CLOSED,Missing required privileges
+9,resource_availability,FAIL_CLOSED,Resource gate failed
+10,functional_impact_ok,FAIL_CLOSED,Unacceptable impact
+11,dependency_impact_ok,FAIL_CLOSED,Unsafe dependency impact
+12,protected_service_ok,FAIL_CLOSED,Target in PROTECTED_WINDOWS_SERVICES
+13,trusted_recovery_source,FAIL_CLOSED,trusted_source=False
+14,backup_verified,FAIL_CLOSED,backup_verified=False
+15,human_approval,FAIL_CLOSED,Missing approval_ref
+16,approval_not_expired,FAIL_CLOSED,Expired proposal or approval
+17,approval_not_revoked,FAIL_CLOSED,approval_revoked=True
+18,plan_hash_intact,FAIL_CLOSED,SHA-256 plan hash mismatch
+19,idempotent,FAIL_CLOSED,Reused idempotency_key
+20,verification_defined,FAIL_CLOSED,Empty verification_criteria
+21,rollback_feasible,FAIL_CLOSED,rollback_feasible=False
+22,safe_execution_env,FAIL_CLOSED,HOST_DISABLED or host OS repair
+23,not_emergency_stopped,FAIL_CLOSED,Emergency stop active
+24,lab_isolated_and_safe_mode,FAIL_CLOSED,"SAFE_MODE=False, command_override!=None, or experimental model only"

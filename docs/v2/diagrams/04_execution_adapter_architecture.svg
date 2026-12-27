@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260">
+  <rect width="880" height="260" fill="#f8fafc"/>
+  <text x="440" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Pluggable Defensive Execution Adapter Architecture (real_execution_enabled = False)</text>
+  <rect x="180" y="58" width="520" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="440" y="85" font-family="Segoe UI, Arial" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">SimulationAdapterRegistry → DefensiveExecutionAdapter (Permission • Timeout • Verify • Rollback)</text>
+  <rect x="40" y="135" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="132" y="160" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">WindowsFirewallAdapter</text>
+  <rect x="245" y="135" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="337" y="160" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">DefenderAntivirusAdapter</text>
+  <rect x="450" y="135" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="542" y="160" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">ManagedEndpointAdapter</text>
+  <rect x="655" y="135" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="747" y="160" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">FileIntegrityAdapter</text>
+  <rect x="40" y="195" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="132" y="220" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">AppServiceRecoveryAdapter</text>
+  <rect x="245" y="195" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="337" y="220" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">WindowsRepairAdapter</text>
+  <rect x="450" y="195" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="542" y="220" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">GitSourcePatchAdapter</text>
+  <rect x="655" y="195" width="185" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="747" y="220" font-family="Segoe UI, Arial" font-size="11" fill="#166534" text-anchor="middle">BackupRestoreAdapter</text>
+</svg>

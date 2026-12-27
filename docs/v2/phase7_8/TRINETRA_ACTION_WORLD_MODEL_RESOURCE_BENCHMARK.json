@@ -1,0 +1,8 @@
+{
+  "phase": "7.8",
+  "lab_and_eval_ms": 303.24,
+  "python_heap_current_mb": 0.892,
+  "python_heap_peak_mb": 0.953,
+  "gpu_training_executed": false,
+  "gpu_gate_reason": "C_FREE=2.48GB < 15GB and FreeRAM=1.85GB < 4GB"
+}

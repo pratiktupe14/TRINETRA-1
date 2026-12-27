@@ -1,0 +1,12 @@
+provider,status,local_only,languages,notes
+trinetra_builtin_ast_sast,AVAILABLE,true,"python,javascript,typescript,json,yaml","Built-in AST + regex SAST scanner"
+trinetra_secret_redactor,AVAILABLE,true,*,"Redacted-only secret detection ([REDACTED] + SHA-256 fingerprint)"
+trinetra_cyclonedx_sbom,AVAILABLE,true,"python,node","Generates CycloneDX 1.5 SBOM from local manifests"
+bandit,UNAVAILABLE,true,python,"External CLI not installed on host"
+semgrep,UNAVAILABLE,true,multi,"External CLI not installed on host"
+ruff,UNAVAILABLE,true,python,"External CLI not installed on host"
+pip-audit,UNAVAILABLE,true,python,"External CLI not installed on host"
+gitleaks,UNAVAILABLE,true,*,"External CLI not installed on host"
+eslint,UNAVAILABLE,true,javascript,"External CLI not installed on host"
+npm,AVAILABLE,true,javascript,"Used for frontend build verification"
+git,AVAILABLE,true,*,"Used for read-only branch/commit metadata"

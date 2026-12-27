@@ -1,0 +1,3 @@
+provider_id,provider_name,read_only,write_enabled,availability,profiles_visible,notes
+windows_defender_firewall,Windows Defender Firewall (Read-Only),True,False,AVAILABLE,"Domain, Private, Public","Real Get-NetFirewallProfile/Rule read-only verified; writes strictly disabled under SAFE_MODE=True"
+simulated_lab_firewall,TRINETRA Simulated Lab Firewall,False,True,AVAILABLE,SimulatedLab,"SIMULATION ONLY; zero physical-host firewall modifications"

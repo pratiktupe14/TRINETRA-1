@@ -1,0 +1,8 @@
+domain,policy_class,enforced,host_mutation_blocked
+malware,GuardianMalwarePolicy,true,true
+firewall,GuardianFirewallPolicy,true,true
+code_security,GuardianCodePolicy,true,true
+system_recovery,GuardianSystemRepairPolicy,true,true
+containment,GuardianEndpointIsolationPolicy,true,true
+backup_recovery,GuardianDataRecoveryPolicy,true,true
+orchestration,CyberHealV2Orchestrator,true,true

@@ -1,10 +1,11 @@
-# Security Policy — TRINETRA v1.0
+# Security Policy — TRINETRA v2.0 (Research Release Candidate)
 
 ## Operational Safety Posture
 
-TRINETRA v1.0 is an **offline cybersecurity research and controlled demonstration platform**, not an unsupervised enterprise production firewall.
+TRINETRA v2.0 (`develop`, preparing `v2.0.0-rc.1`) is an **offline cybersecurity research and governed self-healing laboratory platform**, not an unsupervised enterprise production firewall or autonomous host-remediation agent.
 
-- **`SAFE_MODE=True` is mandatory.** Automated remediation executes strictly inside `SafeSimulationEnvironment` or explicitly registered disposable `127.0.0.1` loopback proxy laboratories (`host_firewall_modifications = 0`).
+- **`SAFE_MODE=True` is mandatory.** Level 4 physical-host autonomous defence is strictly **`DESIGN_ONLY_DISABLED`**.
+- **Protected artifact write guard (`src/shield_rca/v2/protected_guard.py`).** Test and Playwright harnesses strictly isolate all SQLite stores under `D:\TRINETRA\tmp\` via `build_isolated_test_env()` and block writes targeting protected ML checkpoints, scalers, `cyberheal.db`, and operator tokens.
 - **Experimental model isolation.** All `25` research models (`Candidates C, D, E, F, G` and statistical baselines) remain `UNPROMOTED_RESEARCH / SHADOW_ONLY` and are blocked from authorizing containment actions by `GuardianSafetyEngine` (`Policy v4.2.0`).
 - **Zero outbound telemetry by default.** `TRINETRA_OFFLINE_ONLY=true`; `ThreatIntelAgent` uses local offline stores only.
 

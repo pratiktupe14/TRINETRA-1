@@ -1,0 +1,34 @@
+{
+  "phase": "7.6",
+  "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+  "physical_host_isolated": false,
+  "firewall_modified": false,
+  "experiments": {
+    "A": {
+      "peer_http_status": 200,
+      "management_http_status": 200
+    },
+    "BC": {
+      "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+      "peer_http_status": 403,
+      "management_http_status": 200,
+      "verification_status": "VERIFIED_CONTAINED",
+      "duration_ms": 10.29
+    },
+    "D": {
+      "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+      "peer_http_status": 200,
+      "management_http_status": 200,
+      "reintegrated_verified": true,
+      "duration_ms": 9.29
+    },
+    "E": {
+      "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+      "peer_http_status": 200,
+      "management_http_status": 200,
+      "verification_status": "CONTAINMENT_FAILED",
+      "duration_ms": 10.68
+    },
+    "F_blocked": true
+  }
+}

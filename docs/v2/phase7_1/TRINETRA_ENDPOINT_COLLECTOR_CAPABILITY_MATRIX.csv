@@ -1,0 +1,13 @@
+collector_name,status,permission_status,latency_ms,read_only,notes
+device_info,OK,READ_ONLY,0.71,True,Hashed hostname; zero raw serial numbers
+os_info,OK,READ_ONLY,0.06,True,Platform family/release/build/arch
+resources,OK,READ_ONLY,2754.24,True,CPU/RAM/Swap/Disk C&D/IO/Uptime/GPU/Battery
+processes,OK,READ_ONLY,8910.22,True,PID/PPID/name/status/CPU/RSS/threads/conn count; zero cmdline/env
+services,OK,READ_ONLY,606.28,True,psutil win_service_iter read-only; no restart controls
+network_connections,OK,READ_ONLY,7.02,True,Active TCP/UDP socket metadata mapped to PID
+installed_software,OK,READ_ONLY,383.31,True,Python environment inventory; OS registry uninstall deferred
+antivirus_posture,OK,READ_ONLY,1688.01,True,Microsoft Defender Get-MpComputerStatus read-only
+firewall_posture,OK,READ_ONLY,1716.91,True,Windows Defender Firewall profiles read-only
+security_events,OK,READ_ONLY,748.04,True,Windows System EventLog metadata; Security channel requires admin
+file_integrity,OK_ON_REGISTERED_ROOTS,READ_ONLY,0.0,True,SHA-256 baseline on explicitly authorized dirs only; symlink-safe
+system_health,OK,READ_ONLY,0.1,True,Threshold-based HEALTHY/DEGRADED evaluation

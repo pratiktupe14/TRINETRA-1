@@ -1,0 +1,15 @@
+agent_name,kind,duplicate,execution_authority,status
+IntakeAgent,LangGraph Node,false,NONE,VERIFIED
+SentinelAgent,LangGraph Node,false,NONE,VERIFIED
+ThreatIntelAgent,LangGraph Node,false,NONE,VERIFIED
+DiagnosisAgent,LangGraph Node,false,NONE,VERIFIED
+CausorAgent,LangGraph Node,false,NONE,VERIFIED
+PlannerAgent,LangGraph Node,false,NONE,VERIFIED
+GuardianAgent,LangGraph Node,false,POLICY_GATE,VERIFIED
+ApprovalGate,Orchestration Helper,false,HUMAN_APPROVAL_GATE,VERIFIED
+ExecutorAgent,LangGraph Node,false,FIXTURE_OR_SIM_ONLY,VERIFIED
+VerifierAgent,LangGraph Node,false,NONE,VERIFIED
+FinalStatusAgent,LangGraph Node,false,NONE,VERIFIED
+ScribeAgent,LangGraph Node,false,NONE,VERIFIED
+ReflectiveLearningAgent,Orchestration Helper,false,ADVISORY_ONLY,VERIFIED
+CommanderAgent,Orchestration Helper,false,COORDINATOR,VERIFIED

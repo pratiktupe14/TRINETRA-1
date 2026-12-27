@@ -1,0 +1,12 @@
+{
+  "phase": "7.5",
+  "os_health_collection_ms": 5042.95,
+  "provider_discovery_ms": 188.84,
+  "providers_discovered": 9,
+  "exp_a_recovery_ms": 544.03,
+  "exp_b_config_restore_ms": 15.32,
+  "exp_c_file_restore_ms": 35.05,
+  "python_heap_current_mb": 0.245,
+  "python_heap_peak_mb": 0.34,
+  "external_network_calls": 0
+}

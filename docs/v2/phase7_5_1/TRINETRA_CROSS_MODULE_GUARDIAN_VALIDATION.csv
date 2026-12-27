@@ -1,0 +1,6 @@
+subsystem,policy_class,safe_mode_enforced,target_auth,plan_hash_check,approval_check,idempotency_check,emergency_stop,host_mutation_blocked
+endpoint,GuardianV2PolicyEngine,true,true,true,true,true,true,true
+malware,GuardianMalwarePolicy,true,true,true,true,true,true,true
+firewall,GuardianFirewallPolicy,true,true,true,true,true,true,true
+code_security,GuardianCodePolicy,true,true,true,true,true,true,true
+system_recovery,GuardianSystemRepairPolicy,true,true,true,true,true,true,true

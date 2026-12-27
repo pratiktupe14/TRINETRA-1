@@ -1,0 +1,7 @@
+requirement,test_function,status
+Provider capability discovery & schema export,test_provider_discovery_and_schema_export,PASS
+Enrollment, revocation, host self-isolation block, trust & recovery assessment,test_enrollment_revocation_trust_and_recovery_assessment,PASS
+Experiments A-F real owned fixture containment,test_experiments_a_to_f_owned_containment_fixture,PASS
+Guardian 25 fail-closed checks,test_guardian_endpoint_isolation_policy_25_checks,PASS
+API overview & HTTP 401 on unauthenticated POSTs,test_api_routes_auth_and_overview,PASS
+9/9 protected artifact SHA-256 hashes match approved manifest,test_all_nine_protected_artifacts_match_approved_manifest,PASS

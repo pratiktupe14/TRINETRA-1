@@ -1,0 +1,26 @@
+check_id,check_name,enforcement,blocked_condition
+1,explicit_enrollment,FAIL_CLOSED,Device not REGISTERED_MANAGED_DEVICE or ISOLATED_LAB_DEVICE
+2,verified_identity,FAIL_CLOSED,Missing verified_ts or ID mismatch
+3,owner_authorization,FAIL_CLOSED,owner_authorized=False
+4,supported_provider,FAIL_CLOSED,provider_supported=False
+5,evidence_provenance,FAIL_CLOSED,evidence_provenance_ok=False
+6,evidence_fresh,FAIL_CLOSED,evidence_fresh=False
+7,sufficient_evidence,FAIL_CLOSED,sufficient_evidence=False
+8,proportionate_scope,FAIL_CLOSED,"entire_network / * / disproportionate scope"
+9,required_permissions,FAIL_CLOSED,permissions_ok=False
+10,device_role_safe,FAIL_CLOSED,is_trinetra_host=True or PHYSICAL_HOST
+11,impact_assessed,FAIL_CLOSED,impact_assessed=False
+12,management_channel_preserved,FAIL_CLOSED,management_connectivity_preserved=False
+13,recovery_access_available,FAIL_CLOSED,recovery_access_available=False
+14,human_approval,FAIL_CLOSED,Missing approval_ref
+15,approval_not_expired,FAIL_CLOSED,Expired proposal or approval
+16,approval_not_revoked,FAIL_CLOSED,approval_revoked=True
+17,plan_hash_intact,FAIL_CLOSED,SHA-256 plan_hash mismatch
+18,idempotent,FAIL_CLOSED,Reused idempotency_key
+19,max_duration_bounded,FAIL_CLOSED,Outside [1..86400] seconds
+20,verification_defined,FAIL_CLOSED,Empty verification_conditions
+21,reintegration_defined,FAIL_CLOSED,Empty reintegration_plan
+22,safe_execution_env,FAIL_CLOSED,PHYSICAL_HOST blocked
+23,lab_isolated,FAIL_CLOSED,lab_isolated=False
+24,not_emergency_stopped,FAIL_CLOSED,Emergency stop active
+25,safe_mode_and_no_untrusted_override,FAIL_CLOSED,"SAFE_MODE=False, command_override!=None, experimental_model_only, or ood_only"

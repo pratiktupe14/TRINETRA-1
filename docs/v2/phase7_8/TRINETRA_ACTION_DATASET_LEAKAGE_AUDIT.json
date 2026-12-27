@@ -1,0 +1,8 @@
+{
+  "phase": "7.8",
+  "split_strategy": "EPISODE_ID_GROUP_SPLIT",
+  "train_episodes": 40,
+  "test_episodes": 24,
+  "episode_overlap_count": 0,
+  "leakage_detected": false
+}

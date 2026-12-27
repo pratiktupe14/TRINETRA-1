@@ -1,0 +1,11 @@
+{
+  "phase": "7.6",
+  "provider_discovery_ms": 0.59,
+  "providers_count": 5,
+  "trust_assessment_ms": 37.92,
+  "containment_duration_ms": 10.29,
+  "reintegration_duration_ms": 9.29,
+  "python_heap_current_mb": 0.151,
+  "python_heap_peak_mb": 0.24,
+  "external_network_calls": 0
+}

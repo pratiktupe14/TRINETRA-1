@@ -1,0 +1,7 @@
+requirement,test_function,status
+Protected operational DB & ML write guard (incl. traversal),test_protected_guard_blocks_operational_db_and_ml_artifacts,PASS
+Isolated test env builder & subprocess inheritance,test_build_isolated_test_env_and_subprocess_inheritance,PASS
+Isolated SQLite store init & integrity_check,test_isolated_sqlite_stores_initialize_without_touching_host_db,PASS
+Read-only operational cyberheal.db logical integrity,test_operational_db_read_only_logical_integrity,PASS
+Cross-module Guardian SAFE_MODE & fixture rollback verify,test_cross_module_guardian_safe_mode_and_recovery_boundaries,PASS
+8/8 protected ML artifact SHA-256 bit-identical,test_eight_protected_ml_artifacts_bit_identical,PASS

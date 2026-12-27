@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "RuleOwnership": {
+      "enum": [
+        "SYSTEM_MANAGED",
+        "ORGANIZATION_MANAGED",
+        "THIRD_PARTY_MANAGED",
+        "USER_MANAGED",
+        "TRINETRA_MANAGED",
+        "UNKNOWN"
+      ],
+      "title": "RuleOwnership",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "rule_group": {
+      "default": "",
+      "title": "Rule Group",
+      "type": "string"
+    },
+    "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "direction": {
+      "default": "UNKNOWN",
+      "title": "Direction",
+      "type": "string"
+    },
+    "action": {
+      "default": "UNKNOWN",
+      "title": "Action",
+      "type": "string"
+    },
+    "profiles": {
+      "default": "Any",
+      "title": "Profiles",
+      "type": "string"
+    },
+    "protocol": {
+      "default": "Any",
+      "title": "Protocol",
+      "type": "string"
+    },
+    "local_port": {
+      "default": "Any",
+      "title": "Local Port",
+      "type": "string"
+    },
+    "remote_port": {
+      "default": "Any",
+      "title": "Remote Port",
+      "type": "string"
+    },
+    "local_address": {
+      "default": "Any",
+      "title": "Local Address",
+      "type": "string"
+    },
+    "remote_address": {
+      "default": "Any",
+      "title": "Remote Address",
+      "type": "string"
+    },
+    "policy_origin": {
+      "default": "LOCAL_STORE",
+      "title": "Policy Origin",
+      "type": "string"
+    },
+    "ownership": {
+      "$ref": "#/$defs/RuleOwnership",
+      "default": "UNKNOWN"
+    },
+    "permission_status": {
+      "default": "READ_ONLY",
+      "title": "Permission Status",
+      "type": "string"
+    },
+    "collected_at_ts": {
+      "title": "Collected At Ts",
+      "type": "number"
+    }
+  },
+  "required": [
+    "rule_id",
+    "display_name"
+  ],
+  "title": "TRINETRA v2.0 Firewall Rule Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

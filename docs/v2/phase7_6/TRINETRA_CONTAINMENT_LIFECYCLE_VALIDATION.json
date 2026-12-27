@@ -1,0 +1,30 @@
+{
+  "phase": "7.6",
+  "trust_posture": "PROVIDER_CONFIRMED_THREAT",
+  "experiment_a_normal": {
+    "peer_http_status": 200,
+    "management_http_status": 200
+  },
+  "experiment_bc_contained": {
+    "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+    "peer_http_status": 403,
+    "management_http_status": 200,
+    "verification_status": "VERIFIED_CONTAINED",
+    "duration_ms": 10.29
+  },
+  "experiment_d_reintegrated": {
+    "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+    "peer_http_status": 200,
+    "management_http_status": 200,
+    "reintegrated_verified": true,
+    "duration_ms": 9.29
+  },
+  "experiment_e_provider_fail": {
+    "scope": "ACTUAL_APPLICATION_FIXTURE_CONTAINMENT",
+    "peer_http_status": 200,
+    "management_http_status": 200,
+    "verification_status": "CONTAINMENT_FAILED",
+    "duration_ms": 10.68
+  },
+  "experiment_f_unregistered_blocked": true
+}
