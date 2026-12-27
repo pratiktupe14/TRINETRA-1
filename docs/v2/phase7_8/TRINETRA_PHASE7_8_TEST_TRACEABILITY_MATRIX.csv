@@ -1,0 +1,6 @@
+requirement,test_function,status
+Twin & experience JSON schemas + missing masks,test_schemas_and_missing_state_masks,PASS
+Paired lab A-H, zero episode leakage, B2 > B0 & B2 > state-only,test_paired_experiments_leakage_free_split_and_ablation,PASS
+Unsupported action abstention & NO_ACTION reference comparator,test_unsupported_action_abstention_and_comparator,PASS
+API overview research-only & HTTP 401 unauthenticated POSTs,test_api_routes_auth_and_overview,PASS
+9/9 protected artifact SHA-256 hashes match manifest,test_all_nine_protected_artifacts_match_manifest,PASS

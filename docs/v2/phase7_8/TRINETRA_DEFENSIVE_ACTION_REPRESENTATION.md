@@ -1,0 +1,5 @@
+# TRINETRA v2.0 — Defensive Action Representation (Phase 7.8)
+
+Typed enum `DefensiveActionType`: `NO_ACTION`, `MONITOR_ONLY`, `ENDPOINT_CONTAINMENT`, `ENDPOINT_REINTEGRATION`, `FILE_QUARANTINE`, `QUARANTINE_RESTORE`, `FIREWALL_POLICY_CHANGE`, `SERVICE_RECOVERY`, `APPLICATION_RECOVERY`, `CONFIGURATION_REPAIR`, `SECURE_CODE_PATCH`, `BACKUP_CREATION`, `VERIFIED_DATA_RESTORATION`.
+
+Zero arbitrary shell commands or free-form executable instructions are permitted.

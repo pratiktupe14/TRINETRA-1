@@ -67,6 +67,13 @@ const RansomwareIntelligencePage = lazy(() => import('./pages/backup_recovery/Ra
 const RecoveryPointExplorerPage = lazy(() => import('./pages/backup_recovery/RecoveryPointExplorerPage'));
 const AutomatedDataRecoveryPage = lazy(() => import('./pages/backup_recovery/AutomatedDataRecoveryPage'));
 const DisasterRecoveryAuditPage = lazy(() => import('./pages/backup_recovery/DisasterRecoveryAuditPage'));
+const CyberDigitalTwinPage = lazy(() => import('./pages/action_world_model/CyberDigitalTwinPage'));
+const ActionWorldModelPage = lazy(() => import('./pages/action_world_model/ActionWorldModelPage'));
+const DefensiveActionSimulatorPage = lazy(() => import('./pages/action_world_model/DefensiveActionSimulatorPage'));
+const CounterfactualIntelligencePage = lazy(() => import('./pages/action_world_model/CounterfactualIntelligencePage'));
+const PredictiveRecoveryPlanningPage = lazy(() => import('./pages/action_world_model/PredictiveRecoveryPlanningPage'));
+const WorldModelResearchLabPage = lazy(() => import('./pages/action_world_model/WorldModelResearchLabPage'));
+const ActionExperienceExplorerPage = lazy(() => import('./pages/action_world_model/ActionExperienceExplorerPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -487,6 +494,20 @@ export default function App() {
         return <AutomatedDataRecoveryPage refreshSignal={refreshSignal} />;
       case 'disaster_recovery_audit':
         return <DisasterRecoveryAuditPage refreshSignal={refreshSignal} />;
+      case 'cyber_digital_twin':
+        return <CyberDigitalTwinPage refreshSignal={refreshSignal} />;
+      case 'action_world_model':
+        return <ActionWorldModelPage refreshSignal={refreshSignal} />;
+      case 'defensive_action_simulator':
+        return <DefensiveActionSimulatorPage refreshSignal={refreshSignal} />;
+      case 'counterfactual_intelligence':
+        return <CounterfactualIntelligencePage refreshSignal={refreshSignal} />;
+      case 'predictive_recovery_planning':
+        return <PredictiveRecoveryPlanningPage refreshSignal={refreshSignal} />;
+      case 'world_model_research_lab':
+        return <WorldModelResearchLabPage refreshSignal={refreshSignal} />;
+      case 'action_experience_explorer':
+        return <ActionExperienceExplorerPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

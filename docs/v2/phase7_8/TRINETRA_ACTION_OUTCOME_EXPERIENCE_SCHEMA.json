@@ -1,0 +1,370 @@
+{
+  "$defs": {
+    "CyberDigitalTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "twin_id": {
+          "title": "Twin Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "number"
+        },
+        "provenance": {
+          "default": "trinetra_phase7_8_lab",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "network": {
+          "$ref": "#/$defs/NetworkTwinState"
+        },
+        "endpoint": {
+          "$ref": "#/$defs/EndpointTwinState"
+        },
+        "security": {
+          "$ref": "#/$defs/SecurityTwinState"
+        },
+        "context": {
+          "$ref": "#/$defs/OperationalContext"
+        },
+        "missing_mask": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "title": "Missing Mask",
+          "type": "object"
+        }
+      },
+      "title": "CyberDigitalTwinState",
+      "type": "object"
+    },
+    "DefensiveActionType": {
+      "enum": [
+        "NO_ACTION",
+        "MONITOR_ONLY",
+        "ENDPOINT_CONTAINMENT",
+        "ENDPOINT_REINTEGRATION",
+        "FILE_QUARANTINE",
+        "QUARANTINE_RESTORE",
+        "FIREWALL_POLICY_CHANGE",
+        "SERVICE_RECOVERY",
+        "APPLICATION_RECOVERY",
+        "CONFIGURATION_REPAIR",
+        "SECURE_CODE_PATCH",
+        "BACKUP_CREATION",
+        "VERIFIED_DATA_RESTORATION"
+      ],
+      "title": "DefensiveActionType",
+      "type": "string"
+    },
+    "EndpointTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "app_healthy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "App Healthy"
+        },
+        "service_available": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service Available"
+        },
+        "config_aligned": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config Aligned"
+        },
+        "file_integrity_ok": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Integrity Ok"
+        },
+        "cpu_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Percent"
+        },
+        "ram_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Percent"
+        }
+      },
+      "title": "EndpointTwinState",
+      "type": "object"
+    },
+    "EvidenceClass": {
+      "enum": [
+        "REAL_READ_ONLY_OBSERVATION",
+        "ACTUAL_APPLICATION_FIXTURE_INTERVENTION",
+        "SIMULATED_INTERVENTION",
+        "SYNTHETIC_RESEARCH_EXPERIENCE",
+        "UNSUPPORTED_ACTION",
+        "UNVERIFIED_OUTCOME"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    },
+    "NetworkTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "active_flows": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Flows"
+        },
+        "anomaly_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Score"
+        },
+        "peer_reachable": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Reachable"
+        }
+      },
+      "title": "NetworkTwinState",
+      "type": "object"
+    },
+    "OperationalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "criticality": {
+          "default": "LOW",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Criticality",
+          "type": "string"
+        },
+        "incident_state": {
+          "default": "OPEN",
+          "title": "Incident State",
+          "type": "string"
+        },
+        "management_channel_ok": {
+          "default": true,
+          "title": "Management Channel Ok",
+          "type": "boolean"
+        },
+        "authorized_scope": {
+          "default": true,
+          "title": "Authorized Scope",
+          "type": "boolean"
+        }
+      },
+      "title": "OperationalContext",
+      "type": "object"
+    },
+    "SecurityTwinState": {
+      "additionalProperties": false,
+      "properties": {
+        "contained": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contained"
+        },
+        "vuln_present": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vuln Present"
+        },
+        "backup_verified": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backup Verified"
+        },
+        "threat_confirmed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threat Confirmed"
+        }
+      },
+      "title": "SecurityTwinState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "episode_id": {
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "initial_state": {
+      "$ref": "#/$defs/CyberDigitalTwinState"
+    },
+    "action": {
+      "$ref": "#/$defs/DefensiveActionType"
+    },
+    "post_state": {
+      "$ref": "#/$defs/CyberDigitalTwinState"
+    },
+    "verified_success": {
+      "default": false,
+      "title": "Verified Success",
+      "type": "boolean"
+    },
+    "service_disruption": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Service Disruption",
+      "type": "number"
+    },
+    "recovery_duration_ms": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Recovery Duration Ms",
+      "type": "number"
+    },
+    "rollback_triggered": {
+      "default": false,
+      "title": "Rollback Triggered",
+      "type": "boolean"
+    },
+    "evidence_class": {
+      "$ref": "#/$defs/EvidenceClass",
+      "default": "SYNTHETIC_RESEARCH_EXPERIENCE"
+    },
+    "failure_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Reason"
+    },
+    "created_ts": {
+      "title": "Created Ts",
+      "type": "number"
+    }
+  },
+  "required": [
+    "episode_id",
+    "scenario_id",
+    "initial_state",
+    "action",
+    "post_state"
+  ],
+  "title": "TRINETRA v2.0 Action-Outcome Experience Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

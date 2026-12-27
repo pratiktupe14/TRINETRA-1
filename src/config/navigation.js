@@ -51,6 +51,13 @@ import {
   Link2,
   DatabaseBackup,
   ShieldAlert as RansomwareIcon,
+  Boxes,
+  Brain,
+  FlaskConical,
+  Scale,
+  Compass,
+  Microscope as LabIcon,
+  Database,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -158,6 +165,19 @@ export const NAV_GROUPS = [
       { id: 'recovery_point_explorer', label: 'Recovery Point Explorer', icon: History, description: 'Verified historical snapshots & eligibility comparison' },
       { id: 'automated_data_recovery', label: 'Automated Data Recovery', icon: RefreshCw, description: '25-check Guardian-governed isolated restoration' },
       { id: 'disaster_recovery_audit', label: 'Disaster Recovery & Audit', icon: ClipboardCheck, description: 'RPO/RTO planning, limitations & audit trail' },
+    ],
+  },
+  {
+    id: 'predictive_self_healing',
+    label: 'PREDICTIVE SELF-HEALING',
+    items: [
+      { id: 'cyber_digital_twin', label: 'Cyber Digital Twin', icon: Boxes, description: 'Modular network/endpoint/security/context state' },
+      { id: 'action_world_model', label: 'Action World Model', icon: Brain, description: 'Action-conditioned state transition research' },
+      { id: 'defensive_action_simulator', label: 'Action Simulator', icon: FlaskConical, description: 'Paired intervention vs NO_ACTION scenarios' },
+      { id: 'counterfactual_intelligence', label: 'Counterfactual Intel', icon: Scale, description: 'Advisory alternative-action comparator' },
+      { id: 'predictive_recovery_planning', label: 'Predictive Recovery', icon: Compass, description: 'Guardian-separated recovery planning' },
+      { id: 'world_model_research_lab', label: 'WM Research Lab', icon: LabIcon, description: 'B0/B1/B2 baselines & GPU gate status' },
+      { id: 'action_experience_explorer', label: 'Action Experience', icon: Database, description: 'Episode-level provenance & verified outcomes' },
     ],
   },
   {
