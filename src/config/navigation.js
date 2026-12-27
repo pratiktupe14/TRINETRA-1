@@ -34,6 +34,14 @@ import {
   ShieldBan,
   Wrench,
   RotateCcw,
+  Code2,
+  GitBranch,
+  BugPlay,
+  Package,
+  KeyRound,
+  Sparkles,
+  FileDiff,
+  ClipboardCheck,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -124,6 +132,20 @@ export const NAV_GROUPS = [
       { id: 'defensive_blocking', label: 'Defensive Blocking', icon: ShieldBan, description: 'Governed simulated blocking & rule expiration' },
       { id: 'network_healing', label: 'Network Healing', icon: Wrench, description: 'Network healing verification & escalation outcomes' },
       { id: 'firewall_audit', label: 'Firewall Audit', icon: RotateCcw, description: 'Drift detection, ownership-bound rollback & audit trail' },
+    ],
+  },
+  {
+    id: 'code_security',
+    label: 'CODE SECURITY',
+    items: [
+      { id: 'code_security_overview', label: 'Code Security Overview', icon: Code2, description: 'Scanner capabilities, repository posture & safe code healing KPIs' },
+      { id: 'repository_management', label: 'Repository Management', icon: GitBranch, description: 'Authorized local repositories & Git baseline tracking' },
+      { id: 'vulnerability_explorer', label: 'Vulnerability Explorer', icon: BugPlay, description: 'Deduplicated SAST findings with CWE mapping' },
+      { id: 'dependency_security', label: 'Dependency Security', icon: Package, description: 'Parsed manifests & CycloneDX 1.5 SBOM snapshots' },
+      { id: 'secret_detection', label: 'Secret Detection', icon: KeyRound, description: 'Strictly redacted secret findings & SHA-256 fingerprints' },
+      { id: 'ai_code_healing', label: 'AI Code Healing', icon: Sparkles, description: 'Deterministic repair & isolated Git validation runs' },
+      { id: 'patch_review', label: 'Patch Review', icon: FileDiff, description: 'Hash-verified unified diffs requiring human approval' },
+      { id: 'code_security_audit', label: 'Code Security Audit', icon: ClipboardCheck, description: 'Sanitized code security events & rollback history' },
     ],
   },
   {

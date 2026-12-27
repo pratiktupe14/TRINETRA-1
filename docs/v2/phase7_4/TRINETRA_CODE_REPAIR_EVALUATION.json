@@ -1,0 +1,90 @@
+{
+  "phase": "7.4",
+  "fixture_type": "DISPOSABLE_LOCAL_SYNTHETIC_REPO",
+  "safe_mode": true,
+  "sast_findings_detected": 6,
+  "rules_detected": [
+    "PY-EVAL-EXEC",
+    "PY-SHELL-TRUE",
+    "PY-SQL-CONCAT",
+    "PY-UNSAFE-PICKLE",
+    "PY-UNSAFE-YAML",
+    "PY-WEAK-HASH"
+  ],
+  "dependencies_parsed": 3,
+  "sbom_format": "CycloneDX 1.5",
+  "deterministic_patches_generated": 4,
+  "verified_repairs": 0,
+  "ready_for_human_review_repairs": 4,
+  "scanner_capabilities": [
+    {
+      "provider": "trinetra_builtin_ast_sast",
+      "status": "AVAILABLE",
+      "languages": [
+        "python",
+        "javascript",
+        "typescript",
+        "json",
+        "yaml"
+      ],
+      "local_only": true
+    },
+    {
+      "provider": "trinetra_secret_redactor",
+      "status": "AVAILABLE",
+      "languages": [
+        "*"
+      ],
+      "local_only": true
+    },
+    {
+      "provider": "trinetra_cyclonedx_sbom",
+      "status": "AVAILABLE",
+      "languages": [
+        "python",
+        "node"
+      ],
+      "local_only": true
+    },
+    {
+      "provider": "bandit",
+      "status": "UNAVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "semgrep",
+      "status": "UNAVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "ruff",
+      "status": "UNAVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "pip-audit",
+      "status": "UNAVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "gitleaks",
+      "status": "UNAVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "eslint",
+      "status": "UNAVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "npm",
+      "status": "AVAILABLE",
+      "local_only": true
+    },
+    {
+      "provider": "git",
+      "status": "AVAILABLE",
+      "local_only": true
+    }
+  ]
+}

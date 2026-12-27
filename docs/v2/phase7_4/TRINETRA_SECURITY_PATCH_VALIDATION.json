@@ -1,0 +1,61 @@
+{
+  "phase": "7.4",
+  "total_patches_validated": 4,
+  "all_source_repos_unmodified": true,
+  "any_pushed_or_merged": false,
+  "all_rolled_back": true,
+  "patches": [
+    {
+      "rule_id": "PY-UNSAFE-YAML",
+      "patch_id": "PATCH-CD2D8E14",
+      "mode": "DETERMINISTIC",
+      "patch_hash": "6618a9f07a26b696877c0b9a4dc10b041b1e5354d6c0b7a108f350fef3def155",
+      "allowed": true,
+      "repair_status": "READY_FOR_HUMAN_REVIEW",
+      "source_repo_modified": false,
+      "pushed_or_merged": false,
+      "rollback_status": "ROLLED_BACK",
+      "workspace_removed": true,
+      "elapsed_ms": 109.39
+    },
+    {
+      "rule_id": "PY-WEAK-HASH",
+      "patch_id": "PATCH-14E67F81",
+      "mode": "DETERMINISTIC",
+      "patch_hash": "4fb408c3124eec3df733bacb48425a14c0ded769772c5324519c8278204e3066",
+      "allowed": true,
+      "repair_status": "READY_FOR_HUMAN_REVIEW",
+      "source_repo_modified": false,
+      "pushed_or_merged": false,
+      "rollback_status": "ROLLED_BACK",
+      "workspace_removed": true,
+      "elapsed_ms": 117.7
+    },
+    {
+      "rule_id": "PY-SHELL-TRUE",
+      "patch_id": "PATCH-DDEF5399",
+      "mode": "DETERMINISTIC",
+      "patch_hash": "3141466b66d98b20f861155558702640cc7da9f58532074b4eae60bdf79290d7",
+      "allowed": true,
+      "repair_status": "READY_FOR_HUMAN_REVIEW",
+      "source_repo_modified": false,
+      "pushed_or_merged": false,
+      "rollback_status": "ROLLED_BACK",
+      "workspace_removed": true,
+      "elapsed_ms": 118.25
+    },
+    {
+      "rule_id": "PY-EVAL-EXEC",
+      "patch_id": "PATCH-FEAC8AFF",
+      "mode": "DETERMINISTIC",
+      "patch_hash": "00e7edf431d34a849af604937c984536eca5e8180d26299c377a22217acb4b45",
+      "allowed": true,
+      "repair_status": "READY_FOR_HUMAN_REVIEW",
+      "source_repo_modified": false,
+      "pushed_or_merged": false,
+      "rollback_status": "ROLLED_BACK",
+      "workspace_removed": true,
+      "elapsed_ms": 118.66
+    }
+  ]
+}

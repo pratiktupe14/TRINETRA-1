@@ -42,6 +42,14 @@ const ConnectionIntelligencePage = lazy(() => import('./pages/firewall/Connectio
 const DefensiveBlockingPage = lazy(() => import('./pages/firewall/DefensiveBlockingPage'));
 const NetworkHealingPage = lazy(() => import('./pages/firewall/NetworkHealingPage'));
 const FirewallAuditPage = lazy(() => import('./pages/firewall/FirewallAuditPage'));
+const CodeSecurityOverviewPage = lazy(() => import('./pages/code_security/CodeSecurityOverviewPage'));
+const RepositoryManagementPage = lazy(() => import('./pages/code_security/RepositoryManagementPage'));
+const VulnerabilityExplorerPage = lazy(() => import('./pages/code_security/VulnerabilityExplorerPage'));
+const DependencySecurityPage = lazy(() => import('./pages/code_security/DependencySecurityPage'));
+const SecretDetectionPage = lazy(() => import('./pages/code_security/SecretDetectionPage'));
+const AiCodeHealingPage = lazy(() => import('./pages/code_security/AiCodeHealingPage'));
+const PatchReviewPage = lazy(() => import('./pages/code_security/PatchReviewPage'));
+const CodeSecurityAuditPage = lazy(() => import('./pages/code_security/CodeSecurityAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -412,6 +420,22 @@ export default function App() {
         return <NetworkHealingPage refreshSignal={refreshSignal} />;
       case 'firewall_audit':
         return <FirewallAuditPage refreshSignal={refreshSignal} />;
+      case 'code_security_overview':
+        return <CodeSecurityOverviewPage refreshSignal={refreshSignal} />;
+      case 'repository_management':
+        return <RepositoryManagementPage refreshSignal={refreshSignal} />;
+      case 'vulnerability_explorer':
+        return <VulnerabilityExplorerPage refreshSignal={refreshSignal} />;
+      case 'dependency_security':
+        return <DependencySecurityPage refreshSignal={refreshSignal} />;
+      case 'secret_detection':
+        return <SecretDetectionPage refreshSignal={refreshSignal} />;
+      case 'ai_code_healing':
+        return <AiCodeHealingPage refreshSignal={refreshSignal} />;
+      case 'patch_review':
+        return <PatchReviewPage refreshSignal={refreshSignal} />;
+      case 'code_security_audit':
+        return <CodeSecurityAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

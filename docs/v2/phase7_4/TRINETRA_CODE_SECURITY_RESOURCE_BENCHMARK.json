@@ -1,0 +1,8 @@
+{
+  "phase": "7.4",
+  "scan_elapsed_ms": 296.81,
+  "python_heap_current_mb": 0.035,
+  "python_heap_peak_mb": 0.123,
+  "external_network_calls": 0,
+  "notes": "Measured on disposable synthetic fixture repository via tracemalloc."
+}
