@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <rect width="960" height="520" fill="#f8fafc"/>
+  <text x="480" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">TRINETRA v2.0 — Five-Layer Governed Security Architecture (Phase 7.0 Foundation)</text>
+  <rect x="40" y="58" width="420" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="250" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">Layer 1: Network Intelligence (v1.0 Active)</text>
+  <text x="250" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">Npcap/Scapy Replay • 280-D Domain A • 31-D/65-D Domain B</text>
+  <text x="250" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">Prod World Model • Anomaly/OOD • Threat Intel • Topology</text>
+
+  <rect x="500" y="58" width="420" height="90" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="710" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#15803d" text-anchor="middle">Layer 2: Endpoint Intelligence (Schema v2.0.0 Foundation)</text>
+  <text x="710" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">Device Inventory • OS • Processes • Services • File Integrity</text>
+  <text x="710" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">AV/Firewall Status • Security Events (Separate from 280-D)</text>
+
+  <rect x="40" y="178" width="880" height="82" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="480" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#6d28d9" text-anchor="middle">Layer 3: Predictive Defence Intelligence (Planned — No Training in Phase 7.0)</text>
+  <text x="480" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" text-anchor="middle">Future State = WorldModel(Current State, Historical Context, Authorized Candidate Action)</text>
+  <text x="480" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Network+Endpoint Correlation • Counterfactual Planning • Uncertainty • Cyber Digital Twin</text>
+
+  <rect x="40" y="290" width="880" height="88" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="480" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">Layer 4: CyberHeal Response &amp; Pluggable Adapters (Simulation / Fail-Closed Only)</text>
+  <text x="480" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">15 Existing Roles + 12 Planned Extensions • 8 Adapter Interfaces (Firewall, Defender, Isolation, FIM, Recovery, OS, Git Patch, Backup)</text>
+  <text x="480" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">real_execution_enabled = False • Zero Host OS Mutations • Independent Verification &amp; Rollback</text>
+
+  <rect x="40" y="408" width="880" height="82" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="480" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#b91c1c" text-anchor="middle">Layer 5: Guardian Governance v4.2 + v2.0 Policy Foundation (Non-Bypassable SAFE_MODE=True)</text>
+  <text x="480" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">Emergency Stop • Action Allowlist • SHA-256 Plan Hash • Approval CAS • Expiry/Revocation • ExecutionFence</text>
+  <text x="480" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">Host Execution Blocked in Phase 7.0 • Experimental/OOD Models Blocked • WAL SQLite Hash-Chained Audit</text>
+
+  <line x1="250" y1="148" x2="250" y2="178" stroke="#475569" stroke-width="2"/>
+  <line x1="710" y1="148" x2="710" y2="178" stroke="#475569" stroke-width="2"/>
+  <line x1="480" y1="260" x2="480" y2="290" stroke="#475569" stroke-width="2"/>
+  <line x1="480" y1="378" x2="480" y2="408" stroke="#475569" stroke-width="2"/>
+</svg>

@@ -1,0 +1,686 @@
+{
+  "$defs": {
+    "AntivirusStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "engine_name": {
+          "default": "UNKNOWN",
+          "maxLength": 128,
+          "title": "Engine Name",
+          "type": "string"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "real_time_protection": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Real Time Protection"
+        },
+        "definitions_age_hours": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Definitions Age Hours"
+        },
+        "quarantine_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Quarantine Count",
+          "type": "integer"
+        }
+      },
+      "title": "AntivirusStatus",
+      "type": "object"
+    },
+    "CollectionPermissionStatus": {
+      "enum": [
+        "GRANTED",
+        "READ_ONLY",
+        "PARTIAL",
+        "DENIED",
+        "NOT_CONFIGURED"
+      ],
+      "title": "CollectionPermissionStatus",
+      "type": "string"
+    },
+    "DeviceIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "device_id": {
+          "maxLength": 128,
+          "minLength": 3,
+          "title": "Device Id",
+          "type": "string"
+        },
+        "hostname_hash": {
+          "description": "Pseudonymized/hashed hostname",
+          "maxLength": 128,
+          "minLength": 8,
+          "title": "Hostname Hash",
+          "type": "string"
+        },
+        "asset_criticality": {
+          "default": "UNKNOWN",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ],
+          "title": "Asset Criticality",
+          "type": "string"
+        },
+        "role": {
+          "default": "WORKSTATION",
+          "maxLength": 64,
+          "title": "Role",
+          "type": "string"
+        },
+        "managed_scope": {
+          "default": "SIMULATED",
+          "enum": [
+            "SIMULATED",
+            "ISOLATED_LAB",
+            "AUTHORIZED_LOCAL"
+          ],
+          "title": "Managed Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id",
+        "hostname_hash"
+      ],
+      "title": "DeviceIdentity",
+      "type": "object"
+    },
+    "EvidenceProvenance": {
+      "enum": [
+        "LOCAL_READ_ONLY_AGENT",
+        "SIMULATED_LAB",
+        "SYNTHETIC_FIXTURE",
+        "WINDOWS_SECURITY_EVENTLOG",
+        "OS_TELEMETRY_API"
+      ],
+      "title": "EvidenceProvenance",
+      "type": "string"
+    },
+    "FileIntegrityEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "path_ref": {
+          "description": "Sanitized/relative path reference",
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Path Ref",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "CREATED",
+            "MODIFIED",
+            "DELETED",
+            "PERMISSION_CHANGED",
+            "HASH_MISMATCH"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "expected_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Sha256"
+        },
+        "observed_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Sha256"
+        },
+        "severity": {
+          "default": "INFO",
+          "enum": [
+            "INFO",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path_ref",
+        "event_type"
+      ],
+      "title": "FileIntegrityEvent",
+      "type": "object"
+    },
+    "FirewallStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "engine_name": {
+          "default": "UNKNOWN",
+          "maxLength": 128,
+          "title": "Engine Name",
+          "type": "string"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "active_rule_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Rule Count"
+        },
+        "default_inbound_policy": {
+          "default": "UNKNOWN",
+          "enum": [
+            "ALLOW",
+            "BLOCK",
+            "UNKNOWN"
+          ],
+          "title": "Default Inbound Policy",
+          "type": "string"
+        }
+      },
+      "title": "FirewallStatus",
+      "type": "object"
+    },
+    "NetworkConnectionMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "default": "TCP",
+          "enum": [
+            "TCP",
+            "UDP",
+            "ICMP",
+            "OTHER"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        },
+        "local_port": {
+          "maximum": 65535,
+          "minimum": 0,
+          "title": "Local Port",
+          "type": "integer"
+        },
+        "remote_port": {
+          "maximum": 65535,
+          "minimum": 0,
+          "title": "Remote Port",
+          "type": "integer"
+        },
+        "state": {
+          "default": "UNKNOWN",
+          "maxLength": 32,
+          "title": "State",
+          "type": "string"
+        },
+        "direction": {
+          "default": "UNKNOWN",
+          "enum": [
+            "INBOUND",
+            "OUTBOUND",
+            "LOOPBACK",
+            "UNKNOWN"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "pid": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pid"
+        }
+      },
+      "required": [
+        "local_port",
+        "remote_port"
+      ],
+      "title": "NetworkConnectionMeta",
+      "type": "object"
+    },
+    "OSInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "default": "UNKNOWN",
+          "enum": [
+            "WINDOWS",
+            "LINUX",
+            "MACOS",
+            "UNKNOWN"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "version": {
+          "default": "UNKNOWN",
+          "maxLength": 128,
+          "title": "Version",
+          "type": "string"
+        },
+        "build": {
+          "default": "UNKNOWN",
+          "maxLength": 64,
+          "title": "Build",
+          "type": "string"
+        },
+        "architecture": {
+          "default": "UNKNOWN",
+          "maxLength": 32,
+          "title": "Architecture",
+          "type": "string"
+        }
+      },
+      "title": "OSInfo",
+      "type": "object"
+    },
+    "ProcessMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "pid": {
+          "minimum": 0,
+          "title": "Pid",
+          "type": "integer"
+        },
+        "ppid": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ppid"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "signed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signed"
+        },
+        "integrity_level": {
+          "default": "UNKNOWN",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "SYSTEM",
+            "UNKNOWN"
+          ],
+          "title": "Integrity Level",
+          "type": "string"
+        },
+        "cpu_pct": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Pct"
+        },
+        "memory_mb": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory Mb"
+        }
+      },
+      "required": [
+        "pid",
+        "name"
+      ],
+      "title": "ProcessMetadata",
+      "type": "object"
+    },
+    "ResourceUtilization": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_percent": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Percent"
+        },
+        "ram_used_percent": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Used Percent"
+        },
+        "ram_available_gb": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Available Gb"
+        },
+        "disk_c_free_gb": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disk C Free Gb"
+        },
+        "disk_d_free_gb": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disk D Free Gb"
+        }
+      },
+      "title": "ResourceUtilization",
+      "type": "object"
+    },
+    "SecurityEventMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "severity": {
+          "default": "INFO",
+          "enum": [
+            "INFO",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "category": {
+          "default": "GENERAL",
+          "maxLength": 64,
+          "title": "Category",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 512,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "source",
+        "summary"
+      ],
+      "title": "SecurityEventMeta",
+      "type": "object"
+    },
+    "ServiceHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "service_name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Service Name",
+          "type": "string"
+        },
+        "status": {
+          "default": "UNKNOWN",
+          "enum": [
+            "RUNNING",
+            "STOPPED",
+            "DEGRADED",
+            "UNKNOWN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "start_type": {
+          "default": "UNKNOWN",
+          "enum": [
+            "AUTOMATIC",
+            "MANUAL",
+            "DISABLED",
+            "UNKNOWN"
+          ],
+          "title": "Start Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_name"
+      ],
+      "title": "ServiceHealth",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Canonical versioned endpoint telemetry contract for TRINETRA v2.0.",
+  "properties": {
+    "schema_version": {
+      "default": "2.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "network_280d_compatible": {
+      "const": false,
+      "default": false,
+      "title": "Network 280D Compatible",
+      "type": "boolean"
+    },
+    "collected_at_ts": {
+      "exclusiveMinimum": 0.0,
+      "title": "Collected At Ts",
+      "type": "number"
+    },
+    "provenance": {
+      "$ref": "#/$defs/EvidenceProvenance",
+      "default": "SIMULATED_LAB"
+    },
+    "permission_status": {
+      "$ref": "#/$defs/CollectionPermissionStatus",
+      "default": "READ_ONLY"
+    },
+    "device_identity": {
+      "$ref": "#/$defs/DeviceIdentity"
+    },
+    "os_info": {
+      "$ref": "#/$defs/OSInfo"
+    },
+    "processes": {
+      "items": {
+        "$ref": "#/$defs/ProcessMetadata"
+      },
+      "title": "Processes",
+      "type": "array"
+    },
+    "services": {
+      "items": {
+        "$ref": "#/$defs/ServiceHealth"
+      },
+      "title": "Services",
+      "type": "array"
+    },
+    "file_integrity_events": {
+      "items": {
+        "$ref": "#/$defs/FileIntegrityEvent"
+      },
+      "title": "File Integrity Events",
+      "type": "array"
+    },
+    "network_connections": {
+      "items": {
+        "$ref": "#/$defs/NetworkConnectionMeta"
+      },
+      "title": "Network Connections",
+      "type": "array"
+    },
+    "antivirus_status": {
+      "$ref": "#/$defs/AntivirusStatus"
+    },
+    "firewall_status": {
+      "$ref": "#/$defs/FirewallStatus"
+    },
+    "security_events": {
+      "items": {
+        "$ref": "#/$defs/SecurityEventMeta"
+      },
+      "title": "Security Events",
+      "type": "array"
+    },
+    "resource_utilization": {
+      "$ref": "#/$defs/ResourceUtilization"
+    },
+    "missing_features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Features",
+      "type": "array"
+    }
+  },
+  "required": [
+    "device_identity"
+  ],
+  "title": "TRINETRA v2.0 Endpoint State Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-network-280d-compatible": false
+}
