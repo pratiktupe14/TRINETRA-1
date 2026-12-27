@@ -2,6 +2,21 @@
 
 All notable milestones in **TRINETRA — Predictive Cyber Defence & Governed Self-Healing Intelligence** are documented in this file.
 
+## [v2.0.0-rc.1] — Research Release Candidate (`develop`, Unreleased / Untagged)
+
+### Added (Phases 7.0–8.1)
+- **9 Modular v2.0 Backend Packages (`src/shield_rca/v2/`):** `endpoint`, `malware`, `firewall`, `code_security`, `system_recovery`, `containment`, `backup_recovery`, `action_world_model`, and `cyberheal_v2`.
+- **Expanded API Surface:** `260` OpenAPI paths / `265` HTTP method-path pairs with operator-token enforcement (`HTTP 401` on unauthenticated mutations).
+- **Enterprise Frontend Expansion:** **`75`** light-theme React operational modules (`1,676` Vite production build modules).
+- **Safety & Governance:** `protected_guard.py` (`10` protected paths, `build_isolated_test_env()`), `24`–`25`-check domain Guardian policies, autonomy Levels `0–3` with Level `4` locked `DESIGN_ONLY_DISABLED`, and `14` integrated controlled scenarios (`A–N`).
+- **Database Baseline Reconciliation (`Phase 7.5.1`):** Forensic diff against exact historical backup (`ee647d7e...`) verified `12/13` tables identical and `4` past-expiration `human_approvals` rows transitioning `PENDING -> EXPIRED`; operator approved updated baseline `8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72` (`3,555,328` bytes).
+- **Action-Conditioned World Model Research (`Phase 7.8`):** Modular Cyber Digital Twin (`Network`, `Endpoint`, `Security`, `OperationalContext`), scenario-stratified episode-grouped split (`0` overlap), classical `B2` Ridge (`MAE 0.00805` vs `B0 0.05469`, `+85.27%` on simulated paired episodes; GPU neural `H1–H3` deferred under resource gate).
+
+### Verified Baseline (`Phase 8.0` / `8.1`)
+- **`633 passed, 0 failed, 0 skipped`** in full isolated `pytest -q` (`228.79s`, `DB_UNCHANGED_BY_PYTEST=True`).
+- **`9/9` protected artifact SHA-256 hashes verified** (`8/8` ML bit-identical to `v1.0.0`).
+- **Classification:** `READY WITH DOCUMENTED NON-BLOCKING LIMITATIONS` (physical-host autonomous remediation remains strictly disabled).
+
 ## [v1.0.0] — Final Consolidated Research Release (`Phase 6.9.3`)
 
 ### Added

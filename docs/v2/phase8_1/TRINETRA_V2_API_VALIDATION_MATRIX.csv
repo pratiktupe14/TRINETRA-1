@@ -1,0 +1,266 @@
+method,path,tags,summary,auth_class
+GET,/,,Root,READ_ONLY_OR_TOKEN
+GET,/api/v1/action-world-model/actions,Action World Model v2.0,List Actions,READ_ONLY_OR_TOKEN
+POST,/api/v1/action-world-model/compare,Action World Model v2.0,Compare Actions,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/action-world-model/evaluations,Action World Model v2.0,List Evaluations,READ_ONLY_OR_TOKEN
+GET,/api/v1/action-world-model/experience/schema,Action World Model v2.0,Get Experience Schema,READ_ONLY_OR_TOKEN
+GET,/api/v1/action-world-model/experiences,Action World Model v2.0,List Experiences,READ_ONLY_OR_TOKEN
+POST,/api/v1/action-world-model/lab/run,Action World Model v2.0,Run Lab,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/action-world-model/overview,Action World Model v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/action-world-model/scenarios,Action World Model v2.0,List Scenarios,READ_ONLY_OR_TOKEN
+GET,/api/v1/action-world-model/twin/schema,Action World Model v2.0,Get Twin Schema,READ_ONLY_OR_TOKEN
+GET,/api/v1/action-world-model/twins,Action World Model v2.0,List Twins,READ_ONLY_OR_TOKEN
+GET,/api/v1/approvals/pending,Autonomous Incident Response & Human Approval,List pending human approvals,READ_ONLY_OR_TOKEN
+GET,/api/v1/approvals/{approval_id},Autonomous Incident Response & Human Approval,Get approval request details,READ_ONLY_OR_TOKEN
+POST,/api/v1/approvals/{approval_id}/approve,Autonomous Incident Response & Human Approval,Approve pending remediation plan,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/approvals/{approval_id}/audit,Autonomous Incident Response & Human Approval,Get approval audit history,READ_ONLY_OR_TOKEN
+POST,/api/v1/approvals/{approval_id}/cancel,Autonomous Incident Response & Human Approval,Cancel pending approval request,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/approvals/{approval_id}/execute,CyberHeal Phase 4.2 Operations,Resume authorized simulation execution for an approved request,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/approvals/{approval_id}/reject,Autonomous Incident Response & Human Approval,Reject pending remediation plan,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/approvals/{approval_id}/revoke,Autonomous Incident Response & Human Approval,Revoke pending or pre-execution approval request,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/audit/verify,CyberHeal Phase 4.2 Operations,Verify SHA-256 hash-linked SQLite audit chain and local ledger,READ_ONLY_OR_TOKEN
+POST,/api/v1/auth/operator-verify,Core,Verify Operator Session,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/backup-recovery/audit,Backup & Recovery v2.0,List Audit,READ_ONLY_OR_TOKEN
+GET,/api/v1/backup-recovery/backups,Backup & Recovery v2.0,List Backups,READ_ONLY_OR_TOKEN
+POST,/api/v1/backup-recovery/backups/run,Backup & Recovery v2.0,Run Backup,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/backup-recovery/overview,Backup & Recovery v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/backup-recovery/plans,Backup & Recovery v2.0,List Plans,READ_ONLY_OR_TOKEN
+GET,/api/v1/backup-recovery/providers,Backup & Recovery v2.0,List Providers,READ_ONLY_OR_TOKEN
+GET,/api/v1/backup-recovery/ransomware-assessments,Backup & Recovery v2.0,List Assessments,READ_ONLY_OR_TOKEN
+POST,/api/v1/backup-recovery/ransomware/assess,Backup & Recovery v2.0,Assess Ransomware,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/backup-recovery/recovery-points,Backup & Recovery v2.0,List Recovery Points,READ_ONLY_OR_TOKEN
+GET,/api/v1/backup-recovery/restorations,Backup & Recovery v2.0,List Restorations,READ_ONLY_OR_TOKEN
+POST,/api/v1/backup-recovery/restore/execute,Backup & Recovery v2.0,Execute Restore,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/backup-recovery/scopes,Backup & Recovery v2.0,List Scopes,READ_ONLY_OR_TOKEN
+POST,/api/v1/backup-recovery/scopes/register,Backup & Recovery v2.0,Register Scope,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/code-security/audit,Code Security v2.0,List Audit,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/dependencies,Code Security v2.0,List Dependencies,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/findings,Code Security v2.0,List Findings,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/findings/{finding_id},Code Security v2.0,Get Finding,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/overview,Code Security v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/patches,Code Security v2.0,List Patches,READ_ONLY_OR_TOKEN
+POST,/api/v1/code-security/patches/propose,Code Security v2.0,Propose Patch,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/code-security/repairs,Code Security v2.0,List Repairs,READ_ONLY_OR_TOKEN
+POST,/api/v1/code-security/repairs/validate-isolated,Code Security v2.0,Validate Patch Isolated,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/code-security/repairs/{patch_id}/rollback,Code Security v2.0,Rollback Repair,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/code-security/repositories,Code Security v2.0,List Repositories,READ_ONLY_OR_TOKEN
+POST,/api/v1/code-security/repositories/register,Code Security v2.0,Register Repository,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/code-security/rollbacks,Code Security v2.0,List Rollbacks,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/sboms,Code Security v2.0,List Sboms,READ_ONLY_OR_TOKEN
+POST,/api/v1/code-security/scan,Code Security v2.0,Scan Repository,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/code-security/scanners,Code Security v2.0,List Scanners,READ_ONLY_OR_TOKEN
+GET,/api/v1/code-security/secrets,Code Security v2.0,List Secrets,READ_ONLY_OR_TOKEN
+GET,/api/v1/containment/audit,Endpoint Containment v2.0,List Audit,READ_ONLY_OR_TOKEN
+GET,/api/v1/containment/endpoints,Endpoint Containment v2.0,List Endpoints,READ_ONLY_OR_TOKEN
+POST,/api/v1/containment/endpoints/enroll,Endpoint Containment v2.0,Enroll Endpoint,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/containment/endpoints/{ep_id}/revoke,Endpoint Containment v2.0,Revoke Endpoint,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/containment/lifecycle,Endpoint Containment v2.0,List Lifecycle,READ_ONLY_OR_TOKEN
+GET,/api/v1/containment/overview,Endpoint Containment v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/containment/proposals,Endpoint Containment v2.0,List Proposals,READ_ONLY_OR_TOKEN
+POST,/api/v1/containment/proposals,Endpoint Containment v2.0,Propose Containment,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/containment/providers,Endpoint Containment v2.0,List Providers,READ_ONLY_OR_TOKEN
+POST,/api/v1/containment/providers/discover,Endpoint Containment v2.0,Force Discover,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/containment/recovery-assessments,Endpoint Containment v2.0,List Recovery Assessments,READ_ONLY_OR_TOKEN
+POST,/api/v1/containment/recovery/assess,Endpoint Containment v2.0,Assess Recovery,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/containment/reintegrations,Endpoint Containment v2.0,List Reintegrations,READ_ONLY_OR_TOKEN
+POST,/api/v1/containment/simulate,Endpoint Containment v2.0,Simulate Containment,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/containment/trust,Endpoint Containment v2.0,List Trust,READ_ONLY_OR_TOKEN
+POST,/api/v1/containment/trust/assess,Endpoint Containment v2.0,Assess Trust,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/correlation/analyze,threat_correlation,On-demand multi-signal analysis of an endpoint observable,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/correlation/assets,threat_correlation,List registered Endpoint & Asset Context profiles,READ_ONLY_OR_TOKEN
+GET,/api/v1/correlation/cases,threat_correlation,List active threat correlation cases,READ_ONLY_OR_TOKEN
+GET,/api/v1/correlation/cases/{case_id},threat_correlation,Retrieve details of a specific threat case,READ_ONLY_OR_TOKEN
+POST,/api/v1/correlation/events,threat_correlation,Correlate telemetry event across 6 independent signals,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/correlation/health,threat_correlation,Get correlation engine health and telemetry counts,READ_ONLY_OR_TOKEN
+GET,/api/v1/correlation/iocs,threat_correlation,List local/offline Threat Intelligence IOC indicators,READ_ONLY_OR_TOKEN
+GET,/api/v1/correlation/signals,threat_correlation,Get registry of 6 independent security signals,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/audit,CyberHeal v2 Orchestration,List Audit,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/capabilities,CyberHeal v2 Orchestration,Get Capabilities,READ_ONLY_OR_TOKEN
+POST,/api/v1/cyberheal-v2/emergency-stop,CyberHeal v2 Orchestration,Set Emergency Stop,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/cyberheal-v2/incident-schema,CyberHeal v2 Orchestration,Get Inc Schema,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/incidents,CyberHeal v2 Orchestration,List Incidents,READ_ONLY_OR_TOKEN
+POST,/api/v1/cyberheal-v2/incidents,CyberHeal v2 Orchestration,Create Unified Incident,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/cyberheal-v2/learning,CyberHeal v2 Orchestration,List Learning,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/overview,CyberHeal v2 Orchestration,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/plan-schema,CyberHeal v2 Orchestration,Get Plan Schema,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/scenarios,CyberHeal v2 Orchestration,Get Scenarios,READ_ONLY_OR_TOKEN
+GET,/api/v1/cyberheal-v2/workflows,CyberHeal v2 Orchestration,List Workflows,READ_ONLY_OR_TOKEN
+POST,/api/v1/cyberheal-v2/workflows/run,CyberHeal v2 Orchestration,Run Workflow,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/dashboard/agent-executions,CyberHeal Phase 4.2 Operations,Persisted per-agent execution timings and statuses from SQLite,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/agents,TRINETRA Dashboard Aggregation,"Discover real implemented CyberHeal agents, LangGraph workflow, and trace runs",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/analytics,TRINETRA Dashboard Aggregation,"Genuine benchmark evaluation metrics across Phase 2.9, 13, 3.4.2, and 4.1",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/approvals,TRINETRA Dashboard Aggregation,Full approval queue and historical decision log,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/datasets,TRINETRA Dashboard Aggregation,List verified local telemetry datasets & compatibility,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/events,TRINETRA Dashboard Aggregation,"Unified backend security event explorer (audit logs, monitoring, traces, blockchain)",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/guardian,TRINETRA Dashboard Aggregation,"Guardian safety policies, protected assets, blast-radius audits, and decisions",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/hosts,TRINETRA Dashboard Aggregation,"Unified Host Intelligence profiles across assets, cases, incidents, and flows",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/notifications,TRINETRA Dashboard Aggregation,List genuine backend-derived notifications with read state,READ_ONLY_OR_TOKEN
+POST,/api/v1/dashboard/notifications/read-all,TRINETRA Dashboard Aggregation,Mark all current notifications as read,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/dashboard/notifications/{notif_id}/read,TRINETRA Dashboard Aggregation,Mark a notification as read,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/dashboard/overview,TRINETRA Dashboard Aggregation,Unified SOC Overview metrics from live stores & artifacts,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/reports,TRINETRA Dashboard Aggregation,"Catalog real audit, threat intel, world model, and CyberHeal reports",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/reports/download,TRINETRA Dashboard Aggregation,"Download or export genuine report in JSON, CSV, MD, or PDF format",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/simulations,CyberHeal Phase 4.2 Operations,Persisted simulation & isolated-lab executions and verification records,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/soc-overview,TRINETRA Dashboard Aggregation,Unified SOC Overview alias,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/system-health,TRINETRA Dashboard Aggregation,"Detailed API, WebSocket, Checkpoint, Dataset, Replay & Guardian health",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/topology,TRINETRA Dashboard Aggregation,Interactive host-communication topology derived from real telemetry & assets,READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/traffic,TRINETRA Dashboard Aggregation,"Live/replayed flows, protocol breakdown, and traffic volume series",READ_ONLY_OR_TOKEN
+GET,/api/v1/dashboard/world-model,TRINETRA Dashboard Aggregation,"World Model 280-D schema, checkpoint status, live states & Phase 4.1 governance",READ_ONLY_OR_TOKEN
+POST,/api/v1/dashboard/world-model/probe,TRINETRA Dashboard Aggregation,Run genuine multi-horizon World Model inference on observed state,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/dashboard/world-model/shadow,TRINETRA Dashboard Aggregation,"Read-only Shadow Mode comparison, queue telemetry & Phase 4.1 overhead",READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/anomalies,Endpoint Intelligence v2.0,List Anomalies,READ_ONLY_OR_TOKEN
+POST,/api/v1/endpoint/collect-once,Endpoint Intelligence v2.0,Trigger Collect Once,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/endpoint/connections,Endpoint Intelligence v2.0,List Connections,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/correlate,Endpoint Intelligence v2.0,Get Correlation,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/devices,Endpoint Intelligence v2.0,List Devices,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/events,Endpoint Intelligence v2.0,List Security Events,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/fim/events,Endpoint Intelligence v2.0,List Fim Events,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/fim/roots,Endpoint Intelligence v2.0,List Fim Roots,READ_ONLY_OR_TOKEN
+POST,/api/v1/endpoint/fim/roots,Endpoint Intelligence v2.0,Register Fim Root,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/endpoint/fim/scan,Endpoint Intelligence v2.0,Trigger Fim Scan,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/endpoint/overview,Endpoint Intelligence v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/posture,Endpoint Intelligence v2.0,Get Security Posture,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/processes,Endpoint Intelligence v2.0,List Processes,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/processes/tree,Endpoint Intelligence v2.0,Get Process Tree,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/resources,Endpoint Intelligence v2.0,Get Resources,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/services,Endpoint Intelligence v2.0,List Services,READ_ONLY_OR_TOKEN
+GET,/api/v1/endpoint/software,Endpoint Intelligence v2.0,List Software,READ_ONLY_OR_TOKEN
+POST,/api/v1/endpoint/start,Endpoint Intelligence v2.0,Start Monitoring,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/endpoint/status,Endpoint Intelligence v2.0,Get Status,READ_ONLY_OR_TOKEN
+POST,/api/v1/endpoint/stop,Endpoint Intelligence v2.0,Stop Monitoring,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/firewall/audit,Firewall Management v2.0,List Audit,READ_ONLY_OR_TOKEN
+GET,/api/v1/firewall/baselines,Firewall Management v2.0,List Baselines,READ_ONLY_OR_TOKEN
+POST,/api/v1/firewall/baselines/capture,Firewall Management v2.0,Capture Baseline,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/firewall/discover,Firewall Management v2.0,Force Discover,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/firewall/drift,Firewall Management v2.0,List Drift,READ_ONLY_OR_TOKEN
+GET,/api/v1/firewall/managed-rules,Firewall Management v2.0,List Managed Rules,READ_ONLY_OR_TOKEN
+POST,/api/v1/firewall/managed-rules/simulate,Firewall Management v2.0,Simulate Rule,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/firewall/managed-rules/{rule_id}/expire,Firewall Management v2.0,Expire Rule,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/firewall/managed-rules/{rule_id}/rollback,Firewall Management v2.0,Rollback Rule,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/firewall/overview,Firewall Management v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/firewall/profiles,Firewall Management v2.0,Get Profiles,READ_ONLY_OR_TOKEN
+GET,/api/v1/firewall/recommendations,Firewall Management v2.0,List Recommendations,READ_ONLY_OR_TOKEN
+POST,/api/v1/firewall/recommendations/propose,Firewall Management v2.0,Propose Recommendation,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/firewall/rollbacks,Firewall Management v2.0,List Rollbacks,READ_ONLY_OR_TOKEN
+GET,/api/v1/firewall/rules,Firewall Management v2.0,List Rules,READ_ONLY_OR_TOKEN
+GET,/api/v1/firewall/verifications,Firewall Management v2.0,List Verifications,READ_ONLY_OR_TOKEN
+GET,/api/v1/health,Core,Api Health Probe,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents,Autonomous Incident Response & Human Approval,List all incidents,READ_ONLY_OR_TOKEN
+POST,/api/v1/incidents,Autonomous Incident Response & Human Approval,Create a new incident,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/incidents/correlate,CyberHeal Phase 4.2 Operations,Correlate/deduplicate alert and run CyberHeal workflow,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/incidents/filter,CyberHeal Phase 4.2 Operations,Search and filter persisted incidents,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id},Autonomous Incident Response & Human Approval,Get incident details,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/audit,Autonomous Incident Response & Human Approval,Get incident audit history,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/dossier,CyberHeal Phase 4.2 Operations,Complete persisted 11-tab incident dossier bundle,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/evidence,CyberHeal Phase 4.2 Operations,Structured supporting/conflicting/missing evidence items,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/executions,CyberHeal Phase 4.2 Operations,Per-agent step executions and real timings,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/guardian,CyberHeal Phase 4.2 Operations,Authoritative Guardian checks and blast-radius decisions,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/proposals,CyberHeal Phase 4.2 Operations,Typed response proposals and alternative rejections,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/report,CyberHeal Phase 4.2 Operations,"Export persisted incident dossier in JSON, CSV, Markdown, or PDF",READ_ONLY_OR_TOKEN
+POST,/api/v1/incidents/{incident_id}/rollback,CyberHeal Phase 4.2 Operations,Execute simulated rollback on latest simulation execution,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/incidents/{incident_id}/verification,CyberHeal Phase 4.2 Operations,Isolated simulation executions and before-vs-after verification,READ_ONLY_OR_TOKEN
+GET,/api/v1/incidents/{incident_id}/workflow,Autonomous Incident Response & Human Approval,Get agent workflow execution status,READ_ONLY_OR_TOKEN
+GET,/api/v1/lab/status,CyberHeal Phase 4.2 Operations,Host isolation capability audit & active disposable 127.0.0.1 laboratory telemetry,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/audit,Malware Protection v2.0,List Audit,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/correlate/{detection_id},Malware Protection v2.0,Get Correlation,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/detections,Malware Protection v2.0,List Detections,READ_ONLY_OR_TOKEN
+POST,/api/v1/malware/detections/ingest,Malware Protection v2.0,Ingest Detections,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/malware/detections/{detection_id},Malware Protection v2.0,Get Detection,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/incidents,Malware Protection v2.0,List Incidents,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/overview,Malware Protection v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/providers,Malware Protection v2.0,List Providers,READ_ONLY_OR_TOKEN
+POST,/api/v1/malware/providers/discover,Malware Protection v2.0,Discover Providers,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/malware/quarantine,Malware Protection v2.0,List Quarantine,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/quarantine/{record_id},Malware Protection v2.0,Get Quarantine,READ_ONLY_OR_TOKEN
+GET,/api/v1/malware/recovery,Malware Protection v2.0,List Recoveries,READ_ONLY_OR_TOKEN
+POST,/api/v1/malware/recovery/request,Malware Protection v2.0,Request Recovery,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/malware/responses/quarantine-sim,Malware Protection v2.0,Quarantine Sim,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/malware/scans,Malware Protection v2.0,List Scans,READ_ONLY_OR_TOKEN
+POST,/api/v1/malware/scans/request,Malware Protection v2.0,Request Scan,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/malware/verifications,Malware Protection v2.0,List Verifications,READ_ONLY_OR_TOKEN
+GET,/api/v1/monitor/flows,Live Network Monitoring & Streaming,Get flow table statistics,READ_ONLY_OR_TOKEN
+GET,/api/v1/monitor/health,Live Network Monitoring & Streaming,Get monitoring system health metrics,READ_ONLY_OR_TOKEN
+GET,/api/v1/monitor/interfaces,Live Network Monitoring & Streaming,List available network interfaces,READ_ONLY_OR_TOKEN
+POST,/api/v1/monitor/live/authorize,Live Network Monitoring & Streaming,Authorize bounded passive live interface observation (Operator Auth),AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/monitor/live/export,Live Network Monitoring & Streaming,Authenticated metadata-only session flows & summary export (JSON/CSV),READ_ONLY_OR_TOKEN
+POST,/api/v1/monitor/live/revoke,Live Network Monitoring & Streaming,Revoke live capture authorization and stop active live capture (Operator Auth),AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/monitor/live/shadow/predictions,Live Network Monitoring & Streaming,Authenticated live_280d shadow telemetry observations,READ_ONLY_OR_TOKEN
+GET,/api/v1/monitor/live/status,Live Network Monitoring & Streaming,"Combined live capture readiness, authorization, monitor health, and shadow status",READ_ONLY_OR_TOKEN
+POST,/api/v1/monitor/pause,Live Network Monitoring & Streaming,Pause continuous packet capture,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/monitor/predictions,Live Network Monitoring & Streaming,Get recent rolling predictions,READ_ONLY_OR_TOKEN
+GET,/api/v1/monitor/readiness,Live Network Monitoring & Streaming,Windows/OS capture readiness diagnostics & resource gates,READ_ONLY_OR_TOKEN
+POST,/api/v1/monitor/resume,Live Network Monitoring & Streaming,Resume paused packet capture,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/monitor/start,Live Network Monitoring & Streaming,Start continuous network monitoring,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/monitor/status,Live Network Monitoring & Streaming,Get active monitoring status,READ_ONLY_OR_TOKEN
+POST,/api/v1/monitor/stop,Live Network Monitoring & Streaming,Stop continuous network monitoring,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/netflow/analyze,CyberHeal Phase 4.2 Operations,Analyze authorized offline Native NetFlow source,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/netflow/status,CyberHeal Phase 4.2 Operations,Authorized offline Argus/CTU-13 Native NetFlow source inventory & boundary,READ_ONLY_OR_TOKEN
+POST,/api/v1/predict/csv,Predictive Intelligence,Upload NetFlow / CICFlowMeter CSV for predictive analysis,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/explain,Predictive Intelligence,Focused State Delta Attribution explainability,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/flow,Predictive Intelligence,Single 78-D NetFlow feature vector predictive analysis,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/forecast,Predictive Intelligence,Focused World Model state forecast (S_t -> S_hat_{t+k}),AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/predict/model-info,Predictive Intelligence,Get World Model metadata and checkpoint status,READ_ONLY_OR_TOKEN
+POST,/api/v1/predict/pcap,Predictive Intelligence,Upload PCAP file for end-to-end predictive analysis,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/risk,Predictive Intelligence,Focused risk estimation between current and predicted state,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/stage,Predictive Intelligence,Focused attack stage mapping,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/state,Predictive Intelligence,Direct 280-D Network State vector predictive analysis,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/predict/trigger,Predictive Intelligence,Focused Predictive Trigger Gate evaluation and incident handoff,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/research/ablations,Phase 4.3 Predictive Validation Research,Marginal contribution of World Model forecasts and signal channel ablations,READ_ONLY_OR_TOKEN
+GET,/api/v1/research/baselines,Phase 4.3 Predictive Validation Research,Matched pre-onset predictions across Baselines A-H and Tree models,READ_ONLY_OR_TOKEN
+GET,/api/v1/research/claims,Phase 4.3 Predictive Validation Research,Scientific Claims Registry and SIH26153 traceability matrix,READ_ONLY_OR_TOKEN
+GET,/api/v1/research/events,Phase 4.3 Predictive Validation Research,Filterable causal attack event and onset registry,READ_ONLY_OR_TOKEN
+GET,/api/v1/research/negative-controls,Phase 4.3 Predictive Validation Research,100-iteration empirical permutation & causal controls,READ_ONLY_OR_TOKEN
+GET,/api/v1/research/predictive-validation,Phase 4.3 Predictive Validation Research,Complete Phase 4.3 pre-onset forecasting & scientific validation summary,READ_ONLY_OR_TOKEN
+GET,/api/v1/research/warnings,Phase 4.3 Predictive Validation Research,"Pre-onset warning lead times, false warning rates & evidence cards",READ_ONLY_OR_TOKEN
+GET,/api/v1/rlm/intelligence,CyberHeal Phase 4.2 Operations,"Governed incident experience inventory, effectiveness analytics, and advisory recommendations",READ_ONLY_OR_TOKEN
+POST,/api/v1/rlm/recommendations/{recommendation_id}/decide,CyberHeal Phase 4.2 Operations,"Approve, reject, or withdraw an advisory learning recommendation",AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/rlm/records,CyberHeal Phase 4.2 Operations,List offline RLM reflection records and governance flags,READ_ONLY_OR_TOKEN
+POST,/api/v1/rlm/records/{record_id}/review,CyberHeal Phase 4.2 Operations,Update human governance review status for an RLM record,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/rlm/similar,CyberHeal Phase 4.2 Operations,Retrieve explainable similar historical incidents safely within compatible environment,READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/calibration,Phase 6.5 Shadow Intelligence,"Probability calibration comparison (Brier, ECE, NLL, Reliability Bins)",READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/candidate-g-research,Phase 6.5 Shadow Intelligence,"Phase 6.8.2 Candidate G multi-domain training, benchmarks, calibration, OOD & ablations",READ_ONLY_OR_TOKEN
+POST,/api/v1/shadow/clear-emergency,Phase 6.5 Shadow Intelligence,Clear emergency shutdown lock (remains disabled until explicit enable),AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/shadow/comparisons,Phase 6.5 Shadow Intelligence,"Measured multi-model comparison, event KPIs & scientific provenance disclosures",READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/control-events,Phase 6.5 Shadow Intelligence,Hash-linked shadow enable/disable/shutdown & compatibility events,READ_ONLY_OR_TOKEN
+POST,/api/v1/shadow/disable,Phase 6.5 Shadow Intelligence,Disable shadow intelligence (Operator Auth),AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/shadow/emergency-shutdown,Phase 6.5 Shadow Intelligence,Emergency shutdown unloading experimental models & locking shadow path,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/shadow/enable,Phase 6.5 Shadow Intelligence,Enable shadow intelligence for offline replay (Operator Auth),AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/shadow/evaluate,Phase 6.5 Shadow Intelligence,Run explicit isolated shadow prediction on a supplied telemetry window,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/shadow/export,Phase 6.5 Shadow Intelligence,Authenticated bounded export of shadow telemetry predictions (JSON or CSV),READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/health,Phase 6.5 Shadow Intelligence,"Shadow worker health, CPU/RAM/GPU headroom, queue & latency",READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/offline-simulations,Phase 6.5 Shadow Intelligence,Verified isolated offline CyberHeal decision simulations,READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/predictions,Phase 6.5 Shadow Intelligence,Paginated latest shadow research predictions,READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/registry,Phase 6.5 Shadow Intelligence,"Research model inventory, hashes, compatibility and promotion governance",READ_ONLY_OR_TOKEN
+POST,/api/v1/shadow/replay-dataset,Phase 6.5 Shadow Intelligence,Replay bounded recorded benchmark windows through isolated shadow pipeline,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/shadow/sessions,Phase 6.5 Shadow Intelligence,Shadow replay session summaries,READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/status,Phase 6.5 Shadow Intelligence,Shadow service status and production isolation flags,READ_ONLY_OR_TOKEN
+GET,/api/v1/shadow/trajectories,Phase 6.5 Shadow Intelligence,"Chronological historical risk, uncertainty and disagreement trajectories",READ_ONLY_OR_TOKEN
+GET,/api/v1/system-recovery/applications,System Recovery v2.0,List Applications,READ_ONLY_OR_TOKEN
+POST,/api/v1/system-recovery/applications/register,System Recovery v2.0,Register App,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/system-recovery/audit,System Recovery v2.0,List Audit,READ_ONLY_OR_TOKEN
+POST,/api/v1/system-recovery/collect,System Recovery v2.0,Collect Health,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/system-recovery/config-baselines,System Recovery v2.0,List Config Baselines,READ_ONLY_OR_TOKEN
+POST,/api/v1/system-recovery/dependencies/check,System Recovery v2.0,Check Dependencies,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/system-recovery/diagnoses,System Recovery v2.0,List Diagnoses,READ_ONLY_OR_TOKEN
+GET,/api/v1/system-recovery/executions,System Recovery v2.0,List Executions,READ_ONLY_OR_TOKEN
+GET,/api/v1/system-recovery/observations,System Recovery v2.0,List Observations,READ_ONLY_OR_TOKEN
+GET,/api/v1/system-recovery/os-adapters,System Recovery v2.0,List Os Adapters,READ_ONLY_OR_TOKEN
+GET,/api/v1/system-recovery/overview,System Recovery v2.0,Get Overview,READ_ONLY_OR_TOKEN
+GET,/api/v1/system-recovery/proposals,System Recovery v2.0,List Proposals,READ_ONLY_OR_TOKEN
+POST,/api/v1/system-recovery/proposals,System Recovery v2.0,Propose Recovery,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/system-recovery/providers,System Recovery v2.0,List Providers,READ_ONLY_OR_TOKEN
+POST,/api/v1/system-recovery/providers/discover,System Recovery v2.0,Force Discover,AUTH_REQUIRED_ON_MUTATION
+POST,/api/v1/system-recovery/rca,System Recovery v2.0,Run Rca,AUTH_REQUIRED_ON_MUTATION
+GET,/api/v1/system-recovery/service-findings,System Recovery v2.0,List Service Findings,READ_ONLY_OR_TOKEN
+POST,/api/v1/system-recovery/simulate,System Recovery v2.0,Simulate Recovery,AUTH_REQUIRED_ON_MUTATION
+GET,/health,Core,Health Probe,READ_ONLY_OR_TOKEN
+GET,/incidents,,Get Incidents,READ_ONLY_OR_TOKEN
+GET,/incidents/{incident_id},,Get Incident Details,READ_ONLY_OR_TOKEN
+GET,/logs/{incident_id},,Get Logs,READ_ONLY_OR_TOKEN
+POST,/run,,Run Pipeline,AUTH_REQUIRED_ON_MUTATION
+POST,/simulate/bruteforce,,Sim Bruteforce,AUTH_REQUIRED_ON_MUTATION
+POST,/simulate/edge-anomaly,,Sim Edge Anomaly,AUTH_REQUIRED_ON_MUTATION
+POST,/simulate/service-down,,Sim Service Down,AUTH_REQUIRED_ON_MUTATION
+GET,/trace/export/{incident_id},,Export Trace,READ_ONLY_OR_TOKEN
+POST,/trace/replay,,Replay Trace,AUTH_REQUIRED_ON_MUTATION
+POST,/webhook/security-event,,Webhook Security Event,AUTH_REQUIRED_ON_MUTATION

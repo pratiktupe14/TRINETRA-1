@@ -1,0 +1,6 @@
+id,severity,title,status,mitigation
+SEC-001,LOW,Historical cyberheal.db shifted during unisolated Phase 7.4 Playwright poll,RESOLVED,Phase 7.5.1 forensic audit + operator-approved baseline + build_isolated_test_env()
+SEC-002,MEDIUM,External SAST CLIs (bandit/semgrep/gitleaks/pip-audit) not installed,OPEN_DOCUMENTED,Reported UNAVAILABLE; built-in AST SAST & secret redactor active
+SEC-003,MEDIUM,Writable local backups are not immutable or ransomware-proof,OPEN_DOCUMENTED,Explicitly labeled non-immutable; auto-delete disabled
+SEC-004,LOW,42 sklearn Ridge singular matrix warnings in test_real_data_benchmark.py,OPEN_INFORMATIONAL,Benign numeric conditioning warning
+SEC-005,INFO,Physical-host remediation & Level 4 autonomy disabled by design,ACCEPTED_BY_DESIGN,SAFE_MODE=True and HOST_DISABLED/DESIGN_ONLY_DISABLED enforced

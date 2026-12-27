@@ -1,0 +1,21 @@
+{
+  "project": "TRINETRA",
+  "proposed_version": "v2.0.0-rc.1",
+  "branch": "develop",
+  "baseline_commit": "3c2ea85",
+  "protected_main": "12199be",
+  "protected_tag": "v1.0.0",
+  "tag_created": false,
+  "safe_mode": true,
+  "tracked_files": 1328,
+  "python_files": 399,
+  "v2_backend_packages": 9,
+  "frontend_pages": 75,
+  "vite_build_modules": 1676,
+  "openapi_paths": 260,
+  "http_method_path_pairs": 265,
+  "pytest_latest_full_suite": "633 passed, 0 failed, 0 skipped",
+  "protected_artifacts_matched": "9/9",
+  "operational_db_sha256": "8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72",
+  "classification": "B. READY WITH DOCUMENTED NON-BLOCKING LIMITATIONS"
+}

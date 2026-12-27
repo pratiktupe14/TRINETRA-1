@@ -1,0 +1,15 @@
+capability,physical_host,disposable_fixture,simulated,research_only,status
+Read-only OS/CPU/RAM/disk/service collectors,YES,YES,NO,NO,OPERATIONAL
+Passive Npcap network monitoring,YES,YES,NO,NO,OPERATIONAL
+Windows Defender read-only posture,YES,NO,NO,NO,OPERATIONAL
+Windows Firewall read-only posture,YES,NO,NO,NO,OPERATIONAL
+Local AST SAST & secret redaction,YES,YES,NO,NO,OPERATIONAL
+Isolated code patch & rollback,NO,YES,NO,NO,FIXTURE_VERIFIED
+Application restart/config/file recovery,NO,YES,NO,NO,FIXTURE_VERIFIED
+Peer HTTP containment & reintegration,NO,YES,YES,NO,FIXTURE_VERIFIED
+Versioned SHA-256 backup & restore,NO,YES,NO,NO,FIXTURE_VERIFIED
+Legacy 280-D World Model & shadow C-G,NO,NO,YES,YES,RESEARCH_SHADOW_ONLY
+Action-Conditioned B2 Ridge World Model,NO,NO,YES,YES,RESEARCH_ONLY
+Neural H1-H3 Action-WM GPU training,NO,NO,NO,YES,DEFERRED_HARDWARE_GATE
+Physical-host firewall/malware/OS repair,NO,NO,NO,NO,HOST_DISABLED
+Level 4 autonomous production defence,NO,NO,NO,NO,DESIGN_ONLY_DISABLED

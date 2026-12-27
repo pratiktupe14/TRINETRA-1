@@ -1,0 +1,14 @@
+phase,domain,requirement,status,evidence
+7.0,Foundation,Action contract & Guardian v2 foundation,IMPLEMENTED_AND_TESTED,tests/test_phase7_0_foundation.py
+7.1,Endpoint,Read-only local endpoint collectors & 7 UI pages,IMPLEMENTED_AND_TESTED,tests/test_phase7_1_endpoint.py
+7.2,Malware,AV discovery & simulated quarantine & 4 UI pages,IMPLEMENTED_AND_SIMULATED,tests/test_phase7_2_malware.py
+7.3,Firewall,Read-only firewall posture & simulated blocking & 6 UI pages,IMPLEMENTED_AND_SIMULATED,tests/test_phase7_3_firewall.py
+7.4,Code Security,AST SAST, redacted secrets, SBOM & isolated patch & 8 UI pages,IMPLEMENTED_AND_TESTED,tests/test_phase7_4_code_security.py
+7.5,System Recovery,OS health collectors, Exp A-D owned fixture recovery & 6 UI pages,IMPLEMENTED_AND_FIXTURE_VERIFIED,tests/test_phase7_5_system_recovery.py
+7.5.1,Integrity,Forensic DB reconciliation & protected_guard.py,IMPLEMENTED_AND_TESTED,tests/test_phase7_5_1_safety_hardening.py
+7.6,Containment,Managed registry, Exp A-F fixture containment & 5 UI pages,IMPLEMENTED_AND_FIXTURE_VERIFIED,tests/test_phase7_6_containment.py
+7.7,Backup,Versioned SHA-256 backup, Exp A-G fixture restore & 6 UI pages,IMPLEMENTED_AND_FIXTURE_VERIFIED,tests/test_phase7_7_backup_recovery.py
+7.8,Action WM,Cyber Digital Twin, paired lab, B0/B2 Ridge & 7 UI pages,RESEARCH_ONLY_CPU_VALIDATED,tests/test_phase7_8_action_world_model.py
+7.8,Action WM,RTX 3050 neural training H1-H3,BLOCKED_BY_HARDWARE,C_FREE < 15GB / RAM < 4GB gate
+7.9,Orchestration,Unified CyberHeal v2, Scenarios A-N, Level 4 disabled & 8 UI pages,IMPLEMENTED_AND_TESTED,tests/test_phase7_9_cyberheal_v2.py
+8.0,Release Gate,633/633 clean full isolated pytest suite,IMPLEMENTED_AND_TESTED,docs/v2/phase8_0/TRINETRA_PHASE8_0_REGRESSION_REPORT.md
