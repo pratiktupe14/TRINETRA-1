@@ -49,6 +49,8 @@ import {
   Lock,
   ShieldOff,
   Link2,
+  DatabaseBackup,
+  ShieldAlert as RansomwareIcon,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -150,6 +152,12 @@ export const NAV_GROUPS = [
       { id: 'endpoint_isolation_centre', label: 'Endpoint Isolation Centre', icon: ShieldOff, description: '25-check Guardian-governed containment proposals' },
       { id: 'recovery_reintegration', label: 'Recovery & Reintegration', icon: Link2, description: 'Recovery assessments & approved device reintegration' },
       { id: 'containment_history_audit', label: 'Containment Audit', icon: ScrollText, description: 'Containment lifecycle history & verification evidence' },
+      { id: 'backup_overview', label: 'Backup Overview', icon: DatabaseBackup, description: 'Versioned local backups, providers & recovery readiness' },
+      { id: 'backup_management', label: 'Backup Management', icon: HardDrive, description: 'Authorized backup scopes & SHA-256 manifests' },
+      { id: 'ransomware_intelligence', label: 'Ransomware Intelligence', icon: RansomwareIcon, description: 'Explainable metadata-only ransomware behaviour assessment' },
+      { id: 'recovery_point_explorer', label: 'Recovery Point Explorer', icon: History, description: 'Verified historical snapshots & eligibility comparison' },
+      { id: 'automated_data_recovery', label: 'Automated Data Recovery', icon: RefreshCw, description: '25-check Guardian-governed isolated restoration' },
+      { id: 'disaster_recovery_audit', label: 'Disaster Recovery & Audit', icon: ClipboardCheck, description: 'RPO/RTO planning, limitations & audit trail' },
     ],
   },
   {

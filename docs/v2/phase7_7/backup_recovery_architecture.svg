@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="340" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0f172a">TRINETRA v2.0 — Phase 7.7 Backup Intelligence, Ransomware Assessment &amp; Data Recovery</text>
+  <text x="28" y="54" font-size="11" fill="#475569">SAFE_MODE=True · Atomic Versioned SHA-256 Backups · Auto-Delete Disabled · Separate-Dir Restoration · No Ransomware Attacks</text>
+
+  <rect x="28" y="84" width="154" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="105" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Protected Scopes</text>
+  <text x="105" y="128" text-anchor="middle" font-size="10" fill="#475569">Authorized Fixtures</text>
+  <text x="105" y="144" text-anchor="middle" font-size="10" fill="#475569">Excludes .pt/.db/.env</text>
+  <text x="105" y="160" text-anchor="middle" font-size="10" fill="#475569">No Whole-Disk Scan</text>
+
+  <line x1="182" y1="137" x2="206" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="206,132 216,137 206,142" fill="#64748b"/>
+
+  <rect x="216" y="84" width="158" height="106" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="295" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Versioned Backup</text>
+  <text x="295" y="128" text-anchor="middle" font-size="10" fill="#1d4ed8">Atomic Staging + Rename</text>
+  <text x="295" y="144" text-anchor="middle" font-size="10" fill="#1d4ed8">Streaming SHA-256</text>
+  <text x="295" y="160" text-anchor="middle" font-size="10" fill="#1d4ed8">No Overwrite / Delete</text>
+
+  <line x1="374" y1="137" x2="398" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="398,132 408,137 398,142" fill="#64748b"/>
+
+  <rect x="408" y="84" width="158" height="106" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="487" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">Ransomware Intel</text>
+  <text x="487" y="128" text-anchor="middle" font-size="10" fill="#854d0e">Metadata Heuristics</text>
+  <text x="487" y="144" text-anchor="middle" font-size="10" fill="#854d0e">Suspicion != Confirmed</text>
+  <text x="487" y="160" text-anchor="middle" font-size="10" fill="#854d0e">Preserve Prior RPs</text>
+
+  <line x1="566" y1="137" x2="590" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="590,132 600,137 590,142" fill="#64748b"/>
+
+  <rect x="600" y="84" width="166" height="106" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="683" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">GuardianBackupPolicy</text>
+  <text x="683" y="128" text-anchor="middle" font-size="10" fill="#475569">25 Fail-Closed Checks</text>
+  <text x="683" y="144" text-anchor="middle" font-size="10" fill="#475569">Manifest + Hash Intact</text>
+  <text x="683" y="160" text-anchor="middle" font-size="10" fill="#475569">No Delete / Overwrite</text>
+
+  <line x1="766" y1="137" x2="790" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="790,132 800,137 790,142" fill="#64748b"/>
+
+  <rect x="800" y="84" width="152" height="106" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="876" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Verified Restore</text>
+  <text x="876" y="128" text-anchor="middle" font-size="10" fill="#047857">Separate Isolated Dir</text>
+  <text x="876" y="144" text-anchor="middle" font-size="10" fill="#047857">Post-Copy SHA-256</text>
+  <text x="876" y="160" text-anchor="middle" font-size="10" fill="#047857">Staging Cleanup</text>
+
+  <rect x="28" y="228" width="290" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="173" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Isolated SQLite Store (WAL)</text>
+  <text x="173" y="272" text-anchor="middle" font-size="10" fill="#475569">artifacts/backup_recovery/backup_recovery.db</text>
+  <text x="173" y="288" text-anchor="middle" font-size="10" fill="#475569">Separate from cyberheal.db</text>
+
+  <rect x="345" y="228" width="290" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">FastAPI /api/v1/backup-recovery/*</text>
+  <text x="490" y="272" text-anchor="middle" font-size="10" fill="#475569">9 Read-Only GETs · 4 Operator-Auth POSTs</text>
+  <text x="490" y="288" text-anchor="middle" font-size="10" fill="#475569">HTTP 401 on Unauthenticated Mutations</text>
+
+  <rect x="662" y="228" width="290" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="807" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">React Light-Theme UI (+6 Pages)</text>
+  <text x="807" y="272" text-anchor="middle" font-size="10" fill="#475569">60 Total Operational Modules</text>
+  <text x="807" y="288" text-anchor="middle" font-size="10" fill="#475569">Zero Fabricated RPO/RTO Claims</text>
+</svg>

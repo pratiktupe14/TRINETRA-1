@@ -1,0 +1,109 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "display_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
+    },
+    "authorized_dir": {
+      "maxLength": 512,
+      "minLength": 2,
+      "title": "Authorized Dir",
+      "type": "string"
+    },
+    "endpoint_id": {
+      "default": "LOCAL_HOST",
+      "title": "Endpoint Id",
+      "type": "string"
+    },
+    "owner_authorized": {
+      "default": false,
+      "title": "Owner Authorized",
+      "type": "boolean"
+    },
+    "is_owned_fixture": {
+      "default": false,
+      "title": "Is Owned Fixture",
+      "type": "boolean"
+    },
+    "included_extensions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Included Extensions",
+      "type": "array"
+    },
+    "max_storage_mb": {
+      "default": 64,
+      "maximum": 2048,
+      "minimum": 1,
+      "title": "Max Storage Mb",
+      "type": "integer"
+    },
+    "rpo_target_sec": {
+      "default": 3600,
+      "minimum": 60,
+      "title": "Rpo Target Sec",
+      "type": "integer"
+    },
+    "rto_target_sec": {
+      "default": 300,
+      "minimum": 10,
+      "title": "Rto Target Sec",
+      "type": "integer"
+    },
+    "retention_versions": {
+      "default": 5,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Retention Versions",
+      "type": "integer"
+    },
+    "auto_delete_enabled": {
+      "default": false,
+      "title": "Auto Delete Enabled",
+      "type": "boolean"
+    },
+    "registered_ts": {
+      "title": "Registered Ts",
+      "type": "number"
+    },
+    "last_backup_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Backup Id"
+    },
+    "last_verified_recovery_point_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Verified Recovery Point Id"
+    }
+  },
+  "required": [
+    "display_name",
+    "authorized_dir"
+  ],
+  "title": "TRINETRA v2.0 Protected Data Scope Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,6 @@
+requirement,test_function,status
+Backup provider matrix & scope JSON schema export,test_providers_and_schema_export,PASS
+Experiments A-G real fixture backup/version/corrupt/restore/rollback/unauth,test_experiments_a_to_g_real_backup_and_restoration,PASS
+Guardian 25 fail-closed checks (no delete, no overwrite, no traversal, protected artifacts, expiry, e-stop),test_guardian_data_recovery_policy_25_checks,PASS
+API overview & HTTP 401 on unauthenticated POSTs,test_api_routes_auth_and_overview,PASS
+9/9 protected artifact SHA-256 hashes match approved manifest,test_all_nine_protected_artifacts_match_manifest,PASS

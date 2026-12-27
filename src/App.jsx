@@ -61,6 +61,12 @@ const DeviceTrustContainmentPage = lazy(() => import('./pages/containment/Device
 const EndpointIsolationCentrePage = lazy(() => import('./pages/containment/EndpointIsolationCentrePage'));
 const RecoveryReintegrationPage = lazy(() => import('./pages/containment/RecoveryReintegrationPage'));
 const ContainmentHistoryAuditPage = lazy(() => import('./pages/containment/ContainmentHistoryAuditPage'));
+const BackupOverviewPage = lazy(() => import('./pages/backup_recovery/BackupOverviewPage'));
+const BackupManagementPage = lazy(() => import('./pages/backup_recovery/BackupManagementPage'));
+const RansomwareIntelligencePage = lazy(() => import('./pages/backup_recovery/RansomwareIntelligencePage'));
+const RecoveryPointExplorerPage = lazy(() => import('./pages/backup_recovery/RecoveryPointExplorerPage'));
+const AutomatedDataRecoveryPage = lazy(() => import('./pages/backup_recovery/AutomatedDataRecoveryPage'));
+const DisasterRecoveryAuditPage = lazy(() => import('./pages/backup_recovery/DisasterRecoveryAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -469,6 +475,18 @@ export default function App() {
         return <RecoveryReintegrationPage refreshSignal={refreshSignal} />;
       case 'containment_history_audit':
         return <ContainmentHistoryAuditPage refreshSignal={refreshSignal} />;
+      case 'backup_overview':
+        return <BackupOverviewPage refreshSignal={refreshSignal} />;
+      case 'backup_management':
+        return <BackupManagementPage refreshSignal={refreshSignal} />;
+      case 'ransomware_intelligence':
+        return <RansomwareIntelligencePage refreshSignal={refreshSignal} />;
+      case 'recovery_point_explorer':
+        return <RecoveryPointExplorerPage refreshSignal={refreshSignal} />;
+      case 'automated_data_recovery':
+        return <AutomatedDataRecoveryPage refreshSignal={refreshSignal} />;
+      case 'disaster_recovery_audit':
+        return <DisasterRecoveryAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

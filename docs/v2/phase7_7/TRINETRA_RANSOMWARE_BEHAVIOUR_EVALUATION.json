@@ -1,0 +1,29 @@
+{
+  "phase": "7.7",
+  "label": "SIMULATED_RANSOMWARE_EVIDENCE",
+  "assessment": {
+    "assessment_id": "RANS-433DB1EF",
+    "endpoint_id": "LOCAL_HOST",
+    "scope_id": "SCOPE-BENCH",
+    "posture": "SUSPECTED_RANSOMWARE_BEHAVIOUR",
+    "confidence": 0.72,
+    "evidence_refs": [
+      "EV-SYNTH-1"
+    ],
+    "observed_modifications": 25,
+    "observed_renames": 12,
+    "observed_deletions": 0,
+    "alternative_explanations": [
+      "Bulk legitimate build/sync",
+      "Automated archive utility",
+      "Test fixture edit"
+    ],
+    "missing_evidence": [
+      "Kernel process lineage",
+      "Confirmed AV telemetry"
+    ],
+    "recommended_action": "Verify backup integrity immediately and notify operator.",
+    "evidence_label": "SIMULATED_RANSOMWARE_EVIDENCE",
+    "assessed_ts": 1798390473.556439
+  }
+}

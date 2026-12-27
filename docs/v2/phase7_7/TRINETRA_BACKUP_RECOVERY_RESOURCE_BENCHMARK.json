@@ -1,0 +1,9 @@
+{
+  "phase": "7.7",
+  "v1_duration_ms": 89.42,
+  "v1_bytes": 436,
+  "restore_duration_ms": 36.73,
+  "python_heap_current_mb": 0.058,
+  "python_heap_peak_mb": 0.134,
+  "external_network_calls": 0
+}
