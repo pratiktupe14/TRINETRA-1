@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "capability_id": "malware_quarantine_sim",
+      "subsystem": "Phase 7.2 Malware",
+      "mode": "SIMULATED",
+      "rollback_supported": true,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "firewall_policy_monitor",
+      "subsystem": "Phase 7.3 Firewall",
+      "mode": "READ_ONLY",
+      "rollback_supported": false,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "code_isolated_patch",
+      "subsystem": "Phase 7.4 Code Security",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "rollback_supported": true,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "app_fixture_recovery",
+      "subsystem": "Phase 7.5 System Recovery",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "rollback_supported": true,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "service_host_recovery",
+      "subsystem": "Phase 7.5 System Recovery",
+      "mode": "HOST_DISABLED",
+      "rollback_supported": false,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "endpoint_fixture_containment",
+      "subsystem": "Phase 7.6 Containment",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "rollback_supported": true,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "backup_integrity_verify",
+      "subsystem": "Phase 7.7 Backup",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "rollback_supported": false,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "fixture_data_restore",
+      "subsystem": "Phase 7.7 Backup",
+      "mode": "AUTHORIZED_FIXTURE_ONLY",
+      "rollback_supported": true,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "world_model_advisory",
+      "subsystem": "Phase 7.8 Action WM",
+      "mode": "RESEARCH_ADVISORY",
+      "rollback_supported": false,
+      "host_mutation": false
+    },
+    {
+      "capability_id": "production_autonomous_host",
+      "subsystem": "Level 4 Future",
+      "mode": "HOST_DISABLED",
+      "rollback_supported": false,
+      "host_mutation": false
+    }
+  ]
+}

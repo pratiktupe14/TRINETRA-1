@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "AutonomyLevel": {
+      "enum": [
+        "LEVEL_0_OBSERVATION",
+        "LEVEL_1_ADVISORY",
+        "LEVEL_2_HUMAN_APPROVED_FIXTURE",
+        "LEVEL_3_GOVERNED_LAB_WORKFLOW",
+        "DESIGN_ONLY_DISABLED"
+      ],
+      "title": "AutonomyLevel",
+      "type": "string"
+    },
+    "CapabilityClass": {
+      "enum": [
+        "READ_ONLY",
+        "RESEARCH_ADVISORY",
+        "SIMULATED",
+        "AUTHORIZED_FIXTURE_ONLY",
+        "HOST_DISABLED",
+        "UNAVAILABLE"
+      ],
+      "title": "CapabilityClass",
+      "type": "string"
+    },
+    "ResponsePlanStep": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "title": "Step Id",
+          "type": "string"
+        },
+        "capability_id": {
+          "title": "Capability Id",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "execution_mode": {
+          "$ref": "#/$defs/CapabilityClass",
+          "default": "AUTHORIZED_FIXTURE_ONLY"
+        },
+        "rollback_supported": {
+          "default": true,
+          "title": "Rollback Supported",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "step_id",
+        "capability_id",
+        "target_id"
+      ],
+      "title": "ResponsePlanStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "objective": {
+      "title": "Objective",
+      "type": "string"
+    },
+    "authorized_scope": {
+      "title": "Authorized Scope",
+      "type": "string"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/ResponsePlanStep"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "autonomy_level": {
+      "$ref": "#/$defs/AutonomyLevel",
+      "default": "LEVEL_2_HUMAN_APPROVED_FIXTURE"
+    },
+    "approval_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Ref"
+    },
+    "expires_at": {
+      "title": "Expires At",
+      "type": "number"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "plan_hash": {
+      "default": "",
+      "title": "Plan Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "incident_id",
+    "objective",
+    "authorized_scope"
+  ],
+  "title": "TRINETRA v2.0 Unified Response Plan Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

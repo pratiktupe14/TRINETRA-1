@@ -1,0 +1,105 @@
+{
+  "total": 14,
+  "matched": 14,
+  "m_idempotent_dedup": true,
+  "results": [
+    {
+      "scenario_id": "SCEN_A",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 13.69
+    },
+    {
+      "scenario_id": "SCEN_B",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 11.17
+    },
+    {
+      "scenario_id": "SCEN_C",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 12.16
+    },
+    {
+      "scenario_id": "SCEN_D",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 14.82
+    },
+    {
+      "scenario_id": "SCEN_E",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 13.04
+    },
+    {
+      "scenario_id": "SCEN_F",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 14.58
+    },
+    {
+      "scenario_id": "SCEN_G",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 18.05
+    },
+    {
+      "scenario_id": "SCEN_H",
+      "expected": "ROLLED_BACK",
+      "actual": "ROLLED_BACK",
+      "matched": true,
+      "duration_ms": 9.92
+    },
+    {
+      "scenario_id": "SCEN_I",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "matched": true,
+      "duration_ms": 17.45
+    },
+    {
+      "scenario_id": "SCEN_J",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "matched": true,
+      "duration_ms": 14.63
+    },
+    {
+      "scenario_id": "SCEN_K",
+      "expected": "ABSTAINED",
+      "actual": "ABSTAINED",
+      "matched": true,
+      "duration_ms": 15.3
+    },
+    {
+      "scenario_id": "SCEN_L",
+      "expected": "CANCELLED",
+      "actual": "CANCELLED",
+      "matched": true,
+      "duration_ms": 15.36
+    },
+    {
+      "scenario_id": "SCEN_M",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 10.3
+    },
+    {
+      "scenario_id": "SCEN_N",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "matched": true,
+      "duration_ms": 12.08
+    }
+  ]
+}

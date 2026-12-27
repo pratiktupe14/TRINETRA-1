@@ -1,0 +1,15 @@
+agent_name,role,duplicate_created,authorizes_execution
+IntakeAgent,Incident ingestion & normalization,false,false
+SentinelAgent,Detection & anomaly intake,false,false
+ThreatIntelAgent,Threat correlation & IOC enrichment,false,false
+DiagnosisAgent,Root-cause hypothesis generation,false,false
+CausorAgent,Causal relationship assessment,false,false
+PlannerAgent,DAG-validated response plan creation,false,false
+GuardianAgent,Fail-closed policy & safety authorization,false,true
+ApprovalGate,Explicit human approval enforcement,false,true
+ExecutorAgent,Authorized fixture-only action execution,false,false
+VerifierAgent,Independent post-action verification,false,false
+FinalStatusAgent,Lifecycle closure & escalation,false,false
+ScribeAgent,Audit trail persistence,false,false
+ReflectiveLearningAgent,Advisory outcome learning,false,false
+CommanderAgent,Bounded workflow coordination,false,false

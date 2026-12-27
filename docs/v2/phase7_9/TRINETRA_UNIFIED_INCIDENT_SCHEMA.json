@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "TriageOutcome": {
+      "enum": [
+        "MONITOR_ONLY",
+        "INVESTIGATION_REQUIRED",
+        "RESPONSE_PLAN_REQUIRED",
+        "HUMAN_REVIEW_REQUIRED",
+        "INSUFFICIENT_EVIDENCE",
+        "ESCALATION_REQUIRED"
+      ],
+      "title": "TriageOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "2.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "incident_id": {
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "category": {
+      "default": "CROSS_DOMAIN_SECURITY",
+      "title": "Category",
+      "type": "string"
+    },
+    "affected_assets": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Affected Assets",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "evidence_timestamp": {
+      "title": "Evidence Timestamp",
+      "type": "number"
+    },
+    "severity": {
+      "default": "MEDIUM",
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "confidence": {
+      "default": 0.7,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "confirmed_observations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Confirmed Observations",
+      "type": "array"
+    },
+    "inferred_relationships": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Inferred Relationships",
+      "type": "array"
+    },
+    "unsupported_hypotheses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported Hypotheses",
+      "type": "array"
+    },
+    "correlation_class": {
+      "default": "OBSERVED_RELATIONSHIP",
+      "enum": [
+        "OBSERVED_RELATIONSHIP",
+        "STATISTICAL_ASSOCIATION",
+        "CONFIRMED_FIXTURE_CAUSAL_RELATIONSHIP",
+        "UNVERIFIED_HYPOTHESIS"
+      ],
+      "title": "Correlation Class",
+      "type": "string"
+    },
+    "triage_outcome": {
+      "$ref": "#/$defs/TriageOutcome",
+      "default": "INVESTIGATION_REQUIRED"
+    }
+  },
+  "title": "TRINETRA v2.0 Unified Incident Intelligence Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -74,6 +74,14 @@ const CounterfactualIntelligencePage = lazy(() => import('./pages/action_world_m
 const PredictiveRecoveryPlanningPage = lazy(() => import('./pages/action_world_model/PredictiveRecoveryPlanningPage'));
 const WorldModelResearchLabPage = lazy(() => import('./pages/action_world_model/WorldModelResearchLabPage'));
 const ActionExperienceExplorerPage = lazy(() => import('./pages/action_world_model/ActionExperienceExplorerPage'));
+const AutonomousDefenceCommandPage = lazy(() => import('./pages/cyberheal_v2/AutonomousDefenceCommandPage'));
+const MultiAgentOrchestrationPage = lazy(() => import('./pages/cyberheal_v2/MultiAgentOrchestrationPage'));
+const CrossDomainIncidentIntelPage = lazy(() => import('./pages/cyberheal_v2/CrossDomainIncidentIntelPage'));
+const UnifiedResponsePlanningPage = lazy(() => import('./pages/cyberheal_v2/UnifiedResponsePlanningPage'));
+const PredictiveActionAssessmentPage = lazy(() => import('./pages/cyberheal_v2/PredictiveActionAssessmentPage'));
+const AutonomyGovernanceCentrePage = lazy(() => import('./pages/cyberheal_v2/AutonomyGovernanceCentrePage'));
+const ControlledExecVerificationPage = lazy(() => import('./pages/cyberheal_v2/ControlledExecVerificationPage'));
+const ReflectiveLearningAnalyticsPage = lazy(() => import('./pages/cyberheal_v2/ReflectiveLearningAnalyticsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -508,6 +516,22 @@ export default function App() {
         return <WorldModelResearchLabPage refreshSignal={refreshSignal} />;
       case 'action_experience_explorer':
         return <ActionExperienceExplorerPage refreshSignal={refreshSignal} />;
+      case 'autonomous_defence_command':
+        return <AutonomousDefenceCommandPage refreshSignal={refreshSignal} />;
+      case 'multi_agent_orchestration':
+        return <MultiAgentOrchestrationPage refreshSignal={refreshSignal} />;
+      case 'cross_domain_incident_intel':
+        return <CrossDomainIncidentIntelPage refreshSignal={refreshSignal} />;
+      case 'unified_response_planning':
+        return <UnifiedResponsePlanningPage refreshSignal={refreshSignal} />;
+      case 'predictive_action_assessment':
+        return <PredictiveActionAssessmentPage refreshSignal={refreshSignal} />;
+      case 'autonomy_governance_centre':
+        return <AutonomyGovernanceCentrePage refreshSignal={refreshSignal} />;
+      case 'controlled_exec_verification':
+        return <ControlledExecVerificationPage refreshSignal={refreshSignal} />;
+      case 'reflective_learning_analytics':
+        return <ReflectiveLearningAnalyticsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

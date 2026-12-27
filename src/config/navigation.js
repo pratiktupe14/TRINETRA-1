@@ -58,6 +58,12 @@ import {
   Compass,
   Microscope as LabIcon,
   Database,
+  ShieldCheck as DefenceIcon,
+  Workflow,
+  Layers,
+  ListChecks,
+  Gauge,
+  BookOpen,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -178,6 +184,20 @@ export const NAV_GROUPS = [
       { id: 'predictive_recovery_planning', label: 'Predictive Recovery', icon: Compass, description: 'Guardian-separated recovery planning' },
       { id: 'world_model_research_lab', label: 'WM Research Lab', icon: LabIcon, description: 'B0/B1/B2 baselines & GPU gate status' },
       { id: 'action_experience_explorer', label: 'Action Experience', icon: Database, description: 'Episode-level provenance & verified outcomes' },
+    ],
+  },
+  {
+    id: 'autonomous_cyber_defence',
+    label: 'AUTONOMOUS CYBER DEFENCE',
+    items: [
+      { id: 'autonomous_defence_command', label: 'Defence Command', icon: DefenceIcon, description: 'Unified CyberHeal v2 status & Level 4 gate' },
+      { id: 'multi_agent_orchestration', label: 'Agent Orchestration', icon: Workflow, description: '15-stage bounded workflow graph' },
+      { id: 'cross_domain_incident_intel', label: 'Cross-Domain Intel', icon: Layers, description: 'Unified v2.0 incident envelopes' },
+      { id: 'unified_response_planning', label: 'Unified Planning', icon: ListChecks, description: 'DAG-validated capability registry' },
+      { id: 'predictive_action_assessment', label: 'Action Assessment', icon: Gauge, description: 'Scenarios A–N & advisory WM support' },
+      { id: 'autonomy_governance_centre', label: 'Autonomy Governance', icon: ShieldCheck, description: 'Levels 0–3 governed, Level 4 disabled' },
+      { id: 'controlled_exec_verification', label: 'Exec & Verification', icon: CheckCircle2, description: 'Idempotent fixture workflow runs' },
+      { id: 'reflective_learning_analytics', label: 'Learning Analytics', icon: BookOpen, description: 'Advisory reflective learning records' },
     ],
   },
   {
