@@ -32,6 +32,10 @@ const ServiceHealthPage = lazy(() => import('./pages/endpoint/ServiceHealthPage'
 const FileIntegrityPage = lazy(() => import('./pages/endpoint/FileIntegrityPage'));
 const SecurityPosturePage = lazy(() => import('./pages/endpoint/SecurityPosturePage'));
 const EndpointEventExplorerPage = lazy(() => import('./pages/endpoint/EndpointEventExplorerPage'));
+const MalwareProtectionPage = lazy(() => import('./pages/malware/MalwareProtectionPage'));
+const MalwareInvestigationPage = lazy(() => import('./pages/malware/MalwareInvestigationPage'));
+const QuarantineCentrePage = lazy(() => import('./pages/malware/QuarantineCentrePage'));
+const ScanHistoryPage = lazy(() => import('./pages/malware/ScanHistoryPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -382,6 +386,14 @@ export default function App() {
         return <SecurityPosturePage refreshSignal={refreshSignal} />;
       case 'endpoint_events':
         return <EndpointEventExplorerPage refreshSignal={refreshSignal} />;
+      case 'malware_overview':
+        return <MalwareProtectionPage refreshSignal={refreshSignal} />;
+      case 'malware_investigation':
+        return <MalwareInvestigationPage refreshSignal={refreshSignal} />;
+      case 'quarantine_centre':
+        return <QuarantineCentrePage refreshSignal={refreshSignal} />;
+      case 'scan_history':
+        return <ScanHistoryPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

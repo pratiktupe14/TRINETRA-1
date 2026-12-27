@@ -1,0 +1,9 @@
+{
+  "phase": "7.2",
+  "validated_by": "tests/test_phase7_2_malware.py::test_scan_manager_consent_scope_expiry_and_full_scan_block",
+  "consent_enforcement": true,
+  "wildcard_scope_rejected": true,
+  "expiry_timeout_state": "TIMED_OUT",
+  "physical_host_full_scan_blocked": true,
+  "simulated_quick_scan_state": "COMPLETED"
+}

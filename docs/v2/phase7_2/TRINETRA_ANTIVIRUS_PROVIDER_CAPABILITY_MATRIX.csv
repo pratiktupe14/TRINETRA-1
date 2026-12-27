@@ -1,0 +1,3 @@
+provider_id,provider_name,environment,availability,realtime_protection,scan_capability,detection_history,quarantine_capability,remediation_capability,restore_capability,notes
+microsoft_defender,Microsoft Defender Antivirus,PHYSICAL_HOST_READ_ONLY,AVAILABLE,True,AVAILABLE_READ_ONLY_PREFLIGHT,AVAILABLE,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,"Real Get-MpComputerStatus read-only verified (sig 1.467.193.0, age 0d); host mutations strictly blocked under SAFE_MODE=True"
+simulated_lab_av,TRINETRA Simulated Lab AV Provider,SIMULATION,AVAILABLE,True,AVAILABLE,AVAILABLE,AVAILABLE,AVAILABLE,AVAILABLE,"SIMULATION ONLY; zero physical host files or AV settings touched"

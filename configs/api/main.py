@@ -20,6 +20,7 @@ from api.cyberheal_v42_routes import router as cyberheal_v42_router
 from api.research_routes import router as research_router
 from api.shadow_routes import router as shadow_router
 from api.endpoint_routes import endpoint_router
+from api.malware_routes import malware_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -101,6 +102,7 @@ app.include_router(dashboard_router)
 app.include_router(research_router)
 app.include_router(shadow_router)
 app.include_router(endpoint_router)
+app.include_router(malware_router)
 
 @app.get("/")
 async def root():

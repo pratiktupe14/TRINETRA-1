@@ -24,6 +24,10 @@ import {
   FileCheck2,
   Shield,
   ScrollText,
+  Bug,
+  Microscope,
+  Archive,
+  History,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -92,6 +96,16 @@ export const NAV_GROUPS = [
       { id: 'file_integrity', label: 'File Integrity', icon: FileCheck2, description: 'SHA-256 baseline integrity monitoring for authorized directories' },
       { id: 'security_posture', label: 'Security Posture', icon: Shield, description: 'Read-only Antivirus & Firewall status discovery' },
       { id: 'endpoint_events', label: 'Endpoint Events', icon: ScrollText, description: 'Sanitized endpoint events & causal statistical anomalies' },
+    ],
+  },
+  {
+    id: 'malware_protection',
+    label: 'MALWARE PROTECTION',
+    items: [
+      { id: 'malware_overview', label: 'Malware Protection', icon: Bug, description: 'Read-only AV provider status, real-time posture & detections' },
+      { id: 'malware_investigation', label: 'Malware Investigation', icon: Microscope, description: 'Detection details, classification & correlated incidents' },
+      { id: 'quarantine_centre', label: 'Quarantine Centre', icon: Archive, description: 'Simulated & provider-managed quarantine records (no permanent delete)' },
+      { id: 'scan_history', label: 'Scan & History', icon: History, description: 'Authorized scan requests & verification outcomes' },
     ],
   },
   {
