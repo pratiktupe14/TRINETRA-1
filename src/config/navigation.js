@@ -42,6 +42,10 @@ import {
   Sparkles,
   FileDiff,
   ClipboardCheck,
+  Stethoscope,
+  RefreshCw,
+  Sliders,
+  ShieldPlus,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -132,6 +136,12 @@ export const NAV_GROUPS = [
       { id: 'defensive_blocking', label: 'Defensive Blocking', icon: ShieldBan, description: 'Governed simulated blocking & rule expiration' },
       { id: 'network_healing', label: 'Network Healing', icon: Wrench, description: 'Network healing verification & escalation outcomes' },
       { id: 'firewall_audit', label: 'Firewall Audit', icon: RotateCcw, description: 'Drift detection, ownership-bound rollback & audit trail' },
+      { id: 'os_health_diagnostics', label: 'OS Health & Diagnostics', icon: Stethoscope, description: 'Read-only Windows OS health, resources & provider discovery' },
+      { id: 'application_recovery', label: 'Application Recovery', icon: RefreshCw, description: 'Authorized applications & owned disposable fixture recovery' },
+      { id: 'service_recovery', label: 'Service Recovery', icon: Cog, description: 'Read-only Windows service failure intelligence & protection' },
+      { id: 'system_integrity_config', label: 'System Integrity & Config', icon: Sliders, description: 'Redacted config baselines & OS repair adapter readiness' },
+      { id: 'system_healing_centre', label: 'System Healing Centre', icon: ShieldPlus, description: 'RCA hypotheses & 24-check Guardian recovery proposals' },
+      { id: 'recovery_history_audit', label: 'Recovery History & Audit', icon: History, description: 'Fixture vs simulated executions, verification & rollbacks' },
     ],
   },
   {

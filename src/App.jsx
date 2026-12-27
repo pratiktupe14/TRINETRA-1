@@ -50,6 +50,12 @@ const SecretDetectionPage = lazy(() => import('./pages/code_security/SecretDetec
 const AiCodeHealingPage = lazy(() => import('./pages/code_security/AiCodeHealingPage'));
 const PatchReviewPage = lazy(() => import('./pages/code_security/PatchReviewPage'));
 const CodeSecurityAuditPage = lazy(() => import('./pages/code_security/CodeSecurityAuditPage'));
+const OsHealthDiagnosticsPage = lazy(() => import('./pages/system_recovery/OsHealthDiagnosticsPage'));
+const ApplicationRecoveryPage = lazy(() => import('./pages/system_recovery/ApplicationRecoveryPage'));
+const ServiceRecoveryPage = lazy(() => import('./pages/system_recovery/ServiceRecoveryPage'));
+const SystemIntegrityConfigPage = lazy(() => import('./pages/system_recovery/SystemIntegrityConfigPage'));
+const SystemHealingCentrePage = lazy(() => import('./pages/system_recovery/SystemHealingCentrePage'));
+const RecoveryHistoryAuditPage = lazy(() => import('./pages/system_recovery/RecoveryHistoryAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -436,6 +442,18 @@ export default function App() {
         return <PatchReviewPage refreshSignal={refreshSignal} />;
       case 'code_security_audit':
         return <CodeSecurityAuditPage refreshSignal={refreshSignal} />;
+      case 'os_health_diagnostics':
+        return <OsHealthDiagnosticsPage refreshSignal={refreshSignal} />;
+      case 'application_recovery':
+        return <ApplicationRecoveryPage refreshSignal={refreshSignal} />;
+      case 'service_recovery':
+        return <ServiceRecoveryPage refreshSignal={refreshSignal} />;
+      case 'system_integrity_config':
+        return <SystemIntegrityConfigPage refreshSignal={refreshSignal} />;
+      case 'system_healing_centre':
+        return <SystemHealingCentrePage refreshSignal={refreshSignal} />;
+      case 'recovery_history_audit':
+        return <RecoveryHistoryAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

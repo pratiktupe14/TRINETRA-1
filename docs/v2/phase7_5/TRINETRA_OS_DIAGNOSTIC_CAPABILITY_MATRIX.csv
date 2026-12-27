@@ -1,0 +1,10 @@
+provider_id,provider_name,category,capability_state,read_only_supported,repair_enabled_on_host,requires_admin_for_repair,notes
+win_eventlog,Windows Event Log (wevtutil),DIAGNOSTIC,AVAILABLE,true,false,true,Read-only metadata inspection
+win_sfc,System File Checker (sfc.exe),OS_REPAIR,INSUFFICIENT_PERMISSIONS,true,false,true,Physical-host repair disabled
+win_dism,DISM Component Repair (dism.exe),OS_REPAIR,INSUFFICIENT_PERMISSIONS,true,false,true,Physical-host repair disabled
+win_sc,Service Control Manager (sc.exe),SERVICE_MANAGEMENT,AVAILABLE,true,false,true,Read-only discovery; host mutation blocked
+win_wu,Windows Update Diagnostics,UPDATE_RECOVERY,AVAILABLE,true,false,true,Pending-restart read-only check only
+win_storage,Storage Health Diagnostics,STORAGE_DIAGNOSTIC,AVAILABLE,true,false,true,psutil disk usage only; no destructive ops
+win_reliability,Application Reliability Records,APP_RELIABILITY,AVAILABLE,true,false,true,EventLog/fixture observation only
+win_recovery,Windows Recovery Environment (reagentc),OS_RECOVERY,INSUFFICIENT_PERMISSIONS,true,false,true,Discovery only; no partition changes
+win_backup,Backup & Restore Provider,BACKUP_RESTORE,INSUFFICIENT_PERMISSIONS,true,false,true,Presence check only; no automatic restore

@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "CapabilityState": {
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "UNSUPPORTED",
+        "INSUFFICIENT_PERMISSIONS",
+        "RESOURCE_BLOCKED",
+        "UNKNOWN"
+      ],
+      "title": "CapabilityState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "observation_id": {
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "endpoint_id": {
+      "default": "LOCAL_HOST",
+      "title": "Endpoint Id",
+      "type": "string"
+    },
+    "collection_ts": {
+      "title": "Collection Ts",
+      "type": "number"
+    },
+    "evidence_source": {
+      "default": "trinetra_endpoint_collectors",
+      "title": "Evidence Source",
+      "type": "string"
+    },
+    "severity": {
+      "default": "INFO",
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "availability": {
+      "$ref": "#/$defs/CapabilityState",
+      "default": "AVAILABLE"
+    },
+    "freshness_sec": {
+      "default": 0.0,
+      "title": "Freshness Sec",
+      "type": "number"
+    },
+    "permission_status": {
+      "default": "GRANTED",
+      "title": "Permission Status",
+      "type": "string"
+    },
+    "confidence": {
+      "default": 0.9,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "os_name": {
+      "default": "UNKNOWN",
+      "title": "Os Name",
+      "type": "string"
+    },
+    "os_version": {
+      "default": "UNKNOWN",
+      "title": "Os Version",
+      "type": "string"
+    },
+    "os_build": {
+      "default": "UNKNOWN",
+      "title": "Os Build",
+      "type": "string"
+    },
+    "uptime_seconds": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uptime Seconds"
+    },
+    "cpu_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cpu Percent"
+    },
+    "ram_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ram Percent"
+    },
+    "ram_available_gb": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ram Available Gb"
+    },
+    "ram_total_gb": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ram Total Gb"
+    },
+    "swap_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Swap Percent"
+    },
+    "disks": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Disks",
+      "type": "array"
+    },
+    "services_total": {
+      "default": 0,
+      "title": "Services Total",
+      "type": "integer"
+    },
+    "services_running": {
+      "default": 0,
+      "title": "Services Running",
+      "type": "integer"
+    },
+    "services_stopped_auto": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Services Stopped Auto",
+      "type": "array"
+    },
+    "recent_event_errors_count": {
+      "default": 0,
+      "title": "Recent Event Errors Count",
+      "type": "integer"
+    },
+    "windows_update_status": {
+      "default": "UNKNOWN",
+      "title": "Windows Update Status",
+      "type": "string"
+    },
+    "pending_restart": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pending Restart"
+    },
+    "integrity_status": {
+      "default": "NOT_SCANNED_READ_ONLY",
+      "title": "Integrity Status",
+      "type": "string"
+    },
+    "overall_health": {
+      "default": "HEALTHY",
+      "title": "Overall Health",
+      "type": "string"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    }
+  },
+  "title": "TRINETRA v2.0 System Health Observation Schema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

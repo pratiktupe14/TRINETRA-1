@@ -1,0 +1,7 @@
+{
+  "phase": "7.5",
+  "experiment_d_status": "ROLLBACK_REQUIRED",
+  "unrelated_file_preserved": true,
+  "destructive_blanket_rollback_used": false,
+  "host_os_rollback_claimed": false
+}

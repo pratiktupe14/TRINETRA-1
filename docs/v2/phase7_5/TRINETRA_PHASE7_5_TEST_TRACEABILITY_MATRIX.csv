@@ -1,0 +1,16 @@
+requirement,test_function,status
+Real read-only OS health observation,test_real_os_health_and_provider_discovery,PASS
+Diagnostic provider discovery (host repair disabled),test_real_os_health_and_provider_discovery,PASS
+System health JSON schema export,test_real_os_health_and_provider_discovery,PASS
+Experiment A owned fixture restart recovery,test_experiment_a_b_c_d_owned_fixture_recovery,PASS
+Experiment B config drift detect + redact + restore,test_experiment_a_b_c_d_owned_fixture_recovery,PASS
+Experiment C file integrity mismatch + SHA-256 restore,test_experiment_a_b_c_d_owned_fixture_recovery,PASS
+Experiment D verification failure escalation + keep file intact,test_experiment_a_b_c_d_owned_fixture_recovery,PASS
+Config formats (INI/TOML) + redaction,test_config_drift_formats_and_redaction,PASS
+Unauthorized app registration & root drive rejection,test_app_registration_dependency_diag_and_rca,PASS
+Dependency diagnosis (no auto-install),test_app_registration_dependency_diag_and_rca,PASS
+Deterministic RCA (unverified hypothesis),test_app_registration_dependency_diag_and_rca,PASS
+SQLite store integrity_check,test_app_registration_dependency_diag_and_rca,PASS
+Guardian 24 checks + idempotency + protected services + no arb cmd + host OS repair blocked + approval/hash/expiry/revocation + emergency stop,test_guardian_system_repair_policy_24_checks,PASS
+API overview & HTTP 401 on unauthenticated POSTs,test_api_routes_auth_and_overview,PASS
+8/8 protected ML artifact SHA-256 hashes,test_protected_ml_artifacts_sha256_preserved,PASS

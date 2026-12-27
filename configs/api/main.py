@@ -23,6 +23,7 @@ from api.endpoint_routes import endpoint_router
 from api.malware_routes import malware_router
 from api.firewall_routes import firewall_router
 from api.code_security_routes import code_security_router
+from api.system_recovery_routes import system_recovery_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -107,6 +108,7 @@ app.include_router(endpoint_router)
 app.include_router(malware_router)
 app.include_router(firewall_router)
 app.include_router(code_security_router)
+app.include_router(system_recovery_router)
 
 @app.get("/")
 async def root():
