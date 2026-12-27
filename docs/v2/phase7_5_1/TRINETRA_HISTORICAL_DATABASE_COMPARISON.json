@@ -1,0 +1,86 @@
+{
+  "historical_backup_used": "D:\\TRINETRA\\tmp\\pytest_iso_681_unit\\cyberheal.db",
+  "historical_sha256": "ee647d7e68ed373d4cf88b5b9531346401282c95e66fe6b71ddec7bd9753d288",
+  "historical_size_bytes": 3551232,
+  "current_sha256": "8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72",
+  "current_size_bytes": 3555328,
+  "size_delta_bytes": 4096,
+  "tables_identical": true,
+  "tables_with_row_changes": [
+    "human_approvals"
+  ],
+  "unchanged_tables": [
+    "agent_executions",
+    "audit_events",
+    "guardian_decisions",
+    "incident_evidence",
+    "incidents",
+    "reflective_learning_records",
+    "replay_sessions",
+    "response_executions",
+    "response_proposals",
+    "schema_migrations",
+    "sqlite_sequence",
+    "verification_records"
+  ],
+  "changed_rows_count": 4,
+  "changed_rows_sanitized": [
+    {
+      "approval_id": "APPR-5273F114",
+      "incident_id": "INC-D1961EAE",
+      "changed_columns": {
+        "decision": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        },
+        "authorization_status": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        }
+      }
+    },
+    {
+      "approval_id": "APPR-8DBFE51D",
+      "incident_id": "INC-164DABB6",
+      "changed_columns": {
+        "decision": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        },
+        "authorization_status": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        }
+      }
+    },
+    {
+      "approval_id": "APPR-B7150A02",
+      "incident_id": "INC-CORR-0BB2110D",
+      "changed_columns": {
+        "decision": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        },
+        "authorization_status": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        }
+      }
+    },
+    {
+      "approval_id": "APPR-E52CA428",
+      "incident_id": "INC-TEST-57def7",
+      "changed_columns": {
+        "decision": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        },
+        "authorization_status": {
+          "before": "PENDING",
+          "after": "EXPIRED"
+        }
+      }
+    }
+  ],
+  "root_cause_verified": "During Phase 7.4 Playwright run (2026-12-27T13:33:13Z), App.jsx polled GET /api/v1/approvals/pending without TRINETRA_DB_PATH isolated; the approval store auto-transitioned 4 past-expiration pending approvals from PENDING to EXPIRED in place."
+}
