@@ -1,0 +1,82 @@
+{
+  "phase": "7.1",
+  "total_collect_once_ms": 16902.4,
+  "rss_before_mb": 368.37,
+  "rss_after_mb": 374.41,
+  "incremental_rss_mb": 6.04,
+  "collectors": {
+    "device_info": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 0.71,
+      "error": null,
+      "collected_at_ts": 1798359183.1369526
+    },
+    "os_info": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 0.06,
+      "error": null,
+      "collected_at_ts": 1798359183.1369526
+    },
+    "resources": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 2754.24,
+      "error": null,
+      "collected_at_ts": 1798359185.8918538
+    },
+    "processes": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 8910.22,
+      "error": null,
+      "collected_at_ts": 1798359194.8019457
+    },
+    "services": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 606.28,
+      "error": null,
+      "collected_at_ts": 1798359195.4077454
+    },
+    "network_connections": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 7.02,
+      "error": null,
+      "collected_at_ts": 1798359195.414677
+    },
+    "installed_software": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 383.31,
+      "error": null,
+      "collected_at_ts": 1798359195.7980378
+    },
+    "antivirus_posture": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 1688.01,
+      "error": null,
+      "collected_at_ts": 1798359197.4866037
+    },
+    "firewall_posture": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 1716.91,
+      "error": null,
+      "collected_at_ts": 1798359199.2032251
+    },
+    "security_events": {
+      "status": "OK",
+      "permission_status": "READ_ONLY",
+      "duration_ms": 748.04,
+      "error": null,
+      "collected_at_ts": 1798359199.951282
+    }
+  },
+  "encoded_network_280d_compatible": false,
+  "data_quality_completeness": 0.6,
+  "db_size_bytes": 53248
+}

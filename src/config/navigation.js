@@ -17,6 +17,13 @@ import {
   Bell,
   HeartPulse,
   Settings,
+  Monitor,
+  HardDrive,
+  ListTree,
+  Cog,
+  FileCheck2,
+  Shield,
+  ScrollText,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -72,6 +79,19 @@ export const NAV_GROUPS = [
         icon: Server,
         description: 'Per-host telemetry profiles, thresholds, anomalies & connected peers',
       },
+    ],
+  },
+  {
+    id: 'endpoint_defence',
+    label: 'ENDPOINT DEFENCE',
+    items: [
+      { id: 'endpoint_overview', label: 'Endpoint Overview', icon: Monitor, description: 'Read-only local endpoint health, resources, posture & collectors' },
+      { id: 'device_inventory', label: 'Device Inventory', icon: HardDrive, description: 'Authorized endpoint registry, OS info & collector capabilities' },
+      { id: 'process_monitoring', label: 'Process Monitoring', icon: ListTree, description: 'Read-only process metadata & connection counts (no kill/suspend)' },
+      { id: 'service_health', label: 'Service Health', icon: Cog, description: 'Read-only Windows service inventory & startup configuration' },
+      { id: 'file_integrity', label: 'File Integrity', icon: FileCheck2, description: 'SHA-256 baseline integrity monitoring for authorized directories' },
+      { id: 'security_posture', label: 'Security Posture', icon: Shield, description: 'Read-only Antivirus & Firewall status discovery' },
+      { id: 'endpoint_events', label: 'Endpoint Events', icon: ScrollText, description: 'Sanitized endpoint events & causal statistical anomalies' },
     ],
   },
   {

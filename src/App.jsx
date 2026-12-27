@@ -25,6 +25,13 @@ const ReportsAuditPage = lazy(() => import('./pages/ReportsAuditPage'));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 const SystemHealthPage = lazy(() => import('./pages/SystemHealthPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const EndpointOverviewPage = lazy(() => import('./pages/endpoint/EndpointOverviewPage'));
+const DeviceInventoryPage = lazy(() => import('./pages/endpoint/DeviceInventoryPage'));
+const ProcessMonitoringPage = lazy(() => import('./pages/endpoint/ProcessMonitoringPage'));
+const ServiceHealthPage = lazy(() => import('./pages/endpoint/ServiceHealthPage'));
+const FileIntegrityPage = lazy(() => import('./pages/endpoint/FileIntegrityPage'));
+const SecurityPosturePage = lazy(() => import('./pages/endpoint/SecurityPosturePage'));
+const EndpointEventExplorerPage = lazy(() => import('./pages/endpoint/EndpointEventExplorerPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -361,6 +368,20 @@ export default function App() {
         );
       case 'settings':
         return <SettingsPage />;
+      case 'endpoint_overview':
+        return <EndpointOverviewPage refreshSignal={refreshSignal} />;
+      case 'device_inventory':
+        return <DeviceInventoryPage refreshSignal={refreshSignal} />;
+      case 'process_monitoring':
+        return <ProcessMonitoringPage refreshSignal={refreshSignal} />;
+      case 'service_health':
+        return <ServiceHealthPage refreshSignal={refreshSignal} />;
+      case 'file_integrity':
+        return <FileIntegrityPage refreshSignal={refreshSignal} />;
+      case 'security_posture':
+        return <SecurityPosturePage refreshSignal={refreshSignal} />;
+      case 'endpoint_events':
+        return <EndpointEventExplorerPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }
