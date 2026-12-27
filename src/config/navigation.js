@@ -28,6 +28,12 @@ import {
   Microscope,
   Archive,
   History,
+  Flame,
+  ListFilter,
+  Network,
+  ShieldBan,
+  Wrench,
+  RotateCcw,
 } from 'lucide-react';
 
 export const NAV_GROUPS = [
@@ -106,6 +112,18 @@ export const NAV_GROUPS = [
       { id: 'malware_investigation', label: 'Malware Investigation', icon: Microscope, description: 'Detection details, classification & correlated incidents' },
       { id: 'quarantine_centre', label: 'Quarantine Centre', icon: Archive, description: 'Simulated & provider-managed quarantine records (no permanent delete)' },
       { id: 'scan_history', label: 'Scan & History', icon: History, description: 'Authorized scan requests & verification outcomes' },
+    ],
+  },
+  {
+    id: 'self_healing_fw',
+    label: 'SELF-HEALING',
+    items: [
+      { id: 'firewall_overview', label: 'Firewall Overview', icon: Flame, description: 'Read-only Windows Firewall profiles & managed rule summary' },
+      { id: 'firewall_rules', label: 'Firewall Rules', icon: ListFilter, description: 'Searchable read-only firewall rule inventory & ownership' },
+      { id: 'connection_intel', label: 'Connection Intelligence', icon: Network, description: 'Correlated socket-to-process relationships' },
+      { id: 'defensive_blocking', label: 'Defensive Blocking', icon: ShieldBan, description: 'Governed simulated blocking & rule expiration' },
+      { id: 'network_healing', label: 'Network Healing', icon: Wrench, description: 'Network healing verification & escalation outcomes' },
+      { id: 'firewall_audit', label: 'Firewall Audit', icon: RotateCcw, description: 'Drift detection, ownership-bound rollback & audit trail' },
     ],
   },
   {

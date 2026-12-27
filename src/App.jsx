@@ -36,6 +36,12 @@ const MalwareProtectionPage = lazy(() => import('./pages/malware/MalwareProtecti
 const MalwareInvestigationPage = lazy(() => import('./pages/malware/MalwareInvestigationPage'));
 const QuarantineCentrePage = lazy(() => import('./pages/malware/QuarantineCentrePage'));
 const ScanHistoryPage = lazy(() => import('./pages/malware/ScanHistoryPage'));
+const FirewallOverviewPage = lazy(() => import('./pages/firewall/FirewallOverviewPage'));
+const FirewallRulesPage = lazy(() => import('./pages/firewall/FirewallRulesPage'));
+const ConnectionIntelligencePage = lazy(() => import('./pages/firewall/ConnectionIntelligencePage'));
+const DefensiveBlockingPage = lazy(() => import('./pages/firewall/DefensiveBlockingPage'));
+const NetworkHealingPage = lazy(() => import('./pages/firewall/NetworkHealingPage'));
+const FirewallAuditPage = lazy(() => import('./pages/firewall/FirewallAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -394,6 +400,18 @@ export default function App() {
         return <QuarantineCentrePage refreshSignal={refreshSignal} />;
       case 'scan_history':
         return <ScanHistoryPage refreshSignal={refreshSignal} />;
+      case 'firewall_overview':
+        return <FirewallOverviewPage refreshSignal={refreshSignal} />;
+      case 'firewall_rules':
+        return <FirewallRulesPage refreshSignal={refreshSignal} />;
+      case 'connection_intel':
+        return <ConnectionIntelligencePage refreshSignal={refreshSignal} />;
+      case 'defensive_blocking':
+        return <DefensiveBlockingPage refreshSignal={refreshSignal} />;
+      case 'network_healing':
+        return <NetworkHealingPage refreshSignal={refreshSignal} />;
+      case 'firewall_audit':
+        return <FirewallAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

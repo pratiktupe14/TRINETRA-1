@@ -1,0 +1,9 @@
+{
+  "phase": "7.3",
+  "validated_by": "tests/test_phase7_3_firewall.py::test_simulated_rule_lifecycle_expiration_rollback_and_restart",
+  "verified_state_reached": true,
+  "degraded_connectivity_escalated": true,
+  "expiration_verified": true,
+  "foreign_rule_rollback_rejected": true,
+  "restart_recovery_integrity": "ok"
+}

@@ -1,0 +1,11 @@
+{
+  "phase": "7.3",
+  "mode": "READ_ONLY_DISCOVERY_AND_SIMULATED_ENFORCEMENT",
+  "cold_discovery_ms": 3568.98,
+  "cached_discovery_ms": 0.01,
+  "simulated_rule_ms": 25.43,
+  "simulated_rollback_ms": 26.18,
+  "incremental_rss_mb": 0.4,
+  "db_size_bytes": 69632,
+  "providers_count": 2
+}
