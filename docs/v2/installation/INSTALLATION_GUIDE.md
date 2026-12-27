@@ -12,7 +12,6 @@
 ```powershell
 git clone https://github.com/pratiktupe14/TRINETRA-1.git
 cd TRINETRA-1
-git checkout develop
 ```
 
 ## 2. Backend Environment
@@ -25,11 +24,11 @@ pip install -r requirements.txt
 
 ## 3. Frontend Dependencies & Production Build
 
+The Vite React frontend lives at the repository root:
+
 ```powershell
-cd frontend
 npm install
 npm run build
-cd ..
 ```
 
 ## 4. Environment Configuration

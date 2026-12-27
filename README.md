@@ -6,8 +6,8 @@
 <p align="center"><strong>Predictive Cyber Defence &amp; Governed Self-Healing Research Platform</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/pre--release-v2.0.0--rc.1-0ea5e9.svg" alt="Pre-release v2.0.0-rc.1" />
-  <img src="https://img.shields.io/badge/branch-develop-1e3a5f.svg" alt="Branch develop" />
+  <img src="https://img.shields.io/badge/release-v2.0.0-10b981.svg" alt="Release v2.0.0" />
+  <img src="https://img.shields.io/badge/branch-main-1e3a5f.svg" alt="Branch main" />
   <img src="https://img.shields.io/badge/pytest-633%20passed%20%7C%200%20failed%20%7C%200%20skipped-10b981.svg" alt="pytest 633 passed" />
   <img src="https://img.shields.io/badge/frontend-75%20pages%20%7C%20Vite%20build%20OK-06b6d4.svg" alt="Frontend 75 pages" />
   <img src="https://img.shields.io/badge/API-265%20operations%20%2F%20260%20paths-0284c7.svg" alt="API 265 operations" />
@@ -17,7 +17,7 @@
 </p>
 
 > **Core Philosophy:** `Observe → Understand → Predict → Explain → Plan → Authorize → Act → Verify → Recover → Learn`  
-> **Research Release Notice:** `v2.0.0-rc.1` is an offline-first **research release candidate**, **not** a commercial antivirus replacement, production EDR, or autonomous physical-host defence system. `SAFE_MODE=True` is enforced, physical-host remediation is `HOST_DISABLED`, and Level 4 autonomous defence is `DESIGN_ONLY_DISABLED`.
+> **Research Release Notice:** `v2.0.0` is an offline-first **research release**, **not** a commercial antivirus replacement, production EDR, or autonomous physical-host defence system. `SAFE_MODE=True` is enforced, physical-host remediation is `HOST_DISABLED`, and Level 4 autonomous defence is `DESIGN_ONLY_DISABLED`.
 
 ---
 
@@ -172,7 +172,7 @@ Full scientific documentation: [docs/v2/research/SCIENTIFIC_RESULTS_V2.md](docs/
 
 ## 8. v1.0 vs. v2.0 Comparison
 
-| Metric | `v1.0.0` (`12199be`) | `v2.0.0-rc.1` (`develop`) |
+| Metric | `v1.0.0` (`12199be`) | `v2.0.0` (`main`) |
 |---|---:|---:|
 | Backend v2.0 domain packages | `0` | **`9`** |
 | Frontend pages | `18` | **`75`** (`1,676` Vite build modules) |
@@ -205,16 +205,13 @@ Full guide: [docs/v2/installation/INSTALLATION_GUIDE.md](docs/v2/installation/IN
 ```powershell
 git clone https://github.com/pratiktupe14/TRINETRA-1.git
 cd TRINETRA-1
-git checkout develop
 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-cd frontend
 npm install
 npm run build
-cd ..
 
 # Preflight check & launch
 .\START_TRINETRA.bat -CheckOnly
@@ -234,14 +231,14 @@ Key environment variables (never commit `.env` or tokens):
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Verified Phase 8.0/8.1 baseline (unchanged source code): **`633 passed, 0 failed, 0 skipped`** (`228.79s`, `DB_UNCHANGED_BY_PYTEST=True`, `9/9` protected artifacts intact).
+Verified Phase 8.3 baseline: **`633 passed, 0 failed, 0 skipped`** (`216.44s`, `DB_UNCHANGED=True`, `9/9` protected artifacts intact, `1,676` Vite build modules).
 
 ```text
 TRINETRA-1/
 ├── configs/api/            # FastAPI routers (265 HTTP operations across 260 paths)
+├── src/pages/              # React 18 + Vite 6 SOC console (75 pages)
 ├── src/shield_rca/         # Core network monitoring, World Model & CyberHeal
 │   └── v2/                 # 9 v2.0 domain packages + protected_guard.py
-├── frontend/               # React 18 + Vite 6 SOC console (75 pages)
 ├── tests/                  # Isolated pytest regression suite (633 tests)
 ├── docs/v2/                # Architecture, diagrams, screenshots, research, releases
 │   ├── architecture/

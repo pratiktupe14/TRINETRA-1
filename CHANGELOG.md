@@ -2,7 +2,19 @@
 
 All notable milestones in **TRINETRA — Predictive Cyber Defence & Governed Self-Healing Intelligence** are documented in this file.
 
-## [v2.0.0-rc.1] — Research Release Candidate (`develop`, Unreleased / Untagged)
+## [v2.0.0] — Stable Research Release (`main`, `Phase 8.3`)
+
+### Verified Release Summary
+- Merged full Phase 7.0–8.3 history from `develop` into `main` via regular merge commit (preserving all individual commit SHAs and original authorship; `v1.0.0` and `v2.0.0-rc.1` tags preserved untouched).
+- Final fresh Phase 8.3 sequential verification passed:
+  - **`633 passed, 0 failed, 0 skipped`** (`216.44s`, isolated `build_isolated_test_env()`, `DB_UNCHANGED=True`).
+  - **`npm run build`**: `1,676` Vite modules transformed, `0` errors (`10.70s`, repo root).
+  - **`START_TRINETRA.bat -CheckOnly`**: Exit `0` (`incidents=257`, `tables=12`, `chain_valid=True`, ports `8000`/`5173` available).
+  - **`9/9` protected artifact SHA-256 hashes verified** against `docs/TRINETRA_V2_LOCAL_ARTIFACT_MANIFEST.json`.
+- Corrected installation instructions in `README.md` and `docs/v2/installation/INSTALLATION_GUIDE.md` to run `npm install && npm run build` at the repository root.
+- Stable release notes published at [docs/v2/releases/TRINETRA_v2.0.0.md](docs/v2/releases/TRINETRA_v2.0.0.md).
+
+## [v2.0.0-rc.1] — Research Release Candidate (`Phase 8.2`)
 
 ### Added (Phases 7.0–8.1)
 - **9 Modular v2.0 Backend Packages (`src/shield_rca/v2/`):** `endpoint`, `malware`, `firewall`, `code_security`, `system_recovery`, `containment`, `backup_recovery`, `action_world_model`, and `cyberheal_v2`.
