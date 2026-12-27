@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" rx="12" fill="#0b1f3a"/>
+  <text x="550" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">TRINETRA v2.0 — Complete System Architecture</text>
+  <text x="550" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Domain-separated telemetry • Research World Models • Unified CyberHeal Governance • SAFE_MODE=True</text>
+
+  <!-- Layer 1: Telemetry -->
+  <rect x="36" y="84" width="320" height="106" rx="8" fill="#102a4c" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="196" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">Network Intelligence (Domain A / B)</text>
+  <text x="196" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">CIC-17 • CSE-18 • Live Npcap Wi-Fi (280-D Zero-IP)</text>
+  <text x="196" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">CTU-13 Argus NetFlow (31-D / 65-D Isolated)</text>
+  <text x="196" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">OPERATIONAL_READ_ONLY • Zero payload storage</text>
+
+  <rect x="390" y="84" width="320" height="106" rx="8" fill="#102a4c" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="550" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">Endpoint, Malware, FW &amp; OS (v2.0)</text>
+  <text x="550" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">endpoint • malware • firewall • system_recovery</text>
+  <text x="550" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">CPU/RAM/disk/service • Defender &amp; FW posture</text>
+  <text x="550" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Read-only on host • HOST_DISABLED for writes</text>
+
+  <rect x="744" y="84" width="320" height="106" rx="8" fill="#102a4c" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="904" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">Code Security &amp; Data Protection (v2.0)</text>
+  <text x="904" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">code_security • containment • backup_recovery</text>
+  <text x="904" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">AST SAST • Secret Redaction • SHA-256 Backups</text>
+  <text x="904" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">ACTUAL_FIXTURE_VERIFIED (disposable targets)</text>
+
+  <!-- Layer 2: Intelligence -->
+  <rect x="36" y="218" width="500" height="102" rx="8" fill="#0f3458" stroke="#10b981" stroke-width="1.5"/>
+  <text x="286" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="middle">World Model &amp; Shadow Intelligence</text>
+  <text x="286" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">Frozen Reference: StateResidualDynamicsModel (143,816 params)</text>
+  <text x="286" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">Shadow Research (25 unpromoted): Candidates C, D1–D4, E, F, G1–G3</text>
+  <text x="286" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Mahalanobis OOD Abstention • Conformal Uncertainty</text>
+
+  <rect x="564" y="218" width="500" height="102" rx="8" fill="#0f3458" stroke="#10b981" stroke-width="1.5"/>
+  <text x="814" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7" text-anchor="middle">Cyber Digital Twin &amp; Action-Conditioned WM</text>
+  <text x="814" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">action_world_model • B2 State+Action Ridge (MAE 0.00805 sim)</text>
+  <text x="814" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">Counterfactual Action Comparison • 128 Simulated Paired Records</text>
+  <text x="814" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">RESEARCH_ONLY / SIMULATED • Neural H1–H3 DEFERRED</text>
+
+  <!-- Layer 3: Governance & Execution -->
+  <rect x="36" y="348" width="1028" height="72" rx="8" fill="#112f4e" stroke="#06b6d4" stroke-width="2"/>
+  <text x="550" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Unified CyberHeal v2.0 Orchestrator (14 Roles) + Guardian Safety Engine v4.2.0 (19 Checks)</text>
+  <text x="550" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#67e8f9" text-anchor="middle">SHA-256 Approval CAS • ExecutionFence • Level 4 Autonomous Defence: DESIGN_ONLY_DISABLED • Simulation / Lab Fixtures Only</text>
+
+  <!-- Layer 4: Storage & UI -->
+  <rect x="36" y="442" width="500" height="54" rx="8" fill="#102a4c" stroke="#38bdf8" stroke-width="1"/>
+  <text x="286" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#e0f2fe" text-anchor="middle">FastAPI Backend (260 Paths / 265 Operations)</text>
+  <text x="286" y="483" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">WAL SQLite v2 (12 Tables) • SHA-256 Hash-Chained audit_events</text>
+
+  <rect x="564" y="442" width="500" height="54" rx="8" fill="#102a4c" stroke="#38bdf8" stroke-width="1"/>
+  <text x="814" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#e0f2fe" text-anchor="middle">React 18 + Vite 6 Enterprise SOC Console (75 Pages)</text>
+  <text x="814" y="483" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">1,676 build modules • WebSocket telemetry • Operator Auth</text>
+
+  <!-- Arrows -->
+  <line x1="196" y1="190" x2="220" y2="218" stroke="#06b6d4" stroke-width="2"/>
+  <line x1="550" y1="190" x2="550" y2="218" stroke="#06b6d4" stroke-width="2"/>
+  <line x1="904" y1="190" x2="880" y2="218" stroke="#06b6d4" stroke-width="2"/>
+  <line x1="286" y1="320" x2="360" y2="348" stroke="#10b981" stroke-width="2"/>
+  <line x1="814" y1="320" x2="740" y2="348" stroke="#10b981" stroke-width="2"/>
+  <line x1="286" y1="420" x2="286" y2="442" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="814" y1="420" x2="814" y2="442" stroke="#38bdf8" stroke-width="2"/>
+</svg>
