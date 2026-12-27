@@ -1,0 +1,55 @@
+{
+  "phase": "6.6.3_shadow_engine_performance",
+  "live_30m_shadow_worker_mon_3d07caa2ac": {
+    "windows_generated": 2775,
+    "states_evaluated": 2903,
+    "states_abstained": 1602,
+    "states_usable_non_abstained": 1301,
+    "states_dropped_queue_full": 0,
+    "processing_coverage_pct": 100.0,
+    "usable_prediction_coverage_pct": 44.82,
+    "latency_p50_ms": 33.3609,
+    "latency_p95_ms": 376.9241,
+    "latency_p99_ms": 866.5276,
+    "ui_reported_worker_p50_ms": 14.7654,
+    "ui_reported_worker_p95_ms": 75.9083,
+    "ui_reported_worker_p99_ms": 111.9501,
+    "rss_start_mb": 406.37,
+    "rss_peak_mb": 471.86,
+    "rss_growth_mb": 60.02
+  },
+  "controlled_replay_same_663_workload": {
+    "sequential_mb1": {
+      "microbatch_size": 1,
+      "submitted_windows": 1000,
+      "completed_predictions": 84,
+      "abstained_count": 47,
+      "ood_count": 65,
+      "dropped_queue_full": 916,
+      "processing_coverage_pct": 8.4,
+      "usable_coverage_pct": 3.7,
+      "wall_time_s": 24.793,
+      "throughput_states_per_s": 3.39,
+      "mean_microbatch_size": 1.0,
+      "latency_p50_ms": 111.7249,
+      "latency_p95_ms": 836.2486,
+      "latency_p99_ms": 955.6973
+    },
+    "optimized_mb32": {
+      "microbatch_size": 32,
+      "submitted_windows": 1000,
+      "completed_predictions": 800,
+      "abstained_count": 374,
+      "ood_count": 545,
+      "dropped_queue_full": 200,
+      "processing_coverage_pct": 80.0,
+      "usable_coverage_pct": 42.6,
+      "wall_time_s": 11.916,
+      "throughput_states_per_s": 67.14,
+      "mean_microbatch_size": 21.08,
+      "latency_p50_ms": 6.5387,
+      "latency_p95_ms": 41.1201,
+      "latency_p99_ms": 42.4642
+    }
+  }
+}

@@ -147,10 +147,17 @@ class NetFlowFeatureExtractor:
             ts = np.arange(n_rows, dtype=np.float64)
 
         # 2. Extract and sanitize flow metrics
-        dur = np.maximum(df["Dur"].fillna(0).values.astype(np.float32), 0.0)
-        tot_pkts = np.maximum(df["TotPkts"].fillna(0).values.astype(np.float32), 0.0)
-        tot_bytes = np.maximum(df["TotBytes"].fillna(0).values.astype(np.float32), 0.0)
-        src_bytes = np.maximum(df["SrcBytes"].fillna(0).values.astype(np.float32), 0.0)
+        dur_col = df["Dur"] if "Dur" in df.columns else pd.Series(np.zeros(n_rows))
+        dur = np.maximum(dur_col.fillna(0).values.astype(np.float32), 0.0)
+
+        tot_pkts_col = df["TotPkts"] if "TotPkts" in df.columns else pd.Series(np.zeros(n_rows))
+        tot_pkts = np.maximum(tot_pkts_col.fillna(0).values.astype(np.float32), 0.0)
+
+        tot_bytes_col = df["TotBytes"] if "TotBytes" in df.columns else pd.Series(np.zeros(n_rows))
+        tot_bytes = np.maximum(tot_bytes_col.fillna(0).values.astype(np.float32), 0.0)
+
+        src_bytes_col = df["SrcBytes"] if "SrcBytes" in df.columns else pd.Series(np.zeros(n_rows))
+        src_bytes = np.maximum(src_bytes_col.fillna(0).values.astype(np.float32), 0.0)
         dst_bytes = np.maximum(tot_bytes - src_bytes, 0.0)
 
         # Flow physics
@@ -165,13 +172,15 @@ class NetFlowFeatureExtractor:
         bytes_per_sec = tot_bytes / np.maximum(dur, 1e-4)
 
         # Protocol flags
-        proto_series = df["Proto"].fillna("").astype(str).str.lower()
+        proto_col = df["Proto"] if "Proto" in df.columns else pd.Series([""] * n_rows)
+        proto_series = proto_col.fillna("").astype(str).str.lower()
         is_tcp = (proto_series == "tcp").values.astype(np.float32)
         is_udp = (proto_series == "udp").values.astype(np.float32)
         is_icmp = (proto_series == "icmp").values.astype(np.float32)
 
         # Direction flag
-        dir_series = df["Dir"].fillna("").astype(str)
+        dir_col = df["Dir"] if "Dir" in df.columns else pd.Series([""] * n_rows)
+        dir_series = dir_col.fillna("").astype(str)
         is_bidirectional = (dir_series.str.contains("<") & dir_series.str.contains(">")).values.astype(np.float32)
 
         # Functional port categories (ZERO port literals as continuous IDs)
@@ -186,7 +195,8 @@ class NetFlowFeatureExtractor:
         is_ephemeral_sport = (sports >= 49152).astype(np.float32)
 
         # State flags
-        state_series = df["State"].fillna("").astype(str).str.upper()
+        state_col = df["State"] if "State" in df.columns else pd.Series([""] * n_rows)
+        state_series = state_col.fillna("").astype(str).str.upper()
         state_con = state_series.str.contains("CON").values.astype(np.float32)
         state_req = (state_series.str.contains("REQ") | state_series.str.contains("INT")).values.astype(np.float32)
         state_rst = state_series.str.contains("RST").values.astype(np.float32)
@@ -212,7 +222,13 @@ class NetFlowFeatureExtractor:
         history = self.host_history
         max_h = self.max_tracked_hosts
 
-        for i in range(n_rows):
+        # Enforce chronological ordering across flows; if unsorted, process via stable argsort
+        # while writing output features back into their exact original row positions.
+        is_sorted = bool(np.all(ts[:-1] <= ts[1:])) if n_rows > 1 else True
+        eval_indices = np.arange(n_rows) if is_sorted else np.argsort(ts, kind="mergesort")
+
+        for idx_pos in range(n_rows):
+            i = int(eval_indices[idx_pos])
             src = src_addrs[i]
             t = ts[i]
             dst = dst_addrs[i]
@@ -247,7 +263,7 @@ class NetFlowFeatureExtractor:
                     h_entry.append((t, dst, dp, b, sr, un))
 
                 w_len = len(h_entry)
-                dt = h_entry[-1][0] - h_entry[0][0]
+                dt = max(float(h_entry[-1][0] - h_entry[0][0]), 0.0)
                 host_flow_rate[i] = float(w_len) / max(dt, 0.1)
 
                 u_dst = len({item[1] for item in h_entry})
@@ -257,18 +273,18 @@ class NetFlowFeatureExtractor:
                 host_fanout_ratio[i] = float(u_dst) / float(w_len)
 
                 if w_len > 1:
-                    iats = [h_entry[j][0] - h_entry[j - 1][0] for j in range(1, w_len)]
-                    m_iat = sum(iats) / len(iats)
-                    var_iat = sum((x - m_iat) ** 2 for x in iats) / len(iats)
+                    iats = [max(float(h_entry[j][0] - h_entry[j - 1][0]), 0.0) for j in range(1, w_len)]
+                    m_iat = max(float(sum(iats) / len(iats)), 0.0)
+                    var_iat = max(float(sum((x - m_iat) ** 2 for x in iats) / len(iats)), 0.0)
                     s_iat = var_iat ** 0.5
                     host_iat_mean[i] = float(m_iat)
                     host_iat_std[i] = float(s_iat)
-                    host_iat_cv[i] = float(s_iat / (m_iat + 1e-4))
+                    host_iat_cv[i] = float(s_iat / max(m_iat, 1e-4))
 
                 tot_b = sum(item[3] for item in h_entry)
                 m_b = tot_b / w_len
                 host_rolling_bytes_mean[i] = float(m_b)
-                var_b = sum((item[3] - m_b) ** 2 for item in h_entry) / w_len
+                var_b = max(float(sum((item[3] - m_b) ** 2 for item in h_entry) / w_len), 0.0)
                 host_rolling_bytes_std[i] = float(var_b ** 0.5)
                 host_rolling_src_ratio_mean[i] = float(sum(item[4] for item in h_entry) / w_len)
                 host_unanswered_ratio[i] = float(sum(item[5] for item in h_entry) / w_len)
@@ -307,7 +323,8 @@ class NetFlowFeatureExtractor:
         feature_matrix[:, 29] = host_rolling_src_ratio_mean
         feature_matrix[:, 30] = host_unanswered_ratio
 
-        # Anti-leakage verification: Confirm zero NaN, inf, or IP values
-        np.nan_to_num(feature_matrix, copy=False, nan=0.0, posinf=1e6, neginf=-1e6)
+        # Anti-leakage verification: Confirm zero NaN, inf, or negative physical values
+        feature_matrix = np.maximum(feature_matrix, 0.0)
+        np.nan_to_num(feature_matrix, copy=False, nan=0.0, posinf=1e6, neginf=0.0)
 
         return feature_matrix, list(self.FEATURE_NAMES)

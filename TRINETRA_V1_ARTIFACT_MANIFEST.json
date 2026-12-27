@@ -1,0 +1,146 @@
+{
+  "release": "TRINETRA v1.0",
+  "phase": "6.9.3",
+  "generated_at_utc": "2026-12-19T05:19:52.574935+00:00",
+  "release_classification": "READY WITH DOCUMENTED LIMITATIONS",
+  "safe_mode_enforced": true,
+  "phase_6_9_2_gates": "PASSED_ALL_GATES",
+  "protected_assets_sha256": {
+    "artifacts/world_model/best_model.pt": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+    "artifacts/world_model/state_scaler.joblib": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952",
+    "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+    "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+    "artifacts/world_model/candidates/candidate_d/D1_cicids2017/checkpoint_best.pt": "e86c909aabb313e097580767a7f4bb48947c0f8b03d721d112de49ca48c2a55b",
+    "artifacts/world_model/candidates/candidate_d/D2_cse_cicids2018/checkpoint_best.pt": "cd83af8f335aae154364e1df7b7fc5480e6ca4b01d1afce23a3d9e8b05f3c34f",
+    "artifacts/world_model/candidates/candidate_d/D3_joint_domain_a/checkpoint_best.pt": "4bc157842aaeb181b2d5e2f19f7447ae5c77e7b19045b2552f29cae89efcbcfc",
+    "artifacts/world_model/candidates/candidate_d/D4_ctu13_domain_b/checkpoint_best.pt": "5ee6bdc4334e64a445660d16b321d4cb35ee0240eb992f30e78b36a9bfdb6c05",
+    "artifacts/incidents/cyberheal.db": "ee647d7e68ed373d4cf88b5b9531346401282c95e66fe6b71ddec7bd9753d288"
+  },
+  "demos_summary": {
+    "total": 6,
+    "passed": 6
+  },
+  "api_inventory": {
+    "http_route_objects": 126,
+    "http_method_path_pairs": 126,
+    "unique_http_paths": 125,
+    "websocket_routes": [
+      "/api/v1/monitor/ws"
+    ]
+  },
+  "model_registry": {
+    "total": 26,
+    "present": 26,
+    "promoted_experimental": 0
+  },
+  "deliverables_count": 18,
+  "deliverables": [
+    {
+      "file": "TRINETRA_V1_COMPLETE_PROJECT_REPORT.md",
+      "size_bytes": 7863,
+      "sha256": "60c20eafa0e15e03ff262f216140eaa4691ea94aa9aa864122d693df3f7aa4f5"
+    },
+    {
+      "file": "TRINETRA_V1_COMPLETE_PROJECT_REPORT.pdf",
+      "size_bytes": 138690,
+      "sha256": "ad51ddbc715c5d7624b87a6d2c6954371e6a3dc589a0f2adcfad4289a2cc99bb"
+    },
+    {
+      "file": "TRINETRA_V1_COMPLETE_PROJECT_REPORT.docx",
+      "size_bytes": 5194,
+      "sha256": "980ff43fd08d273d47c31f5b5c4c445e2c2a3cd5e2d942639900082023d3d66f"
+    },
+    {
+      "file": "TRINETRA_V1_TECHNICAL_ARCHITECTURE.md",
+      "size_bytes": 6593,
+      "sha256": "1d26c2037c18a54fb9f838ceb6ad62d05aad6afc9c52f0a1835d25c60d2f26d0"
+    },
+    {
+      "file": "TRINETRA_V1_WORLD_MODEL_RESEARCH.md",
+      "size_bytes": 6873,
+      "sha256": "eafcc5c835f2686f46d8bc4d6d2a762a07b4568d2fe14cbd022ee38cd5a8f205"
+    },
+    {
+      "file": "TRINETRA_V1_AI_AGENTS_DOCUMENTATION.md",
+      "size_bytes": 5336,
+      "sha256": "a60b49a6527f230c35a195902f62746446f1d82008a606e6288194c5da439013"
+    },
+    {
+      "file": "TRINETRA_V1_SECURITY_CAPABILITY_MATRIX.csv",
+      "size_bytes": 4979,
+      "sha256": "1f04bd15280a59b3a4c9b55595d9d273b9154e91d5d13e514f7419203fade256"
+    },
+    {
+      "file": "TRINETRA_V1_DATASET_AND_TRAINING_REPORT.md",
+      "size_bytes": 3817,
+      "sha256": "6d889837d16622f681e125a65cefbe58a8303132a1d015fc21094636b92d536c"
+    },
+    {
+      "file": "TRINETRA_V1_FRONTEND_GUIDE.md",
+      "size_bytes": 3693,
+      "sha256": "96113cb92f59bc3855a91d4d65b52034fb1db4a837a3e3de1fb1afe48d2a1873"
+    },
+    {
+      "file": "TRINETRA_V1_DEPLOYMENT_GUIDE.md",
+      "size_bytes": 4265,
+      "sha256": "14b9103eefcfd939f6fa0ccd471eacc32dd797f18292019f685d0f0a0af43150"
+    },
+    {
+      "file": "TRINETRA_V1_RESEARCH_PAPER.md",
+      "size_bytes": 7588,
+      "sha256": "cdf99a7a355b2ac0a4a72e7c779b7c2a99903c9f11005c03b64abc545361e73f"
+    },
+    {
+      "file": "TRINETRA_V1_SIH_PRESENTATION.md",
+      "size_bytes": 4118,
+      "sha256": "2b2f11a4e81668715417733fa27db7a37c4d9642b01b14c0af512d6675dc95f9"
+    },
+    {
+      "file": "TRINETRA_V1_DEMONSTRATION_SCRIPT.md",
+      "size_bytes": 4209,
+      "sha256": "af80731dcd96d5c7e5758851ef28b8a32ffd4c4133cee3a03958459158301527"
+    },
+    {
+      "file": "TRINETRA_V1_TECHNICAL_JUDGE_QA.md",
+      "size_bytes": 18374,
+      "sha256": "24d894eed61e86df4fb3e7751c6741be52376fdd7eb4bcde7716d187433903a9"
+    },
+    {
+      "file": "TRINETRA_V1_FINAL_TEST_REPORT.md",
+      "size_bytes": 4946,
+      "sha256": "0ed5df67f023f3921f2fd0f1f4be70148aad25dd4bec1322bff16f13f92bfe85"
+    },
+    {
+      "file": "TRINETRA_V1_LIMITATIONS_AND_FUTURE_SCOPE.md",
+      "size_bytes": 3397,
+      "sha256": "524e2d682dafdbee195d522eef80bf6900a092b14eadd20d1f39655d65174911"
+    },
+    {
+      "file": "TRINETRA_V1_RELEASE_NOTES.md",
+      "size_bytes": 2797,
+      "sha256": "adbbbe2358e5da84e7c2595925f7aed869941fdc7cee3afc75cb754ed440b015"
+    },
+    {
+      "file": "TRINETRA_PHASE6_9_3_COMPLETION_REPORT.md",
+      "size_bytes": 4403,
+      "sha256": "d36d1fe2d66fd67cbd2144ef05eafc9b17c56dc634edae87bde6b601ddf1b638"
+    }
+  ],
+  "charts": [
+    {
+      "file": "artifacts/phase6_9_3_charts/01_six_controlled_demos_latency.png",
+      "size_bytes": 40223,
+      "sha256": "13c264599b58776b5ffc1540b60e3c063b7e1144b1ee32c3e5a57384cb216469"
+    },
+    {
+      "file": "artifacts/phase6_9_3_charts/02_candidate_g_discrimination_and_ece.png",
+      "size_bytes": 47158,
+      "sha256": "a559e55b96f052cfc30b40bd12eeb7009637e26c2e05d662bb2eef1e6ba516af"
+    },
+    {
+      "file": "artifacts/phase6_9_3_charts/03_trinetra_v1_architecture.svg",
+      "size_bytes": 2760,
+      "sha256": "9c74d804e1bbb8164a7271363098e206e6fecb4057bcb2c3daa61ab03bd004e5"
+    }
+  ]
+}

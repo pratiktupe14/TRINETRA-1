@@ -1,0 +1,247 @@
+{
+  "phase": "6.1.1",
+  "system_ram_gb": 15.71,
+  "system_ram_available_gb": 0.33,
+  "profiles": [
+    {
+      "device": "cpu",
+      "precision": "FP32",
+      "batch_size": 32,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0,
+      "peak_ram_rss_mb": 289.8,
+      "nvidia_smi": {}
+    },
+    {
+      "device": "cpu",
+      "precision": "FP32",
+      "batch_size": 64,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0,
+      "peak_ram_rss_mb": 295.57,
+      "nvidia_smi": {}
+    },
+    {
+      "device": "cpu",
+      "precision": "FP32",
+      "batch_size": 128,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0,
+      "peak_ram_rss_mb": 301.88,
+      "nvidia_smi": {}
+    },
+    {
+      "device": "cpu",
+      "precision": "FP32",
+      "batch_size": 256,
+      "peak_vram_allocated_mb": 0.0,
+      "peak_vram_reserved_mb": 0.0,
+      "peak_ram_rss_mb": 321.85,
+      "nvidia_smi": {}
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP32",
+      "batch_size": 32,
+      "peak_vram_allocated_mb": 20.51,
+      "peak_vram_reserved_mb": 26.0,
+      "peak_ram_rss_mb": 1554.52,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5844,
+        "vram_used_mib": 159,
+        "temperature_c": 55,
+        "utilization_pct": 9
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP32",
+      "batch_size": 64,
+      "peak_vram_allocated_mb": 22.22,
+      "peak_vram_reserved_mb": 28.0,
+      "peak_ram_rss_mb": 1583.99,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5840,
+        "vram_used_mib": 163,
+        "temperature_c": 56,
+        "utilization_pct": 9
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP32",
+      "batch_size": 128,
+      "peak_vram_allocated_mb": 26.04,
+      "peak_vram_reserved_mb": 28.0,
+      "peak_ram_rss_mb": 1583.84,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5840,
+        "vram_used_mib": 163,
+        "temperature_c": 56,
+        "utilization_pct": 0
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP32",
+      "batch_size": 256,
+      "peak_vram_allocated_mb": 33.91,
+      "peak_vram_reserved_mb": 52.0,
+      "peak_ram_rss_mb": 1575.34,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5816,
+        "vram_used_mib": 187,
+        "temperature_c": 56,
+        "utilization_pct": 0
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP16",
+      "batch_size": 32,
+      "peak_vram_allocated_mb": 20.33,
+      "peak_vram_reserved_mb": 26.0,
+      "peak_ram_rss_mb": 1569.36,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5842,
+        "vram_used_mib": 161,
+        "temperature_c": 56,
+        "utilization_pct": 10
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP16",
+      "batch_size": 64,
+      "peak_vram_allocated_mb": 21.69,
+      "peak_vram_reserved_mb": 26.0,
+      "peak_ram_rss_mb": 1596.92,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5842,
+        "vram_used_mib": 161,
+        "temperature_c": 56,
+        "utilization_pct": 0
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP16",
+      "batch_size": 128,
+      "peak_vram_allocated_mb": 24.4,
+      "peak_vram_reserved_mb": 28.0,
+      "peak_ram_rss_mb": 1593.07,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5840,
+        "vram_used_mib": 163,
+        "temperature_c": 55,
+        "utilization_pct": 17
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "FP16",
+      "batch_size": 256,
+      "peak_vram_allocated_mb": 31.04,
+      "peak_vram_reserved_mb": 52.0,
+      "peak_ram_rss_mb": 1594.47,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5816,
+        "vram_used_mib": 187,
+        "temperature_c": 55,
+        "utilization_pct": 40
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "BF16",
+      "batch_size": 32,
+      "peak_vram_allocated_mb": 20.33,
+      "peak_vram_reserved_mb": 26.0,
+      "peak_ram_rss_mb": 1589.35,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5842,
+        "vram_used_mib": 161,
+        "temperature_c": 54,
+        "utilization_pct": 40
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "BF16",
+      "batch_size": 64,
+      "peak_vram_allocated_mb": 21.68,
+      "peak_vram_reserved_mb": 26.0,
+      "peak_ram_rss_mb": 1606.79,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5842,
+        "vram_used_mib": 161,
+        "temperature_c": 54,
+        "utilization_pct": 1
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "BF16",
+      "batch_size": 128,
+      "peak_vram_allocated_mb": 24.4,
+      "peak_vram_reserved_mb": 30.0,
+      "peak_ram_rss_mb": 1610.44,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5836,
+        "vram_used_mib": 167,
+        "temperature_c": 54,
+        "utilization_pct": 10
+      }
+    },
+    {
+      "device": "cuda:0",
+      "precision": "BF16",
+      "batch_size": 256,
+      "peak_vram_allocated_mb": 31.04,
+      "peak_vram_reserved_mb": 52.0,
+      "peak_ram_rss_mb": 1612.18,
+      "nvidia_smi": {
+        "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver_version": "581.86",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 5814,
+        "vram_used_mib": 189,
+        "temperature_c": 54,
+        "utilization_pct": 14
+      }
+    }
+  ]
+}

@@ -84,10 +84,14 @@ class ThreatIntelStore:
     """Thread-safe local threat intelligence store with CIDR matching and TTL."""
 
     def __init__(self, persistence_path: Optional[str] = None) -> None:
+        import os as _os
         self._lock = threading.RLock()
-        self.persistence_path = Path(
-            persistence_path or "artifacts/threat_intel/phase3_0/local_ioc_feed.json"
+        resolved = (
+            persistence_path
+            or _os.getenv("TRINETRA_IOC_STORE_PATH", "").strip()
+            or "artifacts/threat_intel/phase3_0/local_ioc_feed.json"
         )
+        self.persistence_path = Path(resolved)
         self.persistence_path.parent.mkdir(parents=True, exist_ok=True)
         self._indicators: Dict[str, ThreatIndicator] = {}
         self._cidr_networks: List[tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ThreatIndicator]] = []

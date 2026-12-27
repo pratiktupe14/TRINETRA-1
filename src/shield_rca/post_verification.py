@@ -33,8 +33,12 @@ class VerificationStatus(str, Enum):
     """Categorical outcome of post-remediation verification."""
 
     VERIFIED = "VERIFIED"
+    VERIFIED_SIMULATED = "VERIFIED_SIMULATED"
+    PARTIALLY_VERIFIED = "PARTIALLY_VERIFIED"
     NOT_VERIFIED = "NOT_VERIFIED"
+    FAILED = "FAILED"
     INCONCLUSIVE = "INCONCLUSIVE"
+    INSUFFICIENT_POST_RESPONSE_EVIDENCE = "INSUFFICIENT_POST_RESPONSE_EVIDENCE"
 
 
 @dataclass(frozen=True, slots=True)
@@ -258,3 +262,120 @@ class PostRemediationVerifier:
             verification_reasons=[f"Verification inconclusive: {reason}"],
             recommended_action="ESCALATE_HUMAN",
         )
+
+    def verify_simulation(
+        self,
+        incident_id: str,
+        *,
+        simulation_results: list[dict[str, Any]],
+        before_metrics: dict[str, float] | None = None,
+        after_metrics: dict[str, float] | None = None,
+        historical_replay_mode: bool = True,
+    ) -> dict[str, Any]:
+        """Verify isolated SAFE_MODE simulation outcomes while keeping historical replay separate."""
+        if not simulation_results:
+            return {
+                "incident_id": incident_id,
+                "status": VerificationStatus.INSUFFICIENT_POST_RESPONSE_EVIDENCE.value,
+                "verification_passed": False,
+                "threat_reduction_ratio": 0.0,
+                "residual_risk": 1.0,
+                "before_metrics": dict(before_metrics or {}),
+                "after_metrics": dict(after_metrics or {}),
+                "verification_reasons": ["No simulation execution records exist to verify."],
+                "remaining_uncertainty": "Missing post-response evidence.",
+                "historical_traffic_separated": True,
+                "simulation_boundary_note": (
+                    "Historical captured traffic cannot be altered by SAFE_MODE simulation; "
+                    "zero simulation executions recorded."
+                ),
+                "recommended_action": "ESCALATE_HUMAN",
+                "timestamp": time.time(),
+            }
+
+        failed = [r for r in simulation_results if r.get("simulation_status") in ("FAILED_SIMULATED", "REJECTED_PREFLIGHT", "FAILED")]
+        completed = [r for r in simulation_results if r.get("simulation_status") in ("COMPLETED_SIMULATED", "COMPLETED")]
+
+        if failed and not completed:
+            return {
+                "incident_id": incident_id,
+                "status": VerificationStatus.FAILED.value,
+                "verification_passed": False,
+                "threat_reduction_ratio": 0.0,
+                "residual_risk": float((before_metrics or {}).get("risk_score", 0.85)),
+                "before_metrics": dict(before_metrics or {}),
+                "after_metrics": dict(after_metrics or {}),
+                "verification_reasons": [f"Simulated execution failed: {failed[0].get('error_info') or 'handler failure'}"],
+                "remaining_uncertainty": "Simulation handler failed prior to expected state change.",
+                "historical_traffic_separated": True,
+                "simulation_boundary_note": "Failed in SAFE_MODE simulation environment; no real OS changes attempted.",
+                "recommended_action": "ROLLBACK_OR_ESCALATE",
+                "timestamp": time.time(),
+            }
+
+        # Check state_before vs state_after delta in virtual control plane
+        state_changed = any(r.get("state_before") != r.get("state_after") for r in completed)
+        bm = dict(before_metrics or {})
+        am = dict(after_metrics or {})
+
+        if not bm or not am:
+            # Simulation state changed cleanly, but live telemetry after action is unavailable (e.g. historical replay)
+            status_val = VerificationStatus.INSUFFICIENT_POST_RESPONSE_EVIDENCE.value if historical_replay_mode else VerificationStatus.INCONCLUSIVE.value
+            return {
+                "incident_id": incident_id,
+                "status": status_val,
+                "verification_passed": False,
+                "threat_reduction_ratio": 0.0,
+                "residual_risk": float(bm.get("risk_score", 0.5)),
+                "before_metrics": bm,
+                "after_metrics": am,
+                "verification_reasons": [
+                    f"Simulated state updated cleanly ({len(completed)} action(s)), "
+                    "but post-response live telemetry is unavailable in historical offline replay."
+                ],
+                "remaining_uncertainty": "Historical packets are immutable; post-response network reduction cannot be empirically observed.",
+                "historical_traffic_separated": True,
+                "simulation_boundary_note": (
+                    "Virtual simulation state verified, NOT real network remediation. "
+                    "Any change in subsequent replay traffic reflects historical data only."
+                ),
+                "recommended_action": "CLOSE_WITH_LIMITATIONS",
+                "timestamp": time.time(),
+            }
+
+        # Both before and after telemetry metrics present -> run quantitative TRR comparison
+        rep = self.verify(incident_id, bm, am)
+        trr = rep.threat_reduction_ratio
+        resid = rep.residual_risk
+
+        if rep.verification_passed and state_changed and not failed:
+            fin_status = VerificationStatus.VERIFIED_SIMULATED.value
+            passed = True
+            uncert = "Verified within isolated SAFE_MODE simulation telemetry; real-world effectiveness unmeasured."
+        elif trr >= 0.25 and state_changed:
+            fin_status = VerificationStatus.PARTIALLY_VERIFIED.value
+            passed = False
+            uncert = "Partial risk reduction in simulation; does not satisfy full 50% TRR + <=0.35 residual risk policy."
+        else:
+            fin_status = VerificationStatus.FAILED.value if trr <= 0.0 else VerificationStatus.INCONCLUSIVE.value
+            passed = False
+            uncert = "Observed post-response risk failed to decline adequately."
+
+        return {
+            "incident_id": incident_id,
+            "status": fin_status,
+            "verification_passed": passed,
+            "threat_reduction_ratio": float(trr),
+            "residual_risk": float(resid),
+            "before_metrics": dict(bm),
+            "after_metrics": dict(am),
+            "verification_reasons": list(rep.verification_reasons),
+            "remaining_uncertainty": uncert,
+            "historical_traffic_separated": True,
+            "simulation_boundary_note": (
+                "VERIFIED_SIMULATED covers simulated telemetry & virtual control plane state only; "
+                "historical replay packets are never attributed as remediation effects."
+            ),
+            "recommended_action": "CLOSE_SIMULATED" if passed else "TRIGGER_ROLLBACK_OR_REVIEW",
+            "timestamp": time.time(),
+        }

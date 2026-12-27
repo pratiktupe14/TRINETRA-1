@@ -1,0 +1,319 @@
+{
+  "audit_metadata": {
+    "audit_name": "TRINETRA Final Release Consistency Audit",
+    "audit_mode": "STRICTLY_READ_ONLY_VERIFICATION",
+    "workspace": "D:\\TRINETRA\\TRINETRA-main",
+    "audited_at_local": "2026-12-04T19:39:00+05:30",
+    "safe_mode_enforced": true,
+    "offline_only_enforced": true,
+    "candidate_c_status": "UNPROMOTED_SHADOW_ONLY",
+    "authoritative_baseline_resolution": "Report B accurately reflects the post-closeout implementation for 5/5 core runtime deltas (501 pytest, mandatory X-TRINETRA-Token, 7 viewports, 9 demo/auth rows, 1,618 Vite modules, 95 HTTP pairs across 94 unique paths); however this read-only audit surfaced additional documentation, schema-description, scaler-description, CSV metadata, and live test-DB drift discrepancies noted below."
+  },
+  "1_git_state": {
+    "head_commit": "969d65d0059f8aacb7095f043b242d20e5644058",
+    "head_summary": "Phase 3.3 + 3.3.1 verified baseline: native 14-D NetFlow surrogate, tail-extrapolated fusion, 437/437 tests green",
+    "git_tracked_files_count": 202,
+    "working_tree_dirty": true,
+    "scope_note": "Phases 3.4 through 5.0 exist as uncommitted local modifications (23 modified tracked files) and untracked workspace files pending human commit/release authorization; nothing was committed or pushed."
+  },
+  "2_mandatory_operator_authentication": {
+    "status": "IMPLEMENTED_AND_ENFORCED_ON_SENSITIVE_MUTATIONS",
+    "backend_module": "configs/api/security.py",
+    "frontend_modules": [
+      "src/context/OperatorAuthContext.jsx",
+      "src/utils/api.js",
+      "src/components/layout/AppShell.jsx",
+      "src/pages/HumanApprovalsPage.jsx",
+      "src/main.jsx"
+    ],
+    "token_resolution": "TRINETRA_LOCAL_AUTH_TOKEN env override OR auto-provisioned 32-byte CSPRNG secret at untracked artifacts/runtime_logs/.trinetra_operator_token",
+    "sensitive_mutation_targets": [
+      "POST|PUT|PATCH|DELETE /api/v1/approvals/*",
+      "POST|PUT|PATCH|DELETE /api/v1/incidents*",
+      "POST|PUT|PATCH|DELETE /api/v1/rlm/*",
+      "POST|PUT|PATCH|DELETE /api/v1/correlation/assets*",
+      "POST|PUT|PATCH|DELETE /simulate/*",
+      "POST|PUT|PATCH|DELETE /webhook/*",
+      "POST /run",
+      "POST /trace/replay"
+    ],
+    "auth_verify_endpoint": "POST /api/v1/auth/operator-verify",
+    "frontend_storage_and_secret_hygiene": {
+      "storage_mechanism": "browser sessionStorage key 'trinetra_operator_token'",
+      "leaked_secrets_in_dist_js": []
+    },
+    "nuances_and_gaps": [
+      "/api/v1/monitor/*, /api/v1/predict/*, /api/v1/netflow/analyze, /api/v1/correlation/analyze|events, /api/v1/dashboard/world-model/probe, /api/v1/dashboard/notifications/*/read, and WS /api/v1/monitor/ws remain Origin-allowlist guarded and only enforce token when TRINETRA_LOCAL_AUTH_TOKEN env var is explicitly set.",
+      "GET /health returns auth_token_enabled=false while sensitive_auth_enforced=true when TRINETRA_LOCAL_AUTH_TOKEN env var is unset."
+    ]
+  },
+  "3_isolated_unauthenticated_mutation_probes": {
+    "db_isolation": "Temporary directory SQLite/JSON/ledger via TRINETRA_DB_PATH (zero mutation to artifacts/incidents/cyberheal.db)",
+    "env_local_auth_token_set": false,
+    "probes_returning_401": [
+      ["POST", "/api/v1/auth/operator-verify", 401],
+      ["POST", "/api/v1/incidents/correlate", 401],
+      ["POST", "/api/v1/incidents", 401],
+      ["POST", "/api/v1/approvals/APPR-NONEXISTENT/approve", 401],
+      ["POST", "/api/v1/approvals/APPR-NONEXISTENT/reject", 401],
+      ["POST", "/api/v1/approvals/APPR-NONEXISTENT/cancel", 401],
+      ["POST", "/api/v1/approvals/APPR-NONEXISTENT/execute", 401],
+      ["POST", "/api/v1/rlm/records/REC-X/review", 401],
+      ["POST", "/api/v1/correlation/assets", 401],
+      ["POST", "/run", 401],
+      ["POST", "/trace/replay", 401],
+      ["POST", "/webhook/security-event", 401],
+      ["POST", "/simulate/bruteforce", 401]
+    ],
+    "valid_token_verify_result": {
+      "http_status": 200,
+      "body": {
+        "authenticated": true,
+        "auth_mode": "LOCAL_OPERATOR_TOKEN",
+        "safe_mode": true
+      }
+    }
+  },
+  "4_latest_full_regression": {
+    "command": "pytest -q -rs --tb=short",
+    "test_modules": 56,
+    "passed": 501,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 43,
+    "duration_seconds": 40.55,
+    "delta_from_report_a": "495 (Phase 4.4 / pre-closeout) + 3 unskipped CTU-13 tests + 3 new tests in tests/test_phase5_0_closeout.py = 501 passed",
+    "ci_portability_caveat": "0 skipped on this host because D:\\sih 2026\\CyberHeal\\data\\ctu13 is present; environments without CTU-13 will skip 3 tests cleanly (498 passed, 3 skipped)."
+  },
+  "5_ctu13_test_availability": {
+    "test_file": "tests/test_phase11b_ctu13_benchmark.py",
+    "collected_cases": 11,
+    "workspace_relative_data_ctu13_exists": false,
+    "host_ctu13_path": "D:\\sih 2026\\CyberHeal\\data\\ctu13",
+    "host_ctu13_exists": true,
+    "host_binetflow_count": 13,
+    "executed_locally_passed": 11
+  },
+  "6_state_280d_composition": {
+    "source_of_truth": "src/shield_rca/network_state/state_schema.py",
+    "total_dimension": 280,
+    "zero_ip_mac_hostname": true,
+    "actual_groups": {
+      "group_1_continuous_dynamics": "30 features x 5 stats (mean, std, max, last, trend) = 150",
+      "group_2_tcp_flags": "12 features x 4 stats (mean, max, last, delta) = 48",
+      "group_3_distribution_shape": "33 features x 2 stats (mean, last) = 66",
+      "group_4_network_endpoints": "6 derived endpoint/protocol diversity features = 6",
+      "group_5_macro_indicators": "10 holistic macro network features = 10"
+    },
+    "documentation_discrepancy": "Several markdown reports and root README.md inaccurately describe the vector as '4 x 70-D summary/delta/trend/last blocks'."
+  },
+  "7_model_preprocessing": {
+    "production_world_model": {
+      "model_dir": "artifacts/world_model",
+      "architecture": "StateResidualDynamicsModel (hidden_dim=128, num_blocks=2, max_horizon=16)",
+      "scaler_file": "artifacts/world_model/state_scaler.joblib",
+      "scaler_class": "sklearn.preprocessing.StandardScaler (with_mean=True, with_std=True, n_features_in=280)",
+      "scaler_sha256": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952",
+      "runtime_service_behavior": "PredictiveService.execute_from_state() passes raw unscaled float32 [280] arrays directly into WorldModelInference (best_model.pt) without loading state_scaler.joblib."
+    },
+    "candidate_c_shadow_model": {
+      "model_dir": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected",
+      "architecture": "TemporalContextResidualModel (hidden_dim=128, num_blocks=2, dropout=0.05, max_horizon=16, sequence_length=5)",
+      "scaler_file": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib",
+      "scaler_class": "sklearn.preprocessing.StandardScaler (with_mean=True, with_std=True, n_features_in=280)",
+      "scaler_sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "runtime_service_behavior": "ShadowWorldModelWrapper explicitly loads Candidate C's state_scaler.joblib and scales inputs via transform()/inverse_transform()."
+    },
+    "prod_vs_cand_c_scaler_difference": {
+      "max_abs_mean_diff": 118098958.8642211,
+      "max_abs_scale_diff": 118365262.42868337
+    },
+    "documentation_discrepancy": "Multiple reports falsely cite 'RobustScaler'; actual metadata ('scaler_type': 'standard') and .joblib objects for BOTH Production and Candidate C are StandardScaler."
+  },
+  "8_native_netflow_dimensions": {
+    "raw_argus_recommended_columns": 14,
+    "raw_argus_required_minimal_columns": 7,
+    "extracted_flow_host_feature_dim": 31,
+    "phase4_3_ctu13_temporal_bin_dim": 65,
+    "world_model_280d_compatible": false,
+    "ctu13_reconciled_raw_flows": 19976700,
+    "ctu13_reconciled_30s_bins": 15802
+  },
+  "9_agents_langgraph_and_cards": {
+    "base_agent_subclasses_in_langgraph_core": [
+      "CausorAgent",
+      "EscalationAgent",
+      "ExecutorAgent",
+      "GuardianAgent",
+      "IntakeAgent",
+      "PlannerAgent",
+      "ReflectiveLearningAgent",
+      "ScribeAgent",
+      "SentinelAgent",
+      "ThreatIntelAgent",
+      "VerifierAgent"
+    ],
+    "langgraph_base_agent_count": 11,
+    "orchestrator_classes_in_agent_orchestrator": [
+      "ApprovalGate",
+      "CommanderAgent",
+      "DiagnosisAgent",
+      "FinalStatusAgent"
+    ],
+    "total_agent_and_helper_classes": 15,
+    "dashboard_cards_returned": 12,
+    "compiled_graph_node_keys_count": 14,
+    "compiled_graph_utility_nodes": ["db", "execute_workflow", "save_checkpoint"]
+  },
+  "10_http_and_websocket_inventory": {
+    "api_route_objects": 95,
+    "unique_http_method_path_pairs_excl_head_options": 95,
+    "unique_http_paths": 94,
+    "multi_method_path": {
+      "/api/v1/incidents": ["GET", "POST"]
+    },
+    "websocket_routes": ["/api/v1/monitor/ws"],
+    "websocket_event_enums_count": 26,
+    "websocket_handshake_events": ["HELLO (Server Handshake)"],
+    "total_documented_ws_events": 27,
+    "csv_inventory_rows": 96,
+    "csv_vs_live_routes_diff": [],
+    "csv_stale_auth_control_rows_count": 14
+  },
+  "11_sqlite_database": {
+    "db_path": "artifacts/incidents/cyberheal.db",
+    "schema_version": 2,
+    "table_count": 12,
+    "tables": [
+      "agent_executions",
+      "audit_events",
+      "guardian_decisions",
+      "human_approvals",
+      "incident_evidence",
+      "incidents",
+      "reflective_learning_records",
+      "replay_sessions",
+      "response_executions",
+      "response_proposals",
+      "schema_migrations",
+      "verification_records"
+    ],
+    "observed_live_size_bytes_post_pytest": 3403776,
+    "observed_live_incidents_post_pytest": 257,
+    "observed_live_audit_events_post_pytest": 801,
+    "audit_chain_valid": true,
+    "snapshot_drift_cause": "tests/test_phase5_0_closeout.py:135 writes test incidents against the default singleton incident_approval_store during pytest runs, causing incident count growth beyond doc snapshots (224/235/246 -> 257)."
+  },
+  "12_frontend_structure": {
+    "lazy_page_modules": 18,
+    "world_model_tabs": 8,
+    "incident_management_tabs": 11
+  },
+  "13_frontend_build_and_bundle": {
+    "dist_assets_count": 24,
+    "entry_js_file": "dist/assets/index-DoH3eK53.js",
+    "entry_js_bytes": 47841,
+    "vendor_js_bytes": 134664,
+    "icons_js_bytes": 31731,
+    "entry_css_bytes": 33362,
+    "vite_reported_modules_count": 1618,
+    "bundle_contains_operator_auth_flow": true,
+    "leaked_secret_tokens": [],
+    "timestamp_anomaly": "src/main.jsx filesystem mtime (2026-12-04T18:52:22) is newer than dist/index.html (2026-12-04T17:57:46), though compiled dist JS already contains OperatorAuthProvider/trinetra_operator_token."
+  },
+  "14_live_browser_verification_readonly": {
+    "modules_verified": "18/18",
+    "world_model_tabs_verified": "8/8",
+    "incident_tabs_verified": "11/11",
+    "interactive_controls_verified": ["Operator Auth Session Modal", "Command Palette Ctrl+K"],
+    "responsive_viewports_zero_overflow": [
+      ["desktop_fhd", 1920, 1080, 0],
+      ["desktop_lg", 1440, 900, 0],
+      ["laptop_md", 1280, 800, 0],
+      ["tablet_landscape", 1024, 768, 0],
+      ["tablet_portrait", 768, 1024, 0],
+      ["mobile_sm", 390, 844, 0],
+      ["mobile_xs", 375, 812, 0]
+    ],
+    "console_errors": 0,
+    "page_errors": 0,
+    "api_5xx": 0,
+    "screenshots_indexed_in_manifest": 30
+  },
+  "15_demonstration_evidence": {
+    "functional_demos": "8 (Demos A-H)",
+    "auth_boundary_gate": "1 (Operator_Auth_Boundary HTTP 401)",
+    "total_report_rows_passing": 9,
+    "fixture_disclosure": "Demos C-F use labelled deterministic fixtures in isolated SQLite copies; Demo G uses two real Uvicorn OS subprocesses (PID 30836 -> PID 41724); Demo H reads frozen Phase 4.3 artifacts."
+  },
+  "16_protected_checkpoints_verified": {
+    "all_bit_identical": true,
+    "assets": [
+      {
+        "name": "production_world_model",
+        "path": "artifacts/world_model/best_model.pt",
+        "size_bytes": 584117,
+        "sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+        "status": "ACTIVE_FROZEN"
+      },
+      {
+        "name": "candidate_c_model",
+        "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt",
+        "size_bytes": 800446,
+        "sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+        "status": "UNPROMOTED_SHADOW_ONLY"
+      },
+      {
+        "name": "candidate_c_scaler",
+        "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib",
+        "size_bytes": 7303,
+        "sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+        "status": "FROZEN_STANDARD_SCALER"
+      }
+    ]
+  },
+  "17_phase5_manifest_integrity": {
+    "manifest_path": "artifacts/final_project_completion/phase5_0/PHASE5_0_ARTIFACT_MANIFEST.json",
+    "indexed_entries": 82,
+    "deliverables_excl_self": 52,
+    "deliverables_total": 53,
+    "screenshots": 30,
+    "missing": [],
+    "hash_mismatch": []
+  },
+  "18_root_readme_consistency": {
+    "aligned_items": [
+      "501 passed / 0 skipped badge and prose",
+      "95 HTTP route pairs / 94 paths + 1 WS",
+      "47.84 kB / 14.92 kB gzip bundle metrics and 7/7 viewports",
+      "Mandatory X-TRINETRA-Token, 56 test modules, omium removal note"
+    ],
+    "inconsistencies_found": [
+      "Line 20 states '4 x 70-D summary/delta/trend/last blocks' instead of the 5 groups (150+48+66+6+10) in state_schema.py.",
+      "Line 51 cites SQLite snapshot '696 hash-chained audit events', whereas post-pytest live DB holds 801 audit events / 257 incidents."
+    ]
+  },
+  "19_license_and_dataset_restrictions": {
+    "license": "MIT License (Copyright (c) 2025 Joshua Seyi Ibitoye, LICENSE)",
+    "citation": "CITATION.cff (SHIELD-RCA origin metadata, v0.1.0)",
+    "tracked_dataset_archives_or_captures_in_git": 0,
+    "external_host_datasets_verified": {
+      "cic_ids2017_zip_bytes": 240838240,
+      "ctu13_zip_bytes": 2534977146,
+      "historical_archive_size_typo_in_phase2_1_report": 186818416
+    }
+  },
+  "20_dependency_status": {
+    "python_packages_installed_on_host": 163,
+    "requirements_txt_status": "omium>=0.4.3 removed/commented out",
+    "pip_check_exit_code": 1,
+    "pip_check_errors": [
+      "grpcio-tools 1.70.0 has requirement protobuf<6.0dev,>=5.26.1, but you have protobuf 6.33.6.",
+      "omium 0.4.3 has requirement protobuf<6.0,>=5.26.1, but you have protobuf 6.33.6.",
+      "omium-contracts 0.1.0 has requirement protobuf<6,>=5.27, but you have protobuf 6.33.6."
+    ],
+    "npm_offline_audit_exit_code": 0,
+    "npm_vulnerabilities_total": 0,
+    "npm_dependencies_total": 276
+  }
+}

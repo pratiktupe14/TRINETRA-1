@@ -1,0 +1,10 @@
+model_name,checkpoint_status,params,z_mae_k1,z_mse_k1,gain_vs_persistence_pct,latency_p50_ms,latency_p99_ms,notes
+Persistence,AUDITED_BASELINE,0,0.285287,1.303944,0.0,N/A,N/A,Phase 6.0 CIC-2017 Protocol A reference
+StateResidualDynamicsModel_Production_v1,FROZEN_ACTIVE_CHECKPOINT,143816,0.293729,1.303554,-2.96,0.7637,2.0861,Active production checkpoint (unchanged)
+GRUDynamicsWorldModel,AUDITED_PHASE2_1,291912,0.243309,1.068122,14.71,0.5362,1.9737,Phase 2.1 GRU baseline
+GRUAttentionDynamicsWorldModel,AUDITED_PHASE2_1,324936,0.241468,1.070616,15.36,0.711,1.9215,Phase 2.1 GRU+Attention baseline
+TemporalContextResidualModel_CandidateC,FROZEN_UNPROMOTED_SHADOW,195912,0.235423,1.041171,17.48,1.3181,3.0084,Candidate C (unpromoted shadow baseline)
+CandidateD_D1_CIC2017_symlogV2,TRAINED_UNPROMOTED_RESEARCH,297233,0.358893,0.374367,16.8,2.8487,9.5568,Evaluated in symlog+v2 Z-space (vs Candidate D Persistence baseline)
+CandidateD_D2_CSE2018_30sBins,TRAINED_UNPROMOTED_RESEARCH,297233,0.396004,0.872286,-17.34,2.6031,5.7587,CSE-18 Known Test; Unseen Test MAE=0.391883 (-6.51% vs Pers)
+CandidateD_D3_JointDomainA,TRAINED_UNPROMOTED_RESEARCH,297233,0.396883,0.420715,6.92,2.4942,7.0071,"CSE-18 Known MAE=0.563997 (-30.96%), Unseen MAE=0.480462 (-10.05%)"
+CandidateD_D4_CTU13_DomainB_65D,TRAINED_UNPROMOTED_RESEARCH,252003,0.280691,0.269874,4.9,3.0437,6.3741,CTU-13 Domain B 65-D Known MAE=0.280691; Unseen MAE=0.280855 (5.53%)

@@ -1,0 +1,55 @@
+{
+  "version": "3.0.0",
+  "registered_signals_count": 6,
+  "signals": [
+    {
+      "id": "SIGNAL_A",
+      "name": "World Model Predictive Anomaly Signal",
+      "type": "SIGNAL_A_WORLD_MODEL",
+      "description": "Forecasting residuals across horizons k in {1, 3, 5}, group attributions, and trajectory divergence.",
+      "calibrated_probability": false,
+      "provenance": "TemporalContextResidualModel",
+      "evidence_role": "Predictive Trajectory Anomaly"
+    },
+    {
+      "id": "SIGNAL_B",
+      "name": "Sentinel Detection Signal",
+      "type": "SIGNAL_B_SENTINEL",
+      "description": "Known signature and rule-based detector hits, confidence levels, and provenance.",
+      "provenance": "Sentinel_SuricataEngine",
+      "evidence_role": "Signature / Known Exploit Corroboration"
+    },
+    {
+      "id": "SIGNAL_C",
+      "name": "Temporal Progression Signal",
+      "type": "SIGNAL_C_TEMPORAL_PROGRESSION",
+      "description": "Multi-window persistence, score trend acceleration, and regime shift tracking.",
+      "provenance": "TemporalProgressionEngine",
+      "evidence_role": "Persistence & Trajectory Escalation"
+    },
+    {
+      "id": "SIGNAL_D",
+      "name": "Network Behaviour Signal",
+      "type": "SIGNAL_D_NETWORK_BEHAVIOUR",
+      "description": "Empirical network-behavioral metrics: SYN/ACK ratio, flow burst rate, fan-out probe count.",
+      "provenance": "NetworkBehaviourMonitor",
+      "evidence_role": "Statistical Anomaly Corroboration"
+    },
+    {
+      "id": "SIGNAL_E",
+      "name": "Threat Intelligence Signal",
+      "type": "SIGNAL_E_THREAT_INTEL",
+      "description": "Local/offline indicator matches (IP, CIDR, domain, hash) with TTL check and confidence.",
+      "provenance": "ThreatIntelStore",
+      "evidence_role": "Known Adversary Indicator Matching"
+    },
+    {
+      "id": "SIGNAL_F",
+      "name": "Endpoint & Asset Context Signal",
+      "type": "SIGNAL_F_ASSET_CONTEXT",
+      "description": "Criticality rating, role, allowlists, and active maintenance window suppression.",
+      "provenance": "AssetContextStore",
+      "evidence_role": "Operational Context & Benign Contradiction"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Session,Control_Type,Target_Model,ROC_AUC,PR_AUC,Recall@1%FPR,Verdict
+CTU-13 Scenario 10 Host Windows,Shuffled-Feature Control,NetFlow_Hybrid_TailEnsemble (Host Level),0.5,0.0001,0.00%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 10 Host Windows,100-Permutation Label Control,NetFlow_Hybrid_TailEnsemble (Host Level),0.5,0.0001,0.00%,PASS (COLLAPSED TO NULL 0.50)
+Friday-Morning (Botnet),Timestamp-Only Baseline,Timestamp Progression,0.6537,0.2148,4.74%,PASS (CONTROL BASELINE)
+Friday-Morning (Botnet),Row-Index-Only Baseline,Row Index Progression,0.6537,0.2148,4.74%,PASS (CONTROL BASELINE)
+Friday-Morning (Botnet),Shuffled-Feature Control,Config 8v2: Tail-Extrapolated Fusion (Weighted),0.5266,0.1225,1.50%,PASS (COLLAPSED TO CHANCE)
+Friday-Morning (Botnet),100-Permutation Label Control,Config 8v2: Tail-Extrapolated Fusion (Weighted),0.4999,0.1049,0.00%,PASS (COLLAPSED TO NULL 0.50)
+Thursday-Infil (Infiltration),Timestamp-Only Baseline,Timestamp Progression,0.2829,0.002,0.00%,PASS (CONTROL BASELINE)
+Thursday-Infil (Infiltration),Row-Index-Only Baseline,Row Index Progression,0.2829,0.002,0.00%,PASS (CONTROL BASELINE)
+Thursday-Infil (Infiltration),Shuffled-Feature Control,Config 8v2: Tail-Extrapolated Fusion (Weighted),0.409,0.0025,0.00%,PASS (COLLAPSED TO CHANCE)
+Thursday-Infil (Infiltration),100-Permutation Label Control,Config 8v2: Tail-Extrapolated Fusion (Weighted),0.4965,0.0031,0.00%,PASS (COLLAPSED TO NULL 0.50)

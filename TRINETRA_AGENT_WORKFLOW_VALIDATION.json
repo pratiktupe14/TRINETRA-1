@@ -1,0 +1,178 @@
+{
+  "phase": "5.2",
+  "validation_type": "Research Foundation E2E System Validation (SAFE_MODE=True)",
+  "agent_inventory_reconciliation": {
+    "total_implemented_classes": 15,
+    "langgraph_baseagent_nodes": [
+      "IntakeAgent",
+      "SentinelAgent",
+      "ThreatIntelAgent",
+      "CausorAgent",
+      "PlannerAgent",
+      "GuardianAgent",
+      "ExecutorAgent",
+      "VerifierAgent",
+      "EscalationAgent",
+      "ReflectiveLearningAgent",
+      "ScribeAgent"
+    ],
+    "orchestrator_and_helper_classes": [
+      "CommanderAgent",
+      "DiagnosisAgent",
+      "ApprovalGate",
+      "FinalStatusAgent"
+    ],
+    "user_requested_14_agents_present_in_code": true,
+    "missing_from_code": [],
+    "additional_implemented_node_beyond_14": [
+      "EscalationAgent"
+    ],
+    "authority_source": "artifacts/final_project_completion/phase5_0/TRINETRA_AGENT_INVENTORY.csv"
+  },
+  "langgraph_direct_execution": {
+    "test_case": "Failure -> Retry (max_retries=1) -> ReflectiveLearningAgent -> EscalationAgent -> ScribeAgent",
+    "incident_id": "INC-LG-ESC-6A7E37",
+    "final_status": "ESCALATED_FINAL",
+    "retry_count": 2,
+    "escalated": true,
+    "rlm_history_entries": 1,
+    "learning_recommendation": "REVIEW_POLICY"
+  },
+  "commander_agent_orchestrated_lifecycle": {
+    "synthetic_e2e_test": {
+      "incident_id": "INC-CMD-OK-5B2C16",
+      "paused_step": "PENDING_APPROVAL",
+      "approval_id": "APPR-44B39B87",
+      "resumed_status": "RESOLVED",
+      "verification_passed": true,
+      "executed_agent_sequence": [
+        "DiagnosisAgent",
+        "ThreatIntelAgent",
+        "CausorAgent",
+        "PlannerAgent",
+        "GuardianAgent",
+        "GuardianAgent",
+        "ExecutorAgent",
+        "VerifierAgent",
+        "FinalStatusAgent",
+        "ScribeAgent"
+      ],
+      "audit_events_count": 4,
+      "simulations_count": 1,
+      "verifications_count": 1,
+      "rlm_records_count": 1
+    },
+    "real_dataset_ddos_e2e_test": {
+      "scenario_id": "SCEN-11-DDOS-FULL-CYBERHEAL-E2E",
+      "target_ip": "10.60.9.10",
+      "composite_threat_score": 0.7573,
+      "corroborating_signals": [
+        "SIGNAL_A_WORLD_MODEL",
+        "SIGNAL_B_SENTINEL",
+        "SIGNAL_D_NETWORK_BEHAVIOUR"
+      ],
+      "proposed_mitigation": "MONITOR_TELEMETRY",
+      "guardian_decision": "REQUIRE_HUMAN_APPROVAL",
+      "approval_result": "APPROVED",
+      "simulated_execution_result": "COMPLETED_SIMULATED",
+      "verification_result": "VERIFIED_SIMULATED",
+      "final_incident_status": "RESOLVED",
+      "executed_agent_sequence": [
+        "DiagnosisAgent",
+        "ThreatIntelAgent",
+        "CausorAgent",
+        "PlannerAgent",
+        "GuardianAgent",
+        "GuardianAgent",
+        "ExecutorAgent",
+        "VerifierAgent",
+        "FinalStatusAgent",
+        "ScribeAgent"
+      ]
+    }
+  },
+  "safety_and_governance_gates": {
+    "approved_plan_execution": {
+      "http_status": 200,
+      "incident_status": "RESOLVED",
+      "safe_mode": true,
+      "real_os_mutated": false,
+      "simulations_count": 1
+    },
+    "duplicate_execution_prevention": {
+      "second_execute_http_status": 409,
+      "detail": "Incident 'INC-SAF-APP-6367F0' already RESOLVED"
+    },
+    "rollback_simulation": {
+      "http_status": 200,
+      "incident_status": "ROLLED_BACK_SIMULATED",
+      "rolled_back": true
+    },
+    "rejected_recovery_plan": {
+      "http_status": 200,
+      "approval_status": "REJECTED",
+      "incident_status": "REJECTED",
+      "simulations_executed": 0
+    },
+    "expired_approval_enforcement": {
+      "approve_expired_http_status": 400,
+      "approve_expired_detail": "Approval request APPR-D04072CC has expired and cannot be authorized.",
+      "execute_expired_http_status": 409,
+      "execute_expired_detail": "Approval 'APPR-D04072CC' is not APPROVED",
+      "incident_status_after_expiry": "APPROVAL_EXPIRED",
+      "guardian_direct_decision": "EXPIRED_PROPOSAL",
+      "guardian_blocking_reason": "Response proposal expired before evaluation",
+      "limitation_note": "On POST /approvals/{id}/execute, ApprovalRecord.is_expired checks status == PENDING while the route checks status != APPROVED first, returning HTTP 409 instead of HTTP 410."
+    },
+    "unauthorized_request": {
+      "http_status": 401,
+      "error": "Unauthorized"
+    },
+    "modified_plan_after_approval": {
+      "http_status": 409,
+      "detail": "Submitted plan_hash missing or mismatch; tampering rejected"
+    },
+    "unsafe_action_on_critical_asset": {
+      "guardian_approved": false,
+      "guardian_decision": "PROTECTED_ASSET",
+      "blocking_reason": "Protected critical asset (CRITICAL) prohibits unrestricted QUARANTINE_SERVICE",
+      "incident_status": "BLOCKED_BY_GUARDIAN",
+      "simulations_executed": 0
+    },
+    "verification_failure": {
+      "incident_id": "INC-SAF-VF-8C9685",
+      "verification_passed": false,
+      "final_status": "SIMULATION_FAILED",
+      "learning_recommendation": "REVIEW_POLICY"
+    },
+    "emergency_escalation": {
+      "incident_id": "INC-SAF-RBF-AF37E3",
+      "rollback_failed": true,
+      "final_incident_status": "ESCALATED"
+    }
+  },
+  "rlm_learning_validation": {
+    "sqlite_rlm_records_count": 7,
+    "jsonl_rlm_records_count": 7,
+    "ineffective_or_blocked_recommendations_identified": 7,
+    "human_feedback_review": {
+      "record_id": "rec-1761dbb813ae",
+      "http_status": 200,
+      "review_status": "ACCEPTED_FOR_RESEARCH",
+      "reviewed_by": "lead_researcher"
+    },
+    "autonomous_model_mutation": false,
+    "rlm_mutation_forbidden_invariant": true
+  },
+  "process_restart_and_offline_degradation": {
+    "subprocess_cold_boot_ms": 6300.47,
+    "restart_recovery_healthy": true,
+    "inflight_simulation_recovered_status": "INTERRUPTED_BY_RESTART",
+    "resolved_incident_preserved_status": "RESOLVED",
+    "audit_chain_valid_after_recovery": true,
+    "supabase_offline_run_status": 503,
+    "missing_netflow_file_status": 404,
+    "omium_cloud_disabled": false,
+    "windows_eventlog_disabled": false
+  }
+}

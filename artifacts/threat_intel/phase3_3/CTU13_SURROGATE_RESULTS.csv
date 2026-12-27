@@ -1,0 +1,41 @@
+Evaluation_Protocol,Scenario,Target_Evaluation,Model,Calibrated_Threshold,N_total,N_pos,N_neg,Prevalence,ROC_AUC,PR_AUC,PR_AUC_Lift,Recall@1.0%FPR,Recall@0.1%FPR,Val_Calibrated_Recall,Val_Calibrated_FPR,Precision,F1,False_Alerts_per_100k
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs Normal,NetFlow_HistGBM,0.15668,5580,901,4679,16.147%,0.9969,0.9907,6.14,97.00%,96.34%,96.34%,0.150%,99.20%,97.75%,149.6
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs Normal,NetFlow_LogReg_Calibrated,0.97052,5580,901,4679,16.147%,0.6512,0.3311,2.05,12.87%,9.66%,7.77%,0.000%,100.00%,14.42%,0.0
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs Normal,NetFlow_RF,0.32799,5580,901,4679,16.147%,0.9965,0.9894,6.13,96.78%,96.12%,95.67%,0.043%,99.77%,97.68%,42.7
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs Normal,NetFlow_Statistical_Baseline,127.75493,5580,901,4679,16.147%,0.7389,0.2495,1.55,0.00%,0.00%,0.00%,1.988%,0.00%,0.00%,1987.6
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs (Normal+Background),NetFlow_HistGBM,0.15668,129832,901,128931,0.694%,0.9947,0.7637,110.05,95.01%,53.50%,96.34%,1.899%,26.18%,41.17%,1898.7
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs (Normal+Background),NetFlow_LogReg_Calibrated,0.97052,129832,901,128931,0.694%,0.8033,0.0405,5.84,6.77%,2.77%,7.77%,1.281%,4.07%,5.34%,1281.3
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs (Normal+Background),NetFlow_RF,0.32799,129832,901,128931,0.694%,0.9884,0.4726,68.1,89.68%,22.75%,95.67%,2.799%,19.28%,32.09%,2799.2
+Protocol 1: Cross-Scenario,Scenario 5,Botnet vs (Normal+Background),NetFlow_Statistical_Baseline,127.75493,129832,901,128931,0.694%,0.4977,0.0063,0.91,0.00%,0.00%,0.00%,0.624%,0.00%,0.00%,623.6
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs Normal,NetFlow_HistGBM,0.08023,122199,106352,15847,87.032%,0.8088,0.9466,1.09,0.12%,0.02%,1.28%,1.994%,81.16%,2.52%,1994.1
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs Normal,NetFlow_LogReg_Calibrated,0.92896,122199,106352,15847,87.032%,0.7661,0.9614,1.1,42.36%,16.80%,31.77%,0.549%,99.74%,48.19%,549.0
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs Normal,NetFlow_RF,0.30695,122199,106352,15847,87.032%,0.9608,0.9827,1.13,0.09%,0.00%,35.02%,2.101%,99.11%,51.75%,2101.3
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs Normal,NetFlow_Statistical_Baseline,135.46005,122199,106352,15847,87.032%,0.9514,0.9911,1.14,43.35%,21.01%,40.34%,0.480%,99.82%,57.46%,479.6
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs (Normal+Background),NetFlow_HistGBM,0.08023,1309791,106352,1203439,8.120%,0.8017,0.2064,2.54,0.09%,0.01%,1.28%,3.580%,3.06%,1.81%,3580.3
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs (Normal+Background),NetFlow_LogReg_Calibrated,0.92896,1309791,106352,1203439,8.120%,0.8343,0.4943,6.09,20.92%,11.05%,31.77%,1.704%,62.23%,42.06%,1703.9
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs (Normal+Background),NetFlow_RF,0.30695,1309791,106352,1203439,8.120%,0.9384,0.395,4.87,0.00%,0.00%,35.02%,4.205%,42.39%,38.35%,4205.2
+Protocol 1: Cross-Scenario,Scenario 10,Botnet vs (Normal+Background),NetFlow_Statistical_Baseline,135.46005,1309791,106352,1203439,8.120%,0.906,0.5586,6.88,33.89%,5.47%,40.34%,1.522%,70.08%,51.20%,1521.7
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs Normal,NetFlow_HistGBM,0.15668,10882,8164,2718,75.023%,0.3703,0.7369,0.98,14.70%,0.23%,0.15%,0.074%,85.71%,0.29%,73.6
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs Normal,NetFlow_LogReg_Calibrated,0.97052,10882,8164,2718,75.023%,0.2297,0.6542,0.87,8.94%,8.89%,9.25%,13.392%,67.47%,16.27%,13392.2
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs Normal,NetFlow_RF,0.32799,10882,8164,2718,75.023%,0.861,0.9412,1.25,22.35%,9.14%,14.20%,0.258%,99.40%,24.84%,257.5
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs Normal,NetFlow_Statistical_Baseline,127.75493,10882,8164,2718,75.023%,0.9636,0.9761,1.3,8.73%,8.71%,9.52%,1.104%,96.28%,17.32%,1103.8
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs (Normal+Background),NetFlow_HistGBM,0.15668,107251,8164,99087,7.612%,0.779,0.1811,2.38,0.12%,0.00%,0.15%,1.797%,0.67%,0.24%,1797.4
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs (Normal+Background),NetFlow_LogReg_Calibrated,0.97052,107251,8164,99087,7.612%,0.783,0.2376,3.12,9.19%,2.82%,9.25%,1.160%,39.65%,15.00%,1159.6
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs (Normal+Background),NetFlow_RF,0.32799,107251,8164,99087,7.612%,0.9531,0.4381,5.76,0.00%,0.00%,14.20%,2.723%,30.05%,19.28%,2722.9
+Protocol 1: Cross-Scenario,Scenario 11,Botnet vs (Normal+Background),NetFlow_Statistical_Baseline,127.75493,107251,8164,99087,7.612%,0.6709,0.1764,2.32,12.37%,0.55%,9.52%,0.820%,48.87%,15.93%,820.5
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs Normal,NetFlow_HistGBM,0.15668,9796,2168,7628,22.131%,0.6855,0.4717,2.13,20.16%,14.30%,17.34%,0.236%,95.43%,29.35%,236.0
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs Normal,NetFlow_LogReg_Calibrated,0.97052,9796,2168,7628,22.131%,0.741,0.6044,2.73,32.47%,18.59%,9.04%,0.013%,99.49%,16.58%,13.1
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs Normal,NetFlow_RF,0.32799,9796,2168,7628,22.131%,0.8882,0.6991,3.16,23.75%,4.80%,10.42%,0.131%,95.76%,18.80%,131.1
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs Normal,NetFlow_Statistical_Baseline,127.75493,9796,2168,7628,22.131%,0.8673,0.5759,2.6,10.93%,1.94%,0.88%,0.000%,100.00%,1.74%,0.0
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs (Normal+Background),NetFlow_HistGBM,0.15668,325471,2168,323303,0.666%,0.721,0.0344,5.16,16.70%,1.89%,17.34%,1.118%,9.42%,12.21%,1118.1
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs (Normal+Background),NetFlow_LogReg_Calibrated,0.97052,325471,2168,323303,0.666%,0.846,0.0526,7.9,16.70%,0.42%,9.04%,0.541%,10.07%,9.53%,541.3
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs (Normal+Background),NetFlow_RF,0.32799,325471,2168,323303,0.666%,0.811,0.0223,3.34,4.98%,0.78%,10.42%,1.872%,3.60%,5.35%,1871.6
+Protocol 1: Cross-Scenario,Scenario 12,Botnet vs (Normal+Background),NetFlow_Statistical_Baseline,127.75493,325471,2168,323303,0.666%,0.6272,0.0083,1.25,0.92%,0.00%,0.88%,0.850%,0.69%,0.77%,849.7
+Protocol 2: Unseen Rbot Zero-Day,Scenario 10,Botnet vs Normal,NetFlow_HistGBM,0.18016,122199,106352,15847,87.032%,0.8627,0.9679,1.11,0.14%,0.03%,4.78%,1.445%,95.69%,9.11%,1445.1
+Protocol 2: Unseen Rbot Zero-Day,Scenario 10,Botnet vs (Normal+Background),NetFlow_HistGBM,0.18016,1309791,106352,1203439,8.120%,0.8609,0.3343,4.12,0.10%,0.01%,4.78%,2.200%,16.12%,7.38%,2200.1
+Protocol 2: Unseen Rbot Zero-Day,Scenario 11,Botnet vs Normal,NetFlow_HistGBM,0.18016,10882,8164,2718,75.023%,0.7298,0.9187,1.22,50.53%,25.96%,0.21%,0.037%,94.44%,0.42%,36.8
+Protocol 2: Unseen Rbot Zero-Day,Scenario 11,Botnet vs (Normal+Background),NetFlow_HistGBM,0.18016,107251,8164,99087,7.612%,0.8114,0.2949,3.87,0.17%,0.00%,0.21%,1.564%,1.08%,0.35%,1564.3
+Protocol 2: Unseen Virut Zero-Day,Scenario 5,Botnet vs Normal,NetFlow_HistGBM,0.09926,5580,901,4679,16.147%,0.9981,0.9935,6.15,97.67%,96.67%,97.11%,0.256%,98.65%,97.87%,256.5
+Protocol 2: Unseen Virut Zero-Day,Scenario 5,Botnet vs (Normal+Background),NetFlow_HistGBM,0.09926,129832,901,128931,0.694%,0.9962,0.8091,116.59,95.23%,63.71%,97.11%,2.418%,21.92%,35.77%,2417.6
+Protocol 2: Unseen NSIS.ay Zero-Day,Scenario 12,Botnet vs Normal,NetFlow_HistGBM,0.09926,9796,2168,7628,22.131%,0.6429,0.4559,2.06,21.59%,14.30%,19.56%,0.341%,94.22%,32.39%,340.8
+Protocol 2: Unseen NSIS.ay Zero-Day,Scenario 12,Botnet vs (Normal+Background),NetFlow_HistGBM,0.09926,325471,2168,323303,0.666%,0.7148,0.037,5.55,16.56%,2.81%,19.56%,1.546%,7.82%,11.17%,1546.2

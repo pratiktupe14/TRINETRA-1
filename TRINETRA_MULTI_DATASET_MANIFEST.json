@@ -1,0 +1,214 @@
+{
+  "manifest_version": "6.1.2",
+  "generated_at_utc": "2026-12-09T12:41:49.113874+00:00",
+  "audited_raw_corpus_flows_total": 39040445,
+  "single_unified_model_claim": false,
+  "domain_separation": {
+    "domain_a": "CIC-IDS2017 + CSE-CIC-IDS2018 (78-D Canonical -> 280-D NetworkStateEncoder)",
+    "domain_b": "CTU-13 Argus NetFlow (14-D Argus -> 31-D flow/host & 65-D 30s bins; NEVER mixed into 280-D)"
+  },
+  "datasets": {
+    "cic_ids2017": {
+      "path": "D:\\TRINETRA\\file\\archive.zip",
+      "exists": true,
+      "sha256": "51c868a526d3ad493ca0cdd6630d9cb608b6818c19a5bb883c017bf3ad48b666",
+      "size_bytes": 240838240,
+      "audited_raw_flows": 2830743,
+      "audited_usable_flows": 2830628,
+      "excluded_flows": 115,
+      "exclusion_reason": "negative flow duration rows dropped per CIC-IDS2017 audit",
+      "csv_files": [
+        {
+          "filename": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+          "uncompressed_bytes": 77123859,
+          "compressed_bytes": 18649412
+        },
+        {
+          "filename": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+          "uncompressed_bytes": 76906168,
+          "compressed_bytes": 13598367
+        },
+        {
+          "filename": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+          "uncompressed_bytes": 58316725,
+          "compressed_bytes": 16989662
+        },
+        {
+          "filename": "Monday-WorkingHours.pcap_ISCX.csv",
+          "uncompressed_bytes": 176927918,
+          "compressed_bytes": 54016820
+        },
+        {
+          "filename": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+          "uncompressed_bytes": 83102436,
+          "compressed_bytes": 20895356
+        },
+        {
+          "filename": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+          "uncompressed_bytes": 52023263,
+          "compressed_bytes": 15267924
+        },
+        {
+          "filename": "Tuesday-WorkingHours.pcap_ISCX.csv",
+          "uncompressed_bytes": 135078995,
+          "compressed_bytes": 40021654
+        },
+        {
+          "filename": "Wednesday-workingHours.pcap_ISCX.csv",
+          "uncompressed_bytes": 225166395,
+          "compressed_bytes": 61397381
+        }
+      ],
+      "domain": "DomainA_280D",
+      "timestamp_fidelity": "FLOW_ORDER_INDEX_ONLY (hazard_valid=0.0)"
+    },
+    "cse_cic_ids2018": {
+      "path": "D:\\sih 2026\\CyberHeal\\data\\cic_ids2018\\processed",
+      "exists": true,
+      "file_count": 10,
+      "total_bytes": 6886649507,
+      "audited_raw_flows": 16233002,
+      "audited_usable_flows": 16232943,
+      "excluded_flows": 59,
+      "exclusion_reason": "embedded headers, 1970 corruption, malformed sparse rows across 28-02/01-03",
+      "csv_files": [
+        {
+          "filename": "Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 352368373
+        },
+        {
+          "filename": "Friday-16-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 333723605
+        },
+        {
+          "filename": "Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 382840456
+        },
+        {
+          "filename": "Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 4054925350
+        },
+        {
+          "filename": "Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 107842858
+        },
+        {
+          "filename": "Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 375945899
+        },
+        {
+          "filename": "Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 382636202
+        },
+        {
+          "filename": "Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 358223333
+        },
+        {
+          "filename": "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 328893673
+        },
+        {
+          "filename": "Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv",
+          "bytes": 209249758
+        }
+      ],
+      "domain": "DomainA_280D",
+      "timestamp_fidelity": "12H_REPAIRED_POSIX_SECONDS (hazard_valid=1.0 on pre-onset windows)"
+    },
+    "ctu13": {
+      "path": "D:\\TRINETRA\\file\\CTU13\\CTU13\\CTU-13-Dataset",
+      "exists": true,
+      "binetflow_count": 13,
+      "total_binetflow_bytes": 2728325603,
+      "total_binetflow_rows": 19976700,
+      "pcap_count": 13,
+      "total_pcap_bytes": 77009987473,
+      "non_traffic_executables_quarantined_untouched": [
+        "7/sogou_explorer_silent_1.4.0.418_2136.exe"
+      ],
+      "domain": "DomainB_NetFlow_31D_65D",
+      "world_model_280d_compatible": false,
+      "scenarios": [
+        {
+          "scenario_id": "scenario_1",
+          "file": "1/capture20110810.binetflow",
+          "bytes": 386629271,
+          "rows": 2824636
+        },
+        {
+          "scenario_id": "scenario_2",
+          "file": "2/capture20110811.binetflow",
+          "bytes": 247231783,
+          "rows": 1808122
+        },
+        {
+          "scenario_id": "scenario_3",
+          "file": "3/capture20110812.binetflow",
+          "bytes": 639643247,
+          "rows": 4710638
+        },
+        {
+          "scenario_id": "scenario_4",
+          "file": "4/capture20110815.binetflow",
+          "bytes": 153789874,
+          "rows": 1121076
+        },
+        {
+          "scenario_id": "scenario_5",
+          "file": "5/capture20110815-2.binetflow",
+          "bytes": 17766203,
+          "rows": 129832
+        },
+        {
+          "scenario_id": "scenario_6",
+          "file": "6/capture20110816.binetflow",
+          "bytes": 76780048,
+          "rows": 558919
+        },
+        {
+          "scenario_id": "scenario_7",
+          "file": "7/capture20110816-2.binetflow",
+          "bytes": 15630512,
+          "rows": 114077
+        },
+        {
+          "scenario_id": "scenario_8",
+          "file": "8/capture20110816-3.binetflow",
+          "bytes": 403955463,
+          "rows": 2954230
+        },
+        {
+          "scenario_id": "scenario_9",
+          "file": "9/capture20110817.binetflow",
+          "bytes": 285841002,
+          "rows": 2087508
+        },
+        {
+          "scenario_id": "scenario_10",
+          "file": "10/capture20110818.binetflow",
+          "bytes": 179074339,
+          "rows": 1309791
+        },
+        {
+          "scenario_id": "scenario_11",
+          "file": "11/capture20110818-2.binetflow",
+          "bytes": 14596615,
+          "rows": 107251
+        },
+        {
+          "scenario_id": "scenario_12",
+          "file": "12/capture20110819.binetflow",
+          "bytes": 44718958,
+          "rows": 325471
+        },
+        {
+          "scenario_id": "scenario_13",
+          "file": "13/capture20110815-3.binetflow",
+          "bytes": 262668288,
+          "rows": 1925149
+        }
+      ]
+    }
+  }
+}

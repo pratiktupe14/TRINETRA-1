@@ -1,0 +1,4 @@
+configuration,workload,queue_max,microbatch_size,submitted,completed,dropped_shed,coverage_pct,latency_p50_ms,latency_p95_ms,latency_p99_ms,throughput_states_s
+Phase_6_6_1_Recorded_Baseline_CPU_Seq1,Live_WiFi_7478_states,64,1,7478,4315,3163,57.7,27.894,75.9896,248.2926,N/A_burst_variable
+Phase_6_6_2_Sequential_Replay_CPU_mb1,Recorded_Burst_Replay_600_states,64,1,600,121,479,20.17,51.237,136.849,175.7408,14.2
+Phase_6_6_2_Optimized_Microbatch32_CPU,Recorded_Burst_Replay_1500_states,64,32,1500,1500,0,100.0,4.1282,14.7942,25.2192,129.76

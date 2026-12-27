@@ -1,0 +1,153 @@
+{
+  "version": "3.0.0",
+  "count": 10,
+  "indicators": [
+    {
+      "value": "205.174.165.73",
+      "indicator_type": "IP",
+      "source": "CIC_IDS2017_BOTNET_FEED",
+      "confidence": 0.95,
+      "tags": [
+        "botnet",
+        "ares",
+        "c2",
+        "cic_ids2017"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CIC-IDS2017 Ares Botnet Command & Control server",
+      "is_active": true
+    },
+    {
+      "value": "192.168.10.15",
+      "indicator_type": "IP",
+      "source": "CIC_IDS2017_BOTNET_FEED",
+      "confidence": 0.9,
+      "tags": [
+        "botnet",
+        "victim_host",
+        "cic_ids2017"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CIC-IDS2017 Botnet infected internal host",
+      "is_active": true
+    },
+    {
+      "value": "192.168.10.8",
+      "indicator_type": "IP",
+      "source": "CIC_IDS2017_INFILTRATION_FEED",
+      "confidence": 0.92,
+      "tags": [
+        "infiltration",
+        "victim_host",
+        "cic_ids2017"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CIC-IDS2017 Infiltration target internal workstation",
+      "is_active": true
+    },
+    {
+      "value": "192.168.10.25",
+      "indicator_type": "IP",
+      "source": "CIC_IDS2017_INFILTRATION_FEED",
+      "confidence": 0.9,
+      "tags": [
+        "infiltration",
+        "pivot",
+        "cic_ids2017"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CIC-IDS2017 Infiltration lateral movement target",
+      "is_active": true
+    },
+    {
+      "value": "147.32.84.165",
+      "indicator_type": "IP",
+      "source": "CTU13_BOTNET_FEED",
+      "confidence": 0.95,
+      "tags": [
+        "botnet",
+        "neris",
+        "ctu13"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CTU-13 Neris botnet infected host (Scenario 10)",
+      "is_active": true
+    },
+    {
+      "value": "147.32.84.191",
+      "indicator_type": "IP",
+      "source": "CTU13_BOTNET_FEED",
+      "confidence": 0.95,
+      "tags": [
+        "botnet",
+        "neris",
+        "ctu13"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CTU-13 Neris botnet infected host (Scenario 10)",
+      "is_active": true
+    },
+    {
+      "value": "147.32.84.204",
+      "indicator_type": "IP",
+      "source": "CTU13_BOTNET_FEED",
+      "confidence": 0.95,
+      "tags": [
+        "botnet",
+        "neris",
+        "ctu13"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CTU-13 Neris botnet infected host (Scenario 10)",
+      "is_active": true
+    },
+    {
+      "value": "172.16.0.1",
+      "indicator_type": "IP",
+      "source": "CIC_IDS2017_ATTACKER_FEED",
+      "confidence": 0.88,
+      "tags": [
+        "reconnaissance",
+        "portscan",
+        "bruteforce",
+        "cic_ids2017"
+      ],
+      "created_at": 1794229921.9815767,
+      "expires_at": 2109589921.9815767,
+      "description": "CIC-IDS2017 Attacker machine external subnet",
+      "is_active": true
+    },
+    {
+      "value": "198.51.100.99",
+      "indicator_type": "IP",
+      "source": "TEST_FEED",
+      "confidence": 0.92,
+      "tags": [
+        "c2",
+        "botnet"
+      ],
+      "created_at": 1796393134.6500933,
+      "expires_at": null,
+      "description": "",
+      "is_active": true
+    },
+    {
+      "value": "203.0.113.88",
+      "indicator_type": "IP",
+      "source": "EXPIRED_FEED",
+      "confidence": 0.95,
+      "tags": [],
+      "created_at": 1796385934.656325,
+      "expires_at": 1796389534.656325,
+      "description": "",
+      "is_active": true
+    }
+  ]
+}

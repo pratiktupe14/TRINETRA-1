@@ -1,0 +1,22 @@
+{
+  "phase": "6.7.1_cyberheal_workflow_validation",
+  "safe_mode": true,
+  "agents_validated": 15,
+  "agent_executions_count": 115,
+  "rlm_records_count": 12,
+  "rlm_autonomous_mutation_forbidden": true,
+  "audit_chain": {
+    "total_events": 39,
+    "chain_valid": true,
+    "anomalies_detected": 0,
+    "tampered_records": [],
+    "missing_sequence_numbers": [],
+    "tail_hash": "cf8c52c64a575d535046fda9175e32d81cd63c617a84bbd87adc7cff0c156d43",
+    "guarantee_scope": "Local SHA-256 hash-linked SQLite audit log (detects post-hoc row modifications, broken links, and deleted sequences)."
+  },
+  "latencies_summary": {
+    "mean_creation_ms": 690.54,
+    "mean_scenario_ms": 523.48,
+    "mean_agent_step_ms": 28.126
+  }
+}

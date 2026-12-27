@@ -1,0 +1,324 @@
+{
+  "device": "cuda:0",
+  "preflight": {
+    "phase": "6.1.2",
+    "checked_at_utc": "2026-12-18T11:53:13.566079+00:00",
+    "thresholds": {
+      "min_c_free_gb": 15.0,
+      "min_ram_avail_gb": 4.0,
+      "min_d_free_gb": 15.0,
+      "min_vram_free_mb": 1024.0,
+      "initial_chunksize": 50000,
+      "min_chunksize": 5000
+    },
+    "c_drive": {
+      "total_gb": 162.22,
+      "used_gb": 146.03,
+      "free_gb": 16.18
+    },
+    "d_drive": {
+      "total_gb": 312.5,
+      "used_gb": 274.29,
+      "free_gb": 38.21
+    },
+    "memory": {
+      "ram_total_gb": 15.71,
+      "ram_available_gb": 1.53,
+      "ram_used_pct": 90.3,
+      "swap_free_gb": 9.61
+    },
+    "gpu": {
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "vram_free_mb": 5154.0,
+      "vram_total_mb": 6143.5
+    },
+    "storage_estimate_d": {
+      "domain_a_cic17_280d_memmap_gb": 0.634,
+      "domain_a_cic18_w20_280d_memmap_gb": 3.636,
+      "domain_a_cic18_30sbins_280d_memmap_gb": 0.112,
+      "domain_b_ctu13_65d_bins_memmap_gb": 0.0234,
+      "domain_b_ctu13_31d_flow_optional_gb": 4.954,
+      "metadata_indices_staging_gb": 1.5,
+      "recommended_compact_peak_d_gb": 5.91,
+      "full_with_flow31_peak_d_gb": 10.86,
+      "avoided_dense_t8_window_duplication_gb": 17.53
+    },
+    "cache_redirection": {
+      "TMP": "D:\\TRINETRA\\tmp",
+      "TEMP": "D:\\TRINETRA\\tmp",
+      "TRINETRA_TEMP_DIR": "D:\\TRINETRA\\tmp",
+      "JOBLIB_TEMP_FOLDER": "D:\\TRINETRA\\tmp",
+      "PIP_CACHE_DIR": "D:\\TRINETRA\\pip_cache",
+      "TORCH_HOME": "D:\\TRINETRA\\torch_cache",
+      "TORCH_EXTENSIONS_DIR": "D:\\TRINETRA\\torch_extensions",
+      "TORCHINDUCTOR_CACHE_DIR": "D:\\TRINETRA\\torch_inductor",
+      "TRITON_CACHE_DIR": "D:\\TRINETRA\\triton_cache",
+      "CUDA_CACHE_PATH": "D:\\TRINETRA\\cuda_cache",
+      "MPLCONFIGDIR": "D:\\TRINETRA\\mpl_cache",
+      "CUDA_CACHE_MAXSIZE": "2147483648",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:32"
+    },
+    "large_scale_allowed": false,
+    "bounded_smoke_validation_safe": true,
+    "blocked_reasons": [
+      "Available system RAM 1.53 GB < required target 4.0 GB"
+    ],
+    "status": "BLOCKED_FOR_FULL_39M_MATERIALIZATION"
+  },
+  "models": {
+    "pilot_G2_joint": {
+      "variant": "pilot_G2_joint",
+      "arch_class": "DomainAwareTemporalG2",
+      "params": 377041,
+      "domain_mode": "pilot",
+      "epochs_completed": 2,
+      "best_epoch": 2,
+      "best_val_loss": 0.824008,
+      "checkpoint_path": "D:\\TRINETRA\\tmp\\cand_g_pilot\\pilot_G2_joint.pt",
+      "checkpoint_sha256": "7df0fd2eec1449e5083bdcedeb314867921138661b9f7b28e8e5ecf90836ed32",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.864072,
+          "train_huber": 0.295338,
+          "train_curr_bce": 0.626589,
+          "train_haz_loss": 0.0,
+          "val_loss": 0.869588,
+          "val_huber": 0.286893,
+          "val_curr_bce": 0.643152,
+          "val_haz_loss": 0.0,
+          "lr": 0.0004,
+          "is_best": true,
+          "epoch_sec": 8.09,
+          "samples_per_sec": 633.3,
+          "vram_peak_mb": 48.21,
+          "ram_available_gb": 0.76,
+          "gpu_util_pct": 20,
+          "gpu_temp_c": 54,
+          "nvidia_vram_used_mb": 256.0,
+          "nvidia_vram_free_mb": 5747.0
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.611162,
+          "train_huber": 0.278735,
+          "train_curr_bce": 0.365422,
+          "train_haz_loss": 0.0,
+          "val_loss": 0.824008,
+          "val_huber": 0.276744,
+          "val_curr_bce": 0.604634,
+          "val_haz_loss": 0.0,
+          "lr": 0.0004,
+          "is_best": true,
+          "epoch_sec": 6.08,
+          "samples_per_sec": 842.1,
+          "vram_peak_mb": 48.85,
+          "ram_available_gb": 0.86,
+          "gpu_util_pct": 28,
+          "gpu_temp_c": 54,
+          "nvidia_vram_used_mb": 256.0,
+          "nvidia_vram_free_mb": 5747.0
+        }
+      ],
+      "gpu_cpu_max_abs_diff": 9.382e-05,
+      "causal_perturbation_response": 0.172276,
+      "output_shapes": {
+        "mu_future": [
+          16,
+          3,
+          280
+        ],
+        "log_sigma": [
+          16,
+          3,
+          280
+        ],
+        "curr_attack_logit": [
+          16,
+          1
+        ]
+      }
+    },
+    "pilot_G3_joint": {
+      "variant": "pilot_G3_joint",
+      "arch_class": "UncertaintyAwareMultiDomainG3",
+      "params": 388966,
+      "domain_mode": "pilot",
+      "epochs_completed": 2,
+      "best_epoch": 2,
+      "best_val_loss": 0.785247,
+      "checkpoint_path": "D:\\TRINETRA\\tmp\\cand_g_pilot\\pilot_G3_joint.pt",
+      "checkpoint_sha256": "ed01725232f1b40bf0d374e82ea9c91ac655fe7b8ef0724f1905c0f961fca94a",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.933966,
+          "train_huber": 0.296153,
+          "train_curr_bce": 0.647674,
+          "train_haz_loss": 0.116163,
+          "val_loss": 0.837367,
+          "val_huber": 0.281618,
+          "val_curr_bce": 0.659427,
+          "val_haz_loss": 0.040604,
+          "lr": 0.0004,
+          "is_best": true,
+          "epoch_sec": 4.8,
+          "samples_per_sec": 1067.1,
+          "vram_peak_mb": 50.55,
+          "ram_available_gb": 0.83,
+          "gpu_util_pct": 21,
+          "gpu_temp_c": 54,
+          "nvidia_vram_used_mb": 258.0,
+          "nvidia_vram_free_mb": 5745.0
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.569275,
+          "train_huber": 0.276515,
+          "train_curr_bce": 0.396954,
+          "train_haz_loss": 0.056909,
+          "val_loss": 0.785247,
+          "val_huber": 0.274927,
+          "val_curr_bce": 0.612875,
+          "val_haz_loss": 0.046387,
+          "lr": 0.0004,
+          "is_best": true,
+          "epoch_sec": 3.77,
+          "samples_per_sec": 1359.4,
+          "vram_peak_mb": 51.2,
+          "ram_available_gb": 0.83,
+          "gpu_util_pct": 28,
+          "gpu_temp_c": 55,
+          "nvidia_vram_used_mb": 260.0,
+          "nvidia_vram_free_mb": 5743.0
+        }
+      ],
+      "gpu_cpu_max_abs_diff": 8.613e-05,
+      "causal_perturbation_response": 0.064593,
+      "output_shapes": {
+        "mu_future": [
+          16,
+          3,
+          280
+        ],
+        "log_sigma": [
+          16,
+          3,
+          280
+        ],
+        "curr_attack_logit": [
+          16,
+          1
+        ],
+        "hazard_logits_multi": [
+          16,
+          4
+        ],
+        "hazard_logit": [
+          16,
+          1
+        ],
+        "threat_logvar": [
+          16,
+          1
+        ],
+        "ood_distance": [
+          16
+        ]
+      }
+    },
+    "pilot_G3_ctu13": {
+      "variant": "pilot_G3_ctu13",
+      "arch_class": "UncertaintyAwareMultiDomainG3",
+      "params": 249226,
+      "domain_mode": "pilot",
+      "epochs_completed": 2,
+      "best_epoch": 1,
+      "best_val_loss": 1.784353,
+      "checkpoint_path": "D:\\TRINETRA\\tmp\\cand_g_pilot\\pilot_G3_ctu13.pt",
+      "checkpoint_sha256": "cdf24abfe2efcf94deaf1b9cc59d9a7f8242154b123d9edd0c8d9072abc6cb21",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.075039,
+          "train_huber": 0.209505,
+          "train_curr_bce": 0.738332,
+          "train_haz_loss": 0.246299,
+          "val_loss": 1.784353,
+          "val_huber": 0.194244,
+          "val_curr_bce": 1.730961,
+          "val_haz_loss": 0.042301,
+          "lr": 0.0004,
+          "is_best": true,
+          "epoch_sec": 1.44,
+          "samples_per_sec": 1418.4,
+          "vram_peak_mb": 37.61,
+          "ram_available_gb": 0.81,
+          "gpu_util_pct": 21,
+          "gpu_temp_c": 55,
+          "nvidia_vram_used_mb": 252.0,
+          "nvidia_vram_free_mb": 5751.0
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.679133,
+          "train_huber": 0.188133,
+          "train_curr_bce": 0.458885,
+          "train_haz_loss": 0.176525,
+          "val_loss": 3.295515,
+          "val_huber": 0.185419,
+          "val_curr_bce": 3.233881,
+          "val_haz_loss": 0.042696,
+          "lr": 0.0004,
+          "is_best": false,
+          "epoch_sec": 1.63,
+          "samples_per_sec": 1259.3,
+          "vram_peak_mb": 38.26,
+          "ram_available_gb": 0.82,
+          "gpu_util_pct": 21,
+          "gpu_temp_c": 55,
+          "nvidia_vram_used_mb": 252.0,
+          "nvidia_vram_free_mb": 5751.0
+        }
+      ],
+      "gpu_cpu_max_abs_diff": 8.285e-05,
+      "causal_perturbation_response": 1.112523,
+      "output_shapes": {
+        "mu_future": [
+          16,
+          3,
+          65
+        ],
+        "log_sigma": [
+          16,
+          3,
+          65
+        ],
+        "curr_attack_logit": [
+          16,
+          1
+        ],
+        "hazard_logits_multi": [
+          16,
+          4
+        ],
+        "hazard_logit": [
+          16,
+          1
+        ],
+        "threat_logvar": [
+          16,
+          1
+        ],
+        "ood_distance": [
+          16
+        ]
+      }
+    }
+  }
+}

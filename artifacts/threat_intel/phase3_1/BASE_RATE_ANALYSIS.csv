@@ -1,0 +1,26 @@
+Architecture_Configuration,Prevalence_Base_Rate_Pct,True_Positive_Rate_TPR,False_Positive_Rate_FPR,Positive_Predictive_Value_PPV,False_Discovery_Rate_FDR,Expected_Alerts_Per_Million_Flows,False_Alerts_Per_Million_Flows,Operational_Viability
+Phase 3.0 Reported Mode 4 (Synthetic),0.10%,0.9800,0.0005,66.24%,33.76%,1480,500,VIABLE
+Phase 3.0 Reported Mode 4 (Synthetic),0.50%,0.9800,0.0005,90.78%,9.22%,5398,498,VIABLE
+Phase 3.0 Reported Mode 4 (Synthetic),1.00%,0.9800,0.0005,95.19%,4.81%,10295,495,VIABLE
+Phase 3.0 Reported Mode 4 (Synthetic),2.00%,0.9800,0.0005,97.56%,2.44%,20090,490,VIABLE
+Phase 3.0 Reported Mode 4 (Synthetic),5.00%,0.9800,0.0005,99.04%,0.96%,49475,475,VIABLE
+"World Model Alone (Candidate C, k=1)",0.10%,0.7500,0.0450,1.64%,98.36%,45705,44955,UNVIABLE_ALERT_FATIGUE
+"World Model Alone (Candidate C, k=1)",0.50%,0.7500,0.0450,7.73%,92.27%,48525,44775,UNVIABLE_ALERT_FATIGUE
+"World Model Alone (Candidate C, k=1)",1.00%,0.7500,0.0450,14.41%,85.59%,52050,44550,UNVIABLE_ALERT_FATIGUE
+"World Model Alone (Candidate C, k=1)",2.00%,0.7500,0.0450,25.38%,74.62%,59100,44100,MARGINAL
+"World Model Alone (Candidate C, k=1)",5.00%,0.7500,0.0450,46.73%,53.27%,80250,42750,MARGINAL
+"World Model Alone (Candidate C, k=5)",0.10%,0.7000,0.0350,1.96%,98.04%,35665,34965,UNVIABLE_ALERT_FATIGUE
+"World Model Alone (Candidate C, k=5)",0.50%,0.7000,0.0350,9.13%,90.87%,38325,34825,UNVIABLE_ALERT_FATIGUE
+"World Model Alone (Candidate C, k=5)",1.00%,0.7000,0.0350,16.81%,83.19%,41650,34650,UNVIABLE_ALERT_FATIGUE
+"World Model Alone (Candidate C, k=5)",2.00%,0.7000,0.0350,28.99%,71.01%,48300,34300,MARGINAL
+"World Model Alone (Candidate C, k=5)",5.00%,0.7000,0.0350,51.28%,48.72%,68250,33250,VIABLE
+Empirical Multi-Signal (Conservative),0.10%,0.6000,0.0150,3.85%,96.15%,15585,14985,UNVIABLE_ALERT_FATIGUE
+Empirical Multi-Signal (Conservative),0.50%,0.6000,0.0150,16.74%,83.26%,17925,14925,UNVIABLE_ALERT_FATIGUE
+Empirical Multi-Signal (Conservative),1.00%,0.6000,0.0150,28.78%,71.22%,20850,14850,MARGINAL
+Empirical Multi-Signal (Conservative),2.00%,0.6000,0.0150,44.94%,55.06%,26700,14700,MARGINAL
+Empirical Multi-Signal (Conservative),5.00%,0.6000,0.0150,67.80%,32.20%,44250,14250,VIABLE
+Empirical Multi-Signal (Uncalibrated),0.10%,0.9500,0.1500,0.63%,99.37%,150800,149850,UNVIABLE_ALERT_FATIGUE
+Empirical Multi-Signal (Uncalibrated),0.50%,0.9500,0.1500,3.08%,96.92%,154000,149250,UNVIABLE_ALERT_FATIGUE
+Empirical Multi-Signal (Uncalibrated),1.00%,0.9500,0.1500,6.01%,93.99%,158000,148500,UNVIABLE_ALERT_FATIGUE
+Empirical Multi-Signal (Uncalibrated),2.00%,0.9500,0.1500,11.45%,88.55%,166000,147000,UNVIABLE_ALERT_FATIGUE
+Empirical Multi-Signal (Uncalibrated),5.00%,0.9500,0.1500,25.00%,75.00%,190000,142500,MARGINAL

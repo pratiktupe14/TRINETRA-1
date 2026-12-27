@@ -56,6 +56,17 @@ class LearningRecommendation(str, Enum):
     REVIEW_DATA = "REVIEW_DATA"
 
 
+class RLMReviewStatus(str, Enum):
+    """Human review lifecycle for offline Reflective Learning records."""
+    PENDING_REVIEW = "PENDING_REVIEW"
+    ACCEPTED_FOR_RESEARCH = "ACCEPTED_FOR_RESEARCH"
+    REJECTED = "REJECTED"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+
+
+RLM_AUTONOMOUS_MUTATION_FORBIDDEN: bool = True
+
+
 @dataclass
 class PredictionMetadata:
     """Captured predictive intelligence metadata."""
@@ -432,27 +443,43 @@ class RLMReflectionEngine:
         action_name = plan[0]["action"] if plan and isinstance(plan, list) else "none"
         target_name = plan[0].get("target", "none") if plan and isinstance(plan, list) and isinstance(plan[0], dict) else "none"
         exec_results = getattr(state, "execution_results", [])
+        exec_mode = str(getattr(state, "execution_mode", "SIMULATION") or "SIMULATION").upper()
+        if exec_mode == "ISOLATED_LAB" or any(isinstance(r, dict) and r.get("execution_mode") == "ISOLATED_LAB" for r in exec_results):
+            exec_mode = "ISOLATED_LAB"
         status = "EXECUTED" if exec_results else ("REJECTED" if not getattr(state, "guardian_approved", True) else "NOT_EXECUTED")
-        
+
         act_meta = ActionMetadata(
             action_type=str(action_name),
             target=str(target_name),
-            execution_mode="SIMULATION",
+            execution_mode=exec_mode,
             status=status,
             execution_result={"results": exec_results} if exec_results else None,
         )
 
-        # Verification metadata
+        # Verification metadata (supports both dict and VerificationReport dataclass)
         v_rep = getattr(state, "verification_report", None)
-        if v_rep and hasattr(v_rep, "threat_reduction_ratio"):
+        if isinstance(v_rep, dict) and v_rep:
+            trr = float(v_rep.get("threat_reduction_ratio", 0.0) or 0.0)
+            resid = float(min(max(float(v_rep.get("residual_risk", 1.0) or 1.0), 0.0), 1.0))
+            raw_vst = str(v_rep.get("status") or "INCONCLUSIVE").upper()
+        elif v_rep and hasattr(v_rep, "threat_reduction_ratio"):
             trr = float(v_rep.threat_reduction_ratio)
             resid = float(min(max(v_rep.residual_risk, 0.0), 1.0))
-            v_status = str(v_rep.status.value if hasattr(v_rep.status, "value") else v_rep.status)
+            raw_vst = str(v_rep.status.value if hasattr(v_rep.status, "value") else v_rep.status).upper()
         else:
             passed = getattr(state, "verification_passed", False)
             trr = 0.85 if passed else 0.10
             resid = 0.15 if passed else 0.75
-            v_status = "VERIFIED" if passed else "NOT_VERIFIED"
+            raw_vst = "VERIFIED" if passed else "NOT_VERIFIED"
+
+        if raw_vst in ("VERIFIED", "VERIFIED_SIMULATED", "VERIFIED_LAB_ISOLATED"):
+            v_status = VerificationQuality.VERIFIED.value
+        elif raw_vst == VerificationQuality.PARTIALLY_VERIFIED.value:
+            v_status = VerificationQuality.PARTIALLY_VERIFIED.value
+        elif raw_vst in ("INCONCLUSIVE", "INSUFFICIENT_POST_RESPONSE_EVIDENCE"):
+            v_status = VerificationQuality.INCONCLUSIVE.value
+        else:
+            v_status = VerificationQuality.NOT_VERIFIED.value
 
         ver_meta = VerificationMetadata(
             status=v_status,
@@ -517,8 +544,19 @@ class RLMStore:
     and format validation.
     """
 
-    def __init__(self, storage_path: Path | str = "artifacts/rlm/learning_records.jsonl") -> None:
-        self.storage_path = Path(storage_path)
+    @staticmethod
+    def resolve_default_path() -> Path:
+        import os as _os
+        env_rlm = _os.getenv("TRINETRA_RLM_PATH", "").strip()
+        if env_rlm:
+            return Path(env_rlm)
+        env_db = _os.getenv("TRINETRA_DB_PATH", "").strip()
+        if env_db:
+            return Path(env_db).with_name("learning_records.jsonl")
+        return Path("artifacts/rlm/learning_records.jsonl")
+
+    def __init__(self, storage_path: Path | str | None = None) -> None:
+        self.storage_path = Path(storage_path) if storage_path else self.resolve_default_path()
 
     def _ensure_dir(self) -> None:
         self.storage_path.parent.mkdir(parents=True, exist_ok=True)
@@ -558,6 +596,20 @@ class RLMStore:
 
         with open(self.storage_path, "a", encoding="utf-8") as f:
             f.write(record.to_json() + "\n")
+
+        # Mirror cleanly to active CyberHeal SQLite DB when using resolved runtime path
+        try:
+            default_rlm = str(self.resolve_default_path()).replace("\\", "/")
+            if str(self.storage_path).replace("\\", "/") == default_rlm:
+                from .incident_approval_store import incident_approval_store
+                review_st = (
+                    RLMReviewStatus.INSUFFICIENT_EVIDENCE.value
+                    if record.verification.status == VerificationQuality.INCONCLUSIVE.value
+                    else RLMReviewStatus.PENDING_REVIEW.value
+                )
+                incident_approval_store.db.save_rlm_record(record.to_dict(), review_status=review_st)
+        except Exception:
+            pass
 
         return True
 

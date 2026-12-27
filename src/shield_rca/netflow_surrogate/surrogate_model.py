@@ -28,6 +28,8 @@ class NetFlowSurrogateModel:
         "NetFlow_RF",
         "NetFlow_Statistical_Baseline",
         "NetFlow_Hybrid_TailEnsemble",
+        "NetFlow_HistGBM_RF_TailEnsemble",
+        "NetFlow_HistGBM_Stat_TailEnsemble",
     ]
 
     def __init__(
@@ -83,6 +85,18 @@ class NetFlowSurrogateModel:
             self.model_stat = NetFlowSurrogateModel("NetFlow_Statistical_Baseline", random_state=random_state)
             self.fusion = CalibratedTailFusion(fusion_mode="weighted_tail")
             self.model = None
+        elif model_type == "NetFlow_HistGBM_RF_TailEnsemble":
+            from shield_rca.threat_intel.calibrated_fusion import CalibratedTailFusion
+            self.model_hist = NetFlowSurrogateModel("NetFlow_HistGBM", random_state=random_state)
+            self.model_rf = NetFlowSurrogateModel("NetFlow_RF", random_state=random_state)
+            self.fusion = CalibratedTailFusion(fusion_mode="weighted_tail")
+            self.model = None
+        elif model_type == "NetFlow_HistGBM_Stat_TailEnsemble":
+            from shield_rca.threat_intel.calibrated_fusion import CalibratedTailFusion
+            self.model_hist = NetFlowSurrogateModel("NetFlow_HistGBM", random_state=random_state)
+            self.model_stat = NetFlowSurrogateModel("NetFlow_Statistical_Baseline", random_state=random_state)
+            self.fusion = CalibratedTailFusion(fusion_mode="weighted_tail")
+            self.model = None
 
     def fit(
         self,
@@ -115,6 +129,42 @@ class NetFlowSurrogateModel:
                 s_l = self.model_logreg.predict_scores(X_val)
                 s_s = self.model_stat.predict_scores(X_val)
                 val_dict = {"hist": s_h, "logreg": s_l, "stat": s_s}
+                self.fusion.fit(val_dict, val_labels=y_val)
+                fused_val = self.fusion.fuse(val_dict)
+                benign_mask = (y_val == 0) if y_val is not None else np.ones(len(fused_val), dtype=bool)
+                if np.sum(benign_mask) > 0:
+                    percentile = (1.0 - target_fpr) * 100.0
+                    self.calibrated_threshold = float(np.percentile(fused_val[benign_mask], percentile))
+                else:
+                    self.calibrated_threshold = float(np.percentile(fused_val, 99.0))
+            return self
+
+        if self.model_type == "NetFlow_HistGBM_RF_TailEnsemble":
+            self.model_hist.fit(X_train, y_train, feature_names, X_val, y_val, target_fpr, sample_weight=sample_weight)
+            self.model_rf.fit(X_train, y_train, feature_names, X_val, y_val, target_fpr, sample_weight=sample_weight)
+
+            if X_val is not None:
+                s_h = self.model_hist.predict_scores(X_val)
+                s_r = self.model_rf.predict_scores(X_val)
+                val_dict = {"hist": s_h, "rf": s_r}
+                self.fusion.fit(val_dict, val_labels=y_val)
+                fused_val = self.fusion.fuse(val_dict)
+                benign_mask = (y_val == 0) if y_val is not None else np.ones(len(fused_val), dtype=bool)
+                if np.sum(benign_mask) > 0:
+                    percentile = (1.0 - target_fpr) * 100.0
+                    self.calibrated_threshold = float(np.percentile(fused_val[benign_mask], percentile))
+                else:
+                    self.calibrated_threshold = float(np.percentile(fused_val, 99.0))
+            return self
+
+        if self.model_type == "NetFlow_HistGBM_Stat_TailEnsemble":
+            self.model_hist.fit(X_train, y_train, feature_names, X_val, y_val, target_fpr, sample_weight=sample_weight)
+            self.model_stat.fit(X_train, y_train, feature_names, X_val, y_val, target_fpr)
+
+            if X_val is not None:
+                s_h = self.model_hist.predict_scores(X_val)
+                s_s = self.model_stat.predict_scores(X_val)
+                val_dict = {"hist": s_h, "stat": s_s}
                 self.fusion.fit(val_dict, val_labels=y_val)
                 fused_val = self.fusion.fuse(val_dict)
                 benign_mask = (y_val == 0) if y_val is not None else np.ones(len(fused_val), dtype=bool)
@@ -167,6 +217,16 @@ class NetFlowSurrogateModel:
             s_s = self.model_stat.predict_scores(X)
             return self.fusion.fuse({"hist": s_h, "logreg": s_l, "stat": s_s})
 
+        if self.model_type == "NetFlow_HistGBM_RF_TailEnsemble":
+            s_h = self.model_hist.predict_scores(X)
+            s_r = self.model_rf.predict_scores(X)
+            return self.fusion.fuse({"hist": s_h, "rf": s_r})
+
+        if self.model_type == "NetFlow_HistGBM_Stat_TailEnsemble":
+            s_h = self.model_hist.predict_scores(X)
+            s_s = self.model_stat.predict_scores(X)
+            return self.fusion.fuse({"hist": s_h, "stat": s_s})
+
         X_clean = np.nan_to_num(X, nan=0.0, posinf=1e6, neginf=-1e6)
 
         if self.model_type == "NetFlow_Statistical_Baseline":
@@ -202,7 +262,7 @@ class NetFlowSurrogateModel:
         if not self.feature_names:
             return {}
 
-        if self.model_type == "NetFlow_Hybrid_TailEnsemble":
+        if self.model_type in ("NetFlow_Hybrid_TailEnsemble", "NetFlow_HistGBM_RF_TailEnsemble", "NetFlow_HistGBM_Stat_TailEnsemble"):
             return self.model_hist.get_feature_importances(X_val, y_val)
 
         if self.model_type == "NetFlow_RF":
@@ -243,6 +303,9 @@ class NetFlowSurrogateModel:
         y_val: np.ndarray,
     ) -> List[Dict[str, Any]]:
         """Return both permutation importance on validation and split count importance."""
+        if self.model_type in ("NetFlow_Hybrid_TailEnsemble", "NetFlow_HistGBM_RF_TailEnsemble", "NetFlow_HistGBM_Stat_TailEnsemble"):
+            return self.model_hist.get_detailed_feature_importances(X_val, y_val)
+
         from sklearn.inspection import permutation_importance
         perm = permutation_importance(self.model, X_val, y_val, n_repeats=5, random_state=self.random_state)
         p_raw = np.maximum(perm.importances_mean, 0.0)

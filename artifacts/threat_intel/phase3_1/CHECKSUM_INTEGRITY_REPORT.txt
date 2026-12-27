@@ -1,0 +1,49 @@
+================================================================================
+TRINETRA PHASE 3.1 — CHECKSUM INTEGRITY REPORT
+Scientific Validation, Data Leakage Audit & Detection Optimization
+Timestamp: 2026-11-15T09:01:30+05:30
+Execution Mode: READ-ONLY SCIENTIFIC AUDIT FIRST
+SAFE_MODE: True (Enforced)
+================================================================================
+
+1. MODEL CHECKPOINT & PREPROCESSOR INTEGRITY
+
+[PRODUCTION WORLD MODEL CHECKPOINT]
+Path: artifacts/world_model/best_model.pt
+Expected SHA-256: 78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+Actual SHA-256:   78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+Status: MATCH (BIT-IDENTICAL, PRESERVED)
+
+[PHASE 2.3 CANDIDATE C TEMPORAL RESIDUAL MODEL]
+Path: artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt
+Expected SHA-256: 77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+Actual SHA-256:   77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+Status: MATCH (BIT-IDENTICAL, PRESERVED)
+
+[PHASE 2.3 CANDIDATE C STATE SCALER]
+Path: artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib
+Expected SHA-256: 91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+Actual SHA-256:   91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+Status: MATCH (BIT-IDENTICAL, PRESERVED)
+
+================================================================================
+2. BENCHMARK DATASET ARCHIVE INTEGRITY
+
+[CIC-IDS2017 SOURCE ARCHIVE]
+Path: D:\TRINETRA\file\archive.zip
+SHA-256: 51c868a526d3ad493ca0cdd6630d9cb608b6818c19a5bb883c017bf3ad48b666
+Status: ACCESSIBLE & VERIFIED
+
+[CTU-13 SCENARIO 10 SOURCE CAPTURE]
+Path: D:\software download\CTU13\CTU-13-Dataset\10\capture20110818.binetflow
+SHA-256: 8ae44d50e48fdff5b810b741b7824999ccf474081676562a54aa2b23d55d556f
+Status: ACCESSIBLE & VERIFIED
+
+================================================================================
+3. SAFETY POLICY INVARIANTS
+- SAFE_MODE = True
+- ZERO PRODUCTION CHECKPOINT OVERWRITES
+- ZERO PRODUCTION PROMOTIONS
+- ZERO LIVE NETWORK ACCESS
+- ZERO AUTONOMOUS REMEDIATION
+================================================================================

@@ -1,0 +1,59 @@
+{
+  "phase": "6.1.2",
+  "checked_at_utc": "2026-12-09T15:32:25.397521+00:00",
+  "thresholds": {
+    "min_c_free_gb": 15.0,
+    "min_ram_avail_gb": 4.0,
+    "min_d_free_gb": 15.0,
+    "min_vram_free_mb": 1024.0,
+    "initial_chunksize": 50000,
+    "min_chunksize": 10000
+  },
+  "c_drive": {
+    "total_gb": 162.22,
+    "used_gb": 159.83,
+    "free_gb": 2.39
+  },
+  "d_drive": {
+    "total_gb": 312.5,
+    "used_gb": 252.67,
+    "free_gb": 59.82
+  },
+  "memory": {
+    "ram_total_gb": 15.71,
+    "ram_available_gb": 1.73,
+    "ram_used_pct": 89.0,
+    "swap_free_gb": 11.01
+  },
+  "gpu": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "vram_free_mb": 5154.0,
+    "vram_total_mb": 6143.5
+  },
+  "storage_estimate_d": {
+    "domain_a_cic17_280d_memmap_gb": 0.634,
+    "domain_a_cic18_w20_280d_memmap_gb": 3.636,
+    "domain_a_cic18_30sbins_280d_memmap_gb": 0.112,
+    "domain_b_ctu13_65d_bins_memmap_gb": 0.0234,
+    "domain_b_ctu13_31d_flow_optional_gb": 4.954,
+    "metadata_indices_staging_gb": 1.5,
+    "recommended_compact_peak_d_gb": 5.91,
+    "full_with_flow31_peak_d_gb": 10.86,
+    "avoided_dense_t8_window_duplication_gb": 17.53
+  },
+  "cache_redirection": {
+    "TMP": "D:\\TRINETRA\\tmp",
+    "TEMP": "D:\\TRINETRA\\tmp",
+    "TRINETRA_TEMP_DIR": "D:\\TRINETRA\\tmp",
+    "PIP_CACHE_DIR": "D:\\TRINETRA\\pip_cache",
+    "TORCH_HOME": "D:\\TRINETRA\\torch_cache"
+  },
+  "large_scale_allowed": false,
+  "bounded_smoke_validation_safe": true,
+  "blocked_reasons": [
+    "C: drive free space 2.39 GB < required target 15.0 GB",
+    "Available system RAM 1.73 GB < required target 4.0 GB"
+  ],
+  "status": "BLOCKED_FOR_FULL_39M_MATERIALIZATION"
+}

@@ -1,0 +1,15 @@
+Session,Model_Configuration,Calibrated_Threshold,N_total,N_pos,N_neg,Prevalence,ROC_AUC,PR_AUC,PR_AUC_Lift,Recall@1.0%FPR,Recall@0.1%FPR,Val_Calibrated_Recall,Val_Calibrated_FPR,Precision,F1,False_Alerts_per_100k
+Friday-Morning (Botnet),Config 1: World Model Only,0.57759,3822,401,3421,10.492%,0.4881,0.094,0.9,0.25%,0.00%,0.25%,0.848%,3.33%,0.46%,847.7
+Friday-Morning (Botnet),Config 4: Adaptive Baseline Only,9515156.0,3822,401,3421,10.492%,0.496,0.098,0.93,0.25%,0.00%,0.00%,0.585%,0.00%,0.00%,584.6
+Friday-Morning (Botnet),Config 8: Phase 3.2.2 Full Correlation,0.6494,3822,401,3421,10.492%,0.5355,0.1083,1.03,0.50%,0.00%,0.50%,1.140%,4.88%,0.90%,1140.0
+Friday-Morning (Botnet),Config 10: Simple Statistical Baseline,0.92269,3822,401,3421,10.492%,0.4227,0.0917,0.87,0.75%,0.50%,0.75%,0.702%,11.11%,1.40%,701.5
+Friday-Morning (Botnet),Workstream B: Flow/Entity Behavioral Scorer,0.66239,3822,401,3421,10.492%,0.7573,0.1947,1.86,1.50%,0.00%,1.50%,0.935%,15.79%,2.73%,935.4
+Friday-Morning (Botnet),Config 8v2: Calibrated Tail Fusion (Max-Tail),2.76913,3822,401,3421,10.492%,0.513,0.1048,1.0,0.75%,0.00%,1.00%,1.257%,8.51%,1.79%,1256.9
+Friday-Morning (Botnet),Config 8v2: Calibrated Tail Fusion (Weighted),1.89688,3822,401,3421,10.492%,0.7574,0.1897,1.81,1.50%,0.00%,1.50%,0.906%,16.22%,2.74%,906.2
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.55802,22861,71,22790,0.311%,0.723,0.0083,2.68,4.23%,1.41%,4.23%,0.733%,1.76%,2.49%,732.8
+Thursday-Infil (Infiltration),Config 4: Adaptive Baseline Only,8084125.5,22861,71,22790,0.311%,0.7053,0.0065,2.1,2.82%,0.00%,2.82%,0.943%,0.92%,1.39%,943.4
+Thursday-Infil (Infiltration),Config 8: Phase 3.2.2 Full Correlation,0.66372,22861,71,22790,0.311%,0.6562,0.0051,1.64,2.82%,0.00%,1.41%,0.597%,0.73%,0.96%,596.8
+Thursday-Infil (Infiltration),Config 10: Simple Statistical Baseline,1.04707,22861,71,22790,0.311%,0.697,0.0215,6.91,23.94%,0.00%,35.21%,2.576%,4.08%,7.32%,2575.7
+Thursday-Infil (Infiltration),Workstream B: Flow/Entity Behavioral Scorer,0.66308,22861,71,22790,0.311%,0.6798,0.008,2.58,2.82%,0.00%,15.49%,2.760%,1.72%,3.09%,2760.0
+Thursday-Infil (Infiltration),Config 8v2: Calibrated Tail Fusion (Max-Tail),2.87506,22861,71,22790,0.311%,0.7263,0.0174,5.61,0.00%,0.00%,23.94%,2.422%,2.99%,5.31%,2422.1
+Thursday-Infil (Infiltration),Config 8v2: Calibrated Tail Fusion (Weighted),1.25621,22861,71,22790,0.311%,0.7764,0.0189,6.09,14.08%,1.41%,21.13%,1.874%,3.39%,5.85%,1873.6

@@ -1,0 +1,11 @@
+session,configuration,samples,attacks,tp,fp,tn,fn,precision,recall,f1,fpr
+Friday-Morning (Botnet),Phase 3.0 Synthetic Generator (Conditioned on y_true),19098,1796,1488,0,17302,308,100.0,82.85,90.62,0.0
+Friday-Morning (Botnet),Genuine Empirical Features (Full: SYN/ACK + Rate + Fanout),19098,1796,1784,17210,92,12,9.39,99.33,17.16,99.468
+Friday-Morning (Botnet),Genuine Empirical Ablation: Without SYN/ACK (Rate + Fanout only),19098,1796,1787,17255,47,9,9.38,99.5,17.15,99.728
+Friday-Morning (Botnet),Genuine Empirical Ablation: Without Flow Rate (SYN/ACK + Fanout only),19098,1796,0,0,17302,1796,0.0,0.0,0.0,0.0
+Friday-Morning (Botnet),Genuine Empirical Ablation: Feature 276 SYN/ACK alone,19098,1796,0,0,17302,1796,0.0,0.0,0.0,0.0
+Thursday-Infil (Infiltration),Phase 3.0 Synthetic Generator (Conditioned on y_true),28855,70,70,0,28785,0,100.0,100.0,100.0,0.0
+Thursday-Infil (Infiltration),Genuine Empirical Features (Full: SYN/ACK + Rate + Fanout),28855,70,69,25803,2982,1,0.27,98.57,0.53,89.64
+Thursday-Infil (Infiltration),Genuine Empirical Ablation: Without SYN/ACK (Rate + Fanout only),28855,70,70,28667,118,0,0.24,100.0,0.49,99.59
+Thursday-Infil (Infiltration),Genuine Empirical Ablation: Without Flow Rate (SYN/ACK + Fanout only),28855,70,0,4,28781,70,0.0,0.0,0.0,0.014
+Thursday-Infil (Infiltration),Genuine Empirical Ablation: Feature 276 SYN/ACK alone,28855,70,0,9,28776,70,0.0,0.0,0.0,0.031

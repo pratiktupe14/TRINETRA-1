@@ -1,0 +1,21 @@
+Scenario,Protocol,Classifier,Window_Aggregation,Total_Host_Windows,Botnet_Host_Windows,Benign_Host_Windows,Unique_Botnet_Hosts,Unique_Botnet_Hosts_Detected,Host_Detection_Rate,Host_Window_ROC_AUC,Host_Window_PR_AUC,Host_Recall@1%FPR,Host_Recall@0.1%FPR,False_Alarm_Host_Windows_Per_1000_Benign_Host_Windows,Median_TTD_Minutes,Mean_TTD_Minutes,Min_TTD_Minutes,Max_TTD_Minutes,Never_Detected_Hosts
+Scenario 5,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,31183,5,31178,1,1,100.00%,0.9988,0.7654,100.00%,80.00%,6.61,0.0,0.0,0.0,0.0,0
+Scenario 5,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Mean,31183,5,31178,1,1,100.00%,0.9988,0.8052,100.00%,80.00%,2.05,0.86,0.86,0.86,0.86,0
+Scenario 5,Protocol 1: Cross-Scenario,NetFlow_HistGBM,Max,31183,5,31178,1,1,100.00%,0.9993,0.7688,100.00%,80.00%,8.66,0.0,0.0,0.0,0.0,0
+Scenario 5,Protocol 2: Unseen Virut Zero-Day,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,31183,5,31178,1,1,100.00%,0.9999,0.84,100.00%,100.00%,8.82,0.0,0.0,0.0,0.0,0
+Scenario 5,Protocol 2: Unseen Virut Zero-Day,NetFlow_HistGBM,Max,31183,5,31178,1,1,100.00%,0.9999,0.8,100.00%,100.00%,10.2,0.0,0.0,0.0,0.0,0
+Scenario 10,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,262805,198,262607,10,10,100.00%,0.9659,0.0852,57.07%,32.83%,9.42,0.0,0.0,0.0,0.0,0
+Scenario 10,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Mean,262805,198,262607,10,10,100.00%,0.9721,0.2928,78.79%,41.92%,3.27,9.09,10.27,0.0,26.3,0
+Scenario 10,Protocol 1: Cross-Scenario,NetFlow_HistGBM,Max,262805,198,262607,10,10,100.00%,0.9621,0.0865,56.57%,32.83%,11.34,0.0,0.0,0.0,0.0,0
+Scenario 10,Protocol 2: Unseen Rbot Zero-Day,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,262805,198,262607,10,10,100.00%,0.9832,0.2108,57.58%,35.35%,8.53,0.0,0.0,0.0,0.0,0
+Scenario 10,Protocol 2: Unseen Rbot Zero-Day,NetFlow_HistGBM,Max,262805,198,262607,10,10,100.00%,0.9798,0.2372,56.06%,35.35%,10.64,0.0,0.0,0.0,0.0,0
+Scenario 11,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,31127,7,31120,3,3,100.00%,0.9988,0.1274,100.00%,57.14%,6.56,0.0,0.0,0.0,0.0,0
+Scenario 11,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Mean,31127,7,31120,3,2,66.67%,0.9992,0.6116,100.00%,57.14%,1.7,2.42,2.42,0.0,4.85,1
+Scenario 11,Protocol 1: Cross-Scenario,NetFlow_HistGBM,Max,31127,7,31120,3,3,100.00%,0.9987,0.1259,100.00%,57.14%,7.97,0.0,0.0,0.0,0.0,0
+Scenario 11,Protocol 2: Unseen Rbot Zero-Day,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,31127,7,31120,3,3,100.00%,0.9991,0.4317,100.00%,71.43%,5.24,0.0,0.0,0.0,0.0,0
+Scenario 11,Protocol 2: Unseen Rbot Zero-Day,NetFlow_HistGBM,Max,31127,7,31120,3,3,100.00%,0.9992,0.4329,100.00%,71.43%,7.33,0.0,0.0,0.0,0.0,0
+Scenario 12,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,74367,53,74314,9,3,33.33%,0.9019,0.0198,18.87%,9.43%,6.53,0.0,0.0,0.0,0.0,6
+Scenario 12,Protocol 1: Cross-Scenario,NetFlow_HistGBM_RF_TailEnsemble (Champion),Mean,74367,53,74314,9,3,33.33%,0.9019,0.0105,15.09%,7.55%,2.03,0.0,0.0,0.0,0.0,6
+Scenario 12,Protocol 1: Cross-Scenario,NetFlow_HistGBM,Max,74367,53,74314,9,3,33.33%,0.8402,0.0171,13.21%,9.43%,9.58,0.0,0.0,0.0,0.0,6
+Scenario 12,Protocol 2: Unseen NSIS.ay Zero-Day,NetFlow_HistGBM_RF_TailEnsemble (Champion),Max,74367,53,74314,9,3,33.33%,0.9006,0.0209,15.09%,11.32%,9.86,0.0,0.0,0.0,0.0,6
+Scenario 12,Protocol 2: Unseen NSIS.ay Zero-Day,NetFlow_HistGBM,Max,74367,53,74314,9,3,33.33%,0.8181,0.0191,13.21%,9.43%,11.6,0.0,0.0,0.0,0.0,6

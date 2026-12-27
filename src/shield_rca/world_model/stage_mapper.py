@@ -171,11 +171,13 @@ class AttackStageMapper:
 
         # Signatures
         recon_score = 0.5 * d_port_dispersion + 0.3 * d_unique_dst_ports + 0.2 * d_rst_ratio
+        init_access_score = 0.45 * d_syn_ratio + 0.35 * d_rst_ratio + 0.20 * d_mean_pkt_rate * (1.0 / (1.0 + d_mean_byte_rate))
         impact_score = 0.4 * d_mean_byte_rate + 0.3 * d_mean_pkt_rate + 0.3 * d_syn_ratio
         infil_score = 0.5 * d_down_up_ratio + 0.3 * d_rst_ratio + 0.2 * abs(self._get_val(pred, "endpoint_last_protocol") - self._get_val(cur, "endpoint_last_protocol"))
 
         candidate_scores: dict[AttackStage, float] = {
             AttackStage.RECONNAISSANCE: recon_score,
+            AttackStage.INITIAL_ACCESS: init_access_score,
             AttackStage.IMPACT: impact_score,
             AttackStage.INFILTRATION: infil_score,
         }
@@ -211,6 +213,9 @@ class AttackStageMapper:
             if stage == AttackStage.RECONNAISSANCE:
                 supporting_groups = ["endpoints", "macro"]
                 reason = "Surge in port dispersion, unique endpoints, and connection resets"
+            elif stage == AttackStage.INITIAL_ACCESS:
+                supporting_groups = ["flags", "macro"]
+                reason = "Repeated connection/authentication handshake bursts with SYN/RST shift"
             elif stage == AttackStage.IMPACT:
                 supporting_groups = ["macro", "flags", "continuous"]
                 reason = "Spike in volumetric byte/packet rates and SYN flood ratio"

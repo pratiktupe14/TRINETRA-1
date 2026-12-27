@@ -1,0 +1,4 @@
+Source_Schema,Target_Schema,Total_Features,Mapped_Canonical_Dim,Missing_Features,Compatibility_Status,Domain_Shift_Action
+CIC-IDS2017 (CICFlowMeter),TRINETRA_Canonical_280D,80,280,0,TRANSFORMABLE,Safe for Candidate C with fitted scaler
+CTU-13 (Argus NetFlow),TRINETRA_Canonical_280D,14,280,120,INCOMPATIBLE,REJECT_INFERENCE: Refuse unadapted forward pass (Prevents 87.28% FPR cascade)
+TRINETRA Canonical State,TRINETRA_Canonical_280D,280,280,0,DIRECTLY_COMPATIBLE,Native Execution

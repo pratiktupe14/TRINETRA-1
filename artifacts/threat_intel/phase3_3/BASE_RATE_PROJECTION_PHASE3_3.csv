@@ -1,0 +1,11 @@
+Evaluation,Assumed_Prevalence,Prevalence_Ratio,Effective_Precision,Daily_Total_Alerts_per_1M,Daily_False_Alerts_per_1M,FP_to_TP_Ratio
+Friday-Morning (Botnet) — Config 8v2,0.1%,0.001,0.08%,12567,12557,1255.7
+Friday-Morning (Botnet) — Config 8v2,0.5%,0.005,0.40%,12557,12507,250.1
+Friday-Morning (Botnet) — Config 8v2,1.0%,0.01,0.80%,12544,12444,124.4
+Friday-Morning (Botnet) — Config 8v2,2.0%,0.02,1.60%,12519,12319,61.6
+Friday-Morning (Botnet) — Config 8v2,5.0%,0.05,4.02%,12442,11942,23.9
+Thursday-Infil (Infiltration) — Config 8v2,0.1%,0.001,0.98%,24435,24196,101.1
+Thursday-Infil (Infiltration) — Config 8v2,0.5%,0.005,4.73%,25296,24099,20.1
+Thursday-Infil (Infiltration) — Config 8v2,1.0%,0.01,9.08%,26372,23978,10.0
+Thursday-Infil (Infiltration) — Config 8v2,2.0%,0.02,16.79%,28524,23736,5.0
+Thursday-Infil (Infiltration) — Config 8v2,5.0%,0.05,34.22%,34979,23009,1.9

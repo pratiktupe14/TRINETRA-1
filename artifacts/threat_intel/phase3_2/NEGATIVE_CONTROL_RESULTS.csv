@@ -1,0 +1,13 @@
+Session,Configuration,Clean_Precision,Clean_F1,Permuted_Precision,Permuted_F1,Expected_Prevalence,Status
+Friday-Morning (Botnet),Config 1: World Model Only,0.0,0.0,0.0,0.0,0.1054421768707483,PASS_COLLAPSED_TOWARD_PREVALENCE
+Friday-Morning (Botnet),Config 3: Temporal Signal Only,0.0663,0.0832,0.1075,0.1349,0.1054421768707483,PASS_COLLAPSED_TOWARD_PREVALENCE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.0664,0.0833,0.1077,0.1351,0.1054421768707483,PASS_COLLAPSED_TOWARD_PREVALENCE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.1054,0.1908,0.1054,0.1908,0.1054421768707483,PASS_COLLAPSED_TOWARD_PREVALENCE
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.0,0.0,0.0,0.0,0.0,PASS_COLLAPSED_TOWARD_PREVALENCE
+Thursday-Infil (Infiltration),Config 3: Temporal Signal Only,0.0,0.0,0.0,0.0,0.0,PASS_COLLAPSED_TOWARD_PREVALENCE
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.0,0.0,0.0,0.0,0.0,PASS_COLLAPSED_TOWARD_PREVALENCE
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.0,0.0,0.0,0.0,0.0,PASS_COLLAPSED_TOWARD_PREVALENCE
+CTU-13 Scenario 10,Config 1: World Model Only,0.0,0.0,0.0,0.0,0.995,PASS_COLLAPSED_TOWARD_PREVALENCE
+CTU-13 Scenario 10,Config 3: Temporal Signal Only,0.0,0.0,1.0,0.0067,0.995,PASS_COLLAPSED_TOWARD_PREVALENCE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.0,0.0,1.0,0.0067,0.995,PASS_COLLAPSED_TOWARD_PREVALENCE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.995,0.9975,0.995,0.9975,0.995,PASS_COLLAPSED_TOWARD_PREVALENCE

@@ -1,0 +1,353 @@
+{
+  "phase": "5.2",
+  "evaluation_policy": "Honest empirical validation on real local datasets in isolated temp storage; zero synthetic metric inflation.",
+  "scenarios": [
+    {
+      "scenario_id": "SCEN-01-DDOS",
+      "scenario_name": "DDoS",
+      "dataset_source": "CIC-IDS2017 (Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 200,
+        "attack_rows": 175,
+        "benign_rows": 25,
+        "labels": {"DDoS": 175, "BENIGN": 25},
+        "mean_pkts_per_s": 45632.57,
+        "mean_bytes_per_s": 1036980.017
+      },
+      "detection_result": "SUSPICIOUS -> TRUE_POSITIVE_DETECTED (composite_score=0.361)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.1296, trigger=NO_TRIGGER, stage=UNKNOWN, pred_norm=18263022.00)",
+      "threat_severity": "HIGH",
+      "prediction_confidence": 0.5,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp); Phase 4.3 k=5_win H_MultiSignal pre-onset recall=0.0",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["pkt_len_var_last", "fwd_pkt_len_mean_mean", "tot_bwd_pkts_trend"],
+        "corroborating_signals": ["SIGNAL_B_SENTINEL", "SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (SUSPICIOUS)"
+    },
+    {
+      "scenario_id": "SCEN-02-DOS",
+      "scenario_name": "DoS",
+      "dataset_source": "CIC-IDS2017 (Wednesday-workingHours.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 200,
+        "attack_rows": 138,
+        "benign_rows": 62,
+        "labels": {"DoS slowloris": 138, "BENIGN": 62},
+        "mean_pkts_per_s": 281288.801,
+        "mean_bytes_per_s": 66317710.922
+      },
+      "detection_result": "SUSPICIOUS -> TRUE_POSITIVE_DETECTED (composite_score=0.350)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.0742, trigger=NO_TRIGGER, stage=UNKNOWN, pred_norm=1080741632.00)",
+      "threat_severity": "HIGH",
+      "prediction_confidence": 0.5,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp)",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["flow_iat_mean_last", "fwd_avg_pkts_per_bulk_mean", "bwd_urg_flags_mean"],
+        "corroborating_signals": ["SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (OBSERVATION)"
+    },
+    {
+      "scenario_id": "SCEN-03-PORTSCAN",
+      "scenario_name": "PortScan",
+      "dataset_source": "CIC-IDS2017 (Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 190,
+        "attack_rows": 150,
+        "benign_rows": 40,
+        "labels": {"PortScan": 150, "BENIGN": 40},
+        "mean_pkts_per_s": 21168.208,
+        "mean_bytes_per_s": 5604687.724
+      },
+      "detection_result": "OBSERVATION -> MISSED_ATTACK_FN (composite_score=0.286)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.0543, trigger=NO_TRIGGER, stage=NORMAL, pred_norm=189105.83)",
+      "threat_severity": "MEDIUM",
+      "prediction_confidence": 0.2528,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp); Phase 4.3 k=5_win H_MultiSignal pre-onset recall=0.3 median=2.0 windows",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["psh_flag_cnt_mean", "idle_mean_std", "flow_duration_us_max"],
+        "corroborating_signals": ["SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (OBSERVATION)"
+    },
+    {
+      "scenario_id": "SCEN-04-BRUTEFORCE",
+      "scenario_name": "BruteForce",
+      "dataset_source": "CIC-IDS2017 (Tuesday-WorkingHours.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 190,
+        "attack_rows": 150,
+        "benign_rows": 40,
+        "labels": {"FTP-Patator": 150, "BENIGN": 40},
+        "mean_pkts_per_s": 96916.439,
+        "mean_bytes_per_s": 713272.513
+      },
+      "detection_result": "SUSPICIOUS -> TRUE_POSITIVE_DETECTED (composite_score=0.353)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.0897, trigger=NO_TRIGGER, stage=UNKNOWN, pred_norm=29662022.00)",
+      "threat_severity": "MEDIUM",
+      "prediction_confidence": 0.5,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp); Phase 4.3 k=5_win H_MultiSignal pre-onset recall=0.0714 median=1.5 windows",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["subflow_fwd_packets_trend", "bwd_iat_mean_mean", "fwd_header_length_mean"],
+        "corroborating_signals": ["SIGNAL_B_SENTINEL", "SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (SUSPICIOUS)"
+    },
+    {
+      "scenario_id": "SCEN-05-BOTNET",
+      "scenario_name": "Botnet",
+      "dataset_source": "CIC-IDS2017 (Friday-WorkingHours-Morning.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 190,
+        "attack_rows": 150,
+        "benign_rows": 40,
+        "labels": {"Bot": 150, "BENIGN": 40},
+        "mean_pkts_per_s": 87206.145,
+        "mean_bytes_per_s": 808781.697
+      },
+      "detection_result": "OBSERVATION -> MISSED_ATTACK_FN (composite_score=0.287)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.0601, trigger=NO_TRIGGER, stage=NORMAL, pred_norm=710758.50)",
+      "threat_severity": "HIGH",
+      "prediction_confidence": 0.0928,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp); Phase 4.3 k=5_win H_MultiSignal pre-onset recall=0.1793 median=3.0 windows",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["psh_flag_cnt_mean", "pkt_len_max_std", "flow_duration_us_max"],
+        "corroborating_signals": ["SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (OBSERVATION)"
+    },
+    {
+      "scenario_id": "SCEN-06-INFILTRATION",
+      "scenario_name": "Infiltration (Unseen)",
+      "dataset_source": "CIC-IDS2017 (Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 76,
+        "attack_rows": 36,
+        "benign_rows": 40,
+        "labels": {"BENIGN": 40, "Infiltration": 36},
+        "mean_pkts_per_s": 87771.197,
+        "mean_bytes_per_s": 3884911.886
+      },
+      "detection_result": "OBSERVATION -> MISSED_ATTACK_FN (composite_score=0.242)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.0727, trigger=NO_TRIGGER, stage=NORMAL, pred_norm=379878144.00)",
+      "threat_severity": "HIGH",
+      "prediction_confidence": 0.0689,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp); Phase 4.3 k=5_win H_MultiSignal pre-onset recall=0.1613 median=4.0 windows",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["fwd_avg_pkts_per_bulk_mean", "fwd_header_length_mean", "fwd_pkt_len_mean_mean"],
+        "corroborating_signals": ["SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (OBSERVATION)"
+    },
+    {
+      "scenario_id": "SCEN-07-WEBATTACK",
+      "scenario_name": "WebAttack",
+      "dataset_source": "CIC-IDS2017 (Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 190,
+        "attack_rows": 150,
+        "benign_rows": 40,
+        "labels": {"Web Attack - Brute Force": 150, "BENIGN": 40},
+        "mean_pkts_per_s": 8277.385,
+        "mean_bytes_per_s": 387087.833
+      },
+      "detection_result": "OBSERVATION -> MISSED_ATTACK_FN (composite_score=0.190)",
+      "forecast_result": "WM_LOW_RISK_FN (wm_risk=0.0728, trigger=NO_TRIGGER, stage=NORMAL, pred_norm=82439320.00)",
+      "threat_severity": "MEDIUM",
+      "prediction_confidence": 0.0639,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp)",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["flow_iat_max_std", "bwd_iat_mean_mean", "fwd_pkt_len_mean_mean"],
+        "corroborating_signals": ["SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (OBSERVATION)"
+    },
+    {
+      "scenario_id": "SCEN-08-BENIGN",
+      "scenario_name": "Benign Traffic",
+      "dataset_source": "CIC-IDS2017 (Monday-WorkingHours.pcap_ISCX.csv)",
+      "actual_traffic_evidence": {
+        "slice_rows": 120,
+        "attack_rows": 0,
+        "benign_rows": 120,
+        "labels": {"BENIGN": 120},
+        "mean_pkts_per_s": 767275.695,
+        "mean_bytes_per_s": 7121186.314
+      },
+      "detection_result": "OBSERVATION -> TRUE_NEGATIVE_BENIGN (composite_score=0.191)",
+      "forecast_result": "TRUE_NEGATIVE_WM (wm_risk=0.0783, trigger=NO_TRIGGER, stage=UNKNOWN, pred_norm=20547560.00)",
+      "threat_severity": "NONE",
+      "prediction_confidence": 0.5,
+      "risk_estimate_confidence_uncalibrated": null,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp)",
+      "activated_agents": [],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["active_mean_std", "bwd_iat_mean_mean", "fwd_header_length_mean"],
+        "corroborating_signals": ["SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "N/A",
+      "guardian_decision": "N/A (No Incident Created)",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "NO_INCIDENT (OBSERVATION)"
+    },
+    {
+      "scenario_id": "SCEN-09-CSE2018-TIMESTAMPED",
+      "scenario_name": "Timestamped Web/DDoS Evaluation (CSE-CIC-IDS2018)",
+      "dataset_source": "CSE-CIC-IDS2018 (Friday-23-02-2018 + Known_Test_Days Phase 4.3)",
+      "actual_traffic_evidence": {
+        "sample_rows_loaded": 2000,
+        "usable_rows": 2000,
+        "timestamp_span_epoch": [1519347601.0, 1519348349.0],
+        "p43_known_warned_families": [
+          {"Brute Force -XSS": "120.0s"},
+          {"DDOS attack-HOIC": "90.0s"},
+          {"DDOS attack-LOIC-UDP": "150.0s"}
+        ]
+      },
+      "detection_result": "Phase 4.3 F_CandC_WM_ExAnte_Drift warned 3/7 events on Known_Test_Days (recall=0.4286, 4/7 missed); Unseen_Holdout_Days Bot/Infilteration 0/5 warned (MISSED_FN)",
+      "forecast_result": "sample_state_wm_risk=0.0969, trigger=NO_TRIGGER, pred_norm=224642032.00",
+      "threat_severity": "HIGH",
+      "prediction_confidence": null,
+      "stage_confidence": 0.5,
+      "warning_lead_time": "120.0s median pre-onset lead time across warned Known_Test_Days events (HOIC=90.0s, Brute Force -XSS=120.0s, LOIC-UDP=150.0s; H=300s)",
+      "activated_agents": ["PredictiveService (Read-Only Research Scope Decision B)"],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["fwd_avg_pkts_per_bulk_mean", "fwd_header_length_mean", "endpoint_last_dst_port"]
+      },
+      "proposed_mitigation": "NONE (Research Decision B - Non-Autonomous)",
+      "guardian_decision": "NOT_TRIGGERED_READ_ONLY",
+      "approval_result": "N/A",
+      "simulated_execution_result": "N/A",
+      "verification_result": "N/A",
+      "final_incident_status": "RESEARCH_OBSERVATION_ONLY"
+    },
+    {
+      "scenario_id": "SCEN-10-CTU13-NATIVE-NETFLOW",
+      "scenario_name": "CTU-13 Botnet & Colocated Suspicious Hosts (Native 31-D Surrogate)",
+      "dataset_source": "CTU-13 Scenario 5 (Fast-Flux) + Scenario 10 (Unseen Bot Family)",
+      "actual_traffic_evidence": {
+        "scenario_5_rows": 5000,
+        "scenario_5_flagged_hosts": 14,
+        "scenario_5_scoring_mode": "UNSUPERVISED_31D_BEHAVIORAL_SCORING_NO_SURROGATE_CHECKPOINT",
+        "scenario_10_rows": 5000,
+        "scenario_10_flagged_hosts": 8,
+        "world_model_280d_compatible": false
+      },
+      "detection_result": "Native 31-D Surrogate flagged 14 hosts in S5 and 8 in S10; correlated_cases=['CASE-8C3913AB', 'CASE-E12AFCEE', 'CASE-CAF357A3', 'CASE-52C0F25C', 'CASE-2F7CAA24']",
+      "forecast_result": "Isolated from 280-D World Model (world_model_280d_compatible=False); Phase 4.3 CTU-13_Native65D Known G_MultiSignal recall=11/21 (Neris 180.0s, Rbot 150.0s, Virut 0.0); Unseen NSIS.ay/Sogou 0/3",
+      "threat_severity": "HIGH",
+      "prediction_confidence": 0.72,
+      "warning_lead_time": "Known Botnet H=300s G_MultiSignal median: Neris=180.0s (3/5), Rbot=150.0s (8/15); Unseen S10/Sogou 0/3",
+      "activated_agents": ["NativeNetFlowPipeline", "MultiSignalCorrelationEngine", "CyberHealThreatBridge"],
+      "root_cause_evidence": {
+        "top_flagged_host": {
+          "host_ip": "147.32.84.229",
+          "flow_count": 458,
+          "anomalous_flow_count": 447,
+          "anomaly_rate": 0.976,
+          "max_flow_score": 0.8533,
+          "unique_dst_ips": 445,
+          "unique_dports": 451,
+          "correlated_case_id": "CASE-8C3913AB",
+          "threat_assessment_category": "SUSPICIOUS"
+        }
+      },
+      "proposed_mitigation": "ISOLATED_NETFLOW_HOST_INVESTIGATION",
+      "guardian_decision": "NO_DESTRUCTIVE_ACTION_TRIGGERED",
+      "approval_result": "N/A",
+      "simulated_execution_result": "SAFE_MODE_NO_LIVE_MUTATION",
+      "verification_result": "SCHEMA_BOUNDARY_PRESERVED",
+      "final_incident_status": "CORRELATED_NO_AUTOBLOCK"
+    },
+    {
+      "scenario_id": "SCEN-11-DDOS-FULL-CYBERHEAL-E2E",
+      "scenario_name": "High-Confidence Corroborated DDoS -> Full CyberHeal Defense Loop",
+      "dataset_source": "CIC-IDS2017 (Friday-WorkingHours-Afternoon-DDos + MultiSignalCorrelationEngine)",
+      "actual_traffic_evidence": {
+        "slice_rows": 200,
+        "attack_rows": 175,
+        "labels": {"DDoS": 175, "BENIGN": 25},
+        "mean_pkts_per_s": 45632.57
+      },
+      "detection_result": "HIGH_CONFIDENCE_THREAT -> TRUE_POSITIVE_DETECTED (composite_score=0.7573)",
+      "forecast_result": "wm_raw_risk=0.1296; correlated_route=CyberHealThreatBridge",
+      "threat_severity": "HIGH",
+      "prediction_confidence": 0.7573,
+      "warning_lead_time": "Not measurable in wall-clock seconds (CIC-IDS2017 CSV lacks Timestamp)",
+      "activated_agents": [
+        "DiagnosisAgent",
+        "ThreatIntelAgent",
+        "CausorAgent",
+        "PlannerAgent",
+        "GuardianAgent",
+        "GuardianAgent",
+        "ExecutorAgent",
+        "VerifierAgent",
+        "FinalStatusAgent",
+        "ScribeAgent"
+      ],
+      "root_cause_evidence": {
+        "wm_top_state_delta_drivers": ["pkt_len_var_last", "fwd_pkt_len_mean_mean", "tot_bwd_pkts_trend"],
+        "corroborating_signals": ["SIGNAL_A_WORLD_MODEL", "SIGNAL_B_SENTINEL", "SIGNAL_D_NETWORK_BEHAVIOUR"]
+      },
+      "proposed_mitigation": "MONITOR_TELEMETRY",
+      "guardian_decision": "REQUIRE_HUMAN_APPROVAL",
+      "approval_result": "APPROVED",
+      "simulated_execution_result": "COMPLETED_SIMULATED",
+      "verification_result": "VERIFIED_SIMULATED",
+      "final_incident_status": "RESOLVED"
+    }
+  ]
+}

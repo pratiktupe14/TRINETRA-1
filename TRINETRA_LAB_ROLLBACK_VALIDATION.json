@@ -1,0 +1,139 @@
+{
+  "phase": "6.7.2_rollback_validation",
+  "rollbacks": [
+    {
+      "execution_id": "LABEXEC-7F0D965076",
+      "incident_id": "INC-672-B",
+      "lab_env_id": "LAB-E2E-672",
+      "status": "ROLLED_BACK_LAB_ISOLATED",
+      "rolled_back": true,
+      "restored_state": {
+        "lab_env_id": "LAB-E2E-672",
+        "blocked_clients": {},
+        "rate_limited_clients": {},
+        "isolated_services": {},
+        "monitored_targets": {
+          "lab-client-legit": {
+            "active": true,
+            "hz": 100,
+            "since": 1797584192.6206837
+          }
+        },
+        "primary_generation": 1,
+        "peer_generation": 1,
+        "real_os_firewall_mutated": false
+      },
+      "post_rollback_probes": {
+        "legit_primary": {
+          "client_id": "lab-client-legit",
+          "path": "/health",
+          "status_code": 200,
+          "policy_header": "MONITORED_ALLOW",
+          "latency_ms": 5.241,
+          "body": {
+            "service": "svc-lab-web",
+            "lab_env_id": "LAB-E2E-672",
+            "generation": 1,
+            "status": "HEALTHY",
+            "path": "/health"
+          }
+        },
+        "suspect_primary": {
+          "client_id": "lab-client-suspect",
+          "path": "/health",
+          "status_code": 200,
+          "policy_header": "ALLOW",
+          "latency_ms": 4.494,
+          "body": {
+            "service": "svc-lab-web",
+            "lab_env_id": "LAB-E2E-672",
+            "generation": 1,
+            "status": "HEALTHY",
+            "path": "/health"
+          }
+        },
+        "unrelated_peer": {
+          "client_id": "lab-client-legit",
+          "path": "/peer/health",
+          "status_code": 200,
+          "policy_header": "MONITORED_ALLOW",
+          "latency_ms": 4.727,
+          "body": {
+            "service": "svc-lab-auth",
+            "lab_env_id": "LAB-E2E-672",
+            "generation": 1,
+            "status": "HEALTHY_UNRELATED",
+            "path": "/peer/health"
+          }
+        }
+      }
+    },
+    {
+      "execution_id": "LABEXEC-C9DE146A0F",
+      "incident_id": "INC-672-C",
+      "lab_env_id": "LAB-E2E-672",
+      "status": "ROLLED_BACK_LAB_ISOLATED",
+      "rolled_back": true,
+      "restored_state": {
+        "lab_env_id": "LAB-E2E-672",
+        "blocked_clients": {},
+        "rate_limited_clients": {},
+        "isolated_services": {},
+        "monitored_targets": {
+          "lab-client-legit": {
+            "active": true,
+            "hz": 100,
+            "since": 1797584192.6206837
+          }
+        },
+        "primary_generation": 1,
+        "peer_generation": 1,
+        "real_os_firewall_mutated": false
+      },
+      "post_rollback_probes": {
+        "legit_primary": {
+          "client_id": "lab-client-legit",
+          "path": "/health",
+          "status_code": 200,
+          "policy_header": "MONITORED_ALLOW",
+          "latency_ms": 8.356,
+          "body": {
+            "service": "svc-lab-web",
+            "lab_env_id": "LAB-E2E-672",
+            "generation": 1,
+            "status": "HEALTHY",
+            "path": "/health"
+          }
+        },
+        "suspect_primary": {
+          "client_id": "lab-client-suspect",
+          "path": "/health",
+          "status_code": 200,
+          "policy_header": "ALLOW",
+          "latency_ms": 6.86,
+          "body": {
+            "service": "svc-lab-web",
+            "lab_env_id": "LAB-E2E-672",
+            "generation": 1,
+            "status": "HEALTHY",
+            "path": "/health"
+          }
+        },
+        "unrelated_peer": {
+          "client_id": "lab-client-legit",
+          "path": "/peer/health",
+          "status_code": 200,
+          "policy_header": "MONITORED_ALLOW",
+          "latency_ms": 4.266,
+          "body": {
+            "service": "svc-lab-auth",
+            "lab_env_id": "LAB-E2E-672",
+            "generation": 1,
+            "status": "HEALTHY_UNRELATED",
+            "path": "/peer/health"
+          }
+        }
+      }
+    }
+  ]
+}

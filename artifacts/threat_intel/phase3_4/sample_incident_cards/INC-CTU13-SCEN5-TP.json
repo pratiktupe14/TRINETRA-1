@@ -1,0 +1,72 @@
+{
+  "incident_id": "INC-CTU13-SCEN5-TP",
+  "domain_schema": "ArgusNetFlow_14D",
+  "entity_key": "147.32.84.165",
+  "window_start_utc": "2011-08-15T16:53:20.931208+00:00",
+  "window_end_utc": "2011-08-15T16:58:20.931208+00:00",
+  "safe_mode": true,
+  "calibrated_tail_score": 30.6674,
+  "calibrated_threshold": 1.7168,
+  "estimated_false_alarm_rate": 0.01,
+  "confidence_tier": "HIGH",
+  "domain_guardrail_status": "VALID_NATIVE_SURROGATE",
+  "top_quantitative_evidence": [
+    {
+      "feature_name": "host_flow_rate",
+      "observed_value": 40.0,
+      "benign_baseline_median": 300.0,
+      "benign_baseline_mad": 0.0001,
+      "deviation_in_mads": 2600000.0,
+      "contribution_direction": "SUPPRESSING_RISK",
+      "explanation_text": "Observed host_flow_rate=40.000 suppressed below benign median 300.000 (-2600000.0 MADs)"
+    },
+    {
+      "feature_name": "log_dur",
+      "observed_value": 0.0532,
+      "benign_baseline_median": 0.0006,
+      "benign_baseline_mad": 0.0006,
+      "deviation_in_mads": 88.0,
+      "contribution_direction": "ELEVATED_RISK",
+      "explanation_text": "Observed log_dur=0.053 elevated above benign median 0.001 (+88.0 MADs)"
+    },
+    {
+      "feature_name": "host_iat_mean",
+      "observed_value": 0.0171,
+      "benign_baseline_median": 0.0006,
+      "benign_baseline_mad": 0.0008,
+      "deviation_in_mads": 19.7,
+      "contribution_direction": "ELEVATED_RISK",
+      "explanation_text": "Observed host_iat_mean=0.017 elevated above benign median 0.001 (+19.7 MADs)"
+    },
+    {
+      "feature_name": "host_iat_std",
+      "observed_value": 0.0226,
+      "benign_baseline_median": 0.0012,
+      "benign_baseline_mad": 0.0017,
+      "deviation_in_mads": 12.6,
+      "contribution_direction": "ELEVATED_RISK",
+      "explanation_text": "Observed host_iat_std=0.023 elevated above benign median 0.001 (+12.6 MADs)"
+    },
+    {
+      "feature_name": "host_fanout_ratio",
+      "observed_value": 0.5,
+      "benign_baseline_median": 0.2333,
+      "benign_baseline_mad": 0.1483,
+      "deviation_in_mads": 1.8,
+      "contribution_direction": "ELEVATED_RISK",
+      "explanation_text": "Observed host_fanout_ratio=0.500 elevated above benign median 0.233 (+1.8 MADs)"
+    }
+  ],
+  "temporal_progression_status": "ESCALATING",
+  "consecutive_anomalous_windows": 2,
+  "recent_tail_scores": [
+    1.7739,
+    30.6674
+  ],
+  "recommended_action": "TIER_2_SOC_ESCALATION_CONTAINMENT_PROPOSAL",
+  "ground_truth_label": 1,
+  "metadata": {
+    "src_addr": "147.32.84.165",
+    "window_seconds": 300.0
+  }
+}

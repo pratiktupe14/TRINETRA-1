@@ -1,0 +1,11 @@
+Feature,Importance_Share
+log_dur,3.23%
+log_tot_pkts,3.23%
+log_tot_bytes,3.23%
+log_src_bytes,3.23%
+log_dst_bytes,3.23%
+src_byte_ratio,3.23%
+bytes_per_pkt,3.23%
+pkts_per_sec,3.23%
+bytes_per_sec,3.23%
+is_tcp,3.23%

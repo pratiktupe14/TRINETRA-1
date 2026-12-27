@@ -145,6 +145,7 @@ class PredictiveService:
         self._manifest: dict[str, Any] | None = None
         self._inference: WorldModelInference | None = None
         self._model_sha256: str | None = None
+        self._cached_weights_sig: tuple[int, int] | None = None
 
     @property
     def incident_adapter(self) -> Any:
@@ -200,11 +201,15 @@ class PredictiveService:
         """Return metadata about the loaded or configured World Model."""
         weights_file = self.model_dir / "best_model.pt"
         checkpoint_exists = weights_file.exists()
-        sha256 = (
-            hashlib.sha256(weights_file.read_bytes()).hexdigest()
-            if checkpoint_exists
-            else None
-        )
+        if checkpoint_exists:
+            st = weights_file.stat()
+            sig = (int(st.st_mtime_ns), int(st.st_size))
+            if self._model_sha256 is None or self._cached_weights_sig != sig:
+                self._model_sha256 = hashlib.sha256(weights_file.read_bytes()).hexdigest()
+                self._cached_weights_sig = sig
+            sha256 = self._model_sha256
+        else:
+            sha256 = None
 
         model_type = "StateResidualDynamicsModel"
         if self._manifest:
@@ -276,13 +281,16 @@ class PredictiveService:
         stage_results: dict[int, StageMappingResult] = {}
         explanations: dict[int, ForecastExplanation] = {}
 
-        # 1. Multi-horizon forecasting and per-horizon assessments
-        for k in sorted(horizon_list):
-            dt = float(delta_t * k)
+        # 1. Multi-horizon forecasting (batched forward pass) and per-horizon assessments
+        sorted_horizons = sorted(horizon_list)
+        dt_list = [float(delta_t * k) for k in sorted_horizons]
+        batched_preds = inference.predict_horizons(s_t, sorted_horizons, delta_t=dt_list)
+
+        for k, dt in zip(sorted_horizons, dt_list):
             delta_times[k] = dt
 
             # Stage 3: World Model Inference
-            pred_res = inference.predict(s_t, horizon=k, delta_t=dt)
+            pred_res = batched_preds[k]
             pred_s = pred_res["predicted_state"]
             pred_d = pred_res["predicted_delta"]
             predicted_states[k] = pred_s
@@ -344,17 +352,40 @@ class PredictiveService:
             metadata={"source": "PredictiveService", "peak_horizon": peak_k},
         )
 
-        # Stage 8: Predictive Incident Adapter Handoff
+        # Stage 8: Predictive Incident Adapter Handoff & Multi-Signal Correlation
+        handoff_meta: dict[str, Any] = {
+            "peak_horizon": peak_k,
+            "asset_criticality": asset_criticality,
+            "action_safety": action_safety,
+        }
+        if target_ip:
+            try:
+                from ..threat_intel.engine import correlation_engine
+                h_res_map = {int(k): float(v.risk_score) for k, v in horizon_estimates.items()}
+                src_meta = source_summary or {}
+                corr_ts = float(src_meta.get("effective_timestamp") or time.time())
+                assessment = correlation_engine.correlate_event(
+                    target_ip=target_ip,
+                    timestamp=corr_ts,
+                    horizon_residuals=h_res_map,
+                    aggregate_residual=float(horizon_estimates[peak_k].risk_score),
+                    sentinel_detected=bool(trigger_decision.decision.value != "NO_TRIGGER"),
+                    sentinel_rule_id=f"WM_PRED_{peak_stage.stage.value}",
+                    sentinel_signature=f"PredictiveStage {peak_stage.stage.value}",
+                    sentinel_confidence=float(peak_stage.confidence or 0.5),
+                    metadata={"source": src_meta.get("source_type", "PredictiveService"), "peak_horizon": peak_k},
+                )
+                handoff_meta["correlation_case_id"] = assessment.case_id
+                handoff_meta["correlation_category"] = assessment.category.value
+            except Exception:
+                pass
+
         handoff_result = self.incident_adapter.process_trigger_decision(
             decision=trigger_decision,
             target_ip=target_ip,
             explanation=peak_explanation,
             forecasted_state=peak_pred_state,
-            metadata={
-                "peak_horizon": peak_k,
-                "asset_criticality": asset_criticality,
-                "action_safety": action_safety,
-            },
+            metadata=handoff_meta,
         )
 
         # Build comprehensive structured response

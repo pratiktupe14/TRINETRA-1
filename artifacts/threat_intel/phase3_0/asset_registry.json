@@ -1,0 +1,136 @@
+{
+  "version": "3.0.0",
+  "count": 10,
+  "assets": [
+    {
+      "ip": "192.168.10.50",
+      "hostname": "core-db-primary.internal",
+      "criticality": "CRITICAL",
+      "role": "DATABASE",
+      "is_critical_infrastructure": true,
+      "allowlisted_ports": [
+        5432,
+        22
+      ],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "192.168.10.51",
+      "hostname": "auth-dc01.internal",
+      "criticality": "CRITICAL",
+      "role": "DOMAIN_CONTROLLER",
+      "is_critical_infrastructure": true,
+      "allowlisted_ports": [
+        88,
+        389,
+        636,
+        445,
+        53
+      ],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "192.168.10.1",
+      "hostname": "dmz-gateway.internal",
+      "criticality": "HIGH",
+      "role": "DMZ_GATEWAY",
+      "is_critical_infrastructure": true,
+      "allowlisted_ports": [
+        80,
+        443,
+        22
+      ],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "192.168.10.8",
+      "hostname": "ws-fin-08.internal",
+      "criticality": "HIGH",
+      "role": "INTERNAL_WORKSTATION",
+      "is_critical_infrastructure": false,
+      "allowlisted_ports": [
+        445,
+        139
+      ],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "192.168.10.15",
+      "hostname": "ws-dev-15.internal",
+      "criticality": "MEDIUM",
+      "role": "INTERNAL_WORKSTATION",
+      "is_critical_infrastructure": false,
+      "allowlisted_ports": [
+        22,
+        8080
+      ],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "192.168.10.25",
+      "hostname": "ws-eng-25.internal",
+      "criticality": "MEDIUM",
+      "role": "INTERNAL_WORKSTATION",
+      "is_critical_infrastructure": false,
+      "allowlisted_ports": [
+        22
+      ],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "192.168.10.99",
+      "hostname": "test-maint-node.internal",
+      "criticality": "LOW",
+      "role": "INTERNAL_WORKSTATION",
+      "is_critical_infrastructure": false,
+      "allowlisted_ports": [
+        80,
+        443
+      ],
+      "maintenance_windows": [
+        {
+          "window_id": "MAINT-2026-001",
+          "start_time": 1794226321.965743,
+          "end_time": 1796821921.965743,
+          "reason": "Quarterly Database Migration & Network Stress Benchmark",
+          "approved_by": "SecOps Lead"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.99.10",
+      "hostname": "maint-host-test",
+      "criticality": "HIGH",
+      "role": "DATABASE",
+      "is_critical_infrastructure": false,
+      "allowlisted_ports": [],
+      "maintenance_windows": [
+        {
+          "window_id": "MAINT-TEST-01",
+          "start_time": 1796392534.6516476,
+          "end_time": 1796396734.6516476,
+          "reason": "Load stress test and kernel patching",
+          "approved_by": "DevOps Admin"
+        }
+      ]
+    },
+    {
+      "ip": "10.20.30.40",
+      "hostname": "sim-app-edge-01",
+      "criticality": "MEDIUM",
+      "role": "WEB_SERVER",
+      "is_critical_infrastructure": false,
+      "allowlisted_ports": [],
+      "maintenance_windows": []
+    },
+    {
+      "ip": "10.20.0.10",
+      "hostname": "sim-core-dc-01",
+      "criticality": "CRITICAL",
+      "role": "DOMAIN_CONTROLLER",
+      "is_critical_infrastructure": true,
+      "allowlisted_ports": [],
+      "maintenance_windows": []
+    }
+  ]
+}

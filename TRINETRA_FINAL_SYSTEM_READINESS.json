@@ -1,0 +1,101 @@
+{
+  "project": "TRINETRA — Predictive Autonomous Cyber Defence & Self-Healing System",
+  "problem_statement": "SIH26153 — AI-based Network Attack Forecasting from Network Traffic Data",
+  "phase": "5.3",
+  "scope": "OFFLINE_RESEARCH_AND_SIH_DEMONSTRATION_ONLY",
+  "readiness_classification": "READY WITH CONDITIONS",
+  "offline_research_demonstration_ready": true,
+  "production_deployment_ready": false,
+  "safe_mode_enforced": true,
+  "candidate_c_status": "UNPROMOTED (ISOLATED SHADOW ONLY)",
+  "verification_summary": {
+    "phase5_2_functional_fixes": {
+      "ws_auth_under_local_token_F14": "FIXED AND VERIFIED (single-use 30s csprng ws_ticket via POST /api/v1/auth/operator-verify; zero 403s)",
+      "expired_approval_http_410_F10": "FIXED AND VERIFIED (HTTP 410 on both /approve and /execute across restart)",
+      "action_safety_guarded_and_stage_aliases_F04": "FIXED AND VERIFIED (ActionSafety.GUARDED, STAGE_INPUT_ALIASES, Enum-before-str check)",
+      "launcher_dataset_and_checkpoint_preflight_F07": "FIXED AND VERIFIED (START_TRINETRA.bat -CheckOnly exit 0, 4/4 checkpoints + datasets)",
+      "demo_e_crash_recovery_and_reconnect_F16": "TESTED AND VERIFIED (INTERRUPTED_BY_RESTART recovery + automatic WS reconnect)"
+    },
+    "automated_tests": {
+      "pip_check_exit_code": 0,
+      "pytest_default_env": {
+        "passed": 507,
+        "skipped": 3,
+        "failed": 0,
+        "duration_seconds": 62.52,
+        "skip_reason": "TRINETRA_CTU13_DIR unset in default environment (3 CTU-13 tests in tests/test_phase11b_ctu13_benchmark.py)"
+      },
+      "pytest_with_ctu13_env": {
+        "ctu13_dir": "D:\\TRINETRA\\isolated_ctu13_binetflow",
+        "passed": 510,
+        "skipped": 0,
+        "failed": 0,
+        "duration_seconds": 66.36
+      }
+    },
+    "frontend_build_and_browser_qa": {
+      "npm_run_build_modules": 1618,
+      "npm_run_build_seconds": 9.34,
+      "dist_credential_scan_hits": 0,
+      "modules_verified": 18,
+      "modules_total": 18,
+      "theme_bg": "rgb(248, 250, 252)",
+      "desktop_overflow": false,
+      "console_errors": 0,
+      "page_errors": 0,
+      "http_errors_ge_500": 0,
+      "ws_connected_under_local_auth_token": true,
+      "ws_403_errors_observed": 0,
+      "wm_tabs_verified": 8,
+      "incident_tabs_verified": 11,
+      "dossier_exports_200": ["json", "csv", "md", "pdf"]
+    },
+    "offline_demos_a_to_f": {
+      "demo_a_normal_activity": "PASSED",
+      "demo_b_predictive_threat_warning": "PASSED",
+      "demo_c_cyberheal_incident_response": "PASSED",
+      "demo_d_guardian_safety": "PASSED",
+      "demo_e_system_recovery": "PASSED",
+      "demo_f_scientific_evaluation": "PASSED"
+    },
+    "protected_assets_integrity": {
+      "operational_db_path": "artifacts/incidents/cyberheal.db",
+      "operational_db_size_bytes": 3551232,
+      "operational_db_sha256": "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e",
+      "operational_db_incidents": 257,
+      "operational_db_audit_events": 801,
+      "operational_db_sqlite_tables": 13,
+      "operational_db_application_tables": 12,
+      "operational_db_bit_identical": true,
+      "checkpoints": [
+        {
+          "path": "artifacts/world_model/best_model.pt",
+          "size_bytes": 584117,
+          "sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4"
+        },
+        {
+          "path": "artifacts/world_model/state_scaler.joblib",
+          "size_bytes": 7303,
+          "sha256": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952"
+        },
+        {
+          "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt",
+          "size_bytes": 800446,
+          "sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592"
+        },
+        {
+          "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib",
+          "size_bytes": 7303,
+          "sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e"
+        }
+      ]
+    }
+  },
+  "conditions": [
+    "Offline research and SIH demonstration scope ONLY (SAFE_MODE=True; zero real OS/firewall mutations).",
+    "Local operator authentication token (artifacts/runtime_logs/.trinetra_operator_token or TRINETRA_LOCAL_AUTH_TOKEN) is required for UI unlock, WebSocket streaming, and sensitive mutations.",
+    "Frozen primary checkpoint (best_model.pt) was trained on unscaled synthetic states while Candidate C remains UNPROMOTED (Botnet ROC-AUC 0.5604 < 0.70, CSE-2018 30sBins -3.04% vs persistence); raw CIC-IDS2017/2018 risk scores remain compressed (~0.068-0.098), and pre-attack advance forecasting (TTD < 0) is not established for unseen attack families (0/5 unseen CSE-2018 holdout, 0/3 unseen CTU-13).",
+    "External research datasets remain in local storage (e.g., D:\\TRINETRA\\isolated_ctu13_binetflow and D:\\sih 2026\\...); standalone pytest without TRINETRA_CTU13_DIR skips 3 CTU-13 tests.",
+    "No libpcap/Npcap kernel capture driver is installed locally; live traffic demos use offline PCAP, flow replay, and CSV/NetFlow adapters."
+  ]
+}

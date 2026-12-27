@@ -1,0 +1,88 @@
+{
+  "incident_id": "INC-CTU13-SCEN10-TP",
+  "domain_schema": "ArgusNetFlow_14D",
+  "entity_key": "147.32.84.209",
+  "window_start_utc": "2011-08-18T14:56:29.146156+00:00",
+  "window_end_utc": "2011-08-18T15:01:29.146156+00:00",
+  "safe_mode": true,
+  "calibrated_tail_score": 29.8891,
+  "calibrated_threshold": 1.7168,
+  "estimated_false_alarm_rate": 0.01,
+  "confidence_tier": "HIGH",
+  "domain_guardrail_status": "VALID_NATIVE_SURROGATE",
+  "top_quantitative_evidence": [
+    {
+      "feature_name": "host_flow_rate",
+      "observed_value": 6.4251,
+      "benign_baseline_median": 300.0,
+      "benign_baseline_mad": 0.0001,
+      "deviation_in_mads": 2935749.0,
+      "contribution_direction": "SUPPRESSING_RISK",
+      "explanation_text": "Observed host_flow_rate=6.425 suppressed below benign median 300.000 (-2935749.0 MADs)"
+    },
+    {
+      "feature_name": "state_con",
+      "observed_value": 0.0,
+      "benign_baseline_median": 1.0,
+      "benign_baseline_mad": 0.0001,
+      "deviation_in_mads": 10000.0,
+      "contribution_direction": "SUPPRESSING_RISK",
+      "explanation_text": "Observed state_con=0.000 suppressed below benign median 1.000 (-10000.0 MADs)"
+    },
+    {
+      "feature_name": "host_unanswered_ratio",
+      "observed_value": 1.0,
+      "benign_baseline_median": 0.0,
+      "benign_baseline_mad": 0.0001,
+      "deviation_in_mads": 10000.0,
+      "contribution_direction": "ELEVATED_RISK",
+      "explanation_text": "Observed host_unanswered_ratio=1.000 elevated above benign median 0.000 (+10000.0 MADs)"
+    },
+    {
+      "feature_name": "is_icmp",
+      "observed_value": 1.0,
+      "benign_baseline_median": 0.0,
+      "benign_baseline_mad": 0.0001,
+      "deviation_in_mads": 10000.0,
+      "contribution_direction": "ELEVATED_RISK",
+      "explanation_text": "Observed is_icmp=1.000 elevated above benign median 0.000 (+10000.0 MADs)"
+    },
+    {
+      "feature_name": "is_udp",
+      "observed_value": 0.0,
+      "benign_baseline_median": 1.0,
+      "benign_baseline_mad": 0.0001,
+      "deviation_in_mads": 10000.0,
+      "contribution_direction": "SUPPRESSING_RISK",
+      "explanation_text": "Observed is_udp=0.000 suppressed below benign median 1.000 (-10000.0 MADs)"
+    }
+  ],
+  "temporal_progression_status": "ESCALATING",
+  "consecutive_anomalous_windows": 10,
+  "recent_tail_scores": [
+    2.9042,
+    4.8632,
+    0.4994,
+    0.9366,
+    1.0794,
+    17.7326,
+    18.6395,
+    10.0597,
+    15.5019,
+    6.1262,
+    1.5089,
+    1.5315,
+    1.5563,
+    1.4961,
+    0.6932,
+    23.2784,
+    15.4176,
+    29.8891
+  ],
+  "recommended_action": "TIER_2_SOC_ESCALATION_CONTAINMENT_PROPOSAL",
+  "ground_truth_label": 1,
+  "metadata": {
+    "src_addr": "147.32.84.209",
+    "window_seconds": 300.0
+  }
+}

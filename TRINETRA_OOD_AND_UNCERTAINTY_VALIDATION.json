@@ -1,0 +1,37 @@
+{
+  "phase": "6.6.2_ood_and_uncertainty_validation",
+  "unlabeled_live_states_evaluated": 811,
+  "live_compatibility_distribution": {
+    "OOD_DOMAIN_SHIFT": 603,
+    "UNSUPPORTED_DOMAIN": 63,
+    "SHIFTED_COMPATIBLE": 145
+  },
+  "live_alert_distribution": {
+    "Insufficient evidence": 671,
+    "Observe": 57,
+    "Investigate": 50,
+    "Elevated risk": 13,
+    "Normal": 17,
+    "High-risk warning": 3
+  },
+  "ood_detected_count": 710,
+  "ood_detected_fraction": 0.8755,
+  "abstention_count": 671,
+  "abstention_fraction": 0.8274,
+  "wallclock_hazards_disabled_all_none": true,
+  "ood_score_mean": 0.5298,
+  "domain_compatibility_mean": 0.3548,
+  "statistical_anomaly_mean": 0.5412,
+  "model_disagreement_mean": 0.2335,
+  "evidence_reliability_mean": 0.584,
+  "flow_rate_stabilization_audit": {
+    "single_pkt_legacy_bps": 1360000000000.0,
+    "single_pkt_stabilized_bps": 1360000000.0,
+    "sub_us_legacy_bps": 1420000000000.0,
+    "sub_us_stabilized_bps": 1420000000.0,
+    "normal_50ms_legacy_bps": 28400.03,
+    "normal_50ms_stabilized_bps": 28400.03,
+    "production_50ms_invariant": true
+  },
+  "production_invariance_max_abs_diff": 0.0
+}

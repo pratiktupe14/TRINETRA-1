@@ -1,0 +1,29 @@
+Session,Control_Type,Target_Model,ROC_AUC,PR_AUC,Recall@1%FPR,Verdict
+CTU-13 Scenario 5 True Host Windows (max),Shuffled-Feature Control,HistGBM+RF Champion (max),0.5702,0.0003,0.00%,FAIL
+CTU-13 Scenario 5 True Host Windows (max),100-Permutation Label Control,HistGBM+RF Champion (max),0.495,0.0002,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 5 True Host Windows (top3_mean),Shuffled-Feature Control,HistGBM+RF Champion (top3_mean),0.575,0.0003,0.00%,FAIL
+CTU-13 Scenario 5 True Host Windows (top3_mean),100-Permutation Label Control,HistGBM+RF Champion (top3_mean),0.4948,0.0002,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 5 True Host Windows (mean),Shuffled-Feature Control,HistGBM+RF Champion (mean),0.5784,0.0003,0.00%,FAIL
+CTU-13 Scenario 5 True Host Windows (mean),100-Permutation Label Control,HistGBM+RF Champion (mean),0.4951,0.0002,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 10 True Host Windows (max),Shuffled-Feature Control,HistGBM+RF Champion (max),0.4948,0.0007,1.52%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 10 True Host Windows (max),100-Permutation Label Control,HistGBM+RF Champion (max),0.5022,0.0008,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 10 True Host Windows (top3_mean),Shuffled-Feature Control,HistGBM+RF Champion (top3_mean),0.4969,0.0008,1.52%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 10 True Host Windows (top3_mean),100-Permutation Label Control,HistGBM+RF Champion (top3_mean),0.5023,0.0008,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 10 True Host Windows (mean),Shuffled-Feature Control,HistGBM+RF Champion (mean),0.4955,0.0007,1.52%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 10 True Host Windows (mean),100-Permutation Label Control,HistGBM+RF Champion (mean),0.502,0.0008,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 11 True Host Windows (max),Shuffled-Feature Control,HistGBM+RF Champion (max),0.4767,0.0002,0.00%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 11 True Host Windows (max),100-Permutation Label Control,HistGBM+RF Champion (max),0.5013,0.0002,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 11 True Host Windows (top3_mean),Shuffled-Feature Control,HistGBM+RF Champion (top3_mean),0.4803,0.0002,0.00%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 11 True Host Windows (top3_mean),100-Permutation Label Control,HistGBM+RF Champion (top3_mean),0.5005,0.0002,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 11 True Host Windows (mean),Shuffled-Feature Control,HistGBM+RF Champion (mean),0.4813,0.0002,0.00%,PASS (COLLAPSED TO CHANCE)
+CTU-13 Scenario 11 True Host Windows (mean),100-Permutation Label Control,HistGBM+RF Champion (mean),0.4988,0.0002,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 12 True Host Windows (max),Shuffled-Feature Control,HistGBM+RF Champion (max),0.5687,0.0009,0.00%,FAIL
+CTU-13 Scenario 12 True Host Windows (max),100-Permutation Label Control,HistGBM+RF Champion (max),0.5026,0.0007,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 12 True Host Windows (top3_mean),Shuffled-Feature Control,HistGBM+RF Champion (top3_mean),0.5721,0.0009,0.00%,FAIL
+CTU-13 Scenario 12 True Host Windows (top3_mean),100-Permutation Label Control,HistGBM+RF Champion (top3_mean),0.5024,0.0007,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CTU-13 Scenario 12 True Host Windows (mean),Shuffled-Feature Control,HistGBM+RF Champion (mean),0.5764,0.001,1.89%,FAIL
+CTU-13 Scenario 12 True Host Windows (mean),100-Permutation Label Control,HistGBM+RF Champion (mean),0.5023,0.0007,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CIC-IDS2017 Friday-Morning (Botnet),Shuffled-Feature Control,Config 8 (Tail-Extrapolated),0.4926,0.1039,0.50%,PASS (COLLAPSED TO CHANCE)
+CIC-IDS2017 Friday-Morning (Botnet),100-Permutation Label Control,Config 8 (Tail-Extrapolated),0.5009,0.1049,0.00%,PASS (COLLAPSED TO NULL 0.50)
+CIC-IDS2017 Thursday-Afternoon (Infiltration),Shuffled-Feature Control,Config 8 (Tail-Extrapolated),0.5,0.0,0.00%,PASS (COLLAPSED TO CHANCE)
+CIC-IDS2017 Thursday-Afternoon (Infiltration),100-Permutation Label Control,Config 8 (Tail-Extrapolated),0.5,0.0,0.00%,PASS (COLLAPSED TO NULL 0.50)

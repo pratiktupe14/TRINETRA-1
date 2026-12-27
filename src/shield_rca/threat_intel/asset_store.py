@@ -120,10 +120,14 @@ class AssetContextStore:
     """Thread-safe registry for network endpoint profiles and maintenance schedules."""
 
     def __init__(self, persistence_path: Optional[str] = None) -> None:
+        import os as _os
         self._lock = threading.RLock()
-        self.persistence_path = Path(
-            persistence_path or "artifacts/threat_intel/phase3_0/asset_registry.json"
+        resolved = (
+            persistence_path
+            or _os.getenv("TRINETRA_ASSET_STORE_PATH", "").strip()
+            or "artifacts/threat_intel/phase3_0/asset_registry.json"
         )
+        self.persistence_path = Path(resolved)
         self.persistence_path.parent.mkdir(parents=True, exist_ok=True)
         self._assets: Dict[str, AssetRecord] = {}
 

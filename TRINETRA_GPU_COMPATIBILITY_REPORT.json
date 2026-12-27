@@ -1,0 +1,34 @@
+{
+  "python_executable": "D:\\TRINETRA\\.venv_cuda\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "os": "Windows-11-10.0.26200-SP0",
+  "torch_version": "2.14.0+cu126",
+  "cuda_runtime_version": "12.6",
+  "cudnn_version": 91002,
+  "cuda_available": true,
+  "device_count": 1,
+  "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "compute_capability": "8.6",
+  "total_vram_mib": 6143.5,
+  "free_vram_mib": 5154.0,
+  "bf16_supported": true,
+  "nvidia_smi_pre": {
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "driver_version": "581.86",
+    "vram_total_mib": 6144,
+    "vram_free_mib": 5922,
+    "vram_used_mib": 81,
+    "temperature_c": 53,
+    "utilization_pct": 0
+  },
+  "smoke_tests": {
+    "tensor_matmul_ok": true,
+    "forward_backward_optimizer_ok": true,
+    "amp_fp16_ok": true,
+    "amp_bf16_ok": true,
+    "checkpoint_save_load_ok": true,
+    "cpu_fallback_parity_max_diff": 8.985400199890137e-05,
+    "cpu_fallback_ok": true
+  },
+  "status": "GPU_COMPUTATION_VERIFIED"
+}

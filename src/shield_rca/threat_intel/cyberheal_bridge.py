@@ -16,12 +16,13 @@ import logging
 import os
 import time
 import uuid
-from typing import Any, Dict, Optional
+from typing import TYPE_CHECKING, Any, Dict, Optional
 
-from ..agent_orchestrator import CommanderAgent
-from ..incident_approval_store import IncidentStatus, incident_approval_store
-from ..langgraph_core import AgentState
 from .engine import AssessmentCategory, RecommendedAction, ThreatAssessment
+
+if TYPE_CHECKING:
+    from ..agent_orchestrator import CommanderAgent
+    from ..langgraph_core import AgentState
 
 logger = logging.getLogger(__name__)
 
@@ -34,18 +35,42 @@ class CyberHealThreatBridge:
 
     def __init__(
         self,
-        commander: Optional[CommanderAgent] = None,
+        commander: Optional["CommanderAgent"] = None,
         approval_store=None,
     ) -> None:
-        self.commander = commander or CommanderAgent()
-        self.store = approval_store or incident_approval_store
+        self._commander = commander
+        self._store = approval_store
+
+    @property
+    def commander(self) -> "CommanderAgent":
+        if self._commander is None:
+            from ..agent_orchestrator import CommanderAgent
+            self._commander = CommanderAgent()
+        return self._commander
+
+    @commander.setter
+    def commander(self, value: Optional["CommanderAgent"]) -> None:
+        self._commander = value
+
+    @property
+    def store(self):
+        if self._store is None:
+            from ..incident_approval_store import incident_approval_store
+            self._store = incident_approval_store
+        return self._store
+
+    @store.setter
+    def store(self, value) -> None:
+        self._store = value
 
     async def route_assessment(
         self,
         assessment: ThreatAssessment,
         metadata: Optional[Dict[str, Any]] = None,
-    ) -> Optional[AgentState]:
+    ) -> Optional["AgentState"]:
         """Evaluate assessment and determine whether to trigger CyberHeal."""
+        from ..incident_approval_store import IncidentStatus
+        from ..langgraph_core import AgentState
         if not SAFE_MODE:
             logger.critical("SAFE_MODE is disabled! Re-enforcing SAFE_MODE=True for policy compliance.")
 

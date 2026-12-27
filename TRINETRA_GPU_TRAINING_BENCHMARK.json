@@ -1,0 +1,73 @@
+{
+  "phase": "6.8.2",
+  "generated_at_utc": "2026-12-18T11:59:19.369795+00:00",
+  "device": "cuda:0",
+  "torch_version": "2.14.0+cu126",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "total_training_sec": 279.22,
+  "variants": {
+    "G2_cic17": {
+      "params": 331121,
+      "epochs": 6,
+      "best_epoch": 3,
+      "best_val_loss": 0.690526,
+      "mean_samples_per_sec": 1682.9,
+      "max_vram_peak_mb": 46.87,
+      "min_ram_available_gb": 0.71
+    },
+    "G2_cse18": {
+      "params": 377041,
+      "epochs": 5,
+      "best_epoch": 1,
+      "best_val_loss": 1.055113,
+      "mean_samples_per_sec": 1900.7,
+      "max_vram_peak_mb": 52.2,
+      "min_ram_available_gb": 0.68
+    },
+    "G2_joint_domain_a": {
+      "params": 377041,
+      "epochs": 11,
+      "best_epoch": 7,
+      "best_val_loss": 0.695395,
+      "mean_samples_per_sec": 1631.3,
+      "max_vram_peak_mb": 55.11,
+      "min_ram_available_gb": 0.5
+    },
+    "G2_ctu13": {
+      "params": 237301,
+      "epochs": 5,
+      "best_epoch": 1,
+      "best_val_loss": 2.589217,
+      "mean_samples_per_sec": 2341.8,
+      "max_vram_peak_mb": 44.38,
+      "min_ram_available_gb": 0.49
+    },
+    "G3_joint_domain_a": {
+      "params": 388966,
+      "epochs": 11,
+      "best_epoch": 7,
+      "best_val_loss": 0.859193,
+      "mean_samples_per_sec": 1437.6,
+      "max_vram_peak_mb": 60.13,
+      "min_ram_available_gb": 0.43
+    },
+    "G3_cse18_transfer": {
+      "params": 388966,
+      "epochs": 5,
+      "best_epoch": 1,
+      "best_val_loss": 2.844199,
+      "mean_samples_per_sec": 1585.6,
+      "max_vram_peak_mb": 64.66,
+      "min_ram_available_gb": 0.62
+    },
+    "G3_ctu13": {
+      "params": 249226,
+      "epochs": 5,
+      "best_epoch": 1,
+      "best_val_loss": 2.499163,
+      "mean_samples_per_sec": 2439.8,
+      "max_vram_peak_mb": 53.91,
+      "min_ram_available_gb": 0.6
+    }
+  }
+}

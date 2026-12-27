@@ -1,0 +1,31 @@
+{
+  "engine_version": "3.0.0",
+  "safe_mode": true,
+  "correlation_window_seconds": 60.0,
+  "history_window_size": 10,
+  "persistence_threshold": 3,
+  "min_corroborating_for_suspicious": 2,
+  "min_corroborating_for_high_threat": 3,
+  "ioc_confidence_threshold": 0.85,
+  "signal_weights": {
+    "SIGNAL_A_WORLD_MODEL": 0.2,
+    "SIGNAL_B_SENTINEL": 0.25,
+    "SIGNAL_C_TEMPORAL_PROGRESSION": 0.15,
+    "SIGNAL_D_NETWORK_BEHAVIOUR": 0.2,
+    "SIGNAL_E_THREAT_INTEL": 0.2
+  },
+  "asset_criticality_multipliers": {
+    "CRITICAL": 1.25,
+    "HIGH": 1.15,
+    "MEDIUM": 1.0,
+    "LOW": 0.85,
+    "UNKNOWN": 1.0
+  },
+  "categories": [
+    "NORMAL",
+    "OBSERVATION",
+    "SUSPICIOUS",
+    "HIGH_CONFIDENCE_THREAT",
+    "INSUFFICIENT_EVIDENCE"
+  ]
+}

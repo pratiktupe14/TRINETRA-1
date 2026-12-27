@@ -1,0 +1,363 @@
+{
+  "phase": "6.8.2",
+  "generated_at_utc": "2026-12-18T11:49:02.060051+00:00",
+  "raw_corpus_audited_flows": {
+    "cic_ids2017": 2830743,
+    "cse_cic_ids2018": 16233002,
+    "ctu_13": 19976700,
+    "total": 39040445
+  },
+  "virgin_untouched_holdout_status": {
+    "cic17": "DEVELOPMENT_BENCHMARK_ONLY (previously evaluated in Phases 6.2-6.6.3; legacy unseen_anc_dev overlaps train/val/calib; strict test_anc_dev zero-overlap confirmed)",
+    "cse18": "DEVELOPMENT_BENCHMARK_ONLY (day-isolated with zero split overlap, previously evaluated in Phases 6.2-6.6.3)",
+    "ctu13": "DEVELOPMENT_BENCHMARK_ONLY (scenario-isolated with zero split overlap; Scenario 8 Murlo previously exposed to D4 in Phase 6.2 and evaluated by E3/F in Phases 6.3-6.4)"
+  },
+  "domain_boundaries_enforced": {
+    "domain_a_cic17": {
+      "dim": 280,
+      "cadence": "10_flow_sliding_windows",
+      "wallclock_timestamps": false,
+      "hazard_supervision": "N/A"
+    },
+    "domain_a_cse18": {
+      "dim": 280,
+      "cadence": "30s_uniform_bins",
+      "wallclock_timestamps": true,
+      "hazard_supervision": [
+        30,
+        60,
+        120,
+        300
+      ]
+    },
+    "domain_b_ctu13": {
+      "dim": 65,
+      "cadence": "30s_uniform_bins_netflow",
+      "wallclock_timestamps": true,
+      "hazard_supervision": [
+        30,
+        60,
+        120,
+        300
+      ],
+      "merged_with_280d": false
+    }
+  },
+  "sessions_inventory": {
+    "cic17_sessions": 8,
+    "cse18_sessions": 10,
+    "ctu13_scenarios": 13
+  },
+  "dataset_quality": {
+    "cic17_280d": {
+      "rows": 283052,
+      "dim": 280,
+      "nonfinite_values": 0,
+      "mean_mask_completeness": 0.989286,
+      "mean_missing_fraction": 0.010714,
+      "split_class_balance": {
+        "train": {
+          "count": 198036,
+          "positives": 58381,
+          "pos_rate": 0.2948
+        },
+        "val_es": {
+          "count": 21130,
+          "positives": 5870,
+          "pos_rate": 0.277804
+        },
+        "calib": {
+          "count": 21029,
+          "positives": 6626,
+          "pos_rate": 0.315089
+        },
+        "test_dev": {
+          "count": 42369,
+          "positives": 11395,
+          "pos_rate": 0.268947
+        }
+      },
+      "sampled_exact_state_duplicates_vs_train": {
+        "val_es": 0,
+        "calib": 0,
+        "test_dev": 0
+      }
+    },
+    "cse18_280d": {
+      "rows": 10569,
+      "dim": 280,
+      "nonfinite_values": 0,
+      "mean_mask_completeness": 1.0,
+      "mean_missing_fraction": 0.0,
+      "split_class_balance": {
+        "train": {
+          "count": 2835,
+          "positives": 593,
+          "pos_rate": 0.209171
+        },
+        "val_es": {
+          "count": 1432,
+          "positives": 148,
+          "pos_rate": 0.103352
+        },
+        "calib": {
+          "count": 1085,
+          "positives": 144,
+          "pos_rate": 0.132719
+        },
+        "known_test_dev": {
+          "count": 1810,
+          "positives": 300,
+          "pos_rate": 0.165746
+        },
+        "unseen_test_dev": {
+          "count": 3287,
+          "positives": 1279,
+          "pos_rate": 0.389109
+        }
+      },
+      "sampled_exact_state_duplicates_vs_train": {
+        "val_es": 0,
+        "calib": 0,
+        "known_test_dev": 2,
+        "unseen_test_dev": 0
+      }
+    },
+    "ctu13_65d": {
+      "rows": 15802,
+      "dim": 65,
+      "nonfinite_values": 0,
+      "mean_mask_completeness": 1.0,
+      "mean_missing_fraction": 0.0,
+      "split_class_balance": {
+        "train": {
+          "count": 7464,
+          "positives": 1570,
+          "pos_rate": 0.210343
+        },
+        "val_es": {
+          "count": 3933,
+          "positives": 3366,
+          "pos_rate": 0.855835
+        },
+        "calib": {
+          "count": 491,
+          "positives": 152,
+          "pos_rate": 0.309572
+        },
+        "known_test_dev": {
+          "count": 1241,
+          "positives": 494,
+          "pos_rate": 0.398066
+        },
+        "unseen_test_dev": {
+          "count": 167,
+          "positives": 112,
+          "pos_rate": 0.670659
+        },
+        "murlo_scen8_dev": {
+          "count": 2325,
+          "positives": 1284,
+          "pos_rate": 0.552258
+        }
+      },
+      "sampled_exact_state_duplicates_vs_train": {
+        "val_es": 0,
+        "calib": 0,
+        "known_test_dev": 0,
+        "unseen_test_dev": 0,
+        "murlo_scen8_dev": 0
+      }
+    }
+  },
+  "split_overlap_audits": {
+    "cic17_legacy_p63_warning": {
+      "name": "CIC17_Phase6_3_Legacy",
+      "counts": {
+        "train": 198036,
+        "val_es": 21130,
+        "calib": 21029,
+        "test_dev": 42369,
+        "unseen_anc_dev_legacy": 47935,
+        "benign_mon_ctrl": 7936
+      },
+      "exact_anchor_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_test_dev": 0,
+        "train_vs_unseen_anc_dev_legacy": 33546,
+        "train_vs_benign_mon_ctrl": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_test_dev": 0,
+        "val_es_vs_unseen_anc_dev_legacy": 3572,
+        "val_es_vs_benign_mon_ctrl": 3962,
+        "calib_vs_test_dev": 0,
+        "calib_vs_unseen_anc_dev_legacy": 3547,
+        "calib_vs_benign_mon_ctrl": 3949,
+        "test_dev_vs_unseen_anc_dev_legacy": 7172,
+        "test_dev_vs_benign_mon_ctrl": 0,
+        "unseen_anc_dev_legacy_vs_benign_mon_ctrl": 0
+      },
+      "window_span_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_test_dev": 0,
+        "train_vs_unseen_anc_dev_legacy": 33570,
+        "train_vs_benign_mon_ctrl": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_test_dev": 0,
+        "val_es_vs_unseen_anc_dev_legacy": 3596,
+        "val_es_vs_benign_mon_ctrl": 3974,
+        "calib_vs_test_dev": 0,
+        "calib_vs_unseen_anc_dev_legacy": 3571,
+        "calib_vs_benign_mon_ctrl": 3961,
+        "test_dev_vs_unseen_anc_dev_legacy": 7196,
+        "test_dev_vs_benign_mon_ctrl": 0,
+        "unseen_anc_dev_legacy_vs_benign_mon_ctrl": 0
+      },
+      "zero_anchor_overlap": false,
+      "zero_span_overlap": false
+    },
+    "cic17_strict_p682": {
+      "name": "CIC17_Strict_ProtocolA",
+      "counts": {
+        "train": 198036,
+        "val_es": 21130,
+        "calib": 21029,
+        "test_dev": 42369
+      },
+      "exact_anchor_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_test_dev": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_test_dev": 0,
+        "calib_vs_test_dev": 0
+      },
+      "window_span_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_test_dev": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_test_dev": 0,
+        "calib_vs_test_dev": 0
+      },
+      "zero_anchor_overlap": true,
+      "zero_span_overlap": true
+    },
+    "cic17_strict_unseen_in_test_count": 7172,
+    "cse18_day_isolated": {
+      "name": "CSE18_DayIsolated",
+      "counts": {
+        "train": 2835,
+        "val_es": 1432,
+        "calib": 1085,
+        "known_test_dev": 1810,
+        "unseen_test_dev": 3287
+      },
+      "exact_anchor_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_known_test_dev": 0,
+        "train_vs_unseen_test_dev": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_known_test_dev": 0,
+        "val_es_vs_unseen_test_dev": 0,
+        "calib_vs_known_test_dev": 0,
+        "calib_vs_unseen_test_dev": 0,
+        "known_test_dev_vs_unseen_test_dev": 0
+      },
+      "window_span_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_known_test_dev": 0,
+        "train_vs_unseen_test_dev": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_known_test_dev": 0,
+        "val_es_vs_unseen_test_dev": 0,
+        "calib_vs_known_test_dev": 0,
+        "calib_vs_unseen_test_dev": 0,
+        "known_test_dev_vs_unseen_test_dev": 0
+      },
+      "zero_anchor_overlap": true,
+      "zero_span_overlap": true
+    },
+    "ctu13_scenario_isolated": {
+      "name": "CTU13_ScenarioIsolated",
+      "counts": {
+        "train": 7464,
+        "val_es": 3933,
+        "calib": 491,
+        "known_test_dev": 1241,
+        "unseen_test_dev": 167,
+        "murlo_scen8_dev": 2325
+      },
+      "exact_anchor_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_known_test_dev": 0,
+        "train_vs_unseen_test_dev": 0,
+        "train_vs_murlo_scen8_dev": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_known_test_dev": 0,
+        "val_es_vs_unseen_test_dev": 0,
+        "val_es_vs_murlo_scen8_dev": 0,
+        "calib_vs_known_test_dev": 0,
+        "calib_vs_unseen_test_dev": 0,
+        "calib_vs_murlo_scen8_dev": 0,
+        "known_test_dev_vs_unseen_test_dev": 0,
+        "known_test_dev_vs_murlo_scen8_dev": 0,
+        "unseen_test_dev_vs_murlo_scen8_dev": 0
+      },
+      "window_span_overlap": {
+        "train_vs_val_es": 0,
+        "train_vs_calib": 0,
+        "train_vs_known_test_dev": 0,
+        "train_vs_unseen_test_dev": 0,
+        "train_vs_murlo_scen8_dev": 0,
+        "val_es_vs_calib": 0,
+        "val_es_vs_known_test_dev": 0,
+        "val_es_vs_unseen_test_dev": 0,
+        "val_es_vs_murlo_scen8_dev": 0,
+        "calib_vs_known_test_dev": 0,
+        "calib_vs_unseen_test_dev": 0,
+        "calib_vs_murlo_scen8_dev": 0,
+        "known_test_dev_vs_unseen_test_dev": 0,
+        "known_test_dev_vs_murlo_scen8_dev": 0,
+        "unseen_test_dev_vs_murlo_scen8_dev": 0
+      },
+      "zero_anchor_overlap": true,
+      "zero_span_overlap": true
+    }
+  },
+  "scaler_shift_root_cause": {
+    "d1_train_rows": 198132,
+    "d1_constant_dims": 32,
+    "d2_train_rows": 2871,
+    "d2_constant_dims": 34,
+    "d3_train_rows": 201003,
+    "d3_constant_dims": 26,
+    "cic17_vs_cse18_dominance_ratio_in_d3": 69.01,
+    "d2_vs_d3_mean_l2": 22.5215,
+    "d2_vs_d3_scale_ratio_median": 1.0343,
+    "d1_vs_d2_mean_l2": 23.9578,
+    "root_cause_note": "D3 Joint Domain A scaler was fit on 198,132 CIC-17 rows + 2,871 CSE-18 rows (69:1 skew), so applying D3 preprocessing to CSE-18 (as done in ShadowIntelligenceService for E2_ep1) induces severe scale/constant-mask distortion vs D2 training stats."
+  },
+  "train_only_ood_baselines": {
+    "cic17": {
+      "train_samples_used": 40000,
+      "diag_maha_p95": 1.3791,
+      "diag_maha_p99": 1.5217
+    },
+    "cse18": {
+      "train_samples_used": 2835,
+      "diag_maha_p95": 1.7879,
+      "diag_maha_p99": 2.0779
+    },
+    "ctu13": {
+      "train_samples_used": 7464,
+      "diag_maha_p95": 1.401,
+      "diag_maha_p99": 2.2748
+    }
+  }
+}

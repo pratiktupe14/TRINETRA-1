@@ -1,0 +1,9 @@
+ablation,domain,roc_auc,pr_auc,brier,ece,note
+Full_G3_Calibrated_CSE18,CSE-CIC-IDS2018_UnseenDev,0.564811,0.479075,0.301324,0.25743,"Baseline full G3 with domain adapters, causal relative branch, masks & Platt calibration"
+No_Calibration_RawSigmoid,CSE-CIC-IDS2018_UnseenDev,0.564811,0.479075,0.37453,0.372506,Uncalibrated sigmoid output vs calib-fitted Platt
+No_Domain_Adapters,CSE-CIC-IDS2018_UnseenDev,0.563429,0.477881,0.301303,0.257413,Bypasses learned per-domain affine scale/shift adapters
+No_Causal_Relative_Branch,CSE-CIC-IDS2018_UnseenDev,0.560521,0.461159,0.500472,0.513967,Disables causal stepwise relative deviation branch
+Missingness_Mask_Aware_EndpointsMissing,CSE-CIC-IDS2018_UnseenDev,0.688691,0.589549,0.289059,0.244306,Explicit missingness mask=0 on missing slice vs naive zero-imputation mask=1
+No_Missingness_Mask_ZeroFillOnly,CSE-CIC-IDS2018_UnseenDev,0.515482,0.434321,0.304643,0.261139,Naive zero-fill with mask=1 when endpoint slice unavailable
+Statistical_Monitor_Alone,CSE-CIC-IDS2018_UnseenDev,0.500183,0.38359,0.312021,0.273132,Independent train-standardized MAD/RMS/EWMA statistical monitor alone
+G3_Plus_StatisticalFusion,CSE-CIC-IDS2018_UnseenDev,0.543986,0.450056,0.304008,0.261215,0.70 calibrated G3 + 0.30 IndependentStatisticalMonitor

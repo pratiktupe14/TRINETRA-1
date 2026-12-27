@@ -1,0 +1,106 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import sys
+import os
+import json
+import threading
+from loguru import logger
+
+# Add src to Python path so shield_rca can be imported globally
+src_path = os.path.join(os.path.dirname(__file__), '..', '..', 'src')
+sys.path.append(src_path)
+from api.routes import router as api_router
+from api.predict_routes import router as predict_router
+from api.monitor_routes import router as monitor_router
+from api.incident_routes import router as incident_router
+from api.correlation_routes import router as correlation_router
+from api.dashboard_routes import router as dashboard_router
+from api.cyberheal_v42_routes import router as cyberheal_v42_router
+from api.research_routes import router as research_router
+from api.shadow_routes import router as shadow_router
+from api.ingestion import ingestor
+
+@asynccontextmanager
+async def lifespan(app_instance: FastAPI):
+    ingestor.start_polling()
+    _pipeline_state_path = os.getenv("TRINETRA_PIPELINE_STATE_PATH", "").strip() or "pipeline_state.json"
+    if os.path.exists(_pipeline_state_path):
+        try:
+            with open(_pipeline_state_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                incident_id = data.get("incident_id")
+                step = str(data.get("current_step") or "").upper()
+                inc_status = str(data.get("status") or "").upper()
+                terminal_or_paused = {
+                    "COMPLETED",
+                    "PENDING_APPROVAL",
+                    "RESOLVED",
+                    "RESOLVED_SIMULATED",
+                    "REJECTED",
+                    "REJECTED_BY_HUMAN",
+                    "BLOCKED_BY_GUARDIAN",
+                    "ROLLED_BACK_SIMULATED",
+                    "CLOSED_WITH_LIMITATIONS",
+                    "SUPPRESSED",
+                    "ESCALATED",
+                    "ESCALATED_FINAL",
+                }
+                if incident_id and step not in terminal_or_paused and inc_status not in terminal_or_paused:
+                    logger.warning(f"[RECOVERY] Found interrupted job for {incident_id}. Resuming...")
+                    from api.ingestion import run_pipeline_thread
+                    threading.Thread(target=run_pipeline_thread, args=(incident_id,), daemon=True).start()
+                elif incident_id:
+                    logger.info(f"[RECOVERY] Skipping checkpoint {incident_id} already in status={inc_status}, step={step}.")
+        except Exception as e:
+            logger.error(f"Recovery failed: {e}")
+    try:
+        yield
+    finally:
+        try:
+            from shield_rca.streaming import live_monitoring_service
+            live_monitoring_service.stop_monitoring()
+        except Exception:
+            pass
+
+
+app = FastAPI(
+    title="CyberHeal AI Backend API",
+    description="FastAPI Backend for CyberHeal AI multi-agent pipeline",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+# Configure CORS for the frontend
+from api.security import (
+    SecurityBoundaryMiddleware,
+    configure_app_security_and_health,
+    get_allowed_cors_origins,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_allowed_cors_origins(),
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-TRINETRA-Token", "X-Request-ID"],
+    expose_headers=["X-Request-ID"],
+)
+app.add_middleware(SecurityBoundaryMiddleware)
+configure_app_security_and_health(app)
+
+# Include our routes (cyberheal_v42_router before incident_router so static /incidents/filter precedes /{incident_id})
+app.include_router(api_router)
+app.include_router(predict_router)
+app.include_router(monitor_router)
+app.include_router(cyberheal_v42_router)
+app.include_router(incident_router)
+app.include_router(correlation_router)
+app.include_router(dashboard_router)
+app.include_router(research_router)
+app.include_router(shadow_router)
+
+@app.get("/")
+async def root():
+    return {"message": "Welcome to CyberHeal AI Backend API. Go to /docs for the interactive documentation."}
+

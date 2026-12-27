@@ -16,9 +16,12 @@ Strict Isolation Guarantees:
 
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
 import logging
+import queue
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -47,6 +50,13 @@ class ShadowExecutionStats:
     last_error_time: float | None = None
     shadow_latency_ms: list[float] = field(default_factory=list)
     mean_shadow_residual: float = 0.0
+    dropped_evaluations: int = 0
+    delayed_evaluations: int = 0
+    queue_depth: int = 0
+    aligned_comparisons: int = 0
+    mean_cand_future_z_mae: float | None = None
+    mean_cand_future_raw_mae: float | None = None
+    mean_prod_future_raw_mae: float | None = None
 
 
 @dataclass
@@ -63,6 +73,10 @@ class ShadowConfig:
     )
     timeout_seconds: float = 0.5
     device: str = "cpu"
+    async_mode: bool = False
+    max_queue_size: int = 256
+    track_future_alignment: bool = True
+    history_maxlen: int = 200
 
 
 class ShadowWorldModelWrapper:
@@ -85,20 +99,112 @@ class ShadowWorldModelWrapper:
         self._candidate_hash: str | None = None
         self._candidate_scaler_hash: str | None = None
 
+        # Async worker + telemetry synchronization
+        self._lock = threading.Lock()
+        self._shadow_queue: queue.Queue[tuple[Any, ...]] = queue.Queue(
+            maxsize=max(1, int(self.config.max_queue_size))
+        )
+        self._stop_event = threading.Event()
+        self._worker_thread: threading.Thread | None = None
+
+        # Bounded comparison & alignment state
+        maxlen = max(10, int(self.config.history_maxlen))
+        self._comparison_history: collections.deque[dict[str, Any]] = collections.deque(maxlen=maxlen)
+        self._aligned_history: collections.deque[dict[str, Any]] = collections.deque(maxlen=maxlen)
+        self._step_counter: int = 0
+        self._pending_targets: dict[int, list[dict[str, Any]]] = {}
+
         if self.config.enabled:
             self._init_candidate()
+            if self.config.async_mode:
+                self._ensure_worker()
 
     def enable(self) -> None:
         """Dynamically enable shadow evaluation."""
         self.config.enabled = True
         if not self._candidate_loaded:
             self._init_candidate()
+        if self.config.async_mode:
+            self._ensure_worker()
         logger.info("ShadowWorldModelWrapper: Shadow evaluation ENABLED")
 
     def disable(self) -> None:
         """Dynamically disable shadow evaluation."""
         self.config.enabled = False
         logger.info("ShadowWorldModelWrapper: Shadow evaluation DISABLED")
+
+    def _ensure_worker(self) -> None:
+        """Start background shadow inference worker thread if async_mode is enabled."""
+        if self._worker_thread is not None and self._worker_thread.is_alive():
+            return
+        self._stop_event.clear()
+        self._worker_thread = threading.Thread(
+            target=self._shadow_worker_loop,
+            daemon=True,
+            name="trinetra-shadow-eval",
+        )
+        self._worker_thread.start()
+
+    def _shadow_worker_loop(self) -> None:
+        """Consume queued detached state snapshots asynchronously without blocking primary path."""
+        while not self._stop_event.is_set() or not self._shadow_queue.empty():
+            try:
+                item = self._shadow_queue.get(timeout=0.1)
+            except queue.Empty:
+                continue
+            try:
+                (
+                    state_copy,
+                    horizons,
+                    delta_t,
+                    primary_result,
+                    enqueued_at,
+                    prod_predicted_states,
+                    source_label,
+                ) = item
+                wait_ms = (time.perf_counter() - enqueued_at) * 1000.0
+                if wait_ms > (self.config.timeout_seconds * 1000.0):
+                    with self._lock:
+                        self.stats.delayed_evaluations += 1
+                self._run_shadow_inference(
+                    state_copy=state_copy,
+                    horizons=horizons,
+                    delta_t=delta_t,
+                    primary_result=primary_result,
+                    prod_predicted_states=prod_predicted_states,
+                    source_label=source_label,
+                )
+            except Exception as shadow_exc:
+                with self._lock:
+                    self.stats.total_shadow_errors += 1
+                    self.stats.last_error = str(shadow_exc)
+                    self.stats.last_error_time = time.time()
+                logger.warning("Async shadow worker non-fatal error: %s", shadow_exc)
+            finally:
+                with self._lock:
+                    self.stats.queue_depth = self._shadow_queue.qsize()
+                self._shadow_queue.task_done()
+
+    def flush_and_wait(self, timeout: float = 2.0) -> None:
+        """Wait briefly for queued async shadow evaluations to drain."""
+        if self._worker_thread is None or not self._worker_thread.is_alive():
+            return
+        deadline = time.perf_counter() + max(0.0, timeout)
+        while self._shadow_queue.unfinished_tasks > 0 and time.perf_counter() < deadline:
+            time.sleep(0.005)
+        self.flush_shadow_logs()
+
+    def flush_shadow_logs(self) -> None:
+        """No-op base hook overridden by buffered subclasses."""
+        return None
+
+    def shutdown(self, timeout: float = 2.0) -> None:
+        """Cleanly stop the background shadow worker thread if active."""
+        self.flush_and_wait(timeout=timeout)
+        self._stop_event.set()
+        if self._worker_thread is not None and self._worker_thread.is_alive():
+            self._worker_thread.join(timeout=timeout)
+        self.flush_shadow_logs()
 
     def _init_candidate(self) -> bool:
         """Initialize candidate model and scaler in isolated memory space."""
@@ -178,7 +284,8 @@ class ShadowWorldModelWrapper:
             Returns the primary production service's exact return dictionary.
             Never modifies production output or triggers downstream actions.
         """
-        self.stats.total_primary_executions += 1
+        with self._lock:
+            self.stats.total_primary_executions += 1
 
         # 1. Execute primary production path (UNMODIFIED)
         primary_result = self.primary_service.execute_from_state(
@@ -197,24 +304,196 @@ class ShadowWorldModelWrapper:
             return primary_result
 
         # 3. Non-intrusive shadow candidate evaluation
-        try:
-            # Create detached read-only copy of state
-            state_copy = np.copy(current_state).astype(np.float32)
-            self._run_shadow_inference(
-                state_copy=state_copy,
-                horizons=horizons,
-                delta_t=delta_t,
-                primary_result=primary_result,
-            )
-        except Exception as shadow_exc:
-            # Shield production from any candidate failure
-            self.stats.total_shadow_errors += 1
-            self.stats.last_error = str(shadow_exc)
-            self.stats.last_error_time = time.time()
-            logger.warning("Shadow inference encountered non-fatal error: %s", shadow_exc)
+        self.observe_primary_result(
+            current_state=current_state,
+            horizons=horizons,
+            delta_t=delta_t,
+            primary_result=primary_result,
+            source_label=(source_summary or {}).get("source_type", "DIRECT_STATE"),
+        )
 
         # 4. Return primary production result strictly unmodified
         return primary_result
+
+    def observe_primary_result(
+        self,
+        current_state: np.ndarray,
+        horizons: list[int] | int = 1,
+        delta_t: float = 1.0,
+        primary_result: dict[str, Any] | None = None,
+        prod_predicted_states: dict[int, np.ndarray] | None = None,
+        source_label: str = "DIRECT_STATE",
+    ) -> None:
+        """Detach state snapshot and dispatch either synchronously or to bounded async queue."""
+        if not self.config.enabled:
+            return
+        try:
+            state_copy = np.array(current_state, dtype=np.float32, copy=True)
+            state_copy.setflags(write=False)
+            p_res = primary_result or {}
+
+            if self.config.async_mode:
+                self._ensure_worker()
+                try:
+                    self._shadow_queue.put_nowait((
+                        state_copy,
+                        horizons,
+                        delta_t,
+                        p_res,
+                        time.perf_counter(),
+                        prod_predicted_states,
+                        source_label,
+                    ))
+                    with self._lock:
+                        self.stats.queue_depth = self._shadow_queue.qsize()
+                except queue.Full:
+                    with self._lock:
+                        self.stats.dropped_evaluations += 1
+                        self.stats.queue_depth = self._shadow_queue.qsize()
+                    logger.debug("Shadow evaluation queue full (%d); dropped newest state snapshot", self.config.max_queue_size)
+            else:
+                self._run_shadow_inference(
+                    state_copy=state_copy,
+                    horizons=horizons,
+                    delta_t=delta_t,
+                    primary_result=p_res,
+                    prod_predicted_states=prod_predicted_states,
+                    source_label=source_label,
+                )
+        except Exception as shadow_exc:
+            with self._lock:
+                self.stats.total_shadow_errors += 1
+                self.stats.last_error = str(shadow_exc)
+                self.stats.last_error_time = time.time()
+            logger.warning("Shadow inference encountered non-fatal error: %s", shadow_exc)
+
+    def _align_arrived_state(
+        self,
+        state_copy: np.ndarray,
+        scaled_actual: np.ndarray,
+        cand_scaled_preds: dict[int, np.ndarray],
+        cand_raw_preds: dict[int, np.ndarray],
+        prod_predicted_states: dict[int, np.ndarray] | None,
+        source_label: str,
+    ) -> list[dict[str, Any]]:
+        """Align arriving actual S_t with prior forecasts targeting step t, then enqueue future targets."""
+        if not self.config.track_future_alignment:
+            return []
+
+        aligned_events: list[dict[str, Any]] = []
+        with self._lock:
+            self._step_counter += 1
+            step_idx = self._step_counter
+            due_items = self._pending_targets.pop(step_idx, [])
+
+            for pending in due_items:
+                cand_z_mae = float(np.mean(np.abs(scaled_actual - pending["cand_scaled"])))
+                cand_raw_mae = (
+                    float(np.mean(np.abs(state_copy - pending["cand_raw"])))
+                    if pending.get("cand_raw") is not None
+                    else None
+                )
+                prod_raw_mae = (
+                    float(np.mean(np.abs(state_copy - pending["prod_raw"])))
+                    if pending.get("prod_raw") is not None
+                    else None
+                )
+                err_diff = (
+                    float(cand_raw_mae - prod_raw_mae)
+                    if (cand_raw_mae is not None and prod_raw_mae is not None)
+                    else None
+                )
+                aligned = {
+                    "origin_step": pending["origin_step"],
+                    "target_step": step_idx,
+                    "horizon": pending["horizon"],
+                    "source_label": source_label,
+                    "cand_z_mae": round(cand_z_mae, 6),
+                    "cand_raw_mae": round(cand_raw_mae, 6) if cand_raw_mae is not None else None,
+                    "prod_raw_mae": round(prod_raw_mae, 6) if prod_raw_mae is not None else None,
+                    "raw_mae_diff_cand_minus_prod": round(err_diff, 6) if err_diff is not None else None,
+                }
+                self._aligned_history.append(aligned)
+                aligned_events.append(aligned)
+
+            # Update rolling alignment averages from bounded deque
+            if aligned_events:
+                self.stats.aligned_comparisons += len(aligned_events)
+                z_vals = [e["cand_z_mae"] for e in self._aligned_history if e.get("cand_z_mae") is not None]
+                c_raw = [e["cand_raw_mae"] for e in self._aligned_history if e.get("cand_raw_mae") is not None]
+                p_raw = [e["prod_raw_mae"] for e in self._aligned_history if e.get("prod_raw_mae") is not None]
+                self.stats.mean_cand_future_z_mae = round(float(np.mean(z_vals)), 6) if z_vals else None
+                self.stats.mean_cand_future_raw_mae = round(float(np.mean(c_raw)), 6) if c_raw else None
+                self.stats.mean_prod_future_raw_mae = round(float(np.mean(p_raw)), 6) if p_raw else None
+
+            # Register current forecasts for future arrival t + k
+            for k, cand_sc in cand_scaled_preds.items():
+                target_step = step_idx + int(k)
+                bucket = self._pending_targets.setdefault(target_step, [])
+                bucket.append({
+                    "origin_step": step_idx,
+                    "horizon": int(k),
+                    "cand_scaled": cand_sc,
+                    "cand_raw": cand_raw_preds.get(k),
+                    "prod_raw": (prod_predicted_states or {}).get(k),
+                })
+
+            # Cap pending target map cleanly
+            if len(self._pending_targets) > 512:
+                stale_keys = [t for t in self._pending_targets if t <= step_idx][:256]
+                for sk in stale_keys:
+                    self._pending_targets.pop(sk, None)
+
+        return aligned_events
+
+    def _record_comparison(self, shadow_record: dict[str, Any]) -> None:
+        with self._lock:
+            self._comparison_history.append(shadow_record)
+            residuals = [
+                f.get("scaled_residual_l1", 0.0)
+                for rec in self._comparison_history
+                for f in (rec.get("shadow_forecasts") or {}).values()
+            ]
+            if residuals:
+                self.stats.mean_shadow_residual = round(float(np.mean(residuals)), 6)
+
+    def get_shadow_telemetry(self, limit: int = 50) -> dict[str, Any]:
+        """Thread-safe snapshot of shadow telemetry, paired comparisons, and alignment metrics."""
+        with self._lock:
+            lats = list(self.stats.shadow_latency_ms)
+            p50 = round(float(np.percentile(lats, 50)), 4) if lats else None
+            p95 = round(float(np.percentile(lats, 95)), 4) if lats else None
+            mean_lat = round(float(np.mean(lats)), 4) if lats else None
+            return {
+                "enabled": bool(self.config.enabled),
+                "async_mode": bool(self.config.async_mode),
+                "candidate_ready": self.is_candidate_ready(),
+                "candidate_dir": str(self.config.candidate_dir),
+                "candidate_sha256": self._candidate_hash,
+                "candidate_scaler_sha256": self._candidate_scaler_hash,
+                "promotion_status": "EXPERIMENTAL / NOT PROMOTED",
+                "active_production_checkpoint": "artifacts/world_model/best_model.pt",
+                "stats": {
+                    "total_primary_executions": self.stats.total_primary_executions,
+                    "total_shadow_executions": self.stats.total_shadow_executions,
+                    "total_shadow_errors": self.stats.total_shadow_errors,
+                    "dropped_evaluations": self.stats.dropped_evaluations,
+                    "delayed_evaluations": self.stats.delayed_evaluations,
+                    "queue_depth": self._shadow_queue.qsize() if self.config.async_mode else 0,
+                    "max_queue_size": self.config.max_queue_size,
+                    "aligned_comparisons": self.stats.aligned_comparisons,
+                    "mean_shadow_residual": self.stats.mean_shadow_residual,
+                    "mean_cand_future_z_mae": self.stats.mean_cand_future_z_mae,
+                    "mean_cand_future_raw_mae": self.stats.mean_cand_future_raw_mae,
+                    "mean_prod_future_raw_mae": self.stats.mean_prod_future_raw_mae,
+                    "shadow_latency_mean_ms": mean_lat,
+                    "shadow_latency_p50_ms": p50,
+                    "shadow_latency_p95_ms": p95,
+                    "last_error": self.stats.last_error,
+                },
+                "recent_comparisons": list(self._comparison_history)[-max(1, limit):],
+                "recent_alignments": list(self._aligned_history)[-max(1, limit):],
+            }
 
     def _run_shadow_inference(
         self,
@@ -222,6 +501,8 @@ class ShadowWorldModelWrapper:
         horizons: list[int] | int,
         delta_t: float,
         primary_result: dict[str, Any],
+        prod_predicted_states: dict[int, np.ndarray] | None = None,
+        source_label: str = "DIRECT_STATE",
     ) -> dict[str, Any] | None:
         """Run candidate inference in total isolation and record comparative metrics."""
         if not self._candidate_loaded and not self._init_candidate():
@@ -237,15 +518,17 @@ class ShadowWorldModelWrapper:
             raise ValueError("Shadow input contains non-finite values (NaN or Inf)")
 
         t_start = time.perf_counter()
-        horizon_list = [horizons] if isinstance(horizons, int) else list(horizons)
+        horizon_list = sorted([horizons] if isinstance(horizons, int) else list(horizons))
 
         # Apply candidate's dedicated scaler
         scaled_input = self._candidate_scaler.transform(state_copy.reshape(1, -1)).astype(np.float32)
 
         shadow_forecasts: dict[int, dict[str, Any]] = {}
-        with torch.no_grad():
+        cand_scaled_preds: dict[int, np.ndarray] = {}
+        cand_raw_preds: dict[int, np.ndarray] = {}
+        with torch.inference_mode():
             x_tensor = torch.from_numpy(scaled_input).to(self.config.device)
-            for k in sorted(horizon_list):
+            for k in horizon_list:
                 dt = float(delta_t * k)
                 k_tensor = torch.tensor([k], dtype=torch.long, device=self.config.device)
                 dt_tensor = torch.tensor([dt], dtype=torch.float, device=self.config.device)
@@ -253,8 +536,14 @@ class ShadowWorldModelWrapper:
                 pred_scaled, delta_scaled = self._candidate_model(
                     x_tensor, k_tensor, dt_tensor, return_delta=True
                 )
-                pred_np = pred_scaled.cpu().numpy()[0]
-                delta_np = delta_scaled.cpu().numpy()[0]
+                pred_np = pred_scaled.detach().cpu().numpy()[0]
+                delta_np = delta_scaled.detach().cpu().numpy()[0]
+                cand_scaled_preds[k] = pred_np
+                if self.config.track_future_alignment and hasattr(self._candidate_scaler, "inverse_transform"):
+                    try:
+                        cand_raw_preds[k] = self._candidate_scaler.inverse_transform(pred_np.reshape(1, -1))[0].astype(np.float32)
+                    except Exception:
+                        pass
 
                 # Scaled residual magnitude as anomaly proxy
                 residual_l1 = float(np.mean(np.abs(delta_np)))
@@ -267,22 +556,49 @@ class ShadowWorldModelWrapper:
                     "scaled_residual_l1": residual_l1,
                 }
 
+        aligned_events = self._align_arrived_state(
+            state_copy=state_copy,
+            scaled_actual=scaled_input[0],
+            cand_scaled_preds=cand_scaled_preds,
+            cand_raw_preds=cand_raw_preds,
+            prod_predicted_states=prod_predicted_states,
+            source_label=source_label,
+        )
+
         latency_ms = (time.perf_counter() - t_start) * 1000.0
-        self.stats.total_shadow_executions += 1
-        self.stats.shadow_latency_ms.append(latency_ms)
-        if len(self.stats.shadow_latency_ms) > 1000:
-            self.stats.shadow_latency_ms.pop(0)
+        with self._lock:
+            self.stats.total_shadow_executions += 1
+            self.stats.shadow_latency_ms.append(latency_ms)
+            if len(self.stats.shadow_latency_ms) > 1000:
+                self.stats.shadow_latency_ms.pop(0)
+
+        primary_horizons = {
+            fh.get("horizon"): fh
+            for fh in (primary_result.get("forecast_horizons") or [])
+            if isinstance(fh, dict) and fh.get("horizon") is not None
+        }
 
         # Comparative shadow record
         shadow_record = {
             "timestamp": time.time(),
+            "source_label": source_label,
             "latency_ms": round(latency_ms, 3),
             "candidate_sha256": self._candidate_hash,
             "candidate_scaler_sha256": self._candidate_scaler_hash,
             "shadow_forecasts": shadow_forecasts,
+            "primary_forecasts": {
+                k: {
+                    "predicted_state_norm": primary_horizons[k].get("predicted_state_norm"),
+                    "predicted_delta_norm": primary_horizons[k].get("predicted_delta_norm"),
+                    "risk_score": (primary_horizons[k].get("risk_estimate") or {}).get("risk_score"),
+                }
+                for k in horizon_list if k in primary_horizons
+            },
+            "aligned_futures": aligned_events,
             "primary_trigger_decision": (primary_result.get("trigger_decision") or {}).get("decision") if isinstance(primary_result.get("trigger_decision"), dict) else None,
             "primary_aggregate_risk": (primary_result.get("trajectory_summary") or {}).get("aggregate_risk") if isinstance(primary_result.get("trajectory_summary"), dict) else None,
         }
+        self._record_comparison(shadow_record)
 
         # Optional telemetry logging
         if self.config.log_shadow_predictions and self.config.shadow_log_path:
@@ -290,10 +606,25 @@ class ShadowWorldModelWrapper:
 
         return shadow_record
 
+    def _resolve_shadow_log_path(self) -> Path:
+        """Resolve shadow telemetry path, honoring TRINETRA_SHADOW_LOG_PATH when using default."""
+        import os as _os
+        default_rel = (
+            "artifacts/world_model/candidates/cic_ids2017/"
+            "phase2_3_temporal_residual_corrected/shadow_telemetry.jsonl"
+        )
+        cfg_norm = str(self.config.shadow_log_path).replace("\\", "/")
+        env_shadow = _os.getenv("TRINETRA_SHADOW_LOG_PATH", "").strip()
+        if env_shadow and cfg_norm == default_rel:
+            return Path(env_shadow)
+        return Path(self.config.shadow_log_path)
+
     def _write_shadow_log(self, record: dict[str, Any]) -> None:
         """Asynchronously or sequentially append shadow record to designated log file."""
+        if not self.config.shadow_log_path:
+            return
         try:
-            log_path = Path(self.config.shadow_log_path)
+            log_path = self._resolve_shadow_log_path()
             log_path.parent.mkdir(parents=True, exist_ok=True)
             with open(log_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(record) + "\n")
@@ -342,8 +673,10 @@ class OptimizedShadowWorldModelWrapper(ShadowWorldModelWrapper):
         horizons: list[int] | int,
         delta_t: float,
         primary_result: dict[str, Any],
+        prod_predicted_states: dict[int, np.ndarray] | None = None,
+        source_label: str = "DIRECT_STATE",
     ) -> dict[str, Any] | None:
-        """Run candidate inference with optimized inference_mode and pre-cached tensors."""
+        """Run candidate inference with batched horizons, inference_mode, and paired alignment."""
         if not self._candidate_loaded and not self._init_candidate():
             return None
 
@@ -356,51 +689,99 @@ class OptimizedShadowWorldModelWrapper(ShadowWorldModelWrapper):
             raise ValueError("Shadow input contains non-finite values (NaN or Inf)")
 
         t_start = time.perf_counter()
-        horizon_list = [horizons] if isinstance(horizons, int) else list(horizons)
+        horizon_list = sorted([horizons] if isinstance(horizons, int) else list(horizons))
+        dt_list = [float(delta_t * k) for k in horizon_list]
 
         # Vectorized transform via dedicated candidate scaler
         scaled_input = self._candidate_scaler.transform(state_copy.reshape(1, -1)).astype(np.float32)
 
         shadow_forecasts: dict[int, dict[str, Any]] = {}
-        with torch.inference_mode():
-            x_tensor = torch.from_numpy(scaled_input).to(self.config.device)
-            for k in sorted(horizon_list):
-                dt = float(delta_t * k)
-                k_tensor = self._get_cached_k(k)
-                dt_tensor = self._get_cached_dt(dt)
+        cand_scaled_preds: dict[int, np.ndarray] = {}
+        cand_raw_preds: dict[int, np.ndarray] = {}
+        H = len(horizon_list)
 
+        with torch.inference_mode():
+            x_base = torch.from_numpy(scaled_input).to(self.config.device)
+            if H == 1:
+                k0, dt0 = horizon_list[0], dt_list[0]
                 pred_scaled, delta_scaled = self._candidate_model(
-                    x_tensor, k_tensor, dt_tensor, return_delta=True
+                    x_base, self._get_cached_k(k0), self._get_cached_dt(dt0), return_delta=True
+                )
+            else:
+                x_batch = x_base.expand(H, STATE_FEATURE_DIM)
+                k_batch = torch.tensor(horizon_list, dtype=torch.long, device=self.config.device)
+                dt_batch = torch.tensor(dt_list, dtype=torch.float32, device=self.config.device)
+                pred_scaled, delta_scaled = self._candidate_model(
+                    x_batch, k_batch, dt_batch, return_delta=True
                 )
 
-                # Vectorized norms in PyTorch
-                pred_norm = float(torch.linalg.norm(pred_scaled).item())
-                delta_norm = float(torch.linalg.norm(delta_scaled).item())
-                residual_l1 = float(torch.mean(torch.abs(delta_scaled)).item())
+            pred_norms = torch.linalg.norm(pred_scaled, dim=1).detach().cpu().numpy()
+            delta_norms = torch.linalg.norm(delta_scaled, dim=1).detach().cpu().numpy()
+            residuals_l1 = torch.mean(torch.abs(delta_scaled), dim=1).detach().cpu().numpy()
+            pred_np_all = pred_scaled.detach().cpu().numpy().astype(np.float32, copy=False)
 
-                shadow_forecasts[k] = {
-                    "horizon": k,
-                    "delta_t": dt,
-                    "predicted_state_norm": pred_norm,
-                    "predicted_delta_norm": delta_norm,
-                    "scaled_residual_l1": residual_l1,
-                }
+        if self.config.track_future_alignment and hasattr(self._candidate_scaler, "inverse_transform"):
+            try:
+                raw_inv_all = self._candidate_scaler.inverse_transform(pred_np_all).astype(np.float32, copy=False)
+            except Exception:
+                raw_inv_all = None
+        else:
+            raw_inv_all = None
+
+        for idx, (k, dt) in enumerate(zip(horizon_list, dt_list)):
+            cand_scaled_preds[k] = pred_np_all[idx]
+            if raw_inv_all is not None:
+                cand_raw_preds[k] = raw_inv_all[idx]
+            shadow_forecasts[k] = {
+                "horizon": k,
+                "delta_t": dt,
+                "predicted_state_norm": float(pred_norms[idx]),
+                "predicted_delta_norm": float(delta_norms[idx]),
+                "scaled_residual_l1": float(residuals_l1[idx]),
+            }
+
+        aligned_events = self._align_arrived_state(
+            state_copy=state_copy,
+            scaled_actual=scaled_input[0],
+            cand_scaled_preds=cand_scaled_preds,
+            cand_raw_preds=cand_raw_preds,
+            prod_predicted_states=prod_predicted_states,
+            source_label=source_label,
+        )
 
         latency_ms = (time.perf_counter() - t_start) * 1000.0
-        self.stats.total_shadow_executions += 1
-        self.stats.shadow_latency_ms.append(latency_ms)
-        if len(self.stats.shadow_latency_ms) > 1000:
-            self.stats.shadow_latency_ms.pop(0)
+        with self._lock:
+            self.stats.total_shadow_executions += 1
+            self.stats.shadow_latency_ms.append(latency_ms)
+            if len(self.stats.shadow_latency_ms) > 1000:
+                self.stats.shadow_latency_ms.pop(0)
+
+        primary_horizons = {
+            fh.get("horizon"): fh
+            for fh in (primary_result.get("forecast_horizons") or [])
+            if isinstance(fh, dict) and fh.get("horizon") is not None
+        }
 
         shadow_record = {
             "timestamp": time.time(),
+            "source_label": source_label,
             "latency_ms": round(latency_ms, 3),
             "candidate_sha256": self._candidate_hash,
             "candidate_scaler_sha256": self._candidate_scaler_hash,
             "shadow_forecasts": shadow_forecasts,
+            "primary_forecasts": {
+                k: {
+                    "predicted_state_norm": primary_horizons[k].get("predicted_state_norm"),
+                    "predicted_delta_norm": primary_horizons[k].get("predicted_delta_norm"),
+                    "risk_score": (primary_horizons[k].get("risk_estimate") or {}).get("risk_score"),
+                }
+                for k in horizon_list if k in primary_horizons
+            },
+            "aligned_futures": aligned_events,
             "primary_trigger_decision": (primary_result.get("trigger_decision") or {}).get("decision") if isinstance(primary_result.get("trigger_decision"), dict) else None,
             "primary_aggregate_risk": (primary_result.get("trajectory_summary") or {}).get("aggregate_risk") if isinstance(primary_result.get("trajectory_summary"), dict) else None,
         }
+        self._record_comparison(shadow_record)
 
         # Buffered logging to avoid per-request synchronous disk I/O
         if self.config.log_shadow_predictions and self.config.shadow_log_path:
@@ -419,7 +800,7 @@ class OptimizedShadowWorldModelWrapper(ShadowWorldModelWrapper):
         if not self._telemetry_buffer or not self.config.shadow_log_path:
             return
         try:
-            log_path = Path(self.config.shadow_log_path)
+            log_path = self._resolve_shadow_log_path()
             log_path.parent.mkdir(parents=True, exist_ok=True)
             with open(log_path, "a", encoding="utf-8") as f:
                 for rec in self._telemetry_buffer:

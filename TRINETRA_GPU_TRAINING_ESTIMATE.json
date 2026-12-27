@@ -1,0 +1,61 @@
+{
+  "phase": "6.1.4",
+  "generated_at_utc": "2026-12-09T14:04:00Z",
+  "estimation_basis": "Live bounded GPU DataLoader benchmark executed in Phase 6.1.4 after +7.66 GB cache recovery (D:\\TRINETRA\\tmp\\phase6_1_2_smoke memmap).",
+  "measured_smoke_benchmark": {
+    "device": "cuda:0 (NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+    "precision": "FP32",
+    "batch_size": 256,
+    "num_workers": 0,
+    "domain_a_params": 297233,
+    "domain_b_params": 252003,
+    "bounded_disk_usage_mb": 124.47,
+    "actual_smoke_train_sequences": 6986,
+    "epochs_measured": 4,
+    "total_samples_trained": 27944,
+    "elapsed_sec": 8.6148,
+    "measured_gpu_samples_per_sec": 3243.71,
+    "peak_vram_allocated_mb": 63.69,
+    "peak_process_ram_rss_mb": 1434.09,
+    "cpu_fallback_parity_max_diff": 0.00013458728790283203,
+    "numerical_stable_finite": true,
+    "standalone_bs256_forward_backward_smoke": {
+      "loss": 0.752194,
+      "peak_vram_allocated_mb": 57.95,
+      "peak_vram_reserved_mb": 68.0,
+      "rss_mb": 1272.91
+    }
+  },
+  "projected_full_corpus_training_durations_at_3243_71_samples_per_sec": {
+    "domain_a_cic17_198k_train_sequences": {
+      "estimated_train_sequences": 198000,
+      "sec_per_epoch": 61.04,
+      "epochs_15_minutes": 15.26,
+      "epochs_20_minutes": 20.35,
+      "epochs_30_minutes": 30.52
+    },
+    "domain_a_cic17_plus_cse18_30sbins_230k_train_sequences": {
+      "estimated_train_sequences": 230000,
+      "sec_per_epoch": 70.91,
+      "epochs_15_minutes": 17.73,
+      "epochs_20_minutes": 23.64,
+      "epochs_30_minutes": 35.45
+    },
+    "domain_a_full_w20_1_35m_train_sequences": {
+      "estimated_train_sequences": 1350000,
+      "sec_per_epoch": 416.19,
+      "epochs_15_minutes": 104.05,
+      "epochs_20_minutes": 138.73,
+      "epochs_30_minutes": 208.1
+    },
+    "domain_b_ctu13_65d_30s_bins_25k_train_sequences": {
+      "estimated_train_sequences": 25000,
+      "sec_per_epoch": 7.71,
+      "epochs_15_minutes": 1.93,
+      "epochs_20_minutes": 2.57,
+      "epochs_30_minutes": 3.85
+    }
+  },
+  "estimated_full_compact_memmap_disk_d_gb": 5.91,
+  "caveat": "Projections measure pipeline I/O and step throughput only; Phase 6.2 training remains blocked until C: >= 15 GB and RAM >= 4 GB."
+}

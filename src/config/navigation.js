@@ -1,0 +1,173 @@
+import {
+  LayoutDashboard,
+  Activity,
+  Share2,
+  PlayCircle,
+  Cpu,
+  Radar,
+  Server,
+  ShieldAlert,
+  Bot,
+  ShieldCheck,
+  UserCheck,
+  CheckCircle2,
+  BarChart3,
+  FileSearch,
+  FileText,
+  Bell,
+  HeartPulse,
+  Settings,
+} from 'lucide-react';
+
+export const NAV_GROUPS = [
+  {
+    id: 'command_centre',
+    label: 'COMMAND CENTRE',
+    items: [
+      {
+        id: 'soc_overview',
+        label: 'SOC Overview',
+        icon: LayoutDashboard,
+        description: 'Operational security KPIs, risk trajectory, hosts, and active approvals',
+      },
+      {
+        id: 'network_monitoring',
+        label: 'Network Monitoring',
+        icon: Activity,
+        description: 'Live/replayed flows, protocol analytics, flow inspector, and exports',
+      },
+      {
+        id: 'network_topology',
+        label: 'Network Topology',
+        icon: Share2,
+        description: 'Interactive host-communication graph with zoom, pan, and incident links',
+      },
+      {
+        id: 'traffic_replay',
+        label: 'Traffic Replay Studio',
+        icon: PlayCircle,
+        description: 'Deterministic PCAP replay, compatibility validation, and stream controls',
+      },
+    ],
+  },
+  {
+    id: 'ai_intelligence',
+    label: 'AI INTELLIGENCE',
+    items: [
+      {
+        id: 'world_model',
+        label: 'World Model',
+        icon: Cpu,
+        description: '280-D state explorer, k=1,3,5 horizons, residuals, attribution & benchmarks',
+      },
+      {
+        id: 'threat_intelligence',
+        label: 'Threat Intelligence',
+        icon: Radar,
+        description: '6-signal correlation, IOC feeds, stage mapping & evidence freshness',
+      },
+      {
+        id: 'host_intelligence',
+        label: 'Host Intelligence',
+        icon: Server,
+        description: 'Per-host telemetry profiles, thresholds, anomalies & connected peers',
+      },
+    ],
+  },
+  {
+    id: 'cyberheal',
+    label: 'CYBERHEAL',
+    items: [
+      {
+        id: 'incident_management',
+        label: 'Incident Management',
+        icon: ShieldAlert,
+        description: 'Incident queue, investigation timelines, RCA, plans, and verification',
+      },
+      {
+        id: 'agent_command_centre',
+        label: 'AI Agent Command Centre',
+        icon: Bot,
+        description: 'Real implemented CyberHeal agents, LangGraph flow, inputs & trace runs',
+      },
+      {
+        id: 'guardian_safety',
+        label: 'Guardian & Safety',
+        icon: ShieldCheck,
+        description: 'Safety policies, protected assets, blast-radius audits & policy gates',
+      },
+      {
+        id: 'human_approvals',
+        label: 'Human Approvals',
+        icon: UserCheck,
+        description: 'Pending authorization queue, plan hash integrity, simulation-only gating',
+      },
+      {
+        id: 'response_verification',
+        label: 'Response & Verification',
+        icon: CheckCircle2,
+        description: 'SAFE_MODE simulation lifecycle, TRR verification & evidence outcomes',
+      },
+    ],
+  },
+  {
+    id: 'analytics',
+    label: 'ANALYTICS',
+    items: [
+      {
+        id: 'analytics_research',
+        label: 'Analytics & Research',
+        icon: BarChart3,
+        description: 'Verified Phase 3.4.2 / 2.9 / 13 metrics, confusion matrices & limitations',
+      },
+      {
+        id: 'security_events',
+        label: 'Security Event Explorer',
+        icon: FileSearch,
+        description: 'Unified audit logs, streaming telemetry, traces & blockchain events',
+      },
+      {
+        id: 'reports_audit',
+        label: 'Reports & Audit',
+        icon: FileText,
+        description: 'Downloadable evaluation, threat intel, Guardian & audit reports',
+      },
+    ],
+  },
+  {
+    id: 'system',
+    label: 'SYSTEM',
+    items: [
+      {
+        id: 'notifications',
+        label: 'Notifications',
+        icon: Bell,
+        description: 'Backend event alerts, unread tracking & direct incident navigation',
+      },
+      {
+        id: 'system_health',
+        label: 'System Health',
+        icon: HeartPulse,
+        description: 'API, WebSocket, checkpoint integrity, dataset & resource telemetry',
+      },
+      {
+        id: 'settings',
+        label: 'Settings',
+        icon: Settings,
+        description: 'Workspace density, chart controls, notification rules & read-only SAFE_MODE',
+      },
+    ],
+  },
+];
+
+export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
+  group.items.map((item) => ({
+    ...item,
+    groupId: group.id,
+    groupLabel: group.label,
+  }))
+);
+
+export function findNavItem(id) {
+  return ALL_NAV_ITEMS.find((item) => item.id === id) || ALL_NAV_ITEMS[0];
+}

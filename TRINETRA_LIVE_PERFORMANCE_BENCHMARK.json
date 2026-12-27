@@ -1,0 +1,40 @@
+{
+  "phase": "6.6",
+  "startup_resource_gate": {
+    "phase": "startup",
+    "passed": false,
+    "free_ram_gb": 0.62,
+    "required_ram_gb": 1.0,
+    "ram_percent_used": 96.1,
+    "free_disk_gb": 54.26,
+    "required_disk_gb": 2.0,
+    "reasons": [
+      "Available RAM 0.62 GB < startup minimum 1.00 GB"
+    ]
+  },
+  "runtime_resource_gate": {
+    "phase": "runtime",
+    "passed": true,
+    "free_ram_gb": 0.62,
+    "required_ram_gb": 0.4,
+    "ram_percent_used": 96.1,
+    "free_disk_gb": 54.26,
+    "required_disk_gb": 0.5,
+    "reasons": []
+  },
+  "stage_a_fixture_benchmark": {
+    "windows_evaluated": 5,
+    "shadow_latency_p50_ms": 910.4701,
+    "shadow_latency_p95_ms": 979.7347,
+    "shadow_latency_p99_ms": 986.2453,
+    "flow_processing_latency_p50_ms": 0.0145,
+    "flow_processing_latency_p95_ms": 0.046,
+    "live_fixture_elapsed_s": 1.0078,
+    "replay_fixture_elapsed_s": 0.993,
+    "packet_drops": 0,
+    "process_rss_before_mb": 347.05,
+    "process_rss_after_mb": 394.82,
+    "process_rss_delta_mb": 47.77
+  },
+  "note": "Measured strictly on Stage-A offline synthetic packet fixtures; OS live NIC throughput unavailable until Npcap & explicit capture authorization."
+}

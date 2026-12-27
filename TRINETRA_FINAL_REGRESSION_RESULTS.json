@@ -1,0 +1,65 @@
+{
+  "phase": "5.2",
+  "python_dependency_check": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pip check",
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "pytest_baseline_without_ctu13": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q -rs --tb=short",
+    "passed": 504,
+    "skipped": 3,
+    "failed": 0,
+    "warnings": 42,
+    "warning_source": "tests/test_real_data_benchmark.py (sklearn linear_model._ridge singular matrix UserWarning)",
+    "duration_seconds": 27.74,
+    "skip_reasons": [
+      "tests/test_phase11b_ctu13_benchmark.py:68 CTU-13 extracted dataset directory not available locally",
+      "tests/test_phase11b_ctu13_benchmark.py:139 Scenario 5 binetflow not found locally",
+      "tests/test_phase11b_ctu13_benchmark.py:159 Scenario 5 binetflow not found locally"
+    ]
+  },
+  "pytest_full_with_isolated_ctu13": {
+    "command": "$env:TRINETRA_CTU13_DIR='D:\\TRINETRA\\isolated_ctu13_binetflow'; .\\.venv\\Scripts\\python.exe -m pytest -q -rs --tb=short",
+    "ctu13_targeted_run": "11 passed in 7.20s (0 skipped)",
+    "passed": 507,
+    "skipped": 0,
+    "failed": 0,
+    "warnings": 42,
+    "duration_seconds": 27.80
+  },
+  "frontend_production_build": {
+    "command": "npm run build",
+    "exit_code": 0,
+    "modules_transformed": 1618,
+    "build_duration_seconds": 3.45,
+    "dist_secret_scan_matches": 0
+  },
+  "live_operational_database_integrity": {
+    "path": "artifacts/incidents/cyberheal.db",
+    "size_bytes": 3551232,
+    "sha256_before": "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e",
+    "sha256_after": "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e",
+    "bit_identical": true,
+    "incidents_count": 257,
+    "audit_events_count": 801
+  },
+  "protected_checkpoints_integrity": {
+    "best_model.pt": {
+      "size_bytes": 584117,
+      "sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4"
+    },
+    "candidate_model.pt": {
+      "size_bytes": 800446,
+      "sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592"
+    },
+    "candidate_c_scaler": {
+      "size_bytes": 7303,
+      "sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e"
+    },
+    "prod_dir_scaler": {
+      "size_bytes": 7303,
+      "sha256": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952"
+    }
+  }
+}

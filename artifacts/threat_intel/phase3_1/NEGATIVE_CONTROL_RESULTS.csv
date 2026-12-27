@@ -1,0 +1,9 @@
+session,negative_control,samples,attacks,tp,fp,tn,fn,precision,recall,f1,fpr
+Friday-Morning (Botnet),Negative Control: Label Permutation (Phase 3.0 generator vs true labels),19098,1796,149,1279,16023,1647,10.43,8.3,9.24,7.392
+Friday-Morning (Botnet),Negative Control: Random Baseline (p = attack prevalence),19098,1796,166,1605,15697,1630,9.37,9.24,9.31,9.276
+Friday-Morning (Botnet),"Negative Control: Gaussian Noise Features (Mean=1.0, Std=0.5)",19098,1796,0,0,17302,1796,0.0,0.0,0.0,0.0
+Friday-Morning (Botnet),Negative Control: Time-Only Baseline (Alerts after t > 50%),19098,1796,1331,8217,9085,465,13.94,74.11,23.47,47.492
+Thursday-Infil (Infiltration),Negative Control: Label Permutation (Phase 3.0 generator vs true labels),28855,70,0,70,28715,70,0.0,0.0,0.0,0.243
+Thursday-Infil (Infiltration),Negative Control: Random Baseline (p = attack prevalence),28855,70,0,63,28722,70,0.0,0.0,0.0,0.219
+Thursday-Infil (Infiltration),"Negative Control: Gaussian Noise Features (Mean=1.0, Std=0.5)",28855,70,0,0,28785,70,0.0,0.0,0.0,0.0
+Thursday-Infil (Infiltration),Negative Control: Time-Only Baseline (Alerts after t > 50%),28855,70,26,14401,14384,44,0.18,37.14,0.36,50.03

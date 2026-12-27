@@ -1,0 +1,31 @@
+# TRINETRA Core Runtime Dependencies (Offline-Capable Single-Host Mode)
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+scikit-learn>=1.5.0
+networkx>=3.2
+matplotlib>=3.8.0
+PyYAML>=6.0.1
+typer>=0.12.0
+rich>=13.7.0
+loguru>=0.7.2
+fastapi>=0.115.0
+starlette>=0.40.0
+pydantic>=2.9.0
+uvicorn>=0.30.0
+websockets>=13.0
+python-multipart>=0.0.9
+python-dotenv>=1.0.1
+requests>=2.32.0
+psutil>=6.0.0
+joblib>=1.4.0
+cryptography>=43.0.0
+SQLAlchemy>=2.0.30
+langgraph>=0.2.0
+scapy>=2.5.0
+torch>=2.2.0
+supabase>=2.5.0
+# Optional online cloud tracing removed from core offline deps (protobuf<6 conflict with protobuf 6.x):
+# omium>=0.4.3  (disabled when TRINETRA_OFFLINE_ONLY=true; tracing.py uses stdlib JSON + optional requests)
+pytest>=8.0.0
+playwright>=1.48.0

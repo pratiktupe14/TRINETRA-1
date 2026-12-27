@@ -1,0 +1,16 @@
+{
+  "session": "CTU-13 Scenario 10",
+  "configuration": "Config 8: Full Research Correlation",
+  "roc_points": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    }
+  ],
+  "pr_points": [
+    {
+      "precision": 0.995,
+      "recall": 1.0
+    }
+  ]
+}

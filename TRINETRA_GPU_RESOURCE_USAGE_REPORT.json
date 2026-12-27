@@ -1,0 +1,64 @@
+{
+  "report_version": "6.2.0",
+  "generated_at_utc": "2026-12-16T15:54:31.613194+00:00",
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "experiments": {
+    "D1_cicids2017": {
+      "status": "COMPLETED_REQUESTED_EPOCHS",
+      "epochs_completed": 30,
+      "best_val_loss": 0.172573,
+      "total_train_time_sec": 3036.0,
+      "mean_samples_per_sec": 2207.54,
+      "peak_samples_per_sec": 2824.0,
+      "peak_vram_alloc_mb": 31.21,
+      "peak_gpu_util_pct": 45,
+      "peak_gpu_temp_c": 56,
+      "min_ram_available_gb": 0.63,
+      "min_c_free_gb": 13.28,
+      "min_d_free_gb": 54.66
+    },
+    "D2_cse_cicids2018": {
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 28,
+      "best_val_loss": 0.273577,
+      "total_train_time_sec": 73.72,
+      "mean_samples_per_sec": 1191.23,
+      "peak_samples_per_sec": 1561.5,
+      "peak_vram_alloc_mb": 31.26,
+      "peak_gpu_util_pct": 44,
+      "peak_gpu_temp_c": 51,
+      "min_ram_available_gb": 1.0,
+      "min_c_free_gb": 13.82,
+      "min_d_free_gb": 54.97
+    },
+    "D3_joint_domain_a": {
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 17,
+      "best_val_loss": 0.204595,
+      "total_train_time_sec": 2086.78,
+      "mean_samples_per_sec": 2083.85,
+      "peak_samples_per_sec": 2855.6,
+      "peak_vram_alloc_mb": 31.26,
+      "peak_gpu_util_pct": 46,
+      "peak_gpu_temp_c": 55,
+      "min_ram_available_gb": 0.76,
+      "min_c_free_gb": 12.13,
+      "min_d_free_gb": 54.66
+    },
+    "D4_ctu13_domain_b": {
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 15,
+      "best_val_loss": 0.136303,
+      "total_train_time_sec": 109.38,
+      "mean_samples_per_sec": 1973.74,
+      "peak_samples_per_sec": 2154.3,
+      "peak_vram_alloc_mb": 27.11,
+      "peak_gpu_util_pct": 40,
+      "peak_gpu_temp_c": 52,
+      "min_ram_available_gb": 0.08,
+      "min_c_free_gb": 14.2,
+      "min_d_free_gb": 54.96
+    }
+  }
+}

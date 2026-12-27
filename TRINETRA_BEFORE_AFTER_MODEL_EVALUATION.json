@@ -1,0 +1,108 @@
+{
+  "phase": "6.6.2_before_after_model_evaluation",
+  "diagnostic_live_wifi_811_states_unlabeled": {
+    "note": "Diagnostic comparison only (unlabeled consumer Wi-Fi session MON-6C84784925; NOT an independent labeled test set).",
+    "before_phase_6_6_1_recorded": {
+      "curr_prob_mean": 0.9328,
+      "curr_prob_max": 0.9818,
+      "high_risk_warnings": 4139,
+      "total_stored": 4315,
+      "high_risk_warning_fraction": 0.9592,
+      "abstention_fraction": 0.0257,
+      "queue_coverage_pct": 57.7,
+      "latency_p50_ms": 27.894,
+      "latency_p95_ms": 75.9896,
+      "latency_p99_ms": 248.2926
+    },
+    "after_phase_6_6_2_corrected": {
+      "curr_prob_mean": 0.4617,
+      "curr_prob_max": 0.8239,
+      "statistical_anomaly_mean": 0.5412,
+      "model_disagreement_mean": 0.2335,
+      "high_risk_warnings": 3,
+      "high_risk_warning_fraction": 0.0037,
+      "abstention_count": 671,
+      "abstention_fraction": 0.8274,
+      "wallclock_hazards_all_none": true
+    }
+  },
+  "labeled_benchmark_cicids2017_test_anc": {
+    "before_unscaled_raw_e1": {
+      "n": 500,
+      "positives": 250,
+      "negatives": 250,
+      "roc_auc": 0.5599,
+      "pr_auc": 0.5791,
+      "brier": 0.4327,
+      "ece_10bin": 0.423253,
+      "fpr_at_0_60": 0.872,
+      "recall_at_0_60": 0.908,
+      "mean_prob": 0.8878
+    },
+    "after_phase_6_6_2_corrected": {
+      "n": 500,
+      "positives": 250,
+      "negatives": 250,
+      "roc_auc": 0.7851,
+      "pr_auc": 0.8137,
+      "brier": 0.2113,
+      "ece_10bin": 0.146969,
+      "fpr_at_0_60": 0.044,
+      "recall_at_0_60": 0.364,
+      "mean_prob": 0.353
+    }
+  },
+  "labeled_benchmark_cse_cicids2018_unseen_anc": {
+    "before_unscaled_raw_e2": {
+      "n": 400,
+      "positives": 200,
+      "negatives": 200,
+      "roc_auc": 0.6127,
+      "pr_auc": 0.591,
+      "brier": 0.25,
+      "ece_10bin": 0.129461,
+      "fpr_at_0_60": 0.16,
+      "recall_at_0_60": 0.255,
+      "mean_prob": 0.4392
+    },
+    "after_phase_6_6_2_corrected": {
+      "n": 400,
+      "positives": 200,
+      "negatives": 200,
+      "roc_auc": 0.666,
+      "pr_auc": 0.6803,
+      "brier": 0.2907,
+      "ece_10bin": 0.231411,
+      "fpr_at_0_60": 0.0,
+      "recall_at_0_60": 0.0,
+      "mean_prob": 0.2686
+    }
+  },
+  "queue_replay_benchmark": {
+    "sequential_microbatch_1": {
+      "microbatch_size": 1,
+      "submitted_windows": 600,
+      "completed_predictions": 121,
+      "dropped_queue_full": 479,
+      "coverage_pct": 20.17,
+      "wall_time_s": 8.522,
+      "throughput_states_per_s": 14.2,
+      "latency_p50_ms": 51.237,
+      "latency_p95_ms": 136.849,
+      "latency_p99_ms": 175.7408
+    },
+    "optimized_microbatch_32": {
+      "microbatch_size": 32,
+      "submitted_windows": 1500,
+      "completed_predictions": 1500,
+      "dropped_queue_full": 0,
+      "coverage_pct": 100.0,
+      "wall_time_s": 11.56,
+      "throughput_states_per_s": 129.76,
+      "latency_p50_ms": 4.1282,
+      "latency_p95_ms": 14.7942,
+      "latency_p99_ms": 25.2192
+    }
+  },
+  "production_output_invariance_max_diff": 0.0
+}

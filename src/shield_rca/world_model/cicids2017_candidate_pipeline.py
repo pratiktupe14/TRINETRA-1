@@ -113,7 +113,7 @@ class IngestedTemporalData:
 
 
 def load_and_prepare_cicids2017_data(
-    archive_path: Path | str = "D:/TRINETRA/file/archive.zip",
+    archive_path: Path | str | None = None,
     training_sessions: list[str] | None = None,
     max_flows_per_session: int = 10000,
     window_size: int = 20,
@@ -132,6 +132,9 @@ def load_and_prepare_cicids2017_data(
     - Zero cross-session window pairing.
     - Normalization scaler fitted EXCLUSIVELY on training split.
     """
+    from ..config_paths import get_cicids2017_archive_path
+
+    resolved_archive = Path(archive_path) if archive_path is not None else get_cicids2017_archive_path()
     configured_horizons = sorted(horizons) if horizons is not None else [1, 3, 5]
     sessions = training_sessions or [
         "Monday-WorkingHours",
@@ -152,7 +155,7 @@ def load_and_prepare_cicids2017_data(
     logger.info("Ingesting CIC-IDS2017 data across %d sessions...", len(sessions))
     for session_name in sessions:
         stream = adapter.stream_zip_archive(
-            archive_path=archive_path,
+            archive_path=resolved_archive,
             chunksize=5000,
             max_rows_per_file=max_flows_per_session,
             session_filter=[session_name],
@@ -647,7 +650,7 @@ def evaluate_mean_state_baseline(
 def evaluate_protocol_c_unseen_anomaly(
     model: nn.Module,
     preprocessor: NetworkStatePreprocessor,
-    archive_path: Path | str = "D:/TRINETRA/file/archive.zip",
+    archive_path: Path | str | None = None,
     max_flows_per_session: int = 5000,
 ) -> dict[str, Any]:
     """Evaluate Protocol C unseen attack-family holdout (Infiltration & Bot).
@@ -655,6 +658,9 @@ def evaluate_protocol_c_unseen_anomaly(
     Measures prediction residual divergence E = || S_{t+k} - S_hat_{t+k} ||_2^2
     on held-out attack traffic compared against benign reference traffic.
     """
+    from ..config_paths import get_cicids2017_archive_path
+
+    resolved_archive = Path(archive_path) if archive_path is not None else get_cicids2017_archive_path()
     model.eval()
     unseen_sessions = [
         "Thursday-WorkingHours-Afternoon-Infilteration",
@@ -671,7 +677,7 @@ def evaluate_protocol_c_unseen_anomaly(
     with torch.no_grad():
         for sess_name in unseen_sessions:
             stream = adapter.stream_zip_archive(
-                archive_path=archive_path,
+                archive_path=resolved_archive,
                 chunksize=5000,
                 max_rows_per_file=max_flows_per_session,
                 session_filter=[sess_name],

@@ -518,7 +518,9 @@ class Phase10CEvaluator:
 
         # Step 5: Real Benign vs Attack Comparison (to compute discrimination, ROC-AUC, PR-AUC)
         logger.info("Step 5: Ingesting pure benign sequences from CIC-IDS2018 for discrimination analysis...")
-        benign_file = Path("data/cic_ids2018/processed/Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv")
+        from ..config_paths import get_cicids2018_benign_csv
+
+        benign_file = get_cicids2018_benign_csv()
         discrimination_metrics: dict[str, Any] = {}
 
         if benign_file.exists():

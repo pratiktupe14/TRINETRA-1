@@ -1,0 +1,13 @@
+Session,Control_Type,Configuration,Samples,Attacks,Prevalence,ROC_AUC,PR_AUC,Recall@1%FPR,Val_Calibrated_Recall,Val_Calibrated_FPR,Verdict
+Friday-Morning (Botnet),Timestamp-Only Baseline,Timestamp Progression,3822,403,10.544%,0.6513,0.2143,4.71%,4.71%,0.610%,PASS (NO TEMPORAL CONPOUNDING)
+Friday-Morning (Botnet),Row-Index-Only Baseline,Sequential Row Index,3822,403,10.544%,0.6513,0.2143,4.71%,4.71%,0.580%,PASS (NO INDEX LEAKAGE)
+Friday-Morning (Botnet),Shuffled-Feature Control,Config 1: World Model Only,3822,403,10.544%,0.5003,0.1119,0.99%,0.00%,0.000%,PASS (COLLAPSED TO CHANCE)
+Friday-Morning (Botnet),Shuffled-Feature Control,Config 4: Adaptive Baseline Only,3822,403,10.544%,0.5251,0.1132,0.74%,0.00%,0.000%,PASS (COLLAPSED TO CHANCE)
+Friday-Morning (Botnet),Shuffled-Feature Control,Config 8: Full Research Correlation,3822,403,10.544%,0.5014,0.1058,0.50%,0.00%,0.090%,PASS (COLLAPSED TO CHANCE)
+Friday-Morning (Botnet),Shuffled-Feature Control,Config 10: Simple Statistical Baseline,3822,403,10.544%,0.5011,0.1126,1.24%,0.25%,0.000%,PASS (COLLAPSED TO CHANCE)
+Thursday-Infil (Infiltration),Timestamp-Only Baseline,Timestamp Progression,22860,70,0.306%,0.2852,0.002,0.00%,0.00%,0.940%,WARNING (TEMPORALLY CONPOUNDED)
+Thursday-Infil (Infiltration),Row-Index-Only Baseline,Sequential Row Index,22860,70,0.306%,0.2852,0.002,0.00%,0.00%,1.000%,WARNING (INDEX CONPOUNDED)
+Thursday-Infil (Infiltration),Shuffled-Feature Control,Config 1: World Model Only,22860,70,0.306%,0.5026,0.0104,1.43%,1.43%,0.050%,PASS (COLLAPSED TO CHANCE)
+Thursday-Infil (Infiltration),Shuffled-Feature Control,Config 4: Adaptive Baseline Only,22860,70,0.306%,0.4448,0.0026,0.00%,0.00%,0.000%,PASS (COLLAPSED TO CHANCE)
+Thursday-Infil (Infiltration),Shuffled-Feature Control,Config 8: Full Research Correlation,22860,70,0.306%,0.4771,0.0029,0.00%,0.00%,0.010%,PASS (COLLAPSED TO CHANCE)
+Thursday-Infil (Infiltration),Shuffled-Feature Control,Config 10: Simple Statistical Baseline,22860,70,0.306%,0.487,0.003,0.00%,4.29%,4.500%,PASS (COLLAPSED TO CHANCE)

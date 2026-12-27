@@ -1,0 +1,6 @@
+Scenario,Split,Model,ROC_AUC,PR_AUC,Recall@1%FPR,Recall@0.1%FPR,Normal_FPR@Val1%Thresh,False_Positive_Count,Total_Normal_Flows,FPR_Remediation_Verdict
+CTU-13 Scenario 11 (Rbot),Test (Botnet vs Campus Normal),HistGBM alone,0.7987,0.9424,75.93%,75.89%,1.58%,43,2718,FAIL (HIGH FPR)
+CTU-13 Scenario 11 (Rbot),Test (Botnet vs Campus Normal),HistGBM + RF (Champion),0.8137,0.9454,75.94%,75.86%,1.10%,30,2718,FAIL (HIGH FPR)
+CTU-13 Scenario 11 (Rbot),Test (Botnet vs Campus Normal),HistGBM + Stat,0.8006,0.9425,75.96%,75.93%,1.58%,43,2718,FAIL (HIGH FPR)
+CTU-13 Scenario 11 (Rbot),Test (Botnet vs Campus Normal),Old HistGBM + LogReg + Stat,0.7926,0.9407,75.83%,75.82%,75.39%,2049,2718,FAIL (HIGH FPR)
+CTU-13 Scenario 11 (Rbot),Test (Botnet vs Campus Normal),LogReg alone,0.3449,0.7051,10.60%,10.36%,74.25%,2018,2718,FAIL (HIGH FPR)

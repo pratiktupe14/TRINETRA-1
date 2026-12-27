@@ -1,0 +1,3 @@
+mode,incident_id,retrieved_count,advisory_count,retrieval_ms,total_ms,status,rss_mb
+BASELINE_SIM,INC-681-BASE,3,0,48.531,27677.11,RESOLVED,390.11
+ADAPTIVE_LAB_ADVISORY,INC-681-ADV,0,0,17.439,6739.97,RESOLVED,392.89

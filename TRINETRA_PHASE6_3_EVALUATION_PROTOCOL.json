@@ -1,0 +1,276 @@
+{
+  "protocol_version": "6.3.0",
+  "generated_at_utc": "2026-12-16T16:34:56.540724+00:00",
+  "phase6_2_frozen": true,
+  "phase6_2_materialized_untouched": "D:\\TRINETRA\\phase6_2_materialized",
+  "phase6_3_prepared_root": "D:\\TRINETRA\\phase6_3_prepared",
+  "horizons_seconds": [
+    30.0,
+    60.0,
+    120.0,
+    300.0
+  ],
+  "domain_separation_enforced": true,
+  "cic17_280d": {
+    "train": 198036,
+    "val_es": 21130,
+    "calib_independent": 21029,
+    "proto_a_test_dev_benchmark": 42369,
+    "proto_c_unseen_dev_benchmark": 47935,
+    "fresh_benign_negative_control_monday": 7936
+  },
+  "cse18_280d": {
+    "day_roles": {
+      "Friday-02-03-2018": "unseen_test",
+      "Friday-16-02-2018": "train",
+      "Friday-23-02-2018": "known_test",
+      "Thuesday-20-02-2018": "val_es",
+      "Thursday-01-03-2018": "unseen_test",
+      "Thursday-15-02-2018": "train",
+      "Thursday-22-02-2018": "calib",
+      "Wednesday-14-02-2018": "train",
+      "Wednesday-21-02-2018": "known_test",
+      "Wednesday-28-02-2018": "unseen_test"
+    },
+    "session_ranges": {
+      "Friday-02-03-2018": [
+        0,
+        1048
+      ],
+      "Friday-16-02-2018": [
+        1048,
+        1691
+      ],
+      "Friday-23-02-2018": [
+        1691,
+        2803
+      ],
+      "Thuesday-20-02-2018": [
+        2803,
+        4247
+      ],
+      "Thursday-01-03-2018": [
+        4247,
+        5385
+      ],
+      "Thursday-15-02-2018": [
+        5385,
+        6528
+      ],
+      "Thursday-22-02-2018": [
+        6528,
+        7625
+      ],
+      "Wednesday-14-02-2018": [
+        7625,
+        8710
+      ],
+      "Wednesday-21-02-2018": [
+        8710,
+        9432
+      ],
+      "Wednesday-28-02-2018": [
+        9432,
+        10569
+      ]
+    },
+    "train": 2835,
+    "val_es_20_02": 1432,
+    "calib_independent_22_02": 1085,
+    "known_test_dev_benchmark": 1810,
+    "unseen_test_dev_benchmark": 3287,
+    "total_registered_events": 26,
+    "fresh_phase6_3_evaluations": [
+      "H=30s/60s/120s targets",
+      "event_level_recall",
+      "median_lead_time_sec",
+      "false_alarms_per_hour",
+      "zero_shot_cic17_to_cse18",
+      "conformal_and_aci_coverage"
+    ]
+  },
+  "ctu13_domain_b_65d": {
+    "scenario_roles": {
+      "scenario_1": "train",
+      "scenario_2": "train",
+      "scenario_3": "train_75pct / val_es_25pct_after_gap",
+      "scenario_4": "calib",
+      "scenario_5": "known_test_dev",
+      "scenario_6": "train",
+      "scenario_7": "unseen_test_dev",
+      "scenario_8": "fresh_untouched_holdout_murlo",
+      "scenario_9": "known_test_dev",
+      "scenario_10": "known_test_dev",
+      "scenario_11": "known_test_dev",
+      "scenario_12": "unseen_test_dev",
+      "scenario_13": "val_es"
+    },
+    "session_ranges": {
+      "scenario_1": [
+        0,
+        735
+      ],
+      "scenario_2": [
+        735,
+        1239
+      ],
+      "scenario_3": [
+        1239,
+        9258
+      ],
+      "scenario_4": [
+        9258,
+        9761
+      ],
+      "scenario_5": [
+        9761,
+        9822
+      ],
+      "scenario_6": [
+        9822,
+        10081
+      ],
+      "scenario_7": [
+        10081,
+        10124
+      ],
+      "scenario_8": [
+        10124,
+        12461
+      ],
+      "scenario_9": [
+        12461,
+        13084
+      ],
+      "scenario_10": [
+        13084,
+        13656
+      ],
+      "scenario_11": [
+        13656,
+        13689
+      ],
+      "scenario_12": [
+        13689,
+        13837
+      ],
+      "scenario_13": [
+        13837,
+        15802
+      ]
+    },
+    "train_scenario_balanced": 7464,
+    "val_es": 3933,
+    "calib_independent_scen4": 491,
+    "known_test_dev_benchmark": 1241,
+    "unseen_test_dev_benchmark": 167,
+    "fresh_untouched_holdout_scen8_murlo": 2325,
+    "total_registered_events": 105
+  },
+  "leakage_checks": {
+    "cic17_tr_vs_val_es": {
+      "train_anchors": 198036,
+      "eval_anchors": 21130,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 5000,
+      "hashed_eval_windows": 5000,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "cic17_val_es_vs_calib": {
+      "train_anchors": 21130,
+      "eval_anchors": 21029,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 5000,
+      "hashed_eval_windows": 5000,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "cic17_tr_vs_calib": {
+      "train_anchors": 198036,
+      "eval_anchors": 21029,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 5000,
+      "hashed_eval_windows": 5000,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "cse18_tr_vs_val_es": {
+      "train_anchors": 2835,
+      "eval_anchors": 1432,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 2835,
+      "hashed_eval_windows": 1432,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "cse18_val_es_vs_calib": {
+      "train_anchors": 1432,
+      "eval_anchors": 1085,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 1432,
+      "hashed_eval_windows": 1085,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "ctu13_tr_vs_val_es": {
+      "train_anchors": 7464,
+      "eval_anchors": 3933,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 5000,
+      "hashed_eval_windows": 3933,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "ctu13_tr_vs_calib": {
+      "train_anchors": 7464,
+      "eval_anchors": 491,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 5000,
+      "hashed_eval_windows": 491,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    },
+    "ctu13_tr_vs_fresh_murlo": {
+      "train_anchors": 7464,
+      "eval_anchors": 2325,
+      "seq_len": 8,
+      "max_horizon": 5,
+      "index_boundary_collisions": 0,
+      "boundary_isolated": true,
+      "hashed_train_windows": 5000,
+      "hashed_eval_windows": 2325,
+      "quant_decimals": 4,
+      "cross_split_exact_hash_collisions": 0,
+      "cross_split_collision_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "phase_672_rlm_total_records": 272,
+  "unique_incidents": 272,
+  "duplicate_incident_records": 0,
+  "verification_outcome_counts": {
+    "NOT_VERIFIED": 213,
+    "VERIFIED": 59
+  },
+  "review_status_counts": {
+    "PENDING_REVIEW": 272
+  },
+  "proposed_response_counts": {
+    "block_ip": 197,
+    "restart_service": 35,
+    "monitor_telemetry": 19,
+    "quarantine_service": 12,
+    "rate_limit_ip": 9
+  },
+  "identified_historical_audit_issues": [
+    "All 272 legacy RLM records stored execution_mode='SIMULATION' due to pre-6.8.1 hardcoding in RLMReflectionEngine.reflect_from_agent_state (fixed in 6.8.1).",
+    "Verification dict parsing previously fell back to synthetic trr=0.85/0.10 when AgentState.verification_report was a dict (fixed in 6.8.1).",
+    "All 272 records carried PENDING_REVIEW with zero completed operator research reviews."
+  ],
+  "governed_experience_backfill": {
+    "ingested": 257,
+    "skipped_existing": 0,
+    "ineligible_flagged": 55
+  },
+  "eligible_experiences": 202,
+  "ineligible_experiences": 55,
+  "recommendations_generated": 4
+}

@@ -1,0 +1,34 @@
+{
+  "visited_modules_count": 18,
+  "visited_modules": [
+    "SOC Overview",
+    "Network Monitoring",
+    "Network Topology",
+    "Traffic Replay Studio",
+    "World Model",
+    "Threat Intelligence",
+    "Host Intelligence",
+    "Incident Management",
+    "AI Agent Command Centre",
+    "Guardian & Safety",
+    "Human Approvals",
+    "Response & Verification",
+    "Analytics & Research",
+    "Security Event Explorer",
+    "Reports & Audit",
+    "Notifications",
+    "System Health",
+    "Settings"
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "bad_api_responses": [],
+  "screenshots": [
+    "01_soc_overview.png",
+    "02_incident_management.png",
+    "03_agent_command_centre.png",
+    "04_guardian_safety.png",
+    "05_human_approvals.png",
+    "06_response_verification.png"
+  ]
+}

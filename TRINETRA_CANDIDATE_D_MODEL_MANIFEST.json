@@ -1,0 +1,50 @@
+{
+  "manifest_version": "6.2.0",
+  "generated_at_utc": "2026-12-16T15:54:31.610939+00:00",
+  "training_status": "TRAINED_RESEARCH_ISOLATED_UNPROMOTED",
+  "safe_mode": true,
+  "candidate_c_promoted": false,
+  "candidate_d_promoted": false,
+  "experiments": {
+    "D1_cicids2017": {
+      "experiment": "TRAIN_D1",
+      "dataset": "CIC-IDS2017 (280-D)",
+      "state_dim": 280,
+      "params": 297233,
+      "train_sequences": 198036,
+      "val_sequences": 42359,
+      "best_ckpt_sha256": "e86c909aabb313e097580767a7f4bb48947c0f8b03d721d112de49ca48c2a55b",
+      "last_ckpt_sha256": "5a0016b4076741926d7862c0bccdd79d31d5c68a1f941d926baa8bc930b90815"
+    },
+    "D2_cse_cicids2018": {
+      "experiment": "TRAIN_D2",
+      "dataset": "CSE-CIC-IDS2018 (280-D 30sBins)",
+      "state_dim": 280,
+      "params": 297233,
+      "train_sequences": 2835,
+      "val_sequences": 2517,
+      "best_ckpt_sha256": "cd83af8f335aae154364e1df7b7fc5480e6ca4b01d1afce23a3d9e8b05f3c34f",
+      "last_ckpt_sha256": "acc4cfdb9e4240f237c9ed292d670d79b3960f570e937f497893ae71e160a356"
+    },
+    "D3_joint_domain_a": {
+      "experiment": "TRAIN_D3",
+      "dataset": "Joint Domain A (CIC-17 + CSE-18)",
+      "state_dim": 280,
+      "params": 297233,
+      "train_sequences": 200871,
+      "val_sequences": 44876,
+      "best_ckpt_sha256": "4bc157842aaeb181b2d5e2f19f7447ae5c77e7b19045b2552f29cae89efcbcfc",
+      "last_ckpt_sha256": "1c2873d8bdb65fb810c72887fd3b45232ae27516d29d2de05b900992f4f2e6f7"
+    },
+    "D4_ctu13_domain_b": {
+      "experiment": "TRAIN_D4",
+      "dataset": "CTU-13 Domain B (65-D 30sBins)",
+      "state_dim": 65,
+      "params": 252003,
+      "train_sequences": 11794,
+      "val_sequences": 2444,
+      "best_ckpt_sha256": "5ee6bdc4334e64a445660d16b321d4cb35ee0240eb992f30e78b36a9bfdb6c05",
+      "last_ckpt_sha256": "236c46be29cbb6f97fc0c5e1a9206a3b4167a2652a1d2838edee5670043f8b93"
+    }
+  }
+}

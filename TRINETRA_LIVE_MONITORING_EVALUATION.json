@@ -1,0 +1,69 @@
+{
+  "phase": "6.6",
+  "classification": "IMPLEMENTED \u2014 LIVE VALIDATION PENDING",
+  "windows_capture_readiness": {
+    "readiness_status": "BLOCKED_NO_NPCAP_AND_NON_ADMIN",
+    "live_capture_ready": false,
+    "is_admin": false,
+    "npcap_installed": false,
+    "l2_socket_available": false,
+    "l3_socket_available": true,
+    "ipv4_supported": true,
+    "ipv6_supported": true,
+    "eligible_interfaces_count": 2,
+    "blockers": [
+      "Npcap (wpcap.dll) is not installed and process is non-administrator; both Windows L2 AsyncSniffer and native L3 raw sockets are blocked."
+    ]
+  },
+  "stage_a_offline_fixture_validation": {
+    "replay_packets": 18,
+    "replay_completed_flows": 4,
+    "replay_windows": 5,
+    "live_fixture_packets": 18,
+    "live_fixture_completed_flows": 4,
+    "live_fixture_windows": 5,
+    "live_280d_shadow_evaluations": 5,
+    "live_280d_wallclock_hazards_disabled": true,
+    "abstentions_count": 0,
+    "production_output_invariant": true
+  },
+  "stage_b_5min_live_observation": {
+    "status": "NOT_EXECUTED_BLOCKED",
+    "reason": "Npcap (wpcap.dll) is not installed and process is non-administrator; both Windows L2 AsyncSniffer and native L3 raw sockets are blocked.",
+    "attack_accuracy_metrics": "UNAVAILABLE (live OS capture blocked & ground-truth attack labels absent)"
+  },
+  "stage_c_30min_extended_observation": {
+    "status": "NOT_EXECUTED_BLOCKED",
+    "reason": "Gated behind Stage B review and Npcap/permission authorization."
+  },
+  "stage_d_replay_vs_live_parity": {
+    "dimension": 280,
+    "exact_match": true,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "l2_drift": 0.0,
+    "cosine_similarity": 1.0,
+    "group_mae": {
+      "continuous_150d": 0.0,
+      "tcp_flags_48d": 0.0,
+      "shape_66d": 0.0,
+      "endpoint_6d": 0.0,
+      "macro_10d": 0.0
+    }
+  },
+  "governance": {
+    "safe_mode_enforced": true,
+    "promoted_candidates_count": 0,
+    "protected_sha256_hashes": {
+      "artifacts/incidents/cyberheal.db": "487804D4D0B0FBD9CEB9B436137E838E5816B8F36458C660DF6DE7630114924E",
+      "artifacts/world_model/best_model.pt": "78ED7A009373E6460F7416FD645E2060513AC165F6CFAD66244D4A519C2565A4",
+      "artifacts/world_model/state_scaler.joblib": "05C489B7C02EC778657299F566E755C31A002B208FAB299EC8A1579F14D83952",
+      "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt": "77ECAC277112416EFBD44C810540644AB81E00E556DE1B57EFF5BC0897296592",
+      "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib": "91C97144E87E14522BCC74B832440A504A74D73DD96DD465703D35BA03BD361E",
+      "artifacts/world_model/candidates/candidate_d/D1_cicids2017/checkpoint_best.pt": "E86C909AABB313E097580767A7F4BB48947C0F8B03D721D112DE49CA48C2A55B",
+      "artifacts/world_model/candidates/candidate_d/D2_cse_cicids2018/checkpoint_best.pt": "CD83AF8F335AAE154364E1DF7B7FC5480E6CA4B01D1AFCE23A3D9E8B05F3C34F",
+      "artifacts/world_model/candidates/candidate_d/D3_joint_domain_a/checkpoint_best.pt": "4BC157842AAEB181B2D5E2F19F7447AE5C77E7B19045B2552F29CAE89EFCBCFC",
+      "artifacts/world_model/candidates/candidate_d/D4_ctu13_domain_b/checkpoint_best.pt": "5EE6BDC4334E64A445660D16B321D4CB35EE0240EB992F30E78B36A9BFDB6C05"
+    }
+  }
+}

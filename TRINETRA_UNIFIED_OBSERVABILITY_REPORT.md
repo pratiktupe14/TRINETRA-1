@@ -1,0 +1,5 @@
+# TRINETRA Unified Observability Report (Phase 6.9.1)
+
+1. **Endpoints & Aliases**: Verified `GET /health`, `GET /api/v1/health`, `GET /api/v1/dashboard/overview`, `GET /api/v1/dashboard/soc-overview`, `GET /api/v1/dashboard/system-health`, `GET /api/v1/audit/verify`, and `GET /api/v1/shadow/health`.
+2. **Dynamic Safety & Integrity**: Replaced hardcoded `safe_mode: True` JSON literals in updated observability/audit endpoints with live `is_safe_mode_enforced()` checks and wired `PRAGMA integrity_check` (`run_integrity_check()`) into both `/api/v1/audit/verify` and `/api/v1/dashboard/system-health`.
+3. **Live Hardware, Capture & Agent Telemetry**: Exposed Npcap driver/Scapy readiness (`npcap_ready`, `npcap_running`, `scapy_available`), selected interface, live GPU VRAM/name telemetry (NVIDIA GeForce RTX 3050 6GB Laptop GPU, or explicit `UNAVAILABLE`), primed CPU%, disk headroom (`disk_free_gb` in `/api/v1/shadow/health`), shadow prediction/coverage/abstention counts, active WS client count, and SQLite `agent_executions` status breakdown.

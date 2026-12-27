@@ -94,8 +94,11 @@ PROD_CHECKPOINT_SHA256 = (
 
 @pytest.fixture(scope="module")
 def client() -> TestClient:
-    """FastAPI TestClient instance."""
-    return TestClient(app)
+    """FastAPI TestClient instance authenticated with local operator runtime token."""
+    from api.security import get_or_create_local_operator_token
+    c = TestClient(app)
+    c.headers.update({"X-TRINETRA-Token": get_or_create_local_operator_token()})
+    return c
 
 
 @pytest.fixture

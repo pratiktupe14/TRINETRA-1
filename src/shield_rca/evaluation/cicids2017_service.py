@@ -44,11 +44,13 @@ class CicIds2017IngestionService:
 
     def __init__(
         self,
-        archive_path: Path | str = "D:/TRINETRA/file/archive.zip",
+        archive_path: Path | str | None = None,
         output_dir: Path | str = "artifacts/datasets/cic_ids2017",
         random_seed: int = 42,
     ) -> None:
-        self.archive_path = Path(archive_path)
+        from ..config_paths import get_cicids2017_archive_path
+
+        self.archive_path = Path(archive_path) if archive_path is not None else get_cicids2017_archive_path()
         self.output_dir = Path(output_dir)
         self.random_seed = random_seed
         self.adapter = CicIds2017Adapter()

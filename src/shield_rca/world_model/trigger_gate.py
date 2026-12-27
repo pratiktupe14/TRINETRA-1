@@ -100,9 +100,49 @@ class ActionSafety(str, Enum):
     """Safety classification of proposed downstream remediation action."""
 
     SAFE = "SAFE"
+    GUARDED = "GUARDED"
     RESTRICTED = "RESTRICTED"
     UNSAFE = "UNSAFE"
     UNKNOWN = "UNKNOWN"
+
+
+# Alias map reconciling CyberHeal orchestrator stage strings with network-observable AttackStage enums.
+# Unsupported host-internal stages (Execution, Persistence, Privilege Escalation, etc.) are omitted intentionally.
+STAGE_INPUT_ALIASES: dict[str, AttackStage] = {
+    "RECON_OR_SCAN": AttackStage.RECONNAISSANCE,
+    "RECON": AttackStage.RECONNAISSANCE,
+    "SCAN": AttackStage.RECONNAISSANCE,
+    "PORTSCAN": AttackStage.RECONNAISSANCE,
+    "DISCOVERY": AttackStage.RECONNAISSANCE,
+    "INITIAL_ACCESS_OR_BRUTE_FORCE": AttackStage.INITIAL_ACCESS,
+    "BRUTE_FORCE": AttackStage.INITIAL_ACCESS,
+    "CREDENTIAL_STUFFING": AttackStage.INITIAL_ACCESS,
+    "LATERAL_MOVEMENT": AttackStage.INFILTRATION,
+    "C2": AttackStage.INFILTRATION,
+    "C2_COMMUNICATION": AttackStage.INFILTRATION,
+    "COMMAND_AND_CONTROL": AttackStage.INFILTRATION,
+    "BOTNET": AttackStage.INFILTRATION,
+    "EXFILTRATION": AttackStage.INFILTRATION,
+    "IMPACT_OR_EXFIL": AttackStage.IMPACT,
+    "DDOS": AttackStage.IMPACT,
+    "DOS": AttackStage.IMPACT,
+    "FLOOD": AttackStage.IMPACT,
+    "EXPLOITATION": AttackStage.UNKNOWN,
+}
+
+
+def normalize_attack_stage_name(raw_stage: str | AttackStage) -> AttackStage:
+    """Normalize a canonical AttackStage or documented CyberHeal alias into an AttackStage enum."""
+    if isinstance(raw_stage, AttackStage):
+        return raw_stage
+    norm = str(raw_stage or "").strip().upper()
+    try:
+        return AttackStage(norm)
+    except ValueError:
+        alias = STAGE_INPUT_ALIASES.get(norm)
+        if alias is not None:
+            return alias
+        raise ValueError(f"Invalid predicted_stage string: {raw_stage}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -258,43 +298,40 @@ class PredictiveTriggerGate:
             if not 0.0 <= confidence <= 1.0:
                 raise ValueError(f"confidence must be in [0.0, 1.0], got {confidence}")
 
-        # 3. Parse and validate predicted_stage
+        # 3. Parse and validate predicted_stage (check Enum before str since AttackStage subclasses str)
         stage_enum: AttackStage
         if isinstance(predicted_stage, StageMappingResult):
             stage_enum = predicted_stage.stage
             if confidence is None and predicted_stage.confidence is not None:
                 confidence = predicted_stage.confidence
-        elif isinstance(predicted_stage, str):
-            try:
-                stage_enum = AttackStage(predicted_stage)
-            except ValueError:
-                raise ValueError(f"Invalid predicted_stage string: {predicted_stage}")
         elif isinstance(predicted_stage, AttackStage):
             stage_enum = predicted_stage
+        elif isinstance(predicted_stage, str):
+            stage_enum = normalize_attack_stage_name(predicted_stage)
         else:
             raise ValueError(f"Unsupported predicted_stage type: {type(predicted_stage)}")
 
         # 4. Parse and validate asset_criticality
         asset_enum: AssetCriticality
-        if isinstance(asset_criticality, str):
+        if isinstance(asset_criticality, AssetCriticality):
+            asset_enum = asset_criticality
+        elif isinstance(asset_criticality, str):
             try:
-                asset_enum = AssetCriticality(asset_criticality)
+                asset_enum = AssetCriticality(asset_criticality.strip().upper())
             except ValueError:
                 raise ValueError(f"Invalid asset_criticality string: {asset_criticality}")
-        elif isinstance(asset_criticality, AssetCriticality):
-            asset_enum = asset_criticality
         else:
             raise ValueError(f"Unsupported asset_criticality type: {type(asset_criticality)}")
 
         # 5. Parse and validate action_safety
         action_enum: ActionSafety
-        if isinstance(action_safety, str):
+        if isinstance(action_safety, ActionSafety):
+            action_enum = action_safety
+        elif isinstance(action_safety, str):
             try:
-                action_enum = ActionSafety(action_safety)
+                action_enum = ActionSafety(action_safety.strip().upper())
             except ValueError:
                 raise ValueError(f"Invalid action_safety string: {action_safety}")
-        elif isinstance(action_safety, ActionSafety):
-            action_enum = action_safety
         else:
             raise ValueError(f"Unsupported action_safety type: {type(action_safety)}")
 

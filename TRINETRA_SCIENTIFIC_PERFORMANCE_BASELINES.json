@@ -1,0 +1,122 @@
+{
+  "phase": "6.0",
+  "purpose": "Verified Phase 4.1/4.3/5.3 Reference Baselines and Pre-Registered Phase 6.1 Acceptance Criteria",
+  "governance_invariant": {
+    "safe_mode": true,
+    "candidate_c_status": "UNPROMOTED (ISOLATED SHADOW ONLY)",
+    "active_production_checkpoint": "artifacts/world_model/best_model.pt",
+    "active_production_sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4"
+  },
+  "verified_reference_baselines": {
+    "cicids2017_protocol_a_105645_pairs": {
+      "candidate_c_temporal_residual": {
+        "params": 195912,
+        "z_mae": 0.235423,
+        "z_mse": 1.041171,
+        "improvement_vs_prod_pct": 19.85,
+        "improvement_vs_pers_pct": 17.48,
+        "latency_p50_ms": 1.3181,
+        "latency_p99_ms": 3.0084
+      },
+      "production_world_model": {
+        "params": 143816,
+        "z_mae": 0.293729,
+        "z_mse": 1.303554,
+        "improvement_vs_pers_pct": -2.96,
+        "latency_p50_ms": 0.7637,
+        "latency_p99_ms": 2.0861
+      },
+      "gru_attention_phase2_1": {
+        "params": 324936,
+        "z_mae": 0.241468,
+        "z_mse": 1.070616,
+        "improvement_vs_pers_pct": 15.36,
+        "latency_p50_ms": 0.711,
+        "latency_p99_ms": 1.9215
+      },
+      "gru_phase2_1": {
+        "params": 291912,
+        "z_mae": 0.243309,
+        "z_mse": 1.068122,
+        "improvement_vs_pers_pct": 14.71,
+        "latency_p50_ms": 0.5362,
+        "latency_p99_ms": 1.9737
+      },
+      "linear_ridge_alpha10": {
+        "params": 79240,
+        "z_mae": 0.272413,
+        "z_mse": 0.852366,
+        "improvement_vs_pers_pct": 4.51
+      },
+      "persistence_baseline": {
+        "params": 0,
+        "z_mae": 0.285287,
+        "z_mse": 1.303944
+      }
+    },
+    "cicids2017_protocol_c_downstream_99p_threshold": {
+      "candidate_c_botnet": {
+        "roc_auc": 0.560414,
+        "pr_auc": 0.109049,
+        "precision": 0.151724,
+        "recall": 0.024499,
+        "fpr": 0.014218
+      },
+      "candidate_c_infiltration": {
+        "roc_auc": 0.795124,
+        "pr_auc": 0.063284,
+        "precision": 0.041237,
+        "recall": 0.171429,
+        "fpr": 0.009693
+      },
+      "production_botnet": {
+        "roc_auc": 0.507414,
+        "pr_auc": 0.094837,
+        "precision": 0.15748,
+        "fpr": 0.006184
+      }
+    },
+    "cross_dataset_and_30s_bins_candidate_c": {
+      "cross_2017_to_2018_win20_k1_pre_onset_gain_vs_pers_pct": 8.82,
+      "cross_2017_to_2018_win20_k5_all_gain_vs_pers_pct": -2.45,
+      "cse2018_30s_bins_known_k1_gain_vs_pers_pct": -3.04,
+      "cse2018_30s_bins_unseen_k5_gain_vs_pers_pct": -24.64
+    },
+    "pre_onset_forecasting_h300s": {
+      "cicids2017_proto_a_k1_h_multisignal_roc_auc": 0.607208,
+      "cicids2017_proto_a_k1_candc_exante_roc_auc": 0.471211,
+      "cse2018_known_f_drift_warned": "3/7 (42.86%)",
+      "cse2018_known_f_drift_median_lead_s": 120.0,
+      "cse2018_known_f_drift_fw_per_1k": 24.5171,
+      "cse2018_known_f_calib_fw_per_1k": 1.4859,
+      "cse2018_unseen_f_drift_warned": "0/5 (0.0%)",
+      "cse2018_unseen_f_drift_roc_auc": 0.556715,
+      "ctu13_known_g_multisignal_warned": "11/21 (52.38%)",
+      "ctu13_unseen_g_multisignal_warned": "0/3 (0.0%)"
+    },
+    "conformal_90pct_coverage": {
+      "cicids2017_test_k1_k3_k5": [0.9098, 0.9055, 0.9054],
+      "cse2018_test_shift_k1_k3_k5": [0.8263, 0.7334, 0.7554]
+    }
+  },
+  "phase6_1_acceptance_targets": {
+    "forecasting_z_mae_cic2017_proto_a": "<= 0.220 (improve upon Candidate C 0.235423 and >= +20% vs Persistence)",
+    "forecasting_cse2018_30s_bins_gain_vs_persistence": "> 0.0% across Known & Unseen k=1,3,5 (eliminate -3.04% to -24.64% regression)",
+    "protocol_c_botnet_detection": {
+      "roc_auc": ">= 0.70",
+      "pr_auc": ">= 0.25",
+      "precision_at_val_threshold": ">= 0.25",
+      "fpr": "<= 0.01"
+    },
+    "pre_onset_h300s_known_and_unseen": {
+      "cse2018_known_event_recall": ">= 0.714 (at least 5/7 events with median lead >= 90s)",
+      "cse2018_unseen_event_recall": ">= 0.40 (at least 2/5 unseen events, ROC-AUC >= 0.65)",
+      "ctu13_unseen_bot_recall": ">= 0.33 (at least 1/3 unseen NSIS.ay/Sogou scenarios)",
+      "false_warnings_per_1k_benign": "<= 5.0 (<= 0.5 FW/hr)",
+      "validation_ece_calibration": "<= 0.05"
+    },
+    "conformal_shift_coverage_alpha010": ">= 0.85 on shifted CSE-2018 Test (recovering from 0.733-0.826)",
+    "cpu_single_sample_latency_p99_ms": "<= 5.0 on Intel 8c/12t CPU (<= 500000 parameters)",
+    "mandatory_negative_controls": "100x Label/Score permutations must collapse ROC-AUC into [0.45, 0.55] with p <= 0.05"
+  }
+}

@@ -254,16 +254,15 @@ class RemediationPolicyEngine:
 
 
 class SafeRemediationExecutor:
-    """Executes remediation actions safely using simulation, dry-run, or controlled live execution."""
+    """Executes remediation actions safely using simulation, dry-run, or guarded fail-closed controls."""
 
     def __init__(self, mode: ExecutionMode = ExecutionMode.SIMULATION) -> None:
-        """Initialize the executor with specified execution mode.
-
-        By default, runs in ExecutionMode.SIMULATION or checks CYBERHEAL_SAFE_MODE env var.
-        """
-        env_safe = os.getenv("CYBERHEAL_SAFE_MODE", "true").lower() == "true"
-        if env_safe and mode == ExecutionMode.LIVE:
-            logger.warning("CYBERHEAL_SAFE_MODE=true is active; overriding LIVE mode to SIMULATION.")
+        """Initialize executor; SAFE_MODE=True strictly forces SIMULATION/DRY_RUN."""
+        env_safe = os.getenv("CYBERHEAL_SAFE_MODE", "true").lower() in ("true", "1", "yes")
+        global_safe = os.getenv("SAFE_MODE", "true").lower() in ("true", "1", "yes")
+        explicit_live = os.getenv("TRINETRA_ALLOW_LIVE_REMEDIATION", "") == "I_ACKNOWLEDGE_LIVE_FIREWALL_MUTATION"
+        if (env_safe or global_safe or not explicit_live) and mode == ExecutionMode.LIVE:
+            logger.warning("SAFE_MODE invariant active; overriding LIVE mode to SIMULATION.")
             self.mode = ExecutionMode.SIMULATION
         else:
             self.mode = mode
@@ -405,14 +404,19 @@ class SafeRemediationExecutor:
 
     @staticmethod
     def _execute_live(action: RemediationAction) -> tuple[str, bool]:
-        """Execute live command with strict safety fallbacks."""
+        """Fail-closed live execution guard requiring validated IPv4/IPv6 target."""
+        import ipaddress
+        if os.getenv("SAFE_MODE", "true").lower() in ("true", "1", "yes") or os.getenv("CYBERHEAL_SAFE_MODE", "true").lower() in ("true", "1", "yes"):
+            raise PermissionError("Live OS firewall mutation prohibited under SAFE_MODE=True")
         if action.action_type == RemediationActionType.BLOCK_IP:
             try:
+                ip_obj = ipaddress.ip_address(str(action.target).strip())
+                safe_ip = str(ip_obj)
                 if platform.system() == "Linux":
-                    subprocess.run(["sudo", "iptables", "-A", "INPUT", "-s", action.target, "-j", "DROP"], check=True, timeout=5)
+                    subprocess.run(["sudo", "iptables", "-A", "INPUT", "-s", safe_ip, "-j", "DROP"], check=True, timeout=5)
                 elif platform.system() == "Windows":
-                    subprocess.run(["netsh", "advfirewall", "firewall", "add", "rule", f"name=Block_{action.target}", "dir=in", "action=block", f"remoteip={action.target}"], check=True, timeout=5)
-                return f"Successfully blocked IP {action.target} at OS firewall", True
+                    subprocess.run(["netsh", "advfirewall", "firewall", "add", "rule", f"name=Block_{safe_ip}", "dir=in", "action=block", f"remoteip={safe_ip}"], check=True, timeout=5)
+                return f"Successfully blocked IP {safe_ip} at OS firewall", True
             except Exception as e:
                 logger.error(f"Live firewall execution failed: {e}")
                 return f"Firewall command failed: {e}", False

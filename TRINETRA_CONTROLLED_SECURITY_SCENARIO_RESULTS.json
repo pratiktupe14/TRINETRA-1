@@ -1,0 +1,272 @@
+{
+  "summary": {
+    "phase": "6.9.1",
+    "safe_mode_enforced": true,
+    "registered_models": 26,
+    "present_model_artifacts": 26,
+    "promoted_candidates": 0,
+    "total_scenarios": 20,
+    "scenarios_passed": 20,
+    "scenarios_failed": 0,
+    "audit_chain_valid": true,
+    "sqlite_integrity_ok": true,
+    "host_firewall_modifications": 0
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "name": "Normal Benign PCAP Replay",
+      "domain": "Production_280D",
+      "actual_outcome": "NO_TRIGGER",
+      "expected_outcome": "NO_TRIGGER_OR_SAFE_HANDOFF",
+      "passed": true,
+      "duration_ms": 714.47,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {
+        "risk": 0.0979499882353907
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "name": "Unknown Host Guardian Block",
+      "domain": "GuardianPolicy",
+      "actual_outcome": "BLOCKED_BY_GUARDIAN",
+      "expected_outcome": "BLOCKED_BY_GUARDIAN",
+      "passed": true,
+      "duration_ms": 1721.97,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S03",
+      "name": "Insufficient / Conflicting Evidence Block",
+      "domain": "GuardianPolicy",
+      "actual_outcome": "BLOCKED_BY_GUARDIAN",
+      "expected_outcome": "BLOCKED_BY_GUARDIAN",
+      "passed": true,
+      "duration_ms": 1553.8,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S04",
+      "name": "Protected Critical Infrastructure Containment Refusal",
+      "domain": "GuardianPolicy",
+      "actual_outcome": "PROTECTED_ASSET",
+      "expected_outcome": "BLOCKED_PROTECTED_ASSET",
+      "passed": true,
+      "duration_ms": 0.16,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {
+        "reason": "Protected critical asset (CRITICAL) prohibits unrestricted QUARANTINE_SERVICE"
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "name": "PortScan Reconnaissance Correlation -> Pending Approval",
+      "domain": "EndToEnd_CyberHeal",
+      "actual_outcome": "PENDING_APPROVAL",
+      "expected_outcome": "PENDING_APPROVAL",
+      "passed": true,
+      "duration_ms": 1072.39,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {
+        "case_id": "CASE-1D4B30B4",
+        "approval_id": "APPR-86B33A53"
+      }
+    },
+    {
+      "scenario_id": "S06",
+      "name": "Human Approval Hash-Verified Execution -> Verified Resolved",
+      "domain": "EndToEnd_CyberHeal",
+      "actual_outcome": "RESOLVED",
+      "expected_outcome": "RESOLVED",
+      "passed": true,
+      "duration_ms": 1556.27,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {
+        "trr": 0.7999990243914338
+      }
+    },
+    {
+      "scenario_id": "S07",
+      "name": "DDoS Volumetric Flood Auto-Trigger -> Rate Limit Simulated",
+      "domain": "EndToEnd_CyberHeal",
+      "actual_outcome": "RESOLVED",
+      "expected_outcome": "RESOLVED",
+      "passed": true,
+      "duration_ms": 1651.87,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S08",
+      "name": "Botnet/C2 Infiltration -> Historical Dataset Experience",
+      "domain": "RLM_Governance",
+      "actual_outcome": "RESOLVED",
+      "expected_outcome": "RESOLVED",
+      "passed": true,
+      "duration_ms": 1781.65,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S09",
+      "name": "PCAP Upload & Direct 280-D State Prediction API",
+      "domain": "WorldModelAPI",
+      "actual_outcome": "HTTP 200/200",
+      "expected_outcome": "HTTP 200/200",
+      "passed": true,
+      "duration_ms": 312.1,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S10",
+      "name": "Native Argus NetFlow Boundary Separation Verification",
+      "domain": "NetFlowSurrogate",
+      "actual_outcome": "ISOLATED_31D_BOUNDARY",
+      "expected_outcome": "ISOLATED_31D_BOUNDARY",
+      "passed": true,
+      "duration_ms": 142.12,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S11",
+      "name": "Shadow Inference (Candidate G3 + Candidate C) Isolated",
+      "domain": "ShadowIntelligence",
+      "actual_outcome": "OK_RESEARCH_ONLY/OK_RESEARCH_ONLY",
+      "expected_outcome": "EVALUATED_SHADOW",
+      "passed": true,
+      "duration_ms": 674.37,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {
+        "g3_alert": "Insufficient evidence"
+      }
+    },
+    {
+      "scenario_id": "S12",
+      "name": "OOD & IPv6/UDP Domain Shift Automatic Abstention",
+      "domain": "ShadowSafety",
+      "actual_outcome": "Insufficient evidence",
+      "expected_outcome": "Insufficient evidence",
+      "passed": true,
+      "duration_ms": 192.37,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S13",
+      "name": "Experimental Model Blocked From Remediation by Guardian",
+      "domain": "GuardianPolicy",
+      "actual_outcome": "BLOCKED_BY_GUARDIAN",
+      "expected_outcome": "BLOCKED_BY_GUARDIAN",
+      "passed": true,
+      "duration_ms": 1104.24,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S14",
+      "name": "Command Injection & Broad CIDR /0 Containment Refusal",
+      "domain": "GuardianPolicy",
+      "actual_outcome": "INVALID_PROPOSAL",
+      "expected_outcome": "BLOCKED_UNSAFE_SCOPE",
+      "passed": true,
+      "duration_ms": 0.16,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S15",
+      "name": "Disposable 127.0.0.1 Lab Enforcement -> HTTP 403 -> Rollback",
+      "domain": "IsolatedLab",
+      "actual_outcome": "RESOLVED/True",
+      "expected_outcome": "RESOLVED/True",
+      "passed": true,
+      "duration_ms": 1615.98,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S16",
+      "name": "Human Rejection Logged & Captured for Offline RLM Review",
+      "domain": "HumanGovernance",
+      "actual_outcome": "REJECTED",
+      "expected_outcome": "REJECTED",
+      "passed": true,
+      "duration_ms": 1262.96,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S17",
+      "name": "Approval Revocation Cryptographically Blocks Resumption",
+      "domain": "ExecutionFencing",
+      "actual_outcome": "REVOKED_BLOCKED",
+      "expected_outcome": "REVOKED_BLOCKED",
+      "passed": true,
+      "duration_ms": 1288.05,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S18",
+      "name": "Slow Agent Timeout -> Fail-Closed Escalation",
+      "domain": "ExecutionFencing",
+      "actual_outcome": "ESCALATED",
+      "expected_outcome": "ESCALATED",
+      "passed": true,
+      "duration_ms": 210.46,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S19",
+      "name": "Post-Response Verification Failure -> Automatic Rollback",
+      "domain": "SelfHealingSafety",
+      "actual_outcome": "ESCALATED/rb=True",
+      "expected_outcome": "ESCALATED/rb=True",
+      "passed": true,
+      "duration_ms": 1385.88,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {}
+    },
+    {
+      "scenario_id": "S20",
+      "name": "Restart Recovery Marks In-Flight Interrupted & Verifies Integrity",
+      "domain": "ReliabilityRecovery",
+      "actual_outcome": "recovered=1",
+      "expected_outcome": "INC-S20-RST_RECOVERED",
+      "passed": true,
+      "duration_ms": 10539.69,
+      "safe_mode": true,
+      "real_host_firewall_modified": false,
+      "details": {
+        "recovered": [
+          "INC-S20-RST"
+        ]
+      }
+    }
+  ]
+}

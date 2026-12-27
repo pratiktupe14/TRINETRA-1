@@ -1,0 +1,5 @@
+Scenario,Total_Host_Windows,Alerting_Host_Windows,Raw_Flows_Evaluated,Alert_Compression_Ratio,Unique_Botnet_Hosts_Total,Botnet_Hosts_Flagged_Tier1,Botnet_Hosts_Flagged_Tier2,Botnet_Hosts_Proposed_Tier3,Benign_Hosts_Disrupted_If_Tier3_AutoBlocked,SOC_Triage_Load_Per_10k_Windows,Autonomous_Containment_Verdict
+Scenario 5,31183,211,129832,615.3 : 1,1,1,1,1,14,67.7,PROHIBITED (EXCESSIVE BENIGN BLAST RADIUS)
+Scenario 10,262805,2587,1309791,506.3 : 1,10,10,10,10,107,98.4,PROHIBITED (EXCESSIVE BENIGN BLAST RADIUS)
+Scenario 11,31127,211,107251,508.3 : 1,3,3,2,2,22,67.8,PROHIBITED (EXCESSIVE BENIGN BLAST RADIUS)
+Scenario 12,74367,493,325471,660.2 : 1,9,3,3,3,37,66.3,PROHIBITED (EXCESSIVE BENIGN BLAST RADIUS)

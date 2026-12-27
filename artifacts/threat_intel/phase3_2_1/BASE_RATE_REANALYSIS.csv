@@ -1,0 +1,151 @@
+Session,Configuration,Prevalence_Base_Rate,Prevalence_Pct,TPR_Recall,FPR,PPV_Precision,FDR_False_Discovery_Rate,Expected_Alerts_Per_100k_Flows,False_Alerts_Per_100k_Flows,Operational_Feasibility_Verdict
+CTU-13 Scenario 10,Config 1: World Model Only,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 1: World Model Only,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 1: World Model Only,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 1: World Model Only,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 1: World Model Only,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 2: Sentinel Only,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 2: Sentinel Only,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 2: Sentinel Only,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 2: Sentinel Only,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 2: Sentinel Only,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 3: Temporal Signal Only,0.0010,0.1%,0.00%,66.670%,0.00%,100.00%,66603.3,66603.3,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 3: Temporal Signal Only,0.0050,0.5%,0.00%,66.670%,0.00%,100.00%,66336.6,66336.6,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 3: Temporal Signal Only,0.0100,1.0%,0.00%,66.670%,0.00%,100.00%,66003.3,66003.3,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 3: Temporal Signal Only,0.0200,2.0%,0.00%,66.670%,0.00%,100.00%,65336.6,65336.6,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 3: Temporal Signal Only,0.0500,5.0%,0.00%,66.670%,0.00%,100.00%,63336.5,63336.5,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 4: Adaptive Baseline Only,0.0010,0.1%,74.87%,100.000%,0.07%,99.93%,99974.9,99900.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 4: Adaptive Baseline Only,0.0050,0.5%,74.87%,100.000%,0.37%,99.63%,99874.4,99500.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 4: Adaptive Baseline Only,0.0100,1.0%,74.87%,100.000%,0.75%,99.25%,99748.7,99000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 4: Adaptive Baseline Only,0.0200,2.0%,74.87%,100.000%,1.50%,98.50%,99497.4,98000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 4: Adaptive Baseline Only,0.0500,5.0%,74.87%,100.000%,3.79%,96.21%,98743.5,95000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.0010,0.1%,0.00%,66.670%,0.00%,100.00%,66603.3,66603.3,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.0050,0.5%,0.00%,66.670%,0.00%,100.00%,66336.6,66336.6,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.0100,1.0%,0.00%,66.670%,0.00%,100.00%,66003.3,66003.3,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.0200,2.0%,0.00%,66.670%,0.00%,100.00%,65336.6,65336.6,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.0500,5.0%,0.00%,66.670%,0.00%,100.00%,63336.5,63336.5,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 6: Behaviour Plus Adaptive Baseline,0.0010,0.1%,74.87%,100.000%,0.07%,99.93%,99974.9,99900.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 6: Behaviour Plus Adaptive Baseline,0.0050,0.5%,74.87%,100.000%,0.37%,99.63%,99874.4,99500.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 6: Behaviour Plus Adaptive Baseline,0.0100,1.0%,74.87%,100.000%,0.75%,99.25%,99748.7,99000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 6: Behaviour Plus Adaptive Baseline,0.0200,2.0%,74.87%,100.000%,1.50%,98.50%,99497.4,98000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 6: Behaviour Plus Adaptive Baseline,0.0500,5.0%,74.87%,100.000%,3.79%,96.21%,98743.5,95000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 7: World Model Plus Temporal,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 7: World Model Plus Temporal,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 7: World Model Plus Temporal,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 7: World Model Plus Temporal,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 7: World Model Plus Temporal,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.0010,0.1%,100.00%,100.000%,0.10%,99.90%,100000.0,99900.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.0050,0.5%,100.00%,100.000%,0.50%,99.50%,100000.0,99500.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.0100,1.0%,100.00%,100.000%,1.00%,99.00%,100000.0,99000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.0200,2.0%,100.00%,100.000%,2.00%,98.00%,100000.0,98000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.0500,5.0%,100.00%,100.000%,5.00%,95.00%,100000.0,95000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+CTU-13 Scenario 10,Config 9: Full Research Correlation w/o World Model,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 9: Full Research Correlation w/o World Model,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 9: Full Research Correlation w/o World Model,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 9: Full Research Correlation w/o World Model,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 9: Full Research Correlation w/o World Model,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 10: Simple Statistical Baseline,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 10: Simple Statistical Baseline,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 10: Simple Statistical Baseline,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 10: Simple Statistical Baseline,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+CTU-13 Scenario 10,Config 10: Simple Statistical Baseline,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 1: World Model Only,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 1: World Model Only,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 1: World Model Only,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 1: World Model Only,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 1: World Model Only,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 2: Sentinel Only,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 2: Sentinel Only,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 2: Sentinel Only,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 2: Sentinel Only,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 2: Sentinel Only,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 3: Temporal Signal Only,0.0010,0.1%,11.17%,18.540%,0.06%,99.94%,18532.6,18521.5,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 3: Temporal Signal Only,0.0050,0.5%,11.17%,18.540%,0.30%,99.70%,18503.1,18447.3,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 3: Temporal Signal Only,0.0100,1.0%,11.17%,18.540%,0.60%,99.40%,18466.3,18354.6,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 3: Temporal Signal Only,0.0200,2.0%,11.17%,18.540%,1.21%,98.79%,18392.6,18169.2,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 3: Temporal Signal Only,0.0500,5.0%,11.17%,18.540%,3.07%,96.93%,18171.5,17613.0,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 4: Adaptive Baseline Only,0.0010,0.1%,1.24%,3.390%,0.04%,99.96%,3387.8,3386.6,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 4: Adaptive Baseline Only,0.0050,0.5%,1.24%,3.390%,0.18%,99.82%,3379.2,3373.0,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 4: Adaptive Baseline Only,0.0100,1.0%,1.24%,3.390%,0.37%,99.63%,3368.5,3356.1,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 4: Adaptive Baseline Only,0.0200,2.0%,1.24%,3.390%,0.74%,99.26%,3347.0,3322.2,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 4: Adaptive Baseline Only,0.0500,5.0%,1.24%,3.390%,1.89%,98.11%,3282.5,3220.5,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.0010,0.1%,11.17%,18.510%,0.06%,99.94%,18502.7,18491.5,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.0050,0.5%,11.17%,18.510%,0.30%,99.70%,18473.3,18417.5,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.0100,1.0%,11.17%,18.510%,0.61%,99.39%,18436.6,18324.9,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.0200,2.0%,11.17%,18.510%,1.22%,98.78%,18363.2,18139.8,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.0500,5.0%,11.17%,18.510%,3.08%,96.92%,18143.0,17584.5,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 6: Behaviour Plus Adaptive Baseline,0.0010,0.1%,1.24%,3.390%,0.04%,99.96%,3387.8,3386.6,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 6: Behaviour Plus Adaptive Baseline,0.0050,0.5%,1.24%,3.390%,0.18%,99.82%,3379.2,3373.0,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 6: Behaviour Plus Adaptive Baseline,0.0100,1.0%,1.24%,3.390%,0.37%,99.63%,3368.5,3356.1,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 6: Behaviour Plus Adaptive Baseline,0.0200,2.0%,1.24%,3.390%,0.74%,99.26%,3347.0,3322.2,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 6: Behaviour Plus Adaptive Baseline,0.0500,5.0%,1.24%,3.390%,1.89%,98.11%,3282.5,3220.5,UNVIABLE_SOC_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 7: World Model Plus Temporal,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 7: World Model Plus Temporal,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 7: World Model Plus Temporal,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 7: World Model Plus Temporal,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 7: World Model Plus Temporal,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.0010,0.1%,100.00%,100.000%,0.10%,99.90%,100000.0,99900.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.0050,0.5%,100.00%,100.000%,0.50%,99.50%,100000.0,99500.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.0100,1.0%,100.00%,100.000%,1.00%,99.00%,100000.0,99000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.0200,2.0%,100.00%,100.000%,2.00%,98.00%,100000.0,98000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.0500,5.0%,100.00%,100.000%,5.00%,95.00%,100000.0,95000.0,FATAL_ALERT_COLLAPSE_ALWAYS_POSITIVE
+Friday-Morning (Botnet),Config 9: Full Research Correlation w/o World Model,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 9: Full Research Correlation w/o World Model,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 9: Full Research Correlation w/o World Model,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 9: Full Research Correlation w/o World Model,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 9: Full Research Correlation w/o World Model,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 10: Simple Statistical Baseline,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 10: Simple Statistical Baseline,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 10: Simple Statistical Baseline,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 10: Simple Statistical Baseline,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Friday-Morning (Botnet),Config 10: Simple Statistical Baseline,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 2: Sentinel Only,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 2: Sentinel Only,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 2: Sentinel Only,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 2: Sentinel Only,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 2: Sentinel Only,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 3: Temporal Signal Only,0.0010,0.1%,0.00%,21.360%,0.00%,100.00%,21338.6,21338.6,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 3: Temporal Signal Only,0.0050,0.5%,0.00%,21.360%,0.00%,100.00%,21253.2,21253.2,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 3: Temporal Signal Only,0.0100,1.0%,0.00%,21.360%,0.00%,100.00%,21146.4,21146.4,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 3: Temporal Signal Only,0.0200,2.0%,0.00%,21.360%,0.00%,100.00%,20932.8,20932.8,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 3: Temporal Signal Only,0.0500,5.0%,0.00%,21.360%,0.00%,100.00%,20292.0,20292.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 4: Adaptive Baseline Only,0.0010,0.1%,0.00%,2.270%,0.00%,100.00%,2267.7,2267.7,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 4: Adaptive Baseline Only,0.0050,0.5%,0.00%,2.270%,0.00%,100.00%,2258.7,2258.7,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 4: Adaptive Baseline Only,0.0100,1.0%,0.00%,2.270%,0.00%,100.00%,2247.3,2247.3,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 4: Adaptive Baseline Only,0.0200,2.0%,0.00%,2.270%,0.00%,100.00%,2224.6,2224.6,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 4: Adaptive Baseline Only,0.0500,5.0%,0.00%,2.270%,0.00%,100.00%,2156.5,2156.5,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.0010,0.1%,0.00%,21.340%,0.00%,100.00%,21318.7,21318.7,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.0050,0.5%,0.00%,21.340%,0.00%,100.00%,21233.3,21233.3,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.0100,1.0%,0.00%,21.340%,0.00%,100.00%,21126.6,21126.6,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.0200,2.0%,0.00%,21.340%,0.00%,100.00%,20913.2,20913.2,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.0500,5.0%,0.00%,21.340%,0.00%,100.00%,20273.0,20273.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 6: Behaviour Plus Adaptive Baseline,0.0010,0.1%,0.00%,2.270%,0.00%,100.00%,2267.7,2267.7,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 6: Behaviour Plus Adaptive Baseline,0.0050,0.5%,0.00%,2.270%,0.00%,100.00%,2258.7,2258.7,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 6: Behaviour Plus Adaptive Baseline,0.0100,1.0%,0.00%,2.270%,0.00%,100.00%,2247.3,2247.3,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 6: Behaviour Plus Adaptive Baseline,0.0200,2.0%,0.00%,2.270%,0.00%,100.00%,2224.6,2224.6,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 6: Behaviour Plus Adaptive Baseline,0.0500,5.0%,0.00%,2.270%,0.00%,100.00%,2156.5,2156.5,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 7: World Model Plus Temporal,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 7: World Model Plus Temporal,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 7: World Model Plus Temporal,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 7: World Model Plus Temporal,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 7: World Model Plus Temporal,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.0010,0.1%,0.00%,100.000%,0.00%,100.00%,99900.0,99900.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.0050,0.5%,0.00%,100.000%,0.00%,100.00%,99500.0,99500.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.0100,1.0%,0.00%,100.000%,0.00%,100.00%,99000.0,99000.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.0200,2.0%,0.00%,100.000%,0.00%,100.00%,98000.0,98000.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.0500,5.0%,0.00%,100.000%,0.00%,100.00%,95000.0,95000.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 9: Full Research Correlation w/o World Model,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 9: Full Research Correlation w/o World Model,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 9: Full Research Correlation w/o World Model,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 9: Full Research Correlation w/o World Model,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 9: Full Research Correlation w/o World Model,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 10: Simple Statistical Baseline,0.0010,0.1%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 10: Simple Statistical Baseline,0.0050,0.5%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 10: Simple Statistical Baseline,0.0100,1.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 10: Simple Statistical Baseline,0.0200,2.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION
+Thursday-Infil (Infiltration),Config 10: Simple Statistical Baseline,0.0500,5.0%,0.00%,0.000%,0.00%,100.00%,0.0,0.0,NON_FUNCTIONAL_ZERO_DETECTION

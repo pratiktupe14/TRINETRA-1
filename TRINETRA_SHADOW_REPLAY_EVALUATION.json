@@ -1,0 +1,100 @@
+{
+  "phase": "6.5",
+  "generated_at_utc": "2026-12-17T12:05:49.412796+00:00",
+  "production_output_invariant": true,
+  "safe_mode_enforced": true,
+  "isolated_shadow_db": "D:\\TRINETRA\\tmp\\phase6_5_replay_eval.db",
+  "live_cyberheal_db_untouched": true,
+  "slices": [
+    {
+      "slice": "cse18_known_test",
+      "domain": "cse18",
+      "windows_evaluated": 30,
+      "completeness_pct": 100.0,
+      "hazard_supported_windows": 30,
+      "abstained_windows": 0,
+      "benign_elevated_or_high": 0,
+      "attack_elevated_or_high": 0,
+      "latency_p50_ms": 56.58,
+      "latency_p95_ms": 150.408,
+      "latency_p99_ms": 305.13
+    },
+    {
+      "slice": "cse18_unseen_test",
+      "domain": "cse18",
+      "windows_evaluated": 30,
+      "completeness_pct": 100.0,
+      "hazard_supported_windows": 30,
+      "abstained_windows": 0,
+      "benign_elevated_or_high": 1,
+      "attack_elevated_or_high": 0,
+      "latency_p50_ms": 66.715,
+      "latency_p95_ms": 768.481,
+      "latency_p99_ms": 850.792
+    },
+    {
+      "slice": "ctu13_murlo_holdout",
+      "domain": "ctu13",
+      "windows_evaluated": 30,
+      "completeness_pct": 100.0,
+      "hazard_supported_windows": 30,
+      "abstained_windows": 0,
+      "benign_elevated_or_high": 0,
+      "attack_elevated_or_high": 0,
+      "latency_p50_ms": 354.93,
+      "latency_p95_ms": 801.933,
+      "latency_p99_ms": 840.397
+    },
+    {
+      "slice": "cic17_known_test",
+      "domain": "cic17",
+      "windows_evaluated": 30,
+      "completeness_pct": 56.67,
+      "hazard_supported_windows": 0,
+      "abstained_windows": 0,
+      "benign_elevated_or_high": 0,
+      "attack_elevated_or_high": 2,
+      "latency_p50_ms": 507.845,
+      "latency_p95_ms": 816.996,
+      "latency_p99_ms": 892.42
+    }
+  ],
+  "shadow_status_summary": {
+    "enabled": true,
+    "effective_active": true,
+    "emergency_locked": false,
+    "emergency_reason": null,
+    "safe_mode_enforced": true,
+    "production_isolation_enforced": true,
+    "queue_size": 0,
+    "max_queue_size": 64,
+    "loaded_models": [
+      "E1_cic17_fusion",
+      "D1_cicids2017"
+    ],
+    "max_loaded_models": 2,
+    "candidate_f_loaded": true,
+    "device": "cpu",
+    "total_requests": 120,
+    "completed_predictions": 107,
+    "abstained_count": 0,
+    "error_count": 13,
+    "compatibility_failures": 0,
+    "dropped_queue_full": 0,
+    "last_error": "Low RAM resource guard triggered (0.40 GB < 0.40 GB)",
+    "latency_p50_ms": 218.6861,
+    "latency_p95_ms": 781.4216,
+    "latency_p99_ms": 876.9562,
+    "resources": {
+      "ram_available_gb": 0.39,
+      "ram_percent_used": 97.5,
+      "cpu_percent": 66.8,
+      "cuda_available": false
+    },
+    "storage": {
+      "predictions_stored": 107,
+      "control_events_stored": 0,
+      "retention_limit": 5000
+    }
+  }
+}

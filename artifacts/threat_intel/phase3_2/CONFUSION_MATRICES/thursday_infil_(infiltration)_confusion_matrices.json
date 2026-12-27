@@ -1,0 +1,355 @@
+{
+  "session": "Thursday-Infil (Infiltration)",
+  "configurations": {
+    "Config 1: World Model Only": {
+      "configuration_name": "Config 1: World Model Only",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5772,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00067
+      ],
+      "specificity": 1.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 2: Sentinel Only": {
+      "configuration_name": "Config 2: Sentinel Only",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5772,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00067
+      ],
+      "specificity": 1.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 3: Temporal Signal Only": {
+      "configuration_name": "Config 3: Temporal Signal Only",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 1233,
+      "tn": 4539,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0031
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.21362,
+      "fpr_ci": [
+        0.20324,
+        0.22438
+      ],
+      "specificity": 0.7864,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 1233,
+      "false_alerts_per_100k_flows": 21361.75,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 4: Adaptive Baseline Only": {
+      "configuration_name": "Config 4: Adaptive Baseline Only",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 131,
+      "tn": 5641,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0285
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0227,
+      "fpr_ci": [
+        0.01916,
+        0.02687
+      ],
+      "specificity": 0.9773,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 131,
+      "false_alerts_per_100k_flows": 2269.58,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 5: Behaviour Plus Temporal": {
+      "configuration_name": "Config 5: Behaviour Plus Temporal",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 1232,
+      "tn": 4540,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0031
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.21344,
+      "fpr_ci": [
+        0.20307,
+        0.2242
+      ],
+      "specificity": 0.7866,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 1232,
+      "false_alerts_per_100k_flows": 21344.42,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 6: Behaviour Plus Adaptive Baseline": {
+      "configuration_name": "Config 6: Behaviour Plus Adaptive Baseline",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 131,
+      "tn": 5641,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0285
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0227,
+      "fpr_ci": [
+        0.01916,
+        0.02687
+      ],
+      "specificity": 0.9773,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 131,
+      "false_alerts_per_100k_flows": 2269.58,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 7: World Model Plus Temporal": {
+      "configuration_name": "Config 7: World Model Plus Temporal",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5772,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00067
+      ],
+      "specificity": 1.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 8: Full Research Correlation": {
+      "configuration_name": "Config 8: Full Research Correlation",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 5772,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0007
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 1.0,
+      "fpr_ci": [
+        0.99933,
+        1.0
+      ],
+      "specificity": 0.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 5772,
+      "false_alerts_per_100k_flows": 100000.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 9: Full Research Correlation w/o World Model": {
+      "configuration_name": "Config 9: Full Research Correlation w/o World Model",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5772,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00067
+      ],
+      "specificity": 1.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 10: Simple Statistical Baseline": {
+      "configuration_name": "Config 10: Simple Statistical Baseline",
+      "scenario_id": "Thursday-Infil (Infiltration)",
+      "sample_count": 5772,
+      "attack_count": 0,
+      "benign_count": 5772,
+      "prevalence": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5772,
+      "fn": 0,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00067
+      ],
+      "specificity": 1.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    }
+  }
+}

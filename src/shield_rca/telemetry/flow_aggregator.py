@@ -83,9 +83,11 @@ class FlowRecord:
     activity_threshold_s: float = 2.0  # gap > this -> new idle segment
     fin_seen_fwd: bool = False
     fin_seen_bwd: bool = False
+    disordered_packets: int = 0
+    termination_status: str = "ACTIVE"
 
     def add_packet(self, pkt: RawPacketRecord, is_forward: bool) -> None:
-        """Append a packet to the appropriate direction list and update timing."""
+        """Append a packet safely, handling out-of-order timestamps deterministically."""
         if is_forward:
             self.fwd_packets.append(pkt)
         else:
@@ -97,16 +99,20 @@ class FlowRecord:
             else:
                 self.fin_seen_bwd = True
 
-        gap = pkt.timestamp - self.last_packet_time
-        if gap > self.activity_threshold_s:
-            # Close active segment, open idle segment
-            active_dur = self.last_packet_time - self.active_start
-            if active_dur > 0:
-                self.active_durations.append(active_dur)
-            self.idle_durations.append(gap)
-            self.active_start = pkt.timestamp
-        self.last_packet_time = pkt.timestamp
-        self.flow_end_time = pkt.timestamp
+        if pkt.timestamp < self.flow_start_time:
+            self.flow_start_time = pkt.timestamp
+        if pkt.timestamp < self.last_packet_time:
+            self.disordered_packets += 1
+        else:
+            gap = pkt.timestamp - self.last_packet_time
+            if gap > self.activity_threshold_s:
+                active_dur = max(0.0, self.last_packet_time - self.active_start)
+                if active_dur > 0:
+                    self.active_durations.append(active_dur)
+                self.idle_durations.append(gap)
+                self.active_start = pkt.timestamp
+            self.last_packet_time = pkt.timestamp
+            self.flow_end_time = pkt.timestamp
 
     @property
     def all_packets(self) -> list[RawPacketRecord]:

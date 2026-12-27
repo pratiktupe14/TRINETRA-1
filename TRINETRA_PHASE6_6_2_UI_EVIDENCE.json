@@ -1,0 +1,55 @@
+{
+  "visited_modules_count": 18,
+  "visited_modules": [
+    "soc_overview",
+    "network_monitoring",
+    "network_topology",
+    "traffic_replay",
+    "world_model",
+    "threat_intelligence",
+    "host_intelligence",
+    "incident_management",
+    "agent_command_centre",
+    "guardian_safety",
+    "human_approvals",
+    "response_verification",
+    "analytics_research",
+    "security_events",
+    "reports_audit",
+    "notifications",
+    "system_health",
+    "settings"
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "bad_api_responses": [],
+  "checks": {
+    "api_shadow_health_ok": true,
+    "api_shadow_health_fields": {
+      "queue_utilization_pct": 0.0,
+      "microbatch_size": 32,
+      "coverage_pct": 100.0,
+      "ood_count": 0,
+      "abstained_count": 0
+    },
+    "api_shadow_registry_ok": true,
+    "api_registry_contracts_count": 18,
+    "api_shadow_predictions_ok": true,
+    "api_shadow_predictions_count": 5,
+    "wm_preprocessing_contract_visible": true,
+    "wm_domain_compat_visible": true,
+    "ti_independent_stat_vs_neural_visible": true,
+    "netmon_queue_coverage_card_visible": true,
+    "topology_ip_filters_visible": true,
+    "topology_all_labels_toggle_visible": true,
+    "system_health_shadow_worker_visible": true
+  },
+  "screenshots": [
+    "01_world_model_preprocessing_ood.png",
+    "02_threat_intel_stat_vs_neural.png",
+    "03_network_monitoring_queue.png",
+    "04_network_topology_filters.png",
+    "05_system_health_shadow_worker.png",
+    "06_soc_overview_desktop.png"
+  ]
+}

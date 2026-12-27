@@ -1,0 +1,382 @@
+{
+  "phase": "6.8.2",
+  "generated_at_utc": "2026-12-18T12:05:47.985401+00:00",
+  "unsupported_domains_status": {
+    "CIC-IDS2017": "N/A (No wall-clock timestamps)",
+    "live_280d": "N/A (Consumer Wi-Fi uncalibrated)"
+  },
+  "models": {
+    "G3_joint_domain_a": {
+      "known_test": {
+        "supported": true,
+        "horizons": {
+          "30s": {
+            "n_eligible": 1417,
+            "n_pos": 7,
+            "roc_auc": 0.758359,
+            "pr_auc": 0.03061,
+            "brier": 0.004908,
+            "ece": 0.002299,
+            "threshold_fpr10_cal": 0.0155,
+            "events_total": 7,
+            "events_warned": 1,
+            "event_recall": 0.1429,
+            "median_lead_sec": 30.0,
+            "false_alarms_per_monitored_hour": 6.21
+          },
+          "60s": {
+            "n_eligible": 1417,
+            "n_pos": 14,
+            "roc_auc": 0.628551,
+            "pr_auc": 0.043803,
+            "brier": 0.009714,
+            "ece": 0.001768,
+            "threshold_fpr10_cal": 0.0244,
+            "events_total": 7,
+            "events_warned": 1,
+            "event_recall": 0.1429,
+            "median_lead_sec": 60.0,
+            "false_alarms_per_monitored_hour": 5.05
+          },
+          "120s": {
+            "n_eligible": 1417,
+            "n_pos": 28,
+            "roc_auc": 0.630232,
+            "pr_auc": 0.092737,
+            "brier": 0.01892,
+            "ece": 0.001865,
+            "threshold_fpr10_cal": 0.0402,
+            "events_total": 7,
+            "events_warned": 1,
+            "event_recall": 0.1429,
+            "median_lead_sec": 120.0,
+            "false_alarms_per_monitored_hour": 4.92
+          },
+          "300s": {
+            "n_eligible": 1412,
+            "n_pos": 70,
+            "roc_auc": 0.666425,
+            "pr_auc": 0.124542,
+            "brier": 0.045969,
+            "ece": 0.008715,
+            "threshold_fpr10_cal": 0.0772,
+            "events_total": 7,
+            "events_warned": 2,
+            "event_recall": 0.2857,
+            "median_lead_sec": 285.0,
+            "false_alarms_per_monitored_hour": 5.81
+          }
+        }
+      },
+      "cse18_unseen": {
+        "supported": true,
+        "horizons": {
+          "30s": {
+            "n_eligible": 2007,
+            "n_pos": 5,
+            "roc_auc": 0.562238,
+            "pr_auc": 0.003599,
+            "brier": 0.00252,
+            "ece": 0.00366,
+            "threshold_fpr10_cal": 0.0155,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.62
+          },
+          "60s": {
+            "n_eligible": 2007,
+            "n_pos": 10,
+            "roc_auc": 0.649424,
+            "pr_auc": 0.008865,
+            "brier": 0.005037,
+            "ece": 0.004323,
+            "threshold_fpr10_cal": 0.0244,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.62
+          },
+          "120s": {
+            "n_eligible": 2007,
+            "n_pos": 20,
+            "roc_auc": 0.637519,
+            "pr_auc": 0.014674,
+            "brier": 0.010042,
+            "ece": 0.006762,
+            "threshold_fpr10_cal": 0.0402,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.51
+          },
+          "300s": {
+            "n_eligible": 1992,
+            "n_pos": 50,
+            "roc_auc": 0.583532,
+            "pr_auc": 0.03206,
+            "brier": 0.02497,
+            "ece": 0.013582,
+            "threshold_fpr10_cal": 0.0772,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.73
+          }
+        }
+      }
+    },
+    "G3_cse18_transfer": {
+      "known_test": {
+        "supported": true,
+        "horizons": {
+          "30s": {
+            "n_eligible": 1417,
+            "n_pos": 7,
+            "roc_auc": 0.750963,
+            "pr_auc": 0.059102,
+            "brier": 0.004872,
+            "ece": 0.001597,
+            "threshold_fpr10_cal": 0.0123,
+            "events_total": 7,
+            "events_warned": 1,
+            "event_recall": 0.1429,
+            "median_lead_sec": 30.0,
+            "false_alarms_per_monitored_hour": 4.43
+          },
+          "60s": {
+            "n_eligible": 1417,
+            "n_pos": 14,
+            "roc_auc": 0.604979,
+            "pr_auc": 0.056441,
+            "brier": 0.009682,
+            "ece": 0.001198,
+            "threshold_fpr10_cal": 0.0187,
+            "events_total": 7,
+            "events_warned": 1,
+            "event_recall": 0.1429,
+            "median_lead_sec": 60.0,
+            "false_alarms_per_monitored_hour": 4.02
+          },
+          "120s": {
+            "n_eligible": 1417,
+            "n_pos": 28,
+            "roc_auc": 0.612928,
+            "pr_auc": 0.103562,
+            "brier": 0.018697,
+            "ece": 0.002592,
+            "threshold_fpr10_cal": 0.03,
+            "events_total": 7,
+            "events_warned": 1,
+            "event_recall": 0.1429,
+            "median_lead_sec": 120.0,
+            "false_alarms_per_monitored_hour": 4.49
+          },
+          "300s": {
+            "n_eligible": 1412,
+            "n_pos": 70,
+            "roc_auc": 0.666,
+            "pr_auc": 0.12975,
+            "brier": 0.045912,
+            "ece": 0.011268,
+            "threshold_fpr10_cal": 0.0632,
+            "events_total": 7,
+            "events_warned": 2,
+            "event_recall": 0.2857,
+            "median_lead_sec": 285.0,
+            "false_alarms_per_monitored_hour": 4.47
+          }
+        }
+      },
+      "cse18_unseen": {
+        "supported": true,
+        "horizons": {
+          "30s": {
+            "n_eligible": 2007,
+            "n_pos": 5,
+            "roc_auc": 0.615185,
+            "pr_auc": 0.003695,
+            "brier": 0.002502,
+            "ece": 0.003426,
+            "threshold_fpr10_cal": 0.0123,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.38
+          },
+          "60s": {
+            "n_eligible": 2007,
+            "n_pos": 10,
+            "roc_auc": 0.712644,
+            "pr_auc": 0.011873,
+            "brier": 0.004976,
+            "ece": 0.004034,
+            "threshold_fpr10_cal": 0.0187,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.56
+          },
+          "120s": {
+            "n_eligible": 2007,
+            "n_pos": 20,
+            "roc_auc": 0.683971,
+            "pr_auc": 0.016732,
+            "brier": 0.009919,
+            "ece": 0.006201,
+            "threshold_fpr10_cal": 0.03,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.63
+          },
+          "300s": {
+            "n_eligible": 1992,
+            "n_pos": 50,
+            "roc_auc": 0.614068,
+            "pr_auc": 0.03485,
+            "brier": 0.024674,
+            "ece": 0.012038,
+            "threshold_fpr10_cal": 0.0632,
+            "events_total": 5,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.67
+          }
+        }
+      }
+    },
+    "G3_ctu13": {
+      "known_test": {
+        "supported": true,
+        "horizons": {
+          "30s": {
+            "n_eligible": 670,
+            "n_pos": 21,
+            "roc_auc": 0.462029,
+            "pr_auc": 0.036232,
+            "brier": 0.030828,
+            "ece": 0.017727,
+            "threshold_fpr10_cal": 0.061,
+            "events_total": 21,
+            "events_warned": 2,
+            "event_recall": 0.0952,
+            "median_lead_sec": 30.0,
+            "false_alarms_per_monitored_hour": 14.05
+          },
+          "60s": {
+            "n_eligible": 670,
+            "n_pos": 42,
+            "roc_auc": 0.446087,
+            "pr_auc": 0.07981,
+            "brier": 0.060313,
+            "ece": 0.03049,
+            "threshold_fpr10_cal": 0.1175,
+            "events_total": 21,
+            "events_warned": 4,
+            "event_recall": 0.1905,
+            "median_lead_sec": 60.0,
+            "false_alarms_per_monitored_hour": 14.52
+          },
+          "120s": {
+            "n_eligible": 670,
+            "n_pos": 84,
+            "roc_auc": 0.446977,
+            "pr_auc": 0.124276,
+            "brier": 0.114751,
+            "ece": 0.052251,
+            "threshold_fpr10_cal": 0.22,
+            "events_total": 21,
+            "events_warned": 9,
+            "event_recall": 0.4286,
+            "median_lead_sec": 90.0,
+            "false_alarms_per_monitored_hour": 14.33
+          },
+          "300s": {
+            "n_eligible": 670,
+            "n_pos": 207,
+            "roc_auc": 0.491397,
+            "pr_auc": 0.331208,
+            "brier": 0.235528,
+            "ece": 0.140985,
+            "threshold_fpr10_cal": 0.4944,
+            "events_total": 21,
+            "events_warned": 14,
+            "event_recall": 0.6667,
+            "median_lead_sec": 270.0,
+            "false_alarms_per_monitored_hour": 26.7
+          }
+        }
+      },
+      "ctu13_murlo": {
+        "supported": true,
+        "horizons": {
+          "30s": {
+            "n_eligible": 101,
+            "n_pos": 3,
+            "roc_auc": 0.397959,
+            "pr_auc": 0.035668,
+            "brier": 0.02914,
+            "ece": 0.013691,
+            "threshold_fpr10_cal": 0.061,
+            "events_total": 3,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.22
+          },
+          "60s": {
+            "n_eligible": 101,
+            "n_pos": 6,
+            "roc_auc": 0.563158,
+            "pr_auc": 0.079134,
+            "brier": 0.056261,
+            "ece": 0.019484,
+            "threshold_fpr10_cal": 0.1175,
+            "events_total": 3,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 0.0
+          },
+          "120s": {
+            "n_eligible": 101,
+            "n_pos": 12,
+            "roc_auc": 0.549625,
+            "pr_auc": 0.143724,
+            "brier": 0.105538,
+            "ece": 0.029456,
+            "threshold_fpr10_cal": 0.22,
+            "events_total": 3,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.35
+          },
+          "300s": {
+            "n_eligible": 101,
+            "n_pos": 29,
+            "roc_auc": 0.481322,
+            "pr_auc": 0.290385,
+            "brier": 0.214636,
+            "ece": 0.083511,
+            "threshold_fpr10_cal": 0.4944,
+            "events_total": 3,
+            "events_warned": 0,
+            "event_recall": 0.0,
+            "median_lead_sec": null,
+            "false_alarms_per_monitored_hour": 1.67
+          }
+        }
+      }
+    }
+  }
+}

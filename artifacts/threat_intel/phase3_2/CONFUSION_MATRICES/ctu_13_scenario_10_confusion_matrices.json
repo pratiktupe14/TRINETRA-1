@@ -1,0 +1,355 @@
+{
+  "session": "CTU-13 Scenario 10",
+  "configurations": {
+    "Config 1: World Model Only": {
+      "configuration_name": "Config 1: World Model Only",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.5615
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.995,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 2: Sentinel Only": {
+      "configuration_name": "Config 2: Sentinel Only",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.5615
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.464,
+      "pr_auc": 0.9957,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 3: Temporal Signal Only": {
+      "configuration_name": "Config 3: Temporal Signal Only",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 2,
+      "tn": 1,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.6576
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.66667,
+      "fpr_ci": [
+        0.20766,
+        0.93851
+      ],
+      "specificity": 0.3333,
+      "roc_auc": 0.0,
+      "pr_auc": 0.9928,
+      "total_alerts": 2,
+      "false_alerts_per_100k_flows": 66666.67,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 4: Adaptive Baseline Only": {
+      "configuration_name": "Config 4: Adaptive Baseline Only",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 447,
+      "fp": 3,
+      "tn": 0,
+      "fn": 150,
+      "precision": 0.9933,
+      "precision_ci": [
+        0.9806,
+        0.9977
+      ],
+      "recall": 0.7487,
+      "recall_ci": [
+        0.7124,
+        0.7819
+      ],
+      "f1": 0.8539,
+      "fpr": 1.0,
+      "fpr_ci": [
+        0.4385,
+        1.0
+      ],
+      "specificity": 0.0,
+      "roc_auc": 0.3744,
+      "pr_auc": 0.9936,
+      "total_alerts": 450,
+      "false_alerts_per_100k_flows": 100000.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 5: Behaviour Plus Temporal": {
+      "configuration_name": "Config 5: Behaviour Plus Temporal",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 2,
+      "tn": 1,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.6576
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.66667,
+      "fpr_ci": [
+        0.20766,
+        0.93851
+      ],
+      "specificity": 0.3333,
+      "roc_auc": 0.0,
+      "pr_auc": 0.9902,
+      "total_alerts": 2,
+      "false_alerts_per_100k_flows": 66666.67,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 6: Behaviour Plus Adaptive Baseline": {
+      "configuration_name": "Config 6: Behaviour Plus Adaptive Baseline",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 447,
+      "fp": 3,
+      "tn": 0,
+      "fn": 150,
+      "precision": 0.9933,
+      "precision_ci": [
+        0.9806,
+        0.9977
+      ],
+      "recall": 0.7487,
+      "recall_ci": [
+        0.7124,
+        0.7819
+      ],
+      "f1": 0.8539,
+      "fpr": 1.0,
+      "fpr_ci": [
+        0.4385,
+        1.0
+      ],
+      "specificity": 0.0,
+      "roc_auc": 0.3802,
+      "pr_auc": 0.9937,
+      "total_alerts": 450,
+      "false_alerts_per_100k_flows": 100000.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 7: World Model Plus Temporal": {
+      "configuration_name": "Config 7: World Model Plus Temporal",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.5615
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.995,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 8: Full Research Correlation": {
+      "configuration_name": "Config 8: Full Research Correlation",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 597,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.995,
+      "precision_ci": [
+        0.9854,
+        0.9983
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        0.9936,
+        1.0
+      ],
+      "f1": 0.9975,
+      "fpr": 1.0,
+      "fpr_ci": [
+        0.4385,
+        1.0
+      ],
+      "specificity": 0.0,
+      "roc_auc": 0.4456,
+      "pr_auc": 0.9944,
+      "total_alerts": 600,
+      "false_alerts_per_100k_flows": 100000.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 9: Full Research Correlation w/o World Model": {
+      "configuration_name": "Config 9: Full Research Correlation w/o World Model",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.5615
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.995,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 10: Simple Statistical Baseline": {
+      "configuration_name": "Config 10: Simple Statistical Baseline",
+      "scenario_id": "CTU-13 Scenario 10",
+      "sample_count": 600,
+      "attack_count": 597,
+      "benign_count": 3,
+      "prevalence": 0.995,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 597,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0064
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.5615
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.0011,
+      "pr_auc": 0.9747,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    }
+  }
+}

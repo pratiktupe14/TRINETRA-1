@@ -16,9 +16,28 @@ Validates:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pytest
+
+
+from shield_rca.config_paths import get_ctu13_dir, get_external_data_dir
+
+
+def _resolve_ctu13_root() -> Path | None:
+    """Resolve local extracted CTU-13 folder from env override, workspace, or external data dir."""
+    env_dir = os.getenv("TRINETRA_CTU13_DIR", "").strip()
+    candidates = [
+        *([Path(env_dir)] if env_dir else []),
+        get_ctu13_dir(),
+        Path("data/ctu13"),
+        get_external_data_dir() / "ctu13",
+    ]
+    for p in candidates:
+        if p.exists() and p.is_dir():
+            return p
+    return None
 
 from shield_rca.evaluation.ctu13_adapter import (
     CTU13_OFFICIAL_SCENARIOS,
@@ -43,10 +62,10 @@ from shield_rca.world_model.trigger_gate import (
 
 
 def test_ctu13_real_file_discovery() -> None:
-    """Verify that all 13 official scenarios are discovered in data/ctu13."""
-    data_dir = Path("data/ctu13")
-    if not data_dir.exists():
-        pytest.skip("data/ctu13 does not exist locally")
+    """Verify that all 13 official scenarios are discovered in data/ctu13 or host CTU-13 dir."""
+    data_dir = _resolve_ctu13_root()
+    if data_dir is None:
+        pytest.skip("CTU-13 extracted dataset directory not available locally")
 
     discovered = Ctu13Adapter.discover_files(data_dir)
     assert len(discovered) >= 13, f"Expected at least 13 scenario files, found {len(discovered)}"
@@ -113,8 +132,9 @@ def test_leakage_detection_auditor() -> None:
 
 def test_ctu13_schema_compatibility() -> None:
     """Verify real CTU-13 schema loading and 78-D canonical mapping."""
-    data_dir = Path("data/ctu13/5")  # Scenario 5 is compact (~17MB)
-    files = list(data_dir.glob("*.binetflow"))
+    root_dir = _resolve_ctu13_root()
+    data_dir = (root_dir / "5") if root_dir is not None else Path("data/ctu13/5")  # Scenario 5 is compact (~17MB)
+    files = list(data_dir.glob("*.binetflow")) if data_dir.exists() else []
     if not files:
         pytest.skip("Scenario 5 binetflow not found locally")
 
@@ -132,8 +152,9 @@ def test_ctu13_schema_compatibility() -> None:
 
 def test_280d_network_state_and_temporal_windows() -> None:
     """Verify encoding into 280-D Network States and T=5 temporal sequences."""
-    data_dir = Path("data/ctu13/5")
-    files = list(data_dir.glob("*.binetflow"))
+    root_dir = _resolve_ctu13_root()
+    data_dir = (root_dir / "5") if root_dir is not None else Path("data/ctu13/5")
+    files = list(data_dir.glob("*.binetflow")) if data_dir.exists() else []
     if not files:
         pytest.skip("Scenario 5 binetflow not found locally")
 

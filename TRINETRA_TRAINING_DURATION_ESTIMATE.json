@@ -1,0 +1,48 @@
+{
+  "phase": "6.1.3",
+  "generated_at_utc": "2026-12-09T13:24:00Z",
+  "estimation_note": "Mathematical throughput projections derived strictly from measured Phase 6.1.1 compute and Phase 6.1.2 end-to-end GPU DataLoader timings. Smoke benchmarks measure pipeline speed only and do NOT indicate trained model accuracy.",
+  "measured_baselines": {
+    "end_to_end_gpu_dataloader_phase6_1_2": {
+      "device": "cuda:0",
+      "model": "MultiScaleGroupGatedTCN (297,233 params, 280-D, T=8, k=1,3,5)",
+      "precision": "FP32",
+      "batch_size": 256,
+      "num_workers": 0,
+      "measured_throughput_samples_per_sec": 3854.86,
+      "measured_peak_vram_mb": 63.69,
+      "measured_rss_mb": 1412.29
+    },
+    "synthetic_compute_only_phase6_1_1": {
+      "device": "cuda:0",
+      "model": "BenchTCNModel (187,416 params)",
+      "batch_size": 256,
+      "measured_throughput_samples_per_sec": 32425.94
+    }
+  },
+  "projected_training_durations_at_measured_3854_86_samples_per_sec": {
+    "cicids2017_280d_approx_198k_train_windows": {
+      "estimated_train_sequences": 198000,
+      "sec_per_epoch": 51.36,
+      "min_for_15_epochs": 12.84
+    },
+    "domain_a_cic17_plus_cse18_30sbins_approx_230k_train_sequences": {
+      "estimated_train_sequences": 230000,
+      "sec_per_epoch": 59.67,
+      "min_for_15_epochs": 14.92
+    },
+    "domain_a_full_w20_1_35m_train_sequences": {
+      "estimated_train_sequences": 1350000,
+      "sec_per_epoch": 350.21,
+      "min_for_15_epochs": 87.55,
+      "hours_for_15_epochs": 1.46
+    },
+    "domain_b_ctu13_65d_30s_bins_approx_25k_train_sequences": {
+      "estimated_train_sequences": 25000,
+      "sec_per_epoch": 6.49,
+      "min_for_20_epochs": 2.16
+    }
+  },
+  "materialization_blocked": true,
+  "blocker_summary": "C: 0.19 GB (< 15 GB) and available RAM 1.32 GB (< 4 GB)"
+}

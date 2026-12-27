@@ -80,6 +80,7 @@ class TemporalWindowEngine:
                     window_end=last_flow.flow_end_time,
                     source_id=last_flow.flow_id,
                 )
+                self._attach_experimental_state(net_state, window_flows)
                 return net_state
 
         return None
@@ -114,7 +115,42 @@ class TemporalWindowEngine:
                 window_end=last_flow.flow_end_time,
                 source_id=last_flow.flow_id,
             )
+            self._attach_experimental_state(net_state, window_flows)
             return net_state
+
+    def _attach_experimental_state(self, net_state: NetworkState, window_flows: list[CompletedFlow]) -> None:
+        """Encode rate-stabilized 280-D experimental shadow vector + window metadata cleanly without touching production."""
+        exp_rows = [f.experimental_vector if f.experimental_vector is not None else f.canonical_vector for f in window_flows]
+        exp_mat = np.stack(exp_rows, axis=0)
+        if len(exp_mat) < self.window_size:
+            padded = np.zeros((self.window_size, CANONICAL_FEATURE_DIM), dtype=np.float32)
+            padded[self.window_size - len(exp_mat):] = exp_mat
+            exp_mat = padded
+        else:
+            exp_mat = exp_mat[-self.window_size:]
+        exp_state = self.encoder.encode_window(
+            window=exp_mat,
+            timestamp=net_state.timestamp,
+            window_start=net_state.window_start,
+            window_end=net_state.window_end,
+            source_id=net_state.source_id,
+        )
+        n = max(1, len(window_flows))
+        v6_cnt = sum(1 for f in window_flows if int(getattr(f, "ip_version", 4)) == 6)
+        nat64_cnt = sum(
+            1 for f in window_flows
+            if str(f.key.src_ip).startswith("64:ff9b:") or str(f.key.dst_ip).startswith("64:ff9b:")
+        )
+        udp_cnt = sum(1 for f in window_flows if int(f.key.protocol) == 17)
+        zero_dur_cnt = sum(1 for f in window_flows if float(getattr(f, "duration_s", 0.0)) < 1e-6)
+        net_state.experimental_state_vector = exp_state.state_vector
+        net_state.flow_metadata = {
+            "window_flows": len(window_flows),
+            "ipv6_fraction": round(v6_cnt / n, 4),
+            "nat64_fraction": round(nat64_cnt / n, 4),
+            "udp_fraction": round(udp_cnt / n, 4),
+            "zero_duration_fraction": round(zero_dur_cnt / n, 4),
+        }
 
     # Alias for flushing pending partial windows
     flush_pending = flush_partial_window

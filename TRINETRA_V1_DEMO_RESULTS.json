@@ -1,0 +1,91 @@
+{
+  "phase": "6.9.3",
+  "safe_mode_enforced": true,
+  "demos_total": 6,
+  "demos_passed": 6,
+  "demos": [
+    {
+      "demo_id": "DEMO-1",
+      "title": "Network Monitoring & Topology",
+      "passed": true,
+      "duration_ms": 1000.97,
+      "metrics": {
+        "interfaces_detected": 8,
+        "topology_nodes": 73,
+        "monitor_status": "IDLE"
+      }
+    },
+    {
+      "demo_id": "DEMO-2",
+      "title": "World Model Predictions & Uncertainty",
+      "passed": true,
+      "duration_ms": 596.57,
+      "metrics": {
+        "prod_k1_risk": 0.0979,
+        "prod_stage": "RECONNAISSANCE",
+        "g3_current_prob": 0.415083,
+        "ood_abstention": true
+      }
+    },
+    {
+      "demo_id": "DEMO-3",
+      "title": "Threat Detection & Incident Investigation",
+      "passed": true,
+      "duration_ms": 82.07,
+      "metrics": {
+        "case_id": "CASE-77A12078",
+        "category": "HIGH_CONFIDENCE_THREAT",
+        "composite_score": 0.768,
+        "netflow_280d_compatible": false
+      }
+    },
+    {
+      "demo_id": "DEMO-4",
+      "title": "Multi-Agent CyberHeal Response",
+      "passed": true,
+      "duration_ms": 904.78,
+      "metrics": {
+        "final_status": "RESOLVED",
+        "agent_steps_recorded": 10,
+        "trr": 0.7999991111120988
+      }
+    },
+    {
+      "demo_id": "DEMO-5",
+      "title": "Guardian, Human Approval & Rollback",
+      "passed": true,
+      "duration_ms": 1125.21,
+      "metrics": {
+        "approval_id": "APPR-21FD54E9",
+        "post_approval_status": "RESOLVED",
+        "rolled_back": true,
+        "host_firewall_modifications": 0
+      }
+    },
+    {
+      "demo_id": "DEMO-6",
+      "title": "Reflective Learning Governance",
+      "passed": true,
+      "duration_ms": 10.21,
+      "metrics": {
+        "historical_tier": "HISTORICAL_DATASET",
+        "total_experiences": 2,
+        "debug_records_eligible": 0,
+        "autonomous_policy_mutation": false
+      }
+    }
+  ],
+  "api_inventory": {
+    "http_route_objects": 126,
+    "http_method_path_pairs": 126,
+    "unique_http_paths": 125,
+    "websocket_routes": [
+      "/api/v1/monitor/ws"
+    ]
+  },
+  "model_registry": {
+    "total": 26,
+    "present": 26,
+    "promoted_experimental": 0
+  }
+}

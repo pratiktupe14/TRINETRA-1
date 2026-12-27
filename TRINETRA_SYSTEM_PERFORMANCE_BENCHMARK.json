@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-12-18T16:36:43Z",
+  "host_resources": {
+    "ram_available_gb": 0.75,
+    "ram_total_gb": 15.71,
+    "process_rss_mb": 443.26,
+    "cpu_percent": 62.9,
+    "c_free_gb": 9.84,
+    "d_free_gb": 38.55
+  },
+  "latency_ms": {
+    "production_wm_k135": {
+      "mean": 47.469,
+      "p50": 49.453,
+      "p95": 75.83,
+      "max": 75.83
+    },
+    "shadow_g3_inference": {
+      "mean": 1064.498,
+      "p50": 967.298,
+      "p95": 1679.554,
+      "max": 1679.554
+    },
+    "guardian_18_checks": {
+      "mean": 0.353,
+      "p50": 0.086,
+      "p95": 2.91,
+      "max": 2.91
+    },
+    "api_observability_gets": {
+      "mean": 1440.187,
+      "p50": 407.531,
+      "p95": 5213.531,
+      "max": 5213.531
+    },
+    "cyberheal_20_scenarios_mean": 1439.05
+  }
+}

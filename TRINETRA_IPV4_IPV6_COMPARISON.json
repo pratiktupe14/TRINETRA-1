@@ -1,0 +1,251 @@
+{
+  "session_id": "MON-6C84784925",
+  "service_final_totals": {
+    "ipv4_flows": 3572,
+    "ipv6_flows": 3923,
+    "total_completed_flows": 7495
+  },
+  "harvested_flows_analyzed": 4238,
+  "ipv6_nat64_64ff9b_flows": 1478,
+  "ipv6_nat64_share_of_ipv6": 0.5579,
+  "ipv4": {
+    "flow_count": 1589,
+    "protocol_counts": {
+      "UDP": 1106,
+      "TCP": 483
+    },
+    "udp_share": 0.696,
+    "tcp_share": 0.304,
+    "direction_counts": {
+      "LOCAL_OUTBOUND": 1518,
+      "LOCAL_INBOUND": 71
+    },
+    "top_dst_ports": [
+      {
+        "port": 53,
+        "count": 1096
+      },
+      {
+        "port": 443,
+        "count": 405
+      },
+      {
+        "port": 64771,
+        "count": 48
+      },
+      {
+        "port": 1900,
+        "count": 13
+      },
+      {
+        "port": 49918,
+        "count": 3
+      },
+      {
+        "port": 67,
+        "count": 1
+      },
+      {
+        "port": 5355,
+        "count": 1
+      },
+      {
+        "port": 5353,
+        "count": 1
+      },
+      {
+        "port": 57839,
+        "count": 1
+      },
+      {
+        "port": 49542,
+        "count": 1
+      }
+    ],
+    "packet_count": {
+      "count": 1589,
+      "mean": 3.0755,
+      "std": 3.8155,
+      "p50": 2.0,
+      "p95": 5.0,
+      "max": 58.0
+    },
+    "byte_count": {
+      "count": 1589,
+      "mean": 452.8232,
+      "std": 1796.2812,
+      "p50": 208.0,
+      "p95": 532.6,
+      "max": 30241.0
+    },
+    "duration_s": {
+      "count": 1589,
+      "mean": 1.5662,
+      "std": 4.4206,
+      "p50": 0.0731,
+      "p95": 10.6541,
+      "max": 58.368
+    },
+    "flow_bytes_per_s": {
+      "count": 1589,
+      "mean": 1409062303340221.0,
+      "std": 9259835976144724.0,
+      "p50": 2932.56,
+      "p95": 29305.196,
+      "max": 8.1e+16
+    },
+    "flow_packets_per_s": {
+      "count": 1589,
+      "mean": 23285084959138.93,
+      "std": 150807459290114.2,
+      "p50": 29.29,
+      "p95": 333.976,
+      "max": 999999999999999.9
+    },
+    "syn_flag_cnt": {
+      "count": 1589,
+      "mean": 0.8735,
+      "std": 1.6187,
+      "p50": 0.0,
+      "p95": 4.0,
+      "max": 5.0
+    },
+    "ack_flag_cnt": {
+      "count": 1589,
+      "mean": 1.1328,
+      "std": 3.8182,
+      "p50": 0.0,
+      "p95": 3.0,
+      "max": 57.0
+    },
+    "rst_flag_cnt": {
+      "count": 1589,
+      "mean": 0.0044,
+      "std": 0.0662,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    },
+    "zero_tcp_flags_fraction": 0.696
+  },
+  "ipv6": {
+    "flow_count": 2649,
+    "protocol_counts": {
+      "TCP": 2408,
+      "UDP": 241
+    },
+    "udp_share": 0.091,
+    "tcp_share": 0.909,
+    "direction_counts": {
+      "LOCAL_OUTBOUND": 2141,
+      "LOCAL_INBOUND": 508
+    },
+    "top_dst_ports": [
+      {
+        "port": 443,
+        "count": 2062
+      },
+      {
+        "port": 54077,
+        "count": 46
+      },
+      {
+        "port": 56227,
+        "count": 46
+      },
+      {
+        "port": 53,
+        "count": 34
+      },
+      {
+        "port": 5228,
+        "count": 25
+      },
+      {
+        "port": 61148,
+        "count": 25
+      },
+      {
+        "port": 80,
+        "count": 18
+      },
+      {
+        "port": 60433,
+        "count": 15
+      },
+      {
+        "port": 54003,
+        "count": 13
+      },
+      {
+        "port": 64820,
+        "count": 13
+      }
+    ],
+    "packet_count": {
+      "count": 2649,
+      "mean": 16.1061,
+      "std": 210.186,
+      "p50": 3.0,
+      "p95": 37.0,
+      "max": 10566.0
+    },
+    "byte_count": {
+      "count": 2649,
+      "mean": 9647.3537,
+      "std": 205245.0422,
+      "p50": 232.0,
+      "p95": 18447.6,
+      "max": 10425530.0
+    },
+    "duration_s": {
+      "count": 2649,
+      "mean": 3.3086,
+      "std": 8.754,
+      "p50": 0.1925,
+      "p95": 15.4617,
+      "max": 59.9997
+    },
+    "flow_bytes_per_s": {
+      "count": 2649,
+      "mean": 7043035107729065.0,
+      "std": 6.455481923368596e+16,
+      "p50": 1843.42,
+      "p95": 5.999999999999999e+16,
+      "max": 1.36e+18
+    },
+    "flow_packets_per_s": {
+      "count": 2649,
+      "mean": 65685164214694.64,
+      "std": 247730949651025.88,
+      "p50": 19.77,
+      "p95": 999999999999999.9,
+      "max": 999999999999999.9
+    },
+    "syn_flag_cnt": {
+      "count": 2649,
+      "mean": 0.4541,
+      "std": 1.0175,
+      "p50": 0.0,
+      "p95": 2.0,
+      "max": 5.0
+    },
+    "ack_flag_cnt": {
+      "count": 2649,
+      "mean": 13.1057,
+      "std": 207.7569,
+      "p50": 2.0,
+      "p95": 31.0,
+      "max": 10565.0
+    },
+    "rst_flag_cnt": {
+      "count": 2649,
+      "mean": 0.0883,
+      "std": 0.2838,
+      "p50": 0.0,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "zero_tcp_flags_fraction": 0.091
+  }
+}

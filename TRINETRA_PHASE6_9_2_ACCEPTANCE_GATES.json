@@ -1,0 +1,56 @@
+{
+  "phase": "6.9.2",
+  "safe_mode_enforced": true,
+  "total_gates": 4,
+  "gates_passed": 4,
+  "gates_failed": 0,
+  "acceptance_status": "PASSED_ALL_GATES",
+  "gates": [
+    {
+      "gate_id": "G01",
+      "name": "Protected Checkpoints & Operational SQLite Integrity",
+      "passed": true,
+      "evidence": {
+        "mismatches": [],
+        "incidents": 257,
+        "pragma": "ok"
+      }
+    },
+    {
+      "gate_id": "G02",
+      "name": "Security, Auth, RBAC, WS Ticket, Hardening & Tamper Pytest Suite",
+      "passed": true,
+      "evidence": {
+        "returncode": 0,
+        "summary": "31 passed in 151.46s (0:02:31)"
+      }
+    },
+    {
+      "gate_id": "G03",
+      "name": "Unified Windows Launcher Preflight (START_TRINETRA.bat -CheckOnly)",
+      "passed": true,
+      "evidence": {
+        "returncode": 0
+      }
+    },
+    {
+      "gate_id": "G04",
+      "name": "Isolated Local Backend Boot, Health Probe & Clean Shutdown",
+      "passed": true,
+      "evidence": {
+        "port": 8012,
+        "health": {
+          "status": "ok",
+          "safe_mode": true,
+          "offline_only": true,
+          "auth_token_enabled": false,
+          "global_mutation_token_env_set": false,
+          "sensitive_auth_enforced": true,
+          "sensitive_auth_mode": "mandatory_local_operator_token",
+          "sensitive_auth_header": "X-TRINETRA-Token or Authorization: Bearer",
+          "auth_scope_summary": "Sensitive operational mutations (14 routes) and POST /api/v1/auth/operator-verify unconditionally enforce the local operator token (HTTP 401); auth_token_enabled indicates whether optional TRINETRA_LOCAL_AUTH_TOKEN is additionally set globally for non-sensitive mutations."
+        }
+      }
+    }
+  ]
+}

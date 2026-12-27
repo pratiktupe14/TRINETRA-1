@@ -1,0 +1,7 @@
+Session,Configuration,Assumed_Prevalence,Prevalence_Ratio,Effective_Precision,Daily_Total_Alerts,Daily_False_Alerts,FP_to_TP_Ratio
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,"1 in 1,000",0.001,0.087,8479,8472,1144.8
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,"1 in 10,000",0.0001,0.009,8480,8479,11458.3
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,"1 in 99,999",1e-05,0.001,8480,8480,114593.4
+Friday-Morning (Botnet),Config 8: Full Research Correlation,"1 in 1,000",0.001,0.0,13736,13736,13736250.0
+Friday-Morning (Botnet),Config 8: Full Research Correlation,"1 in 10,000",0.0001,0.0,13749,13749,13748625.0
+Friday-Morning (Botnet),Config 8: Full Research Correlation,"1 in 99,999",1e-05,0.0,13750,13750,13749862.5

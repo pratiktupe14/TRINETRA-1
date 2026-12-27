@@ -1,0 +1,42 @@
+{
+  "visited_modules_count": 18,
+  "visited_modules": [
+    "soc_overview",
+    "network_monitoring",
+    "network_topology",
+    "traffic_replay",
+    "world_model",
+    "threat_intelligence",
+    "host_intelligence",
+    "incident_management",
+    "agent_command_centre",
+    "guardian_safety",
+    "human_approvals",
+    "response_verification",
+    "analytics_research",
+    "security_events",
+    "reports_audit",
+    "notifications",
+    "system_health",
+    "settings"
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "bad_api_responses": [],
+  "checks": {
+    "incidents_loaded": true,
+    "agents_loaded": true,
+    "guardian_loaded": true,
+    "approvals_revoke_present": true,
+    "verification_trr_visible": true,
+    "soc_safe_mode_visible": true
+  },
+  "screenshots": [
+    "01_incident_management.png",
+    "02_agent_command_centre.png",
+    "03_guardian_safety.png",
+    "04_human_approvals.png",
+    "05_response_verification.png",
+    "06_soc_overview.png"
+  ]
+}

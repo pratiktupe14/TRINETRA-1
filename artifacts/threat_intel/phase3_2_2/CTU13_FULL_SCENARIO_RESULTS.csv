@@ -1,0 +1,81 @@
+Scenario,Protocol,Configuration,Calibrated_Threshold,Samples,Attacks,Prevalence,TP,FP,TN,FN,Precision,Recall,F1,FPR,ROC_AUC,PR_AUC,Domain_Status
+Scenario 5,Botnet vs Normal,Config 1: World Model Only,0.0,113,91,80.531%,0,0,22,91,0.00%,0.00%,0.00%,0.000%,0.5,0.8053,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 2: Sentinel Only,0.89034,113,91,80.531%,1,1,21,90,50.00%,1.10%,2.15%,4.545%,0.4461,0.7891,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 3: Temporal Signal Only,1.0,113,91,80.531%,1,4,18,90,20.00%,1.10%,2.08%,18.182%,0.1001,0.6337,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 4: Adaptive Baseline Only,111.19394,113,91,80.531%,5,0,22,86,100.00%,5.49%,10.42%,0.000%,0.7393,0.8897,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 5: Behaviour Plus Temporal,0.75,113,91,80.531%,1,4,18,90,20.00%,1.10%,2.08%,18.182%,0.0999,0.6334,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 6: Behaviour Plus Adaptive Baseline,0.75,113,91,80.531%,31,4,18,60,88.57%,34.07%,49.21%,18.182%,0.7483,0.889,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 7: World Model Plus Temporal,0.0,113,91,80.531%,0,0,22,91,0.00%,0.00%,0.00%,0.000%,0.5,0.8053,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 8: Full Research Correlation,0.0,113,91,80.531%,0,0,22,91,0.00%,0.00%,0.00%,0.000%,0.5,0.8053,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 9: Full Research Correlation w/o World Model,0.0,113,91,80.531%,0,0,22,91,0.00%,0.00%,0.00%,0.000%,0.5,0.8053,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal,Config 10: Simple Statistical Baseline,0.73222,113,91,80.531%,1,2,20,90,33.33%,1.10%,2.13%,9.091%,0.7318,0.8705,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 1: World Model Only,0.0,2598,475,18.283%,0,0,2123,475,0.00%,0.00%,0.00%,0.000%,0.5,0.1828,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 2: Sentinel Only,0.8888,2598,475,18.283%,2,24,2099,473,7.69%,0.42%,0.80%,1.130%,0.482,0.1738,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 3: Temporal Signal Only,0.33746,2598,475,18.283%,2,9,2114,473,18.18%,0.42%,0.82%,0.424%,0.5144,0.1883,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 4: Adaptive Baseline Only,3605.55005,2598,475,18.283%,0,0,2123,475,0.00%,0.00%,0.00%,0.000%,0.493,0.1763,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 5: Behaviour Plus Temporal,0.48297,2598,475,18.283%,1,7,2116,474,12.50%,0.21%,0.41%,0.330%,0.5091,0.1843,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 6: Behaviour Plus Adaptive Baseline,0.95,2598,475,18.283%,2,18,2105,473,10.00%,0.42%,0.81%,0.848%,0.4977,0.182,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 7: World Model Plus Temporal,0.0,2598,475,18.283%,0,0,2123,475,0.00%,0.00%,0.00%,0.000%,0.5,0.1828,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 8: Full Research Correlation,0.0,2598,475,18.283%,0,0,2123,475,0.00%,0.00%,0.00%,0.000%,0.5,0.1828,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 9: Full Research Correlation w/o World Model,0.0,2598,475,18.283%,0,0,2123,475,0.00%,0.00%,0.00%,0.000%,0.5,0.1828,UNSUPPORTED_DOMAIN
+Scenario 5,Botnet vs Normal+Background,Config 10: Simple Statistical Baseline,0.48818,2598,475,18.283%,2,22,2101,473,8.33%,0.42%,0.80%,1.036%,0.4714,0.1744,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 1: World Model Only,0.0,219,186,84.931%,0,0,33,186,0.00%,0.00%,0.00%,0.000%,0.5,0.8493,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 2: Sentinel Only,0.88813,219,186,84.931%,3,0,33,183,100.00%,1.61%,3.17%,0.000%,0.4291,0.8284,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 3: Temporal Signal Only,0.40529,219,186,84.931%,2,2,31,184,50.00%,1.08%,2.11%,6.061%,0.4774,0.8495,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 4: Adaptive Baseline Only,475697.40625,219,186,84.931%,2,0,33,184,100.00%,1.08%,2.13%,0.000%,0.0699,0.7248,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 5: Behaviour Plus Temporal,0.50201,219,186,84.931%,1,2,31,185,33.33%,0.54%,1.06%,6.061%,0.5005,0.8584,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 6: Behaviour Plus Adaptive Baseline,0.92501,219,186,84.931%,0,0,33,186,0.00%,0.00%,0.00%,0.000%,0.0349,0.6747,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 7: World Model Plus Temporal,0.0,219,186,84.931%,0,0,33,186,0.00%,0.00%,0.00%,0.000%,0.5,0.8493,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 8: Full Research Correlation,0.0,219,186,84.931%,0,0,33,186,0.00%,0.00%,0.00%,0.000%,0.5,0.8493,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 9: Full Research Correlation w/o World Model,0.0,219,186,84.931%,0,0,33,186,0.00%,0.00%,0.00%,0.000%,0.5,0.8493,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal,Config 10: Simple Statistical Baseline,0.42384,219,186,84.931%,1,2,31,185,33.33%,0.54%,1.06%,6.061%,0.038,0.678,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 1: World Model Only,0.0,2146,1028,47.903%,0,0,1118,1028,0.00%,0.00%,0.00%,0.000%,0.5,0.479,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 2: Sentinel Only,0.88882,2146,1028,47.903%,9,13,1105,1019,40.91%,0.88%,1.71%,1.163%,0.5143,0.4903,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 3: Temporal Signal Only,0.25063,2146,1028,47.903%,30,24,1094,998,55.56%,2.92%,5.55%,2.147%,0.4914,0.4814,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 4: Adaptive Baseline Only,1402.95947,2146,1028,47.903%,665,1,1117,363,99.85%,64.69%,78.51%,0.089%,0.9234,0.9434,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 5: Behaviour Plus Temporal,0.49045,2146,1028,47.903%,23,18,1100,1005,56.10%,2.24%,4.30%,1.610%,0.4689,0.4633,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 6: Behaviour Plus Adaptive Baseline,0.95,2146,1028,47.903%,50,74,1044,978,40.32%,4.86%,8.68%,6.619%,0.6737,0.6095,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 7: World Model Plus Temporal,0.0,2146,1028,47.903%,0,0,1118,1028,0.00%,0.00%,0.00%,0.000%,0.5,0.479,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 8: Full Research Correlation,0.0,2146,1028,47.903%,0,0,1118,1028,0.00%,0.00%,0.00%,0.000%,0.5,0.479,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 9: Full Research Correlation w/o World Model,0.0,2146,1028,47.903%,0,0,1118,1028,0.00%,0.00%,0.00%,0.000%,0.5,0.479,UNSUPPORTED_DOMAIN
+Scenario 11,Botnet vs Normal+Background,Config 10: Simple Statistical Baseline,0.65286,2146,1028,47.903%,847,1,1117,181,99.88%,82.39%,90.30%,0.089%,0.9815,0.9844,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 1: World Model Only,0.0,196,108,55.102%,0,0,88,108,0.00%,0.00%,0.00%,0.000%,0.5,0.551,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 2: Sentinel Only,0.8889,196,108,55.102%,2,0,88,106,100.00%,1.85%,3.64%,0.000%,0.477,0.5445,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 3: Temporal Signal Only,1.0,196,108,55.102%,1,6,82,107,14.29%,0.93%,1.74%,6.818%,0.2311,0.401,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 4: Adaptive Baseline Only,329.06323,196,108,55.102%,0,0,88,108,0.00%,0.00%,0.00%,0.000%,0.6102,0.6347,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 5: Behaviour Plus Temporal,0.75,196,108,55.102%,1,5,83,107,16.67%,0.93%,1.75%,5.682%,0.3261,0.4368,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 6: Behaviour Plus Adaptive Baseline,0.94918,196,108,55.102%,8,0,88,100,100.00%,7.41%,13.79%,0.000%,0.6765,0.7005,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 7: World Model Plus Temporal,0.0,196,108,55.102%,0,0,88,108,0.00%,0.00%,0.00%,0.000%,0.5,0.551,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 8: Full Research Correlation,0.0,196,108,55.102%,0,0,88,108,0.00%,0.00%,0.00%,0.000%,0.5,0.551,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 9: Full Research Correlation w/o World Model,0.0,196,108,55.102%,0,0,88,108,0.00%,0.00%,0.00%,0.000%,0.5,0.551,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal,Config 10: Simple Statistical Baseline,0.40134,196,108,55.102%,2,1,87,106,66.67%,1.85%,3.60%,1.136%,0.428,0.4939,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 1: World Model Only,0.0,6511,335,5.145%,0,0,6176,335,0.00%,0.00%,0.00%,0.000%,0.5,0.0515,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 2: Sentinel Only,0.88903,6511,335,5.145%,3,63,6113,332,4.55%,0.90%,1.50%,1.020%,0.5172,0.0568,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 3: Temporal Signal Only,0.27418,6511,335,5.145%,7,57,6119,328,10.94%,2.09%,3.51%,0.923%,0.5013,0.0585,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 4: Adaptive Baseline Only,6807.47705,6511,335,5.145%,0,19,6157,335,0.00%,0.00%,0.00%,0.308%,0.4952,0.0522,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 5: Behaviour Plus Temporal,0.49502,6511,335,5.145%,9,62,6114,326,12.68%,2.69%,4.43%,1.004%,0.5415,0.0736,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 6: Behaviour Plus Adaptive Baseline,0.95,6511,335,5.145%,20,137,6039,315,12.74%,5.97%,8.13%,2.218%,0.5112,0.0579,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 7: World Model Plus Temporal,0.0,6511,335,5.145%,0,0,6176,335,0.00%,0.00%,0.00%,0.000%,0.5,0.0515,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 8: Full Research Correlation,0.0,6511,335,5.145%,0,0,6176,335,0.00%,0.00%,0.00%,0.000%,0.5,0.0515,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 9: Full Research Correlation w/o World Model,0.0,6511,335,5.145%,0,0,6176,335,0.00%,0.00%,0.00%,0.000%,0.5,0.0515,UNSUPPORTED_DOMAIN
+Scenario 12,Botnet vs Normal+Background,Config 10: Simple Statistical Baseline,0.46546,6511,335,5.145%,2,84,6092,333,2.33%,0.60%,0.95%,1.360%,0.4256,0.0427,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 1: World Model Only,0.0,16,2,12.500%,0,0,14,2,0.00%,0.00%,0.00%,0.000%,0.5,0.125,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 2: Sentinel Only,0.88662,16,2,12.500%,0,1,13,2,0.00%,0.00%,0.00%,7.143%,0.3214,0.1333,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 3: Temporal Signal Only,0.55389,16,2,12.500%,0,2,12,2,0.00%,0.00%,0.00%,14.286%,0.6429,0.2361,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 4: Adaptive Baseline Only,12393.48242,16,2,12.500%,1,0,14,1,100.00%,50.00%,66.67%,0.000%,0.9286,0.75,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 5: Behaviour Plus Temporal,0.52694,16,2,12.500%,0,2,12,2,0.00%,0.00%,0.00%,14.286%,0.6429,0.2361,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 6: Behaviour Plus Adaptive Baseline,0.75,16,2,12.500%,2,4,10,0,33.33%,100.00%,50.00%,28.571%,0.8571,0.3333,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 7: World Model Plus Temporal,0.0,16,2,12.500%,0,0,14,2,0.00%,0.00%,0.00%,0.000%,0.5,0.125,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 8: Full Research Correlation,0.0,16,2,12.500%,0,0,14,2,0.00%,0.00%,0.00%,0.000%,0.5,0.125,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 9: Full Research Correlation w/o World Model,0.0,16,2,12.500%,0,0,14,2,0.00%,0.00%,0.00%,0.000%,0.5,0.125,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal,Config 10: Simple Statistical Baseline,614.75018,16,2,12.500%,0,0,14,2,0.00%,0.00%,0.00%,0.000%,0.8214,0.4167,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 1: World Model Only,0.0,2000,6,0.300%,0,0,1994,6,0.00%,0.00%,0.00%,0.000%,0.5,0.003,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 2: Sentinel Only,0.88734,2000,6,0.300%,0,20,1974,6,0.00%,0.00%,0.00%,1.003%,0.5797,0.0072,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 3: Temporal Signal Only,0.30431,2000,6,0.300%,0,10,1984,6,0.00%,0.00%,0.00%,0.502%,0.5619,0.0043,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 4: Adaptive Baseline Only,22661.1543,2000,6,0.300%,0,8,1986,6,0.00%,0.00%,0.00%,0.401%,0.1836,0.002,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 5: Behaviour Plus Temporal,0.47886,2000,6,0.300%,1,7,1987,5,12.50%,16.67%,14.29%,0.351%,0.5936,0.0277,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 6: Behaviour Plus Adaptive Baseline,0.95,2000,6,0.300%,0,21,1973,6,0.00%,0.00%,0.00%,1.053%,0.2273,0.0021,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 7: World Model Plus Temporal,0.0,2000,6,0.300%,0,0,1994,6,0.00%,0.00%,0.00%,0.000%,0.5,0.003,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 8: Full Research Correlation,0.0,2000,6,0.300%,0,0,1994,6,0.00%,0.00%,0.00%,0.000%,0.5,0.003,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 9: Full Research Correlation w/o World Model,0.0,2000,6,0.300%,0,0,1994,6,0.00%,0.00%,0.00%,0.000%,0.5,0.003,UNSUPPORTED_DOMAIN
+Scenario 10,Botnet vs Normal+Background,Config 10: Simple Statistical Baseline,0.44309,2000,6,0.300%,0,75,1919,6,0.00%,0.00%,0.00%,3.761%,0.2177,0.0021,UNSUPPORTED_DOMAIN

@@ -169,7 +169,7 @@ class FullCicIds2017DatasetPackage:
 
 
 def build_full_cicids2017_datasets(
-    archive_path: Path | str = Path(r"D:\TRINETRA\file\archive.zip"),
+    archive_path: Path | str | None = None,
     window_size: int = 20,
     window_stride: int = 10,
     sequence_length: int = 5,
@@ -179,12 +179,14 @@ def build_full_cicids2017_datasets(
     test_ratio: float = 0.15,
 ) -> FullCicIds2017DatasetPackage:
     """Stream all eligible Protocol A sessions, window, encode to 280-D, and construct datasets."""
+    from ..config_paths import get_cicids2017_archive_path
+
     assert_production_checkpoint_preserved()
 
     if horizons is None:
         horizons = [1, 3, 5]
 
-    archive_obj = Path(archive_path)
+    archive_obj = Path(archive_path) if archive_path is not None else get_cicids2017_archive_path()
     if not archive_obj.exists():
         raise FileNotFoundError(f"Archive not found: {archive_obj}")
 
@@ -1094,11 +1096,14 @@ def evaluate_mean_state_baseline_full(
 def evaluate_protocol_c_unseen_full(
     model: nn.Module,
     preprocessor: NetworkStatePreprocessor,
-    archive_path: Path | str = Path(r"D:\TRINETRA\file\archive.zip"),
+    archive_path: Path | str | None = None,
     device: str = "cpu",
 ) -> dict[str, Any]:
     """Evaluate candidate model on held-out Protocol C sessions (Infiltration and Botnet)."""
+    from ..config_paths import get_cicids2017_archive_path
+
     assert_production_checkpoint_preserved()
+    resolved_archive = Path(archive_path) if archive_path is not None else get_cicids2017_archive_path()
 
     adapter = CicIds2017Adapter()
     dataset_builder = DatasetBuilder(window_size=20, stride=10)
@@ -1110,7 +1115,7 @@ def evaluate_protocol_c_unseen_full(
 
     for sess_name in PROTOCOL_C_UNSEEN_SESSIONS:
         stream = adapter.stream_zip_archive(
-            archive_path=archive_path,
+            archive_path=resolved_archive,
             chunksize=100_000,
             max_rows_per_file=None,  # Full file
             session_filter=[sess_name],

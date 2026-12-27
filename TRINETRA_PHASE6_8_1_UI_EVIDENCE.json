@@ -1,0 +1,43 @@
+{
+  "backend_ready": true,
+  "frontend_ready": true,
+  "visited_modules_count": 18,
+  "visited_modules": [
+    "SOC Overview",
+    "Network Monitoring",
+    "Network Topology",
+    "Traffic Replay Studio",
+    "World Model",
+    "Threat Intelligence",
+    "Host Intelligence",
+    "Incident Management",
+    "AI Agent Command Centre",
+    "Guardian & Safety",
+    "Human Approvals",
+    "Response & Verification",
+    "Analytics & Research",
+    "Security Event Explorer",
+    "Reports & Audit",
+    "Notifications",
+    "System Health",
+    "Settings"
+  ],
+  "rlm_ui_signals": {
+    "incident_management_has_rlm_text": false,
+    "agent_command_has_rlm": true,
+    "guardian_has_learning_governance": true,
+    "human_approvals_authed": true,
+    "human_approvals_has_advisory": true,
+    "analytics_has_rlm_intelligence": true
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "bad_api_responses": [],
+  "screenshots": [
+    "01_agent_command_centre_rlm.png",
+    "02_incident_management_rlm.png",
+    "03_guardian_safety_learning.png",
+    "04_human_approvals_advisory.png",
+    "05_analytics_research_rlm.png"
+  ]
+}

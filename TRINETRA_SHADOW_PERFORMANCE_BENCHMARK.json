@@ -1,0 +1,15 @@
+{
+  "phase": "6.5",
+  "generated_at_utc": "2026-12-17T12:05:49.413794+00:00",
+  "device_used": "cpu",
+  "max_loaded_models_lru": 2,
+  "max_queue_size": 64,
+  "total_windows_replayed": 107,
+  "overall_latency_p50_ms": 218.686,
+  "overall_latency_p95_ms": 781.422,
+  "overall_latency_p99_ms": 876.956,
+  "process_rss_before_mb": 347.22,
+  "process_rss_after_mb": 367.48,
+  "process_rss_delta_mb": 20.27,
+  "cpu_overhead_note": "CPU-first lazy LRU loading avoids RTX 3050 CUDA context allocation (~350MB VRAM) for single-window real-time shadow scoring."
+}

@@ -1,0 +1,16 @@
+{
+  "session": "Friday-Morning (Botnet)",
+  "configuration": "Config 8: Full Research Correlation",
+  "roc_points": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    }
+  ],
+  "pr_points": [
+    {
+      "precision": 0.1054421768707483,
+      "recall": 1.0
+    }
+  ]
+}

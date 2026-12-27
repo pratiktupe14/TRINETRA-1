@@ -1,0 +1,38 @@
+{
+  "backend_ready": true,
+  "frontend_ready": true,
+  "visited_modules_count": 18,
+  "visited_modules": [
+    "SOC Overview",
+    "Network Monitoring",
+    "Network Topology",
+    "Traffic Replay Studio",
+    "World Model",
+    "Threat Intelligence",
+    "Host Intelligence",
+    "Incident Management",
+    "AI Agent Command Centre",
+    "Guardian & Safety",
+    "Human Approvals",
+    "Response & Verification",
+    "Analytics & Research",
+    "Security Event Explorer",
+    "Reports & Audit",
+    "Notifications",
+    "System Health",
+    "Settings"
+  ],
+  "ui_signals": {
+    "world_model_candidate_g": true,
+    "incident_reflective_learning_tab": true,
+    "analytics_candidate_g_tab": true
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "bad_api_responses": [],
+  "screenshots": [
+    "01_world_model_candidate_g.png",
+    "02_incident_reflective_learning_tab.png",
+    "03_analytics_candidate_g_calibration.png"
+  ]
+}

@@ -1,0 +1,13 @@
+Session,Ablation_Slice,Precision,Recall,F1,FPR
+Friday-Morning (Botnet),Baseline (Full Correlation),0.1054,1.0,0.1908,1.0
+Friday-Morning (Botnet),Ablate Signal A (No World Model),0.0,0.0,0.0,0.0
+Friday-Morning (Botnet),Signal C Alone (Temporal Only),0.0663,0.1117,0.0832,0.18543
+Friday-Morning (Botnet),Adaptive Baseline Alone,0.0413,0.0124,0.0191,0.03393
+Thursday-Infil (Infiltration),Baseline (Full Correlation),0.0,0.0,0.0,1.0
+Thursday-Infil (Infiltration),Ablate Signal A (No World Model),0.0,0.0,0.0,0.0
+Thursday-Infil (Infiltration),Signal C Alone (Temporal Only),0.0,0.0,0.0,0.21362
+Thursday-Infil (Infiltration),Adaptive Baseline Alone,0.0,0.0,0.0,0.0227
+CTU-13 Scenario 10,Baseline (Full Correlation),0.995,1.0,0.9975,1.0
+CTU-13 Scenario 10,Ablate Signal A (No World Model),0.0,0.0,0.0,0.0
+CTU-13 Scenario 10,Signal C Alone (Temporal Only),0.0,0.0,0.0,0.66667
+CTU-13 Scenario 10,Adaptive Baseline Alone,0.9933,0.7487,0.8539,1.0

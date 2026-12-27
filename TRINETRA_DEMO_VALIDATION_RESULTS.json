@@ -1,0 +1,301 @@
+{
+  "phase": "5.3",
+  "live_db_before": {
+    "sha256": "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e",
+    "size_bytes": 3551232
+  },
+  "demos": {
+    "demo_a_normal_activity": {
+      "status": "PASSED",
+      "pcap_prediction": {
+        "http_status": 200,
+        "total_flows": 4,
+        "state_dim": 280,
+        "peak_risk": 0.0979499882353907,
+        "trigger_decision": "NO_TRIGGER"
+      },
+      "cicids2017_monday_benign": {
+        "http_status": 200,
+        "total_flows": 60,
+        "peak_risk": 0.0683404064875317,
+        "trigger_decision": "NO_TRIGGER",
+        "false_positive_containment": false
+      },
+      "observed_hosts_count": 80,
+      "topology_nodes": 70,
+      "topology_edges": 0,
+      "flow_stats": {
+        "active_flows": 0,
+        "total_flows_completed": 0,
+        "idle_evictions": 0,
+        "forced_evictions": 0,
+        "tcp_flows": 0,
+        "udp_flows": 0,
+        "icmp_flows": 0,
+        "other_flows": 0
+      }
+    },
+    "demo_b_predictive_threat_warning": {
+      "status": "PASSED",
+      "cse2018_trajectory_forecast": {
+        "http_status": 200,
+        "windows": 4,
+        "horizon_risks": {
+          "k=1": 0.07284337621113623,
+          "k=3": 0.07284338346438413,
+          "k=5": 0.07284338657291889
+        },
+        "top_drivers": [
+          "active_mean_last",
+          "fwd_avg_pkts_per_bulk_mean",
+          "fwd_header_length_mean"
+        ]
+      },
+      "validated_pre_onset_benchmark_h300s": {
+        "model": "F_CandC_WM_ExAnte_Drift",
+        "events_warned": 3,
+        "events_eligible": 7,
+        "median_lead_time_seconds": 120.0,
+        "warned_families_note": "HOIC=90.0s, Brute Force -XSS=120.0s, DDOS attack-LOIC-UDP=150.0s; Unseen Bot/Infiltration 0/5 warned"
+      },
+      "trigger_gate_and_incident_handoff": {
+        "http_status": 200,
+        "decision": "HUMAN_REVIEW",
+        "normalized_stage": "INFILTRATION",
+        "handoff_status": "ESCALATED_HUMAN_REVIEW",
+        "incident_id": "INC-PRED-EAEE4E8E"
+      }
+    },
+    "demo_c_cyberheal_incident_response": {
+      "status": "PASSED",
+      "correlate_status": 201,
+      "execute_status": 200,
+      "incident_id": "INC-5203E6C5",
+      "approval_id": "APPR-F41743DB",
+      "final_incident_status": "RESOLVED",
+      "safe_mode": true,
+      "simulated_only": true,
+      "real_os_mutated": false,
+      "executed_agents": [
+        "DiagnosisAgent",
+        "ThreatIntelAgent",
+        "CausorAgent",
+        "PlannerAgent",
+        "GuardianAgent",
+        "GuardianAgent",
+        "ExecutorAgent",
+        "VerifierAgent",
+        "FinalStatusAgent",
+        "ScribeAgent"
+      ],
+      "simulation_status": "COMPLETED_SIMULATED",
+      "verification_status": "VERIFIED_SIMULATED",
+      "audit_events_for_incident": 4,
+      "audit_chain_overall_valid": true,
+      "rlm_records_for_incident": 1,
+      "rlm_autonomous_model_mutation": false
+    },
+    "demo_d_guardian_safety": {
+      "status": "PASSED",
+      "asset_registration_http": 200,
+      "unsafe_critical_asset_blocked": {
+        "guardian_decision": "PROTECTED_ASSET",
+        "incident_status": "BLOCKED_BY_GUARDIAN",
+        "simulations_executed": 0
+      },
+      "rejected_approval": {
+        "http_status": 200,
+        "approval_status": "REJECTED"
+      },
+      "unauth_rejected_http": 401,
+      "tamper_rejected_http": 409,
+      "rollback_failure_escalation": {
+        "http_status": 200,
+        "incident_status": "ESCALATED"
+      },
+      "expired_approval_http_410": {
+        "approval_id": "APPR-D0DC0009",
+        "approve_status": 410,
+        "execute_status": 410
+      }
+    },
+    "demo_f_scientific_evaluation": {
+      "status": "PASSED",
+      "candidate_c_status": "UNPROMOTED (ISOLATED SHADOW ONLY)",
+      "promotion_decision": "DO NOT PROMOTE",
+      "phase41_models_compared": 7,
+      "shadow_endpoint_status": 200,
+      "analytics_phase342_rows": 26,
+      "research_negative_controls": 13,
+      "unseen_cse2018_exante_roc_auc": 0.556715,
+      "scientific_limitation_note": "Pre-attack advance warning (TTD < 0) is NOT ESTABLISHED in passive traffic. World model performs telemetry residual anomaly detection."
+    },
+    "demo_e_system_recovery": {
+      "status": "PASSED",
+      "offline_disconnect_detected": true,
+      "restart_cold_boot_ms": 19926.9,
+      "auto_reconnected_ws_with_local_auth": true,
+      "inflight_recovered_status": "INTERRUPTED_BY_RESTART",
+      "audit_chain_valid_after_restart": true
+    }
+  },
+  "frontend_qa": {
+    "modules": [
+      {
+        "id": "soc_overview",
+        "label": "SOC Overview",
+        "text_len": 2933,
+        "error_banner": false
+      },
+      {
+        "id": "network_monitoring",
+        "label": "Network Monitoring",
+        "text_len": 974,
+        "error_banner": false
+      },
+      {
+        "id": "network_topology",
+        "label": "Network Topology",
+        "text_len": 3504,
+        "error_banner": false
+      },
+      {
+        "id": "traffic_replay",
+        "label": "Traffic Replay Studio",
+        "text_len": 1132,
+        "error_banner": false
+      },
+      {
+        "id": "world_model",
+        "label": "World Model",
+        "text_len": 1962,
+        "error_banner": false
+      },
+      {
+        "id": "threat_intelligence",
+        "label": "Threat Intelligence",
+        "text_len": 654,
+        "error_banner": false
+      },
+      {
+        "id": "host_intelligence",
+        "label": "Host Intelligence",
+        "text_len": 3377,
+        "error_banner": false
+      },
+      {
+        "id": "incident_management",
+        "label": "Incident Management",
+        "text_len": 2336,
+        "error_banner": false
+      },
+      {
+        "id": "agent_command_centre",
+        "label": "AI Agent Command Centre",
+        "text_len": 4268,
+        "error_banner": false
+      },
+      {
+        "id": "guardian_safety",
+        "label": "Guardian & Safety",
+        "text_len": 4400,
+        "error_banner": false
+      },
+      {
+        "id": "human_approvals",
+        "label": "Human Approvals",
+        "text_len": 2564,
+        "error_banner": false
+      },
+      {
+        "id": "response_verification",
+        "label": "Response & Verification",
+        "text_len": 4169,
+        "error_banner": false
+      },
+      {
+        "id": "analytics_research",
+        "label": "Analytics & Research",
+        "text_len": 3556,
+        "error_banner": false
+      },
+      {
+        "id": "security_events",
+        "label": "Security Event Explorer",
+        "text_len": 16075,
+        "error_banner": false
+      },
+      {
+        "id": "reports_audit",
+        "label": "Reports & Audit",
+        "text_len": 3134,
+        "error_banner": false
+      },
+      {
+        "id": "notifications",
+        "label": "Notifications",
+        "text_len": 6459,
+        "error_banner": false
+      },
+      {
+        "id": "system_health",
+        "label": "System Health",
+        "text_len": 1895,
+        "error_banner": false
+      },
+      {
+        "id": "settings",
+        "label": "Settings",
+        "text_len": 1013,
+        "error_banner": false
+      }
+    ],
+    "console_errors": [],
+    "page_errors": [],
+    "http_errors_ge_500": [],
+    "theme_bg": "rgb(248, 250, 252)",
+    "desktop_overflow": false,
+    "operator_unlocked": true,
+    "ws_connected_under_local_auth_token": true,
+    "pre_unlock_console_errors": [],
+    "ws_403_errors_observed": [],
+    "wm_tabs_verified": [
+      "Overview",
+      "State Explorer",
+      "Forecast Explorer",
+      "Model Comparison",
+      "Feature Analysis",
+      "Shadow Evaluation",
+      "Model Governance",
+      "Pre-Onset Validation (P4.3)"
+    ],
+    "incident_tabs_verified": [
+      "Overview & Reports",
+      "Agent Timeline",
+      "Evidence & Provenance",
+      "Root Cause Hypotheses",
+      "Response Proposal",
+      "Guardian & Blast Radius",
+      "Human Approvals",
+      "Simulation Execution",
+      "Verification & Rollback",
+      "Reflective Learning",
+      "Audit & Hash Chain"
+    ],
+    "dossier_exports_http": {
+      "json": 200,
+      "csv": 200,
+      "md": 200,
+      "pdf": 200
+    },
+    "provenance_labels_observed": {
+      "analytics_has_research_disclosure": true,
+      "response_verification_has_safe_mode_simulated": true
+    }
+  },
+  "live_db_after": {
+    "sha256": "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e",
+    "size_bytes": 3551232,
+    "bit_identical": true
+  }
+}

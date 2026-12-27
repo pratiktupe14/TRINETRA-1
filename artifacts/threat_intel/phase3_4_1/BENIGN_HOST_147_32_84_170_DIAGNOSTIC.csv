@@ -1,0 +1,2 @@
+Host_IP,Ground_Truth,Total_Scenario_Flows,Peak_Window_Index,Peak_Window_Flow_Count,Max_Score,Top3_Mean_Score,Mean_Score,Max_Threshold,Top3_Mean_Threshold,Mean_Threshold,Alert_Under_Max,Alert_Under_Top3,Alert_Under_Mean,Top1_Driver,Top1_DeltaScore,Top2_Driver,Top2_DeltaScore,Diagnostic_Conclusion
+147.32.84.170,BENIGN (Normal Campus Traffic),10216,30,63,27.5434,25.3924,3.4017,1.7284,1.6121,1.4377,True,True,True,host_unanswered_ratio,26.2768,host_iat_cv,5.9947,Single-flow anomaly in dense window hijacked Max score; Mean and Top-3 Mean suppress the false alarm

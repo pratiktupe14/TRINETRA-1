@@ -1,0 +1,17 @@
+Evaluation_Protocol,Scenario,Model,Flow_Threshold,Total_Host_Windows,Botnet_Host_Windows,Benign_Host_Windows,Unique_Botnet_Hosts,Unique_Botnet_Hosts_Detected,Host_Detection_Rate,Host_Window_ROC_AUC,Host_Window_PR_AUC,Host_Recall@1%FPR,Host_Recall@0.1%FPR,False_Alarm_Host_Windows_Per_1000_Benign_Host_Windows
+Protocol 1: Cross-Scenario,Scenario 5,NetFlow_Hybrid_TailEnsemble,1.53139,28301,1,28300,1,1,100.00%,1.0,1.0,100.00%,100.00%,4.81
+Protocol 1: Cross-Scenario,Scenario 5,NetFlow_HistGBM,0.00528,28301,1,28300,1,1,100.00%,1.0,1.0,100.00%,100.00%,6.29
+Protocol 2: Unseen Virut Zero-Day,Scenario 5,NetFlow_HistGBM,0.09926,28301,1,28300,1,1,100.00%,1.0,1.0,100.00%,100.00%,6.54
+Protocol 2: Unseen Virut Zero-Day,Scenario 5,NetFlow_Hybrid_TailEnsemble,1.62389,28301,1,28300,1,1,100.00%,0.9999,0.2,100.00%,100.00%,4.91
+Protocol 1: Cross-Scenario,Scenario 10,NetFlow_Hybrid_TailEnsemble,1.53139,151256,10,151246,10,10,100.00%,1.0,0.811,100.00%,100.00%,4.89
+Protocol 1: Cross-Scenario,Scenario 10,NetFlow_HistGBM,0.00528,151256,10,151246,10,10,100.00%,0.9999,0.3426,100.00%,100.00%,6.06
+Protocol 2: Unseen Rbot Zero-Day,Scenario 10,NetFlow_HistGBM,0.12534,151256,10,151246,10,10,100.00%,0.9998,0.2039,100.00%,100.00%,3.87
+Protocol 2: Unseen Rbot Zero-Day,Scenario 10,NetFlow_Hybrid_TailEnsemble,1.72167,151256,10,151246,10,10,100.00%,1.0,1.0,100.00%,100.00%,3.54
+Protocol 1: Cross-Scenario,Scenario 11,NetFlow_Hybrid_TailEnsemble,1.53139,29157,3,29154,3,2,66.67%,0.9984,0.1388,100.00%,66.67%,3.77
+Protocol 1: Cross-Scenario,Scenario 11,NetFlow_HistGBM,0.00528,29157,3,29154,3,3,100.00%,0.9991,0.1457,100.00%,66.67%,6.11
+Protocol 2: Unseen Rbot Zero-Day,Scenario 11,NetFlow_HistGBM,0.12534,29157,3,29154,3,3,100.00%,0.9991,0.0846,100.00%,100.00%,4.66
+Protocol 2: Unseen Rbot Zero-Day,Scenario 11,NetFlow_Hybrid_TailEnsemble,1.72167,29157,3,29154,3,3,100.00%,0.9989,0.0582,100.00%,33.33%,4.08
+Protocol 1: Cross-Scenario,Scenario 12,NetFlow_Hybrid_TailEnsemble,1.53139,59552,9,59543,9,3,33.33%,0.9418,0.0918,33.33%,33.33%,3.71
+Protocol 1: Cross-Scenario,Scenario 12,NetFlow_HistGBM,0.00528,59552,9,59543,9,3,33.33%,0.9512,0.0968,55.56%,33.33%,4.77
+Protocol 2: Unseen NSIS.ay Zero-Day,Scenario 12,NetFlow_HistGBM,0.09926,59552,9,59543,9,4,44.44%,0.8934,0.1135,66.67%,33.33%,5.64
+Protocol 2: Unseen NSIS.ay Zero-Day,Scenario 12,NetFlow_Hybrid_TailEnsemble,1.62389,59552,9,59543,9,3,33.33%,0.9153,0.0629,44.44%,33.33%,3.44

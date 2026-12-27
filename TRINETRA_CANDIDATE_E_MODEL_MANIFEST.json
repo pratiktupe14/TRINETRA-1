@@ -1,0 +1,71 @@
+{
+  "manifest_version": "6.3.0",
+  "generated_at_utc": "2026-12-17T09:29:31.606756+00:00",
+  "status": "TRAINED_RESEARCH_ISOLATED_UNPROMOTED",
+  "safe_mode": true,
+  "candidate_c_promoted": false,
+  "candidate_d_promoted": false,
+  "candidate_e_promoted": false,
+  "experiments": {
+    "E1_cic17_fusion": {
+      "experiment": "E1_cic17_fusion",
+      "dataset": "CIC-IDS2017 (280-D)",
+      "loss_mode": "wbce",
+      "params": 382741,
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 12,
+      "best_val_loss": 0.20197,
+      "best_ckpt_sha256": "e2e7dc93070b90b241218ff2a6da49765b9391edf60c753d12093cd787e0c574"
+    },
+    "E2_domain_aware_joint": {
+      "experiment": "E2_domain_aware_joint",
+      "dataset": "DomainSep Joint Domain A (280-D)",
+      "loss_mode": "wbce",
+      "params": 384405,
+      "status": "PAUSED_BY_RESOURCE_GUARD",
+      "epochs_completed": 1,
+      "best_val_loss": 0.267145,
+      "best_ckpt_sha256": "d8d24416f1cfcc549d6b7897fa82ebaaaf9d73bfabd0f1f0d7cef38f92c8f1f3"
+    },
+    "E3_wbce_cse18": {
+      "experiment": "E3_wbce_cse18",
+      "dataset": "CSE-CIC-IDS2018 (280-D 30sBins)",
+      "loss_mode": "wbce",
+      "params": 333830,
+      "status": "COMPLETED_REQUESTED_EPOCHS",
+      "epochs_completed": 25,
+      "best_val_loss": 0.425235,
+      "best_ckpt_sha256": "df714960df57edea57b6d9ec993d4a60eef2f733bb1f732c4434b2122acc4077"
+    },
+    "E3_focal_cse18": {
+      "experiment": "E3_focal_cse18",
+      "dataset": "CSE-CIC-IDS2018 (280-D 30sBins)",
+      "loss_mode": "focal",
+      "params": 333830,
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 9,
+      "best_val_loss": 0.352469,
+      "best_ckpt_sha256": "e73280e292832b7fce4b2a17e8b6a8b07a05da2b55c342965511a70a7dd6d920"
+    },
+    "E3_wbce_ctu13": {
+      "experiment": "E3_wbce_ctu13",
+      "dataset": "CTU-13 Domain B (65-D, Murlo HeldOut)",
+      "loss_mode": "wbce",
+      "params": 230120,
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 7,
+      "best_val_loss": 0.387989,
+      "best_ckpt_sha256": "efb69934fd9405783e82ac89838f42e1bae277c7125d3812d0eb3d91b5917d29"
+    },
+    "E3_focal_ctu13": {
+      "experiment": "E3_focal_ctu13",
+      "dataset": "CTU-13 Domain B (65-D, Murlo HeldOut)",
+      "loss_mode": "focal",
+      "params": 230120,
+      "status": "EARLY_STOPPED",
+      "epochs_completed": 7,
+      "best_val_loss": 0.378619,
+      "best_ckpt_sha256": "2fc20da43588b1ae67c38547046b976bf7bda4ae7955f907ea8b6ec5d746aadc"
+    }
+  }
+}

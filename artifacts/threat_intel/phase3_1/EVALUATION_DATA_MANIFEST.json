@@ -1,0 +1,78 @@
+{
+  "manifest_version": "3.1.0",
+  "generated_at": "2026-11-15T03:47:40.002446+00:00",
+  "safety_mode": true,
+  "evaluation_cohorts": [
+    {
+      "name": "cicids2017_botnet",
+      "title": "CIC-IDS2017 Friday Morning (Botnet)",
+      "n_samples": 19098,
+      "n_attacks": 1796,
+      "prevalence": 0.09404126086501205,
+      "target_ip": "205.174.165.73"
+    },
+    {
+      "name": "cicids2017_infiltration",
+      "title": "CIC-IDS2017 Thursday Afternoon (Infiltration)",
+      "n_samples": 28855,
+      "n_attacks": 70,
+      "prevalence": 0.002425922717033443,
+      "target_ip": "192.168.10.8"
+    },
+    {
+      "name": "ctu13_scenario10",
+      "title": "CTU-13 Scenario 10 (Neris Botnet)",
+      "n_samples": 2995,
+      "n_attacks": 1132,
+      "prevalence": 0.3779632721202003,
+      "target_ip": "147.32.84.165"
+    }
+  ],
+  "features": {
+    "total_canonical_dimensions": 280,
+    "provenance_audit_file": "FEATURE_PROVENANCE_AUDIT.csv",
+    "leaked_features_in_state_schema": 0,
+    "synthetic_shortcut_features_in_phase3_0_eval": [
+      "syn_ack_ratios (lines 268-273 conditioned on y_true)",
+      "flows_per_sec (lines 268-273 conditioned on y_true)",
+      "sentinel_detections (lines 255-263 conditioned on y_true)",
+      "current_obs (lines 294-296 conditioned on y_true)"
+    ]
+  },
+  "datasets": [
+    {
+      "name": "CIC-IDS2017",
+      "path": "D:\\TRINETRA\\file\\archive.zip",
+      "sha256": "51c868a52e0fceebcf7252875b1a37c9a98ef7331908ca110ae0da85b3cb297d",
+      "total_rows": 2830743,
+      "audited_sessions": [
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv"
+      ]
+    },
+    {
+      "name": "CTU-13 Scenario 10",
+      "path": "D:\\software download\\CTU13\\CTU-13-Dataset\\10\\capture20110818.binetflow",
+      "sha256": "8ae44d5059e74cf9787ffb6c2052da5574343bf7e21a71be79b76e19c3b88b2b",
+      "total_rows": 1309791,
+      "audited_scenario": "Neris Botnet capture 10"
+    }
+  ],
+  "checkpoints": {
+    "production_checkpoint": {
+      "path": "artifacts/world_model/best_model.pt",
+      "sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "status": "UNTOUCHED_BIT_IDENTICAL"
+    },
+    "candidate_c_checkpoint": {
+      "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt",
+      "sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "status": "UNTOUCHED_BIT_IDENTICAL"
+    },
+    "candidate_c_scaler": {
+      "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib",
+      "sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "status": "UNTOUCHED_BIT_IDENTICAL"
+    }
+  }
+}

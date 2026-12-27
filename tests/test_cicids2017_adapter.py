@@ -279,13 +279,18 @@ def test_network_state_encoder_compatibility() -> None:
     assert state.macro_metrics["macro_total_bytes"] == 45000.0
 
 
+from shield_rca.config_paths import get_cicids2017_archive_path
+
+_REAL_ARCHIVE_PATH = get_cicids2017_archive_path()
+
+
 @pytest.mark.skipif(
-    not Path("D:/TRINETRA/file/archive.zip").exists(),
-    reason="Full CIC-IDS-2017 archive.zip not present in environment",
+    not _REAL_ARCHIVE_PATH.exists(),
+    reason="Full CIC-IDS-2017 archive.zip not present in environment (set TRINETRA_CICIDS2017_ZIP)",
 )
 def test_real_zip_archive_smoke_test() -> None:
     """Smoke test against real archive.zip: streams sample chunk from first session."""
-    archive_path = Path("D:/TRINETRA/file/archive.zip")
+    archive_path = get_cicids2017_archive_path()
     adapter = CicIds2017Adapter()
 
     stream = adapter.stream_zip_archive(

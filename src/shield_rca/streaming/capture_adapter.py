@@ -31,9 +31,13 @@ class CaptureStatus(str, Enum):
     """Lifecycle status of a capture session."""
 
     IDLE = "IDLE"
+    STARTING = "STARTING"
     RUNNING = "RUNNING"
     PAUSED = "PAUSED"
     STOPPED = "STOPPED"
+    UNSUPPORTED = "UNSUPPORTED"
+    DEGRADED = "DEGRADED"
+    FAILED = "FAILED"
     ERROR = "ERROR"
 
 
@@ -140,15 +144,15 @@ class BaseCaptureAdapter(ABC):
 
 
 class ScapyLiveCaptureAdapter(BaseCaptureAdapter):
-    """Live network packet sniffer using Scapy's AsyncSniffer."""
+    """Live network packet sniffer using Scapy's AsyncSniffer (IPv4 + IPv6 metadata-only)."""
 
     def __init__(
         self,
         interface: str,
-        bpf_filter: str = "ip",
+        bpf_filter: str = "ip or ip6",
         max_packets: int | None = None,
         allowed_protocols: tuple[int, ...] = (1, 6, 17),
-        allowed_versions: tuple[int, ...] = (4,),
+        allowed_versions: tuple[int, ...] = (4, 6),
     ) -> None:
         super().__init__()
         self.interface = interface
@@ -166,19 +170,30 @@ class ScapyLiveCaptureAdapter(BaseCaptureAdapter):
 
             try:
                 from scapy.all import AsyncSniffer, conf
+                from .live_capture_governance import get_available_interfaces_detailed, probe_capture_readiness
 
-                # Validate interface exists
-                valid_ifaces = list(conf.ifaces.keys()) + [
-                    getattr(iface, "name", "") for iface in conf.ifaces.values()
-                ]
+                # Validate interface exists across Scapy & OS psutil adapters
+                detailed = get_available_interfaces_detailed()
+                valid_ifaces = (
+                    list(conf.ifaces.keys())
+                    + [getattr(iface, "name", "") for iface in conf.ifaces.values()]
+                    + [a["name"] for a in detailed]
+                    + [a["id"] for a in detailed]
+                )
                 if self.interface not in valid_ifaces:
                     raise ValueError(
                         f"Selected network interface '{self.interface}' is not recognized. "
-                        f"Available interfaces: {valid_ifaces[:5]}..."
+                        f"Available interfaces: {[a['name'] for a in detailed[:5]]}"
                     )
 
+                readiness = probe_capture_readiness()
+                if not readiness.get("live_capture_ready"):
+                    self.status = CaptureStatus.UNSUPPORTED
+                    self._error_message = "; ".join(readiness.get("blockers") or ["Live capture prerequisites not met"])
+                    raise RuntimeError(self._error_message)
+
                 logger.info(
-                    "Starting live packet capture on interface '%s' (BPF filter: '%s')",
+                    "Starting passive metadata-only capture on '%s' (BPF: '%s')",
                     self.interface,
                     self.bpf_filter,
                 )
@@ -195,12 +210,12 @@ class ScapyLiveCaptureAdapter(BaseCaptureAdapter):
                 self.stop_time = None
                 self._error_message = None
             except Exception as exc:
-                self.status = CaptureStatus.ERROR
+                if self.status != CaptureStatus.UNSUPPORTED:
+                    self.status = CaptureStatus.ERROR
                 self._error_message = str(exc)
                 logger.error("Failed to start Scapy live capture: %s", exc)
                 raise RuntimeError(
-                    f"Live packet capture failed to start on interface '{self.interface}': {exc}. "
-                    "Ensure Npcap/WinPcap is installed and capture permissions are granted."
+                    f"Live packet capture failed to start on interface '{self.interface}': {exc}."
                 ) from exc
 
     def _on_packet(self, pkt: Any) -> None:
@@ -208,10 +223,13 @@ class ScapyLiveCaptureAdapter(BaseCaptureAdapter):
             return
 
         try:
-            record = _decode_packet(pkt, self.allowed_protocols, self.allowed_versions)
-            if record is None:
+            from .live_capture_governance import strip_to_safe_metadata
+
+            raw_record = _decode_packet(pkt, self.allowed_protocols, self.allowed_versions)
+            if raw_record is None:
                 self.decode_errors += 1
                 return
+            record = strip_to_safe_metadata(raw_record)
 
             self.packets_captured += 1
             self.bytes_captured += record.ip_length
@@ -346,5 +364,70 @@ class PcapReplayCaptureAdapter(BaseCaptureAdapter):
 
         with self._lock:
             self.status = CaptureStatus.STOPPED
+            self.stop_time = time.time()
+
+
+class FixturePacketInjectionAdapter(BaseCaptureAdapter):
+    """Offline deterministic packet-record injector for Stage-A live pipeline validation."""
+
+    def __init__(
+        self,
+        records: list[RawPacketRecord],
+        *,
+        pace_seconds: float = 0.0,
+        simulate_disconnect_after: int | None = None,
+    ) -> None:
+        super().__init__()
+        self.records = list(records)
+        self.pace_seconds = max(0.0, float(pace_seconds))
+        self.simulate_disconnect_after = simulate_disconnect_after
+        self._stop_event = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> None:
+        with self._lock:
+            self._stop_event.clear()
+            self.status = CaptureStatus.RUNNING
+            self.start_time = time.time()
+            self.stop_time = None
+            self._error_message = None
+            self._thread = threading.Thread(target=self._run, name="FixtureLiveInjector", daemon=True)
+            self._thread.start()
+
+    def _run(self) -> None:
+        from .live_capture_governance import strip_to_safe_metadata
+
+        try:
+            for idx, rec in enumerate(self.records):
+                if self._stop_event.is_set():
+                    break
+                while self.status == CaptureStatus.PAUSED and not self._stop_event.is_set():
+                    time.sleep(0.02)
+                if self.simulate_disconnect_after is not None and idx >= self.simulate_disconnect_after:
+                    raise OSError("Simulated interface disconnect")
+                safe_rec = strip_to_safe_metadata(rec)
+                self.packets_captured += 1
+                self.bytes_captured += safe_rec.ip_length
+                if self._callback:
+                    self._callback(safe_rec)
+                if self.pace_seconds > 0:
+                    time.sleep(self.pace_seconds)
+            with self._lock:
+                if self.status not in (CaptureStatus.FAILED, CaptureStatus.ERROR):
+                    self.status = CaptureStatus.STOPPED
+                    self.stop_time = time.time()
+        except Exception as exc:
+            with self._lock:
+                self.status = CaptureStatus.FAILED
+                self._error_message = str(exc)
+                self.stop_time = time.time()
+
+    def stop(self) -> None:
+        self._stop_event.set()
+        if self._thread and self._thread.is_alive():
+            self._thread.join(timeout=2.0)
+        with self._lock:
+            if self.status not in (CaptureStatus.FAILED, CaptureStatus.ERROR):
+                self.status = CaptureStatus.STOPPED
             self.stop_time = time.time()
 

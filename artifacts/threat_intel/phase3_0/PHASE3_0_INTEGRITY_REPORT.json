@@ -1,0 +1,15 @@
+{
+  "phase": "3.0",
+  "timestamp": "2026-11-09T13:32:37.224554+00:00",
+  "safety_mode": true,
+  "production_checkpoint_preserved": true,
+  "production_sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+  "candidate_model_sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+  "candidate_scaler_sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+  "code_invariants": {
+    "no_weights_promoted": true,
+    "no_production_overwrites": true,
+    "airgap_offline_safety": true,
+    "human_in_the_loop_mandatory": true
+  }
+}

@@ -1,18 +1,127 @@
-﻿# Python & caches
+# =============================================================================
+# TRINETRA v1.0 — .gitignore (Secure Public Research Repository Hygiene)
+# =============================================================================
+
+# Python environments & caches
+.venv/
+.venv_cuda/
+venv/
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
-.venv/
-venv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Large datasets & binaries (never commit)
-*.pcap
-*.binetflow
-*.csv
-*.parquet
-*.zip
-*.pt
-*.joblib
-*.npy
+# Node / frontend build artifacts
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets, private environment files & authentication tokens (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+.trinetra_operator_token
+*.token
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+
+# Operational SQLite databases, backups, runtime logs & local state
+artifacts/runtime_logs/
+artifacts/incidents/
+artifacts/rlm/
+blockchain.json*
+pipeline_state.json*
+traces/*.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.pre_restore.bak
+*.log
+scratch/
+
+# Raw datasets, packet captures, archives & memory-mapped training data
 file/
 data/
+*.pcap
+*.pcapng
+*.cap
+*.binetflow
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.gz
+*.7z
+*.rar
+*.memmap
+*.mmap
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Trained model checkpoints & scalers (excluded from public initial push;
+# recreate or request offline via documented training/eval instructions)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.joblib
+*.pkl
+*.pickle
+
+# Raw heavy experiment dumps & transient screenshot/cache directories
+artifacts/datasets/
+artifacts/final_project_completion/
+artifacts/master_project_audit/
+artifacts/logistic_baseline/
+artifacts/unseen_attack/
+artifacts/shadow_intelligence/
+artifacts/phase10b/
+artifacts/phase10c/
+artifacts/phase11/
+artifacts/phase11b/
+artifacts/phase12/
+artifacts/phase13/
+artifacts/phase4_0_screenshots/
+artifacts/phase6_*/
+artifacts/world_model/
+artifacts/threat_intel/phase3_3/raw_predictions/
+artifacts/threat_intel/phase3_*/raw_predictions/
+artifacts/test_fixtures/
+
+# Executables & potential dataset binaries (NEVER COMMIT)
+*.exe
+*.dll
+*.so
+*.dylib
+*.msi
+*.elf
+*.bin
+
+# Preserve sanitized root & docs research metrics/documentation CSV/JSON
+# (Do NOT ignore *.csv or *.json globally.)

@@ -1,0 +1,87 @@
+{
+  "manifest_version": "6.1.3",
+  "generated_at_utc": "2026-12-09T13:24:00Z",
+  "materialization_status": "BLOCKED_BY_HARDWARE_RESOURCES",
+  "blocking_preflight": {
+    "c_free_gb": 0.19,
+    "required_c_free_gb": 15.0,
+    "ram_available_gb": 1.32,
+    "required_ram_available_gb": 4.0,
+    "d_free_gb": 59.86
+  },
+  "audited_raw_corpus_flows_total": 39040445,
+  "single_unified_model_claim": false,
+  "domain_separation": {
+    "domain_a": "CIC-IDS2017 + CSE-CIC-IDS2018 (78-D Canonical -> 280-D NetworkStateEncoder)",
+    "domain_b": "CTU-13 Argus NetFlow (14-D Argus -> 31-D flow/host & 65-D 30s bins; NEVER forced into 280-D)"
+  },
+  "datasets": {
+    "cic_ids2017": {
+      "path": "D:\\TRINETRA\\file\\archive.zip",
+      "exists": true,
+      "sha256": "51c868a526d3ad493ca0cdd6630d9cb608b6818c19a5bb883c017bf3ad48b666",
+      "size_bytes": 240838240,
+      "audited_raw_flows": 2830743,
+      "audited_usable_flows": 2830628,
+      "excluded_flows": 115,
+      "exclusion_reason": "negative flow duration rows dropped per CIC-IDS2017 audit",
+      "domain": "DomainA_280D",
+      "full_memmap_materialized_rows": 0,
+      "bounded_smoke_rows_verified": 12000,
+      "sessions": [
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "Monday-WorkingHours.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "Tuesday-WorkingHours.pcap_ISCX.csv",
+        "Wednesday-workingHours.pcap_ISCX.csv"
+      ]
+    },
+    "cse_cic_ids2018": {
+      "path": "D:\\sih 2026\\CyberHeal\\data\\cic_ids2018\\processed",
+      "exists": true,
+      "file_count": 10,
+      "total_bytes": 6886649507,
+      "audited_raw_flows": 16233002,
+      "audited_usable_flows": 16232943,
+      "excluded_flows": 59,
+      "exclusion_reason": "embedded CSV headers, 1970 corrupt timestamps, malformed sparse rows; Thuesday-20-02 stripped 4 ID/IP cols",
+      "domain": "DomainA_280D",
+      "full_memmap_materialized_rows": 0,
+      "bounded_smoke_rows_verified": 10000,
+      "files": [
+        "Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+        "Friday-16-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+        "Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+        "Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv"
+      ]
+    },
+    "ctu13": {
+      "path": "D:\\TRINETRA\\file\\CTU13\\CTU13\\CTU-13-Dataset",
+      "exists": true,
+      "binetflow_count": 13,
+      "total_binetflow_bytes": 2728325603,
+      "audited_raw_flows": 19976700,
+      "audited_usable_flows": 19976700,
+      "excluded_flows_from_280d": 19976700,
+      "exclusion_reason": "14-D Argus NetFlow schema incompatible with 280-D World Model; strictly isolated in Domain B (31-D/65-D)",
+      "pcap_count": 13,
+      "total_pcap_bytes": 77009987473,
+      "non_traffic_executables_untouched": [
+        "7/sogou_explorer_silent_1.4.0.418_2136.exe"
+      ],
+      "domain": "DomainB_NetFlow_31D_65D",
+      "world_model_280d_compatible": false,
+      "full_memmap_materialized_rows": 0,
+      "bounded_smoke_flows_verified": 20000
+    }
+  }
+}

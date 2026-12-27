@@ -1,0 +1,168 @@
+{
+  "phase": "5.1",
+  "title": "TRINETRA Final Release Authoritative Project Facts",
+  "status": "CORRECTED_CONSISTENT_NON_DEPLOYMENT_BASELINE",
+  "git_head_short": "969d65d",
+  "safety_and_governance": {
+    "safe_mode": true,
+    "offline_only": true,
+    "candidate_c_status": "UNPROMOTED_SHADOW_EVALUATION",
+    "live_firewall_mutations": 0
+  },
+  "state_vector_schema": {
+    "module": "src/shield_rca/network_state/state_schema.py",
+    "total_dimensions": 280,
+    "layout_type": "5_canonical_groups_not_4x70",
+    "groups": {
+      "continuous_stats": { "features": 30, "stats": 5, "dimensions": 150 },
+      "tcp_flags": { "features": 12, "stats": 4, "dimensions": 48 },
+      "distribution_shape": { "features": 33, "stats": 2, "dimensions": 66 },
+      "network_endpoints": { "dimensions": 6 },
+      "macro_indicators": { "dimensions": 10 }
+    },
+    "zero_ip_mac_hostname": true
+  },
+  "world_model_scalers_and_checkpoints": {
+    "production_model": {
+      "path": "artifacts/world_model/best_model.pt",
+      "class": "StateResidualDynamicsModel",
+      "sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "runtime_input_scaling": "unscaled_float32_280d_in_PredictiveService",
+      "status": "ACTIVE"
+    },
+    "production_dir_scaler": {
+      "path": "artifacts/world_model/state_scaler.joblib",
+      "class": "StandardScaler",
+      "sha256": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952",
+      "max_mean_diff_vs_candidate_c": 118100000.0
+    },
+    "candidate_c_model": {
+      "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt",
+      "class": "TemporalContextResidualModel",
+      "sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "status": "UNPROMOTED"
+    },
+    "candidate_c_scaler": {
+      "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib",
+      "class": "StandardScaler",
+      "sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "runtime_usage": "ShadowWorldModelWrapper_detached_snapshot_transform"
+    }
+  },
+  "datasets_and_paths": {
+    "config_module": "src/shield_rca/config_paths.py",
+    "env_overrides": [
+      "TRINETRA_EXTERNAL_DATA_DIR",
+      "TRINETRA_CICIDS2017_ZIP",
+      "TRINETRA_CICIDS2018_DIR",
+      "TRINETRA_CICIDS2018_BENIGN_CSV",
+      "TRINETRA_CTU13_DIR",
+      "TRINETRA_CTU13_ZIP"
+    ],
+    "cicids2017_archive": {
+      "default_path": "D:\\TRINETRA\\file\\archive.zip",
+      "verified_size_bytes": 240838240,
+      "sha256": "51c868a526d3ad493ca0cdd6630d9cb608b6818c19a5bb883c017bf3ad48b666",
+      "historical_phase2_1_typo_bytes": 186818416
+    },
+    "ctu13": {
+      "raw_flows_exact": 19976700,
+      "raw_flows_approx_label": "~19.98M",
+      "causal_30s_bins": 15802,
+      "native_extractor_dims": "14-D -> 31-D (and 65-D 30s aggregate vectors)",
+      "world_model_280d_compatible": false
+    }
+  },
+  "api_and_authentication": {
+    "inventory_file": "artifacts/final_project_completion/phase5_0/TRINETRA_BACKEND_API_INVENTORY.csv",
+    "total_inventory_rows": 96,
+    "http_method_path_pairs": 95,
+    "unique_http_paths": 94,
+    "websocket_routes": 1,
+    "websocket_event_types": {
+      "enum_members": 26,
+      "server_hello_frame": 1,
+      "total_wire_event_types": 27
+    },
+    "auth_classification_counts": {
+      "Localhost + SecurityHeaders": 61,
+      "LocalOrigin + MandatoryLocalOperatorToken (X-TRINETRA-Token/Bearer -> HTTP 401)": 15,
+      "LocalOrigin + OptionalGlobalToken (TRINETRA_LOCAL_AUTH_TOKEN)": 19,
+      "OriginAllowlist + OptionalGlobalTokenPreAccept + MaxClients32": 1
+    },
+    "mandatory_operator_token_breakdown": {
+      "sensitive_mutation_routes": 14,
+      "operator_verify_endpoint": 1,
+      "total": 15
+    },
+    "health_probe_fields": [
+      "status",
+      "safe_mode",
+      "offline_only",
+      "auth_token_enabled",
+      "global_mutation_token_env_set",
+      "sensitive_auth_enforced",
+      "sensitive_auth_mode",
+      "sensitive_auth_header",
+      "auth_scope_summary"
+    ]
+  },
+  "cyberheal_agents_and_database": {
+    "langgraph_base_agent_nodes": 11,
+    "orchestrator_helper_classes": 4,
+    "total_implemented_classes": 15,
+    "frontend_dashboard_cards": 12,
+    "guardian_policy_checks": 18,
+    "sqlite_wal_tables_total": 12,
+    "sqlite_domain_tables": 11,
+    "sqlite_migration_table": "schema_migrations",
+    "operational_database_snapshot": {
+      "path": "artifacts/incidents/cyberheal.db",
+      "size_bytes": 3551232,
+      "sha256": "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e",
+      "incidents_count": 257,
+      "audit_events_count": 801,
+      "pytest_isolated": true,
+      "pytest_isolation_conftest": "tests/conftest.py"
+    }
+  },
+  "frontend_and_browser_verification": {
+    "vite_version": "6.4.3",
+    "transformed_modules": 1618,
+    "entry_bundle_size_kb": 47.84,
+    "entry_bundle_gzip_kb": 14.92,
+    "dist_files_count": 27,
+    "dist_leaked_tokens": 0,
+    "light_theme_verified": true,
+    "ui_modules_verified": "18/18",
+    "world_model_tabs_verified": "8/8",
+    "incident_tabs_verified": "11/11",
+    "responsive_viewports_verified": "7/7",
+    "max_horizontal_overflow_px": 0,
+    "interactive_controls_verified": [
+      "Incident Status Filter",
+      "Response Rollback Filter",
+      "Operator Auth Session Modal",
+      "Command Palette Ctrl+K"
+    ],
+    "console_errors": 0,
+    "page_errors": 0,
+    "http_5xx_errors": 0,
+    "e2e_demonstrations_and_gates_total": 9
+  },
+  "environment_and_regression": {
+    "venv_path": ".venv",
+    "python_version": "3.12.10",
+    "venv_installed_packages": 107,
+    "venv_pip_check_exit_code": 0,
+    "launcher_checkonly_exit_code": 0,
+    "pytest_test_modules": 57,
+    "pytest_command": ".venv\\Scripts\\python.exe -m pytest -q -rs --tb=short",
+    "pytest_passed": 504,
+    "pytest_failed": 0,
+    "pytest_skipped": 3,
+    "pytest_skip_reason": "Conditional skips in tests/test_phase11b_ctu13_benchmark.py when extracted CTU-13 .binetflow directory (Scenario 5) is absent from disk (only CTU13.zip present unless TRINETRA_CTU13_DIR is set).",
+    "phase5_0_manifest_indexed_files": 82,
+    "phase5_0_manifest_missing": 0
+  }
+}

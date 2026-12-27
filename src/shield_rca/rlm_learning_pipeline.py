@@ -103,6 +103,10 @@ class RLMLearningPipeline:
         extracted_targ: List[np.ndarray] = []
 
         for rec in records:
+            iid_u = str(getattr(rec, "incident_id", "") or "").upper()
+            ver_s = str(getattr(getattr(rec, "verification", None), "status", "") or "").upper()
+            if iid_u.startswith(("INC-DBG", "DBG-")) or ver_s in ("NOT_VERIFIED", "FAILED_SIMULATED"):
+                continue
             if rec.state_references.current_state and rec.state_references.observed_state:
                 if len(rec.state_references.current_state) == STATE_FEATURE_DIM and len(rec.state_references.observed_state) == STATE_FEATURE_DIM:
                     extracted_curr.append(np.array(rec.state_references.current_state, dtype=np.float32))

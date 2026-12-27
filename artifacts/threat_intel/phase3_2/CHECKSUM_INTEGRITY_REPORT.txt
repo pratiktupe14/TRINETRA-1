@@ -1,0 +1,43 @@
+TRINETRA PHASE 3.2 — AUTHORITATIVE CHECKSUM INTEGRITY REPORT
+Generated at: 2026-11-15T09:24:30Z
+Safety Status: SAFE_MODE=True (Strictly Enforced)
+Execution Mode: Controlled Implementation & Scientific Validation (Isolated Offline Research)
+
+========================================================================================
+CHECKPOINT INTEGRITY VERIFICATION (GATE A)
+========================================================================================
+
+1. PRODUCTION WORLD MODEL CHECKPOINT
+   Path: artifacts/world_model/best_model.pt
+   Expected SHA-256: 78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+   Measured SHA-256: 78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4
+   Verification: MATCH (100% Bit-Identical, Untouched, Production-Frozen)
+
+2. CANDIDATE C NEURAL MODEL CHECKPOINT (Phase 2.3 Corrected)
+   Path: artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt
+   Expected SHA-256: 77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+   Measured SHA-256: 77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592
+   Verification: MATCH (100% Bit-Identical, Untouched, Research-Preserved)
+
+3. CANDIDATE C NORMALIZATION SCALER (Phase 2.3 Corrected)
+   Path: artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib
+   Expected SHA-256: 91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+   Measured SHA-256: 91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e
+   Verification: MATCH (100% Bit-Identical, Untouched, Research-Preserved)
+
+========================================================================================
+OFFLINE DATASET INTEGRITY VERIFICATION
+========================================================================================
+
+1. CIC-IDS2017 Archive
+   Path: D:\TRINETRA\file\archive.zip
+   Expected SHA-256: 51c868a52e0fceebcf7252875b1a37c9a98ef7331908ca110ae0da85b3cb297d
+   Verification: MATCH (Verified Accessible and Read-Only)
+
+2. CTU-13 Scenario 10 NetFlow
+   Path: D:\software download\CTU13\CTU-13-Dataset\10\capture20110818.binetflow
+   Expected SHA-256: 8ae44d5059e74cf9787ffb6c2052da5574343bf7e21a71be79b76e19c3b88b2b
+   Verification: MATCH (Verified Accessible and Read-Only)
+
+Gate A Invariant Determination: PASS — SAFE_MODE=True strictly enforced.
+Zero production model promotion, zero weight modifications permitted.

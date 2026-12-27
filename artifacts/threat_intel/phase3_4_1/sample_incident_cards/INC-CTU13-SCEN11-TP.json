@@ -1,0 +1,89 @@
+{
+  "incident_id": "INC-CTU13-SCEN11-TP",
+  "domain_schema": "ArgusNetFlow_14D",
+  "entity_key": "147.32.84.191",
+  "window_start_utc": "2011-08-18T15:49:35.087798+00:00",
+  "window_end_utc": "2011-08-18T15:54:35.087798+00:00",
+  "safe_mode": true,
+  "calibrated_tail_score": 14.6423,
+  "calibrated_threshold": 1.7284,
+  "estimated_false_alarm_rate": 0.01,
+  "confidence_tier": "HIGH",
+  "domain_guardrail_status": "VALID_NATIVE_SURROGATE",
+  "top_quantitative_evidence": [
+    {
+      "feature_name": "host_unanswered_ratio",
+      "observed_value": 1.0,
+      "benign_baseline_median": 0.0,
+      "benign_baseline_mad": 0.1,
+      "deviation_in_mads": 10.0,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed host_unanswered_ratio=1.000 (benign median 0.000, +10.0 MADs) contributes \u0394score=+13.1138 (INCREASES_RISK)",
+      "model_score_delta": 13.1138,
+      "benign_reference": "0.000 \u00b1 0.100",
+      "is_binary": false
+    },
+    {
+      "feature_name": "host_iat_cv",
+      "observed_value": 353.2385,
+      "benign_baseline_median": 1.5069,
+      "benign_baseline_mad": 0.808,
+      "deviation_in_mads": 50.0,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed host_iat_cv=353.238 (benign median 1.507, +50.0 MADs) contributes \u0394score=+9.9402 (INCREASES_RISK)",
+      "model_score_delta": 9.9402,
+      "benign_reference": "1.507 \u00b1 0.808",
+      "is_binary": false
+    },
+    {
+      "feature_name": "host_fanout_unique_dst",
+      "observed_value": 1.0,
+      "benign_baseline_median": 6.0,
+      "benign_baseline_mad": 4.4478,
+      "deviation_in_mads": 1.1,
+      "contribution_direction": "DECREASES_RISK",
+      "explanation_text": "Observed host_fanout_unique_dst=1.000 (benign median 6.000, -1.1 MADs) contributes \u0394score=-7.6193 (DECREASES_RISK)",
+      "model_score_delta": -7.6193,
+      "benign_reference": "6.000 \u00b1 4.448",
+      "is_binary": false
+    },
+    {
+      "feature_name": "pkts_per_sec",
+      "observed_value": 0.02,
+      "benign_baseline_median": 3484.3206,
+      "benign_baseline_mad": 5079.0381,
+      "deviation_in_mads": 0.7,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed pkts_per_sec=0.020 (benign median 3484.321, -0.7 MADs) contributes \u0394score=+5.7114 (INCREASES_RISK)",
+      "model_score_delta": 5.7114,
+      "benign_reference": "3484.321 \u00b1 5079.038",
+      "is_binary": false
+    },
+    {
+      "feature_name": "log_src_bytes",
+      "observed_value": 7.6653,
+      "benign_baseline_median": 4.4067,
+      "benign_baseline_mad": 0.2203,
+      "deviation_in_mads": 14.8,
+      "contribution_direction": "DECREASES_RISK",
+      "explanation_text": "Observed log_src_bytes=7.665 (benign median 4.407, +14.8 MADs) contributes \u0394score=-4.1245 (DECREASES_RISK)",
+      "model_score_delta": -4.1245,
+      "benign_reference": "4.407 \u00b1 0.220",
+      "is_binary": false
+    }
+  ],
+  "temporal_progression_status": "ESCALATING",
+  "consecutive_anomalous_windows": 2,
+  "recent_tail_scores": [
+    2.2069,
+    14.6423
+  ],
+  "recommended_action": "TIER_2_SOC_ESCALATION_CONTAINMENT_PROPOSAL",
+  "ground_truth_label": 1,
+  "generated_by_script": true,
+  "source_prediction_index": 83292,
+  "metadata": {
+    "src_addr": "147.32.84.191",
+    "window_seconds": 300.0
+  }
+}

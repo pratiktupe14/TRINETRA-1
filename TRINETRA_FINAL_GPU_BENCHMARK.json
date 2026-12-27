@@ -1,0 +1,64 @@
+{
+  "phase": "6.1.5",
+  "generated_at_utc": "2026-12-09T15:32:32Z",
+  "benchmark_scope": "Bounded D: memmap smoke benchmark (124.47 MB on D:); full 39M materialization blocked by C: 2.39 GB (< 15 GB) and RAM 1.73 GB (< 4 GB)",
+  "environment": {
+    "python_cuda": "D:\\TRINETRA\\.venv_cuda\\Scripts\\python.exe",
+    "torch_version": "2.14.0+cu126",
+    "device": "cuda:0 (NVIDIA GeForce RTX 3050 6GB Laptop GPU)"
+  },
+  "standalone_forward_backward_bs256": {
+    "batch_size": 256,
+    "model_params": 297233,
+    "loss": 0.753936,
+    "finite": true,
+    "peak_vram_allocated_mb": 57.95,
+    "peak_vram_reserved_mb": 68.0,
+    "rss_mb": 1273.76
+  },
+  "bounded_gpu_dataloader_benchmark": {
+    "precision": "FP32",
+    "batch_size": 256,
+    "num_workers": 0,
+    "domain_a_params": 297233,
+    "domain_b_params": 252003,
+    "actual_smoke_train_sequences": 6986,
+    "epochs_measured": 4,
+    "total_samples_transferred_and_trained": 27944,
+    "elapsed_sec": 5.1704,
+    "samples_per_sec": 5404.59,
+    "peak_vram_allocated_mb": 63.69,
+    "peak_process_ram_rss_mb": 1434.27,
+    "smoke_disk_consumption_mb": 124.47,
+    "causal_invariance_max_diff": 0.0,
+    "checkpoint_save_load_ok": true,
+    "cpu_fallback_parity_max_diff": 0.00011432170867919922,
+    "numerical_stable_finite": true
+  },
+  "projected_full_training_duration_at_5404_59_samples_per_sec": {
+    "domain_a_cic17_198k_sequences": {
+      "sec_per_epoch": 36.64,
+      "epochs_15_min": 9.16,
+      "epochs_20_min": 12.21,
+      "epochs_30_min": 18.32
+    },
+    "domain_a_cic17_plus_cse18_30sbins_230k_sequences": {
+      "sec_per_epoch": 42.56,
+      "epochs_15_min": 10.64,
+      "epochs_20_min": 14.19,
+      "epochs_30_min": 21.28
+    },
+    "domain_a_full_w20_1_35m_sequences": {
+      "sec_per_epoch": 249.79,
+      "epochs_15_min": 62.45,
+      "epochs_20_min": 83.26,
+      "epochs_30_min": 124.89
+    },
+    "domain_b_ctu13_65d_30s_bins_25k_sequences": {
+      "sec_per_epoch": 4.63,
+      "epochs_15_min": 1.16,
+      "epochs_20_min": 1.54,
+      "epochs_30_min": 2.31
+    }
+  }
+}

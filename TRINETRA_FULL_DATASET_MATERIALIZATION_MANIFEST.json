@@ -1,0 +1,45 @@
+{
+  "manifest_version": "6.2.0",
+  "generated_at_utc": "2026-12-16T09:00:52.809252+00:00",
+  "materialization_status": "COMPLETED_FULL_ELIGIBLE_CORPUS",
+  "materialization_root": "D:\\TRINETRA\\phase6_2_materialized",
+  "total_disk_usage_gb": 2.16,
+  "audited_raw_corpus_flows_total": 39040445,
+  "datasets": {
+    "cic_ids2017_stage_a": {
+      "raw_flows": 2830743,
+      "usable_flows": 2830628,
+      "materialized_states_280d": 283052,
+      "train_sequences": 198036,
+      "val_sequences": 42359,
+      "test_sequences": 42369,
+      "unseen_proto_c_sequences": 47935,
+      "hazard_valid_sequences": 0
+    },
+    "cse_cic_ids2018_stage_b": {
+      "raw_flows": 16233002,
+      "usable_flows": 16232943,
+      "materialized_bins_280d": 10569,
+      "attack_events_registered": 26,
+      "train_sequences": 2835,
+      "val_sequences": 2517,
+      "known_test_sequences": 1810,
+      "unseen_test_sequences": 3287,
+      "hazard_eligible_bins": 7810,
+      "hazard_positive_bins": 257
+    },
+    "ctu13_stage_c_domain_b": {
+      "raw_flows": 19976700,
+      "usable_flows": 19976700,
+      "world_model_280d_compatible": false,
+      "materialized_bins_65d": 15802,
+      "attack_events_registered": 105,
+      "train_sequences": 11794,
+      "val_sequences": 2444,
+      "known_test_sequences": 1241,
+      "unseen_test_sequences": 167,
+      "hazard_eligible_bins": 7579,
+      "hazard_positive_bins": 1004
+    }
+  }
+}

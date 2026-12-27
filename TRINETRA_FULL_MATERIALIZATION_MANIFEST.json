@@ -1,0 +1,67 @@
+{
+  "manifest_version": "6.1.4",
+  "generated_at_utc": "2026-12-09T14:04:00Z",
+  "materialization_status": "BLOCKED_BY_HARDWARE_RESOURCES",
+  "gate_measurements": {
+    "c_drive_free_gb": 2.42,
+    "c_drive_required_gb": 15.0,
+    "ram_available_gb": 1.13,
+    "ram_required_gb": 4.0,
+    "d_drive_free_gb": 59.83,
+    "gpu_vram_free_mb": 5154.0,
+    "full_corpus_execution_triggered": false
+  },
+  "audited_raw_corpus_flows_total": 39040445,
+  "single_unified_model_claim": false,
+  "domain_separation_enforced": {
+    "domain_a_280d": "CIC-IDS2017 + CSE-CIC-IDS2018 (78-D Canonical -> 280-D NetworkStateEncoder)",
+    "domain_b_31d_65d": "CTU-13 Argus NetFlow (14-D Argus -> 31-D flow/host & 65-D 30s causal bins; NEVER forced into 280-D)"
+  },
+  "datasets": {
+    "cic_ids2017": {
+      "path": "D:\\TRINETRA\\file\\archive.zip",
+      "sha256": "51c868a526d3ad493ca0cdd6630d9cb608b6818c19a5bb883c017bf3ad48b666",
+      "audited_raw_flows": 2830743,
+      "audited_usable_flows": 2830628,
+      "excluded_flows": 115,
+      "timestamp_fidelity": "FLOW_ORDER_INDEX_ONLY (hazard_valid=0.0; zero fabricated timestamps)",
+      "bounded_smoke_rows_verified": 12000,
+      "full_materialized_rows": 0
+    },
+    "cse_cic_ids2018": {
+      "path": "D:\\sih 2026\\CyberHeal\\data\\cic_ids2018\\processed",
+      "file_count": 10,
+      "total_bytes": 6886649507,
+      "audited_raw_flows": 16233002,
+      "audited_usable_flows": 16232943,
+      "excluded_flows": 59,
+      "timestamp_fidelity": "12H_REPAIRED_POSIX_SECONDS (hazard_valid=1.0 on non-censored clean pre-onset steps)",
+      "bounded_smoke_rows_verified": 10000,
+      "full_materialized_rows": 0
+    },
+    "ctu13": {
+      "path": "D:\\TRINETRA\\file\\CTU13\\CTU13\\CTU-13-Dataset",
+      "binetflow_count": 13,
+      "total_binetflow_bytes": 2728325603,
+      "audited_raw_flows": 19976700,
+      "audited_usable_flows": 19976700,
+      "pcap_count": 13,
+      "total_pcap_bytes": 77009987473,
+      "non_traffic_executables_untouched": ["7/sogou_explorer_silent_1.4.0.418_2136.exe"],
+      "world_model_280d_compatible": false,
+      "bounded_smoke_rows_verified": 20000,
+      "full_materialized_rows": 0
+    }
+  },
+  "bounded_materialized_smoke_store_on_d": {
+    "path": "D:\\TRINETRA\\tmp\\phase6_1_2_smoke",
+    "disk_usage_mb": 124.47,
+    "domain_a_states_shape": [20492, 280],
+    "domain_a_train_anchors": 6986,
+    "domain_a_val_anchors": 1487,
+    "domain_a_test_anchors": 1489,
+    "domain_a_cse18_timestamped_anchors": 212,
+    "domain_a_cse18_hazard_valid": 202,
+    "domain_b_states_shape": [183, 65]
+  }
+}

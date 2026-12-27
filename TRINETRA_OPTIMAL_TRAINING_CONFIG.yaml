@@ -1,0 +1,109 @@
+# TRINETRA — Phase 6.1.1 Optimal GPU/CPU Training & Dataset Configuration
+# Derived empirically from scripts/verify_cuda_and_benchmark.py (TRINETRA_CPU_GPU_BENCHMARK.csv)
+# and verified CTU-13 / CIC-IDS2017 / CSE-CIC-IDS2018 dataset paths.
+
+phase: "6.1.1"
+status: "CONFIGURED_NOT_TRAINING"
+safe_mode: true
+promote_experimental_candidates: false
+
+environment:
+  cuda_python: "D:\\TRINETRA\\.venv_cuda\\Scripts\\python.exe"
+  app_python_preserved: "D:\\TRINETRA\\TRINETRA-main\\.venv\\Scripts\\python.exe"
+  tmp_dir: "D:\\TRINETRA\\tmp"
+  temp_dir: "D:\\TRINETRA\\tmp"
+  pip_cache_dir: "D:\\TRINETRA\\pip_cache"
+  torch_home: "D:\\TRINETRA\\torch_cache"
+  trinetra_temp_dir: "D:\\TRINETRA\\tmp"
+  artifact_staging_root: "D:\\TRINETRA\\tmp\\phase6_candidate_staging"
+  require_c_drive_untouched: true
+
+hardware_profile:
+  gpu_name: "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  vram_total_mib: 6144
+  compute_capability: "8.6"
+  driver_version: "581.86"
+  cuda_runtime: "12.6"
+  cudnn_version: 91002
+  cpu_model: "12th Gen Intel(R) Core(TM) i5-12450HX"
+  cpu_cores_physical: 8
+  cpu_cores_logical: 12
+  system_ram_gb: 15.71
+
+primary_gpu_training_profile:
+  # For compact temporal backbones (<= 500K params, e.g., 187,416-param BenchTCNModel):
+  # Measured FP32 bs=256 reached 32,425.94 samples/s vs FP16 26,823.74/s & BF16 16,190.74/s,
+  # using only 33.91 MiB allocated / 52.0 MiB reserved VRAM (0.55% of 6 GiB).
+  device: "cuda:0"
+  precision_compact_models: "FP32"
+  precision_large_models_gt_1m_params: "BF16"  # or FP16 with GradScaler (both verified finite)
+  batch_size: 256
+  eval_batch_size: 512
+  gradient_accumulation_steps: 1
+  num_workers: 0  # Avoid Windows multiprocessing RAM duplication under 16 GB ceiling
+  pin_memory: false
+  empty_cache_between_sessions: true
+  benchmark_measured_throughput_samples_per_sec: 32425.94
+  benchmark_measured_avg_step_ms: 7.895
+  benchmark_measured_p50_infer_ms: 0.893
+  benchmark_measured_est_493k_epoch_sec: 15.22
+  benchmark_measured_peak_vram_allocated_mb: 33.91
+  benchmark_measured_peak_vram_reserved_mb: 52.0
+
+cpu_fallback_profile:
+  device: "cpu"
+  precision: "FP32"
+  batch_size: 256
+  num_workers: 0
+  benchmark_measured_throughput_samples_per_sec: 10815.59
+  benchmark_measured_est_493k_epoch_sec: 45.63
+  benchmark_measured_peak_ram_rss_mb: 321.85
+
+streaming_and_memory_safety:
+  csv_chunksize_rows: 100000
+  netflow_chunksize_rows: 250000
+  use_d_drive_memmap_for_cached_windows: true
+  memmap_dir: "D:\\TRINETRA\\tmp\\memmap_cache"
+  max_host_ram_target_free_gb_before_training: 4.0
+  min_d_drive_free_gb_required: 15.0
+
+datasets:
+  cic_ids2017:
+    path: "D:\\TRINETRA\\file\\archive.zip"
+    size_bytes: 240838240
+    feature_domain: "78D_CANONICAL -> 280D_WORLD_MODEL"
+    world_model_280d_compatible: true
+    timestamp_mode: "FLOW_ORDER_INDEX_ONLY"
+
+  cse_cic_ids2018:
+    path: "D:\\sih 2026\\CyberHeal\\data\\cic_ids2018\\processed"
+    file_count: 10
+    total_size_bytes: 6886649507
+    feature_domain: "78D_CANONICAL -> 280D_WORLD_MODEL"
+    world_model_280d_compatible: true
+    timestamp_mode: "12H_REPAIRED_EPOCH_SECONDS"
+
+  ctu13:
+    env_var: "TRINETRA_CTU13_DIR"
+    configured_dir: "D:\\TRINETRA\\file\\CTU13\\CTU13\\CTU-13-Dataset"
+    top_level_dir: "D:\\TRINETRA\\file\\CTU13"
+    archive_zip_backup: "D:\\TRINETRA\\file\\CTU13.zip"
+    archive_zip_size_bytes: 2534977146
+    binetflow_files: 13
+    binetflow_total_rows: 19976700
+    binetflow_total_bytes: 2728325603
+    pcap_files: 13
+    pcap_total_bytes: 77009987473
+    feature_domain: "14D_ARGUS -> 31D_NETFLOW_SURROGATE & 65D_30S_BINS"
+    world_model_280d_compatible: false
+    isolation_rule: "NEVER coerce CTU-13 Argus NetFlow into the 280-D CICFlowMeter World Model"
+
+protected_artifacts_unchanged:
+  safe_mode_enforced: true
+  candidate_c_promoted: false
+  hashes_sha256:
+    cyberheal_db: "487804d4d0b0fbd9ceb9b436137e838e5816b8f36458c660df6de7630114924e"
+    production_best_model_pt: "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4"
+    production_state_scaler_joblib: "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952"
+    candidate_c_model_pt: "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592"
+    candidate_c_scaler_joblib: "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e"

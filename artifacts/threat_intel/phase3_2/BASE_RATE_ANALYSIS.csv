@@ -1,0 +1,46 @@
+Session,Configuration,Prevalence_Base_Rate,Recall_TPR,FPR,Precision_PPV,False_Discovery_Rate_FDR,Expected_Alerts_Per_Million_Flows,False_Alerts_Per_Million_Flows,Operational_Viability
+Friday-Morning (Botnet),Config 1: World Model Only,0.10%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 1: World Model Only,0.50%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 1: World Model Only,1.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 1: World Model Only,2.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 1: World Model Only,5.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.10%,11.17%,18.514%,0.06%,99.94%,185067,184955,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,0.50%,11.17%,18.514%,0.30%,99.70%,184773,184214,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,1.00%,11.17%,18.514%,0.61%,99.39%,184406,183289,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,2.00%,11.17%,18.514%,1.22%,98.78%,183671,181437,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 5: Behaviour Plus Temporal,5.00%,11.17%,18.514%,3.08%,96.92%,181468,175883,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.10%,100.00%,100.000%,0.10%,99.90%,1000000,999000,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,0.50%,100.00%,100.000%,0.50%,99.50%,1000000,995000,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,1.00%,100.00%,100.000%,1.00%,99.00%,1000000,990000,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,2.00%,100.00%,100.000%,2.00%,98.00%,1000000,980000,UNVIABLE_ALERT_FATIGUE
+Friday-Morning (Botnet),Config 8: Full Research Correlation,5.00%,100.00%,100.000%,5.00%,95.00%,1000000,950000,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.10%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 1: World Model Only,0.50%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 1: World Model Only,1.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 1: World Model Only,2.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 1: World Model Only,5.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.10%,0.00%,21.344%,0.00%,100.00%,213227,213227,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,0.50%,0.00%,21.344%,0.00%,100.00%,212373,212373,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,1.00%,0.00%,21.344%,0.00%,100.00%,211306,211306,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,2.00%,0.00%,21.344%,0.00%,100.00%,209171,209171,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 5: Behaviour Plus Temporal,5.00%,0.00%,21.344%,0.00%,100.00%,202768,202768,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.10%,0.00%,100.000%,0.00%,100.00%,999000,999000,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,0.50%,0.00%,100.000%,0.00%,100.00%,995000,995000,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,1.00%,0.00%,100.000%,0.00%,100.00%,990000,990000,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,2.00%,0.00%,100.000%,0.00%,100.00%,980000,980000,UNVIABLE_ALERT_FATIGUE
+Thursday-Infil (Infiltration),Config 8: Full Research Correlation,5.00%,0.00%,100.000%,0.00%,100.00%,950000,950000,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 1: World Model Only,0.10%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 1: World Model Only,0.50%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 1: World Model Only,1.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 1: World Model Only,2.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 1: World Model Only,5.00%,0.00%,0.000%,0.00%,100.00%,0,0,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.10%,0.00%,66.667%,0.00%,100.00%,666003,666003,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,0.50%,0.00%,66.667%,0.00%,100.00%,663337,663337,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,1.00%,0.00%,66.667%,0.00%,100.00%,660003,660003,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,2.00%,0.00%,66.667%,0.00%,100.00%,653337,653337,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 5: Behaviour Plus Temporal,5.00%,0.00%,66.667%,0.00%,100.00%,633336,633336,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.10%,100.00%,100.000%,0.10%,99.90%,1000000,999000,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,0.50%,100.00%,100.000%,0.50%,99.50%,1000000,995000,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,1.00%,100.00%,100.000%,1.00%,99.00%,1000000,990000,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,2.00%,100.00%,100.000%,2.00%,98.00%,1000000,980000,UNVIABLE_ALERT_FATIGUE
+CTU-13 Scenario 10,Config 8: Full Research Correlation,5.00%,100.00%,100.000%,5.00%,95.00%,1000000,950000,UNVIABLE_ALERT_FATIGUE

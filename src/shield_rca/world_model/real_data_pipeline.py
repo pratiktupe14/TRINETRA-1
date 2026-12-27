@@ -81,7 +81,7 @@ class RealDataTemporalDatasets:
 
 
 def load_cic_ids2018_temporal_datasets(
-    data_dir: Path | str = "data/cic_ids2018/processed",
+    data_dir: Path | str | None = None,
     max_rows: int = 100_000,
     sequence_length: int = 5,
     horizons: list[int] | None = None,
@@ -91,7 +91,7 @@ def load_cic_ids2018_temporal_datasets(
     """Load real CIC-IDS2018 data and build leakage-safe temporal datasets.
 
     Args:
-        data_dir: Directory containing CIC-IDS2018 CSV files.
+        data_dir: Directory containing CIC-IDS2018 CSV files (defaults to TRINETRA_CICIDS2018_DIR or data/cic_ids2018/processed).
         max_rows: Maximum records to ingest (default: 100,000 benchmark limit).
         sequence_length: Temporal history length T for GRU (must be > 1).
         horizons: List of forecast step horizons (default: [1, 3, 5]).
@@ -101,13 +101,15 @@ def load_cic_ids2018_temporal_datasets(
     Returns:
         RealDataTemporalDatasets container with train, val, test datasets.
     """
+    from ..config_paths import get_cicids2018_dir
+
     if sequence_length <= 1:
         raise ValueError(
             f"Temporal sequence length T must be > 1 for real GRU training, got {sequence_length}"
         )
 
     horizons_list = sorted(horizons) if horizons is not None else [1, 3, 5]
-    data_path = Path(data_dir)
+    data_path = Path(data_dir) if data_dir is not None else get_cicids2018_dir()
 
     # 1. Discover dataset files
     detected_format, files = discover_dataset(data_path, "csv")

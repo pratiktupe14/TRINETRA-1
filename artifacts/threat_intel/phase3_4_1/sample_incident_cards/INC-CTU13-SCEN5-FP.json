@@ -1,0 +1,90 @@
+{
+  "incident_id": "INC-CTU13-SCEN5-FP",
+  "domain_schema": "ArgusNetFlow_14D",
+  "entity_key": "147.32.84.118",
+  "window_start_utc": "2011-08-15T16:53:20.931208+00:00",
+  "window_end_utc": "2011-08-15T16:58:20.931208+00:00",
+  "safe_mode": true,
+  "calibrated_tail_score": 30.5272,
+  "calibrated_threshold": 1.7284,
+  "estimated_false_alarm_rate": 0.01,
+  "confidence_tier": "HIGH",
+  "domain_guardrail_status": "VALID_NATIVE_SURROGATE",
+  "top_quantitative_evidence": [
+    {
+      "feature_name": "host_unanswered_ratio",
+      "observed_value": 0.1667,
+      "benign_baseline_median": 0.0,
+      "benign_baseline_mad": 0.1,
+      "deviation_in_mads": 1.7,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed host_unanswered_ratio=0.167 (benign median 0.000, +1.7 MADs) contributes \u0394score=+28.5930 (INCREASES_RISK)",
+      "model_score_delta": 28.593,
+      "benign_reference": "0.000 \u00b1 0.100",
+      "is_binary": false
+    },
+    {
+      "feature_name": "pkts_per_sec",
+      "observed_value": 23.5881,
+      "benign_baseline_median": 3484.3206,
+      "benign_baseline_mad": 5079.0381,
+      "deviation_in_mads": 0.7,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed pkts_per_sec=23.588 (benign median 3484.321, -0.7 MADs) contributes \u0394score=+1.2906 (INCREASES_RISK)",
+      "model_score_delta": 1.2906,
+      "benign_reference": "3484.321 \u00b1 5079.038",
+      "is_binary": false
+    },
+    {
+      "feature_name": "host_fanout_unique_dst",
+      "observed_value": 15.0,
+      "benign_baseline_median": 6.0,
+      "benign_baseline_mad": 4.4478,
+      "deviation_in_mads": 2.0,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed host_fanout_unique_dst=15.000 (benign median 6.000, +2.0 MADs) contributes \u0394score=+0.2097 (INCREASES_RISK)",
+      "model_score_delta": 0.2097,
+      "benign_reference": "6.000 \u00b1 4.448",
+      "is_binary": false
+    },
+    {
+      "feature_name": "host_fanout_ratio",
+      "observed_value": 0.5,
+      "benign_baseline_median": 0.2333,
+      "benign_baseline_mad": 0.1483,
+      "deviation_in_mads": 1.8,
+      "contribution_direction": "INCREASES_RISK",
+      "explanation_text": "Observed host_fanout_ratio=0.500 (benign median 0.233, +1.8 MADs) contributes \u0394score=+0.1555 (INCREASES_RISK)",
+      "model_score_delta": 0.1555,
+      "benign_reference": "0.233 \u00b1 0.148",
+      "is_binary": false
+    },
+    {
+      "feature_name": "host_rolling_bytes_mean",
+      "observed_value": 23495.7676,
+      "benign_baseline_median": 849.2167,
+      "benign_baseline_mad": 932.0365,
+      "deviation_in_mads": 24.3,
+      "contribution_direction": "DECREASES_RISK",
+      "explanation_text": "Observed host_rolling_bytes_mean=23495.768 (benign median 849.217, +24.3 MADs) contributes \u0394score=-0.1291 (DECREASES_RISK)",
+      "model_score_delta": -0.1291,
+      "benign_reference": "849.217 \u00b1 932.036",
+      "is_binary": false
+    }
+  ],
+  "temporal_progression_status": "PERSISTENT",
+  "consecutive_anomalous_windows": 3,
+  "recent_tail_scores": [
+    22.0488,
+    30.4379,
+    30.5272
+  ],
+  "recommended_action": "TIER_3_SIMULATED_CONTAINMENT_PROPOSAL",
+  "ground_truth_label": 0,
+  "generated_by_script": true,
+  "source_prediction_index": 61012,
+  "metadata": {
+    "src_addr": "147.32.84.118",
+    "window_seconds": 300.0
+  }
+}

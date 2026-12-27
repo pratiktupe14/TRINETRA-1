@@ -1,0 +1,84 @@
+{
+  "manifest_version": "6.1.0",
+  "generated_at_utc": "2026-12-09T12:20:00Z",
+  "safe_mode": true,
+  "model_training_started": false,
+  "environment": {
+    "cuda_venv": "D:\\TRINETRA\\.venv_cuda",
+    "app_venv_preserved": "D:\\TRINETRA\\TRINETRA-main\\.venv",
+    "temp_and_cache_root": "D:\\TRINETRA"
+  },
+  "datasets": {
+    "cic_ids2017": {
+      "path": "D:\\TRINETRA\\file\\archive.zip",
+      "exists": true,
+      "size_bytes": 240838240,
+      "feature_contract": "78-D Canonical -> 280-D NetworkStateEncoder",
+      "world_model_280d_compatible": true,
+      "timestamp_fidelity": "FLOW_ORDER_INDEX_ONLY"
+    },
+    "cse_cic_ids2018": {
+      "path": "D:\\sih 2026\\CyberHeal\\data\\cic_ids2018\\processed",
+      "exists": true,
+      "file_count": 10,
+      "total_size_bytes": 6886649507,
+      "feature_contract": "78-D Canonical -> 280-D NetworkStateEncoder (W=20 or 30s causal bins)",
+      "world_model_280d_compatible": true,
+      "timestamp_fidelity": "12H_REPAIRED_POSIX_SECONDS"
+    },
+    "ctu13": {
+      "TRINETRA_CTU13_DIR": "D:\\TRINETRA\\file\\CTU13\\CTU13\\CTU-13-Dataset",
+      "top_level_dir": "D:\\TRINETRA\\file\\CTU13",
+      "backup_archive_zip": "D:\\TRINETRA\\file\\CTU13.zip",
+      "backup_archive_bytes": 2534977146,
+      "binetflow_file_count": 13,
+      "binetflow_total_rows": 19976700,
+      "binetflow_total_bytes": 2728325603,
+      "pcap_file_count": 13,
+      "pcap_total_bytes": 77009987473,
+      "readme_count": 13,
+      "non_traffic_executables_untouched": [
+        "7/sogou_explorer_silent_1.4.0.418_2136.exe"
+      ],
+      "feature_contract": "14-D Argus NetFlow -> 31-D NativeNetFlowPipeline & 65-D 30s causal bins (load_ctu13_scenario_causal_bins)",
+      "world_model_280d_compatible": false,
+      "verified_adapters": {
+        "Ctu13Adapter_scenario_5_sample": {
+          "usable_rows": 2000,
+          "features_shape": [2000, 78],
+          "note": "78-D adapter alignment reserved for cross-domain schema diagnostics only; never routed into 280-D production World Model"
+        },
+        "NativeNetFlowPipeline_scenario_5_sample": {
+          "status": "COMPLETED_OFFLINE",
+          "flows_loaded": 2000,
+          "flows_evaluated": 2000,
+          "extracted_feature_dim": 31,
+          "world_model_280d_compatible": false,
+          "scoring_mode": "UNSUPERVISED_31D_BEHAVIORAL_SCORING_NO_SURROGATE_CHECKPOINT",
+          "hosts_flagged": 3
+        },
+        "Causal65DBuilder_scenario_5_sample": {
+          "max_flows": 20000,
+          "non_monotonic_raw_count": 7068,
+          "raw_states_shape": [61, 65],
+          "bin_seconds": 30.0
+        }
+      },
+      "scenarios": [
+        {"scenario_id": "scenario_1", "file": "1/capture20110810.binetflow", "bytes": 386629271, "rows": 2824636},
+        {"scenario_id": "scenario_2", "file": "2/capture20110811.binetflow", "bytes": 247231783, "rows": 1808122},
+        {"scenario_id": "scenario_3", "file": "3/capture20110812.binetflow", "bytes": 639643247, "rows": 4710638},
+        {"scenario_id": "scenario_4", "file": "4/capture20110815.binetflow", "bytes": 153789874, "rows": 1121076},
+        {"scenario_id": "scenario_5", "file": "5/capture20110815-2.binetflow", "bytes": 17766203, "rows": 129832},
+        {"scenario_id": "scenario_6", "file": "6/capture20110816.binetflow", "bytes": 76780048, "rows": 558919},
+        {"scenario_id": "scenario_7", "file": "7/capture20110816-2.binetflow", "bytes": 15630512, "rows": 114077},
+        {"scenario_id": "scenario_8", "file": "8/capture20110816-3.binetflow", "bytes": 403955463, "rows": 2954230},
+        {"scenario_id": "scenario_9", "file": "9/capture20110817.binetflow", "bytes": 285841002, "rows": 2087508},
+        {"scenario_id": "scenario_10", "file": "10/capture20110818.binetflow", "bytes": 179074339, "rows": 1309791},
+        {"scenario_id": "scenario_11", "file": "11/capture20110818-2.binetflow", "bytes": 14596615, "rows": 107251},
+        {"scenario_id": "scenario_12", "file": "12/capture20110819.binetflow", "bytes": 44718958, "rows": 325471},
+        {"scenario_id": "scenario_13", "file": "13/capture20110815-3.binetflow", "bytes": 262668288, "rows": 1925149}
+      ]
+    }
+  }
+}

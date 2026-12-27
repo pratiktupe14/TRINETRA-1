@@ -1,0 +1,355 @@
+{
+  "session": "Friday-Morning (Botnet)",
+  "configurations": {
+    "Config 1: World Model Only": {
+      "configuration_name": "Config 1: World Model Only",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3419,
+      "fn": 403,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0094
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00112
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.1054,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 2: Sentinel Only": {
+      "configuration_name": "Config 2: Sentinel Only",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3419,
+      "fn": 403,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0094
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00112
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.4993,
+      "pr_auc": 0.1028,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 3: Temporal Signal Only": {
+      "configuration_name": "Config 3: Temporal Signal Only",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 45,
+      "fp": 634,
+      "tn": 2785,
+      "fn": 358,
+      "precision": 0.0663,
+      "precision_ci": [
+        0.0499,
+        0.0875
+      ],
+      "recall": 0.1117,
+      "recall_ci": [
+        0.0845,
+        0.1462
+      ],
+      "f1": 0.0832,
+      "fpr": 0.18543,
+      "fpr_ci": [
+        0.17276,
+        0.19881
+      ],
+      "specificity": 0.8146,
+      "roc_auc": 0.4308,
+      "pr_auc": 0.0885,
+      "total_alerts": 679,
+      "false_alerts_per_100k_flows": 18543.43,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 4: Adaptive Baseline Only": {
+      "configuration_name": "Config 4: Adaptive Baseline Only",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 5,
+      "fp": 116,
+      "tn": 3303,
+      "fn": 398,
+      "precision": 0.0413,
+      "precision_ci": [
+        0.0178,
+        0.0931
+      ],
+      "recall": 0.0124,
+      "recall_ci": [
+        0.0053,
+        0.0287
+      ],
+      "f1": 0.0191,
+      "fpr": 0.03393,
+      "fpr_ci": [
+        0.02836,
+        0.04054
+      ],
+      "specificity": 0.9661,
+      "roc_auc": 0.5073,
+      "pr_auc": 0.1068,
+      "total_alerts": 121,
+      "false_alerts_per_100k_flows": 3392.8,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 5: Behaviour Plus Temporal": {
+      "configuration_name": "Config 5: Behaviour Plus Temporal",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 45,
+      "fp": 633,
+      "tn": 2786,
+      "fn": 358,
+      "precision": 0.0664,
+      "precision_ci": [
+        0.05,
+        0.0877
+      ],
+      "recall": 0.1117,
+      "recall_ci": [
+        0.0845,
+        0.1462
+      ],
+      "f1": 0.0833,
+      "fpr": 0.18514,
+      "fpr_ci": [
+        0.17248,
+        0.19851
+      ],
+      "specificity": 0.8149,
+      "roc_auc": 0.4317,
+      "pr_auc": 0.0886,
+      "total_alerts": 678,
+      "false_alerts_per_100k_flows": 18514.19,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 6: Behaviour Plus Adaptive Baseline": {
+      "configuration_name": "Config 6: Behaviour Plus Adaptive Baseline",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 5,
+      "fp": 116,
+      "tn": 3303,
+      "fn": 398,
+      "precision": 0.0413,
+      "precision_ci": [
+        0.0178,
+        0.0931
+      ],
+      "recall": 0.0124,
+      "recall_ci": [
+        0.0053,
+        0.0287
+      ],
+      "f1": 0.0191,
+      "fpr": 0.03393,
+      "fpr_ci": [
+        0.02836,
+        0.04054
+      ],
+      "specificity": 0.9661,
+      "roc_auc": 0.5083,
+      "pr_auc": 0.107,
+      "total_alerts": 121,
+      "false_alerts_per_100k_flows": 3392.8,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 7: World Model Plus Temporal": {
+      "configuration_name": "Config 7: World Model Plus Temporal",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3419,
+      "fn": 403,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0094
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00112
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.1054,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 8: Full Research Correlation": {
+      "configuration_name": "Config 8: Full Research Correlation",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 403,
+      "fp": 3419,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.1054,
+      "precision_ci": [
+        0.0961,
+        0.1156
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        0.9906,
+        1.0
+      ],
+      "f1": 0.1908,
+      "fpr": 1.0,
+      "fpr_ci": [
+        0.99888,
+        1.0
+      ],
+      "specificity": 0.0,
+      "roc_auc": 0.5036,
+      "pr_auc": 0.1062,
+      "total_alerts": 3822,
+      "false_alerts_per_100k_flows": 100000.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 9: Full Research Correlation w/o World Model": {
+      "configuration_name": "Config 9: Full Research Correlation w/o World Model",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3419,
+      "fn": 403,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0094
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00112
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.1054,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    },
+    "Config 10: Simple Statistical Baseline": {
+      "configuration_name": "Config 10: Simple Statistical Baseline",
+      "scenario_id": "Friday-Morning (Botnet)",
+      "sample_count": 3822,
+      "attack_count": 403,
+      "benign_count": 3419,
+      "prevalence": 0.105442,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3419,
+      "fn": 403,
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0094
+      ],
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.00112
+      ],
+      "specificity": 1.0,
+      "roc_auc": 0.4042,
+      "pr_auc": 0.0836,
+      "total_alerts": 0,
+      "false_alerts_per_100k_flows": 0.0,
+      "is_negative_control": false,
+      "metadata": {}
+    }
+  }
+}

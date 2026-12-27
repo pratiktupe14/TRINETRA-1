@@ -1,0 +1,217 @@
+{
+  "seed": 42,
+  "sequence_spec": {
+    "context_len": 8,
+    "horizons": [
+      1,
+      3,
+      5
+    ],
+    "pre_onset_horizon_sec": 300.0
+  },
+  "domain_isolation": {
+    "domain_a": "CIC-IDS2017 + CSE-CIC-IDS2018 (280-D CICFlowMeter canonical states)",
+    "domain_b": "CTU-13 (65-D 30s bins / 31-D flow/host Argus NetFlow; NEVER merged into 280-D)"
+  },
+  "protocols": {
+    "protocol_a_within_dataset_forecasting": {
+      "protocol": "Protocol_A_Temporal_Forecasting",
+      "description": "Intra-session causal chronological split (70% train, 15% val, 15% test)",
+      "split_ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "window_size": 8,
+      "max_horizon": 5,
+      "horizons": [
+        1,
+        3,
+        5
+      ],
+      "buffer_size": 12,
+      "min_required_len": 13,
+      "indexing_convention": "Half-open intervals [start, end) where end is exclusive. For window length T and horizon k, valid anchor pos satisfies: start + T - 1 <= pos <= end - 1 - k. Boundary exclusion buffer size = (T - 1) + k_max.",
+      "total_rows": 19996,
+      "train_rows": 13996,
+      "val_rows": 2998,
+      "test_rows": 3002,
+      "session_boundaries": {
+        "CIC17_Monday-WorkingHours": {
+          "train_range": [
+            0,
+            6998
+          ],
+          "val_range": [
+            6998,
+            8497
+          ],
+          "test_range": [
+            8497,
+            9998
+          ],
+          "train_anchor_range": [
+            7,
+            6993
+          ],
+          "val_anchor_range": [
+            7005,
+            8492
+          ],
+          "test_anchor_range": [
+            8504,
+            9993
+          ],
+          "buffer_size": 12,
+          "min_required_len": 13,
+          "train_insufficient": false,
+          "val_insufficient": false,
+          "test_insufficient": false
+        },
+        "CIC17_Friday-WorkingHours-Morning": {
+          "train_range": [
+            0,
+            6998
+          ],
+          "val_range": [
+            6998,
+            8497
+          ],
+          "test_range": [
+            8497,
+            9998
+          ],
+          "train_anchor_range": [
+            7,
+            6993
+          ],
+          "val_anchor_range": [
+            7005,
+            8492
+          ],
+          "test_anchor_range": [
+            8504,
+            9993
+          ],
+          "buffer_size": 12,
+          "min_required_len": 13,
+          "train_insufficient": false,
+          "val_insufficient": false,
+          "test_insufficient": false
+        }
+      },
+      "constraints": [
+        "Windows must never span across different session_ids.",
+        "Row order within each session is preserved as monotonic flow-completion sequence.",
+        "Temporal evaluation metrics (MRE vs persistence) must be computed per session.",
+        "Boundary buffer of at least 12 flows is enforced between adjacent splits.",
+        "No target state may cross partition end into subsequent splits.",
+        "No input window may cross partition start into preceding splits."
+      ]
+    },
+    "protocol_b_classification_and_rare_preservation": {
+      "strategy": "Stratified/chronological split retaining rare families (<100 obs: Heartbleed, Web Sql Injection, Infiltration) with focal/class weighting",
+      "scaler_fit_scope": "train_only"
+    },
+    "protocol_c_unseen_attack_family": {
+      "domain_a_cic17": {
+        "protocol": "Protocol_C_ZeroDay_Unseen_Generalization",
+        "description": "Attack family holdout evaluating generalized anomaly detection",
+        "train_sessions": [
+          "Monday-WorkingHours",
+          "Tuesday-WorkingHours",
+          "Wednesday-workingHours",
+          "Thursday-WorkingHours-Morning-WebAttacks",
+          "Friday-WorkingHours-Afternoon-DDos",
+          "Friday-WorkingHours-Afternoon-PortScan"
+        ],
+        "unseen_holdout_sessions": [
+          "Thursday-WorkingHours-Afternoon-Infilteration",
+          "Friday-WorkingHours-Morning"
+        ],
+        "unseen_target_classes": [
+          "Infiltration",
+          "Bot"
+        ],
+        "evaluation_metrics": [
+          "AUROC on unseen attack vs. held-out benign",
+          "Predictive Risk Score divergence",
+          "False Positive Rate under benign baseline"
+        ],
+        "constraints": [
+          "Zero Infiltration or Bot samples may appear in the training set.",
+          "World Model must detect state distribution shifts through predictive risk alone."
+        ]
+      },
+      "domain_a_cse18_unseen_days": [
+        "Friday-02-03-2018",
+        "Thursday-01-03-2018",
+        "Wednesday-28-02-2018"
+      ],
+      "domain_b_ctu13_unseen_scenarios": [
+        "scenario_7",
+        "scenario_12"
+      ]
+    },
+    "protocol_d_cross_dataset_generalization": {
+      "experiments": [
+        "Train(CIC-2017 Proto A) -> ZeroShot(CSE-2018 W=20 & 30sBins)",
+        "Train(CIC-2017 + CSE-2018 Train Days) -> KnownTest(21-02, 23-02) & UnseenTest(28-02, 01-03, 02-03)"
+      ],
+      "cross_domain_boundary": "CTU-13 evaluated exclusively in Domain B NetFlow branch"
+    },
+    "protocol_e_pre_onset_event_forecasting": {
+      "eligible_timestamped_datasets": [
+        "CSE-CIC-IDS2018 (12H repaired POSIX)",
+        "CTU-13 (Argus microsecond POSIX)"
+      ],
+      "excluded_timestamp_less_datasets": [
+        "CIC-IDS2017 archive.zip (window_step only; hazard_valid=0.0)"
+      ],
+      "horizon_seconds": 300.0,
+      "cse18_splits": {
+        "train": [
+          "Friday-16-02-2018",
+          "Thursday-15-02-2018",
+          "Wednesday-14-02-2018"
+        ],
+        "val": [
+          "Thuesday-20-02-2018",
+          "Thursday-22-02-2018"
+        ],
+        "known_test": [
+          "Friday-23-02-2018",
+          "Wednesday-21-02-2018"
+        ],
+        "unseen_test": [
+          "Friday-02-03-2018",
+          "Thursday-01-03-2018",
+          "Wednesday-28-02-2018"
+        ]
+      },
+      "ctu13_splits": {
+        "train": [
+          "scenario_1",
+          "scenario_2",
+          "scenario_3",
+          "scenario_6",
+          "scenario_8"
+        ],
+        "val": [
+          "scenario_4",
+          "scenario_13"
+        ],
+        "known_test": [
+          "scenario_5",
+          "scenario_9",
+          "scenario_10",
+          "scenario_11"
+        ],
+        "unseen_test": [
+          "scenario_7",
+          "scenario_12"
+        ]
+      }
+    }
+  }
+}

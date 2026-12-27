@@ -72,6 +72,8 @@ class NetworkState:
     source_id: str
     schema_version: str
     macro_metrics: dict[str, float]
+    experimental_state_vector: np.ndarray | None = None
+    flow_metadata: dict[str, Any] | None = None
 
     @property
     def dimension(self) -> int:
@@ -117,6 +119,9 @@ class NetworkStateEncoder:
     def __init__(self, schema_version: str = STATE_SCHEMA_VERSION) -> None:
         self.schema_version = schema_version
         self.feature_names = STATE_FEATURE_NAMES
+        self._cont_idx = np.asarray(_CONTINUOUS_INDICES, dtype=np.intp)
+        self._flag_idx = np.asarray(_FLAG_INDICES, dtype=np.intp)
+        self._shape_idx = np.asarray(_SHAPE_INDICES, dtype=np.intp)
 
     def encode_window(
         self,
@@ -245,27 +250,24 @@ class NetworkStateEncoder:
         else:
             trends = np.zeros(CANONICAL_FEATURE_DIM, dtype=float)
 
-        state_values: list[float] = []
-
-        # ── Group 1: Continuous (30 x 5 = 150) ──────────────────────────────
-        for idx in _CONTINUOUS_INDICES:
-            state_values.append(float(means[idx]))
-            state_values.append(float(stds[idx]))
-            state_values.append(float(maxs[idx]))
-            state_values.append(float(lasts[idx]))
-            state_values.append(float(trends[idx]))
-
-        # ── Group 2: TCP Flags (12 x 4 = 48) ────────────────────────────────
-        for idx in _FLAG_INDICES:
-            state_values.append(float(means[idx]))
-            state_values.append(float(maxs[idx]))
-            state_values.append(float(lasts[idx]))
-            state_values.append(float(deltas[idx]))
-
-        # ── Group 3: Shape Metrics (33 x 2 = 66) ────────────────────────────
-        for idx in _SHAPE_INDICES:
-            state_values.append(float(means[idx]))
-            state_values.append(float(lasts[idx]))
+        # ── Groups 1–3: Vectorized per-index aggregates (150 + 48 + 66 = 264 dims) ──
+        g1 = np.column_stack([
+            means[self._cont_idx],
+            stds[self._cont_idx],
+            maxs[self._cont_idx],
+            lasts[self._cont_idx],
+            trends[self._cont_idx],
+        ]).ravel()
+        g2 = np.column_stack([
+            means[self._flag_idx],
+            maxs[self._flag_idx],
+            lasts[self._flag_idx],
+            deltas[self._flag_idx],
+        ]).ravel()
+        g3 = np.column_stack([
+            means[self._shape_idx],
+            lasts[self._shape_idx],
+        ]).ravel()
 
         # ── Group 4: Endpoints (6 derived metrics) ──────────────────────────
         last_dst_port = float(lasts[_IDX_DST_PORT])
@@ -275,14 +277,14 @@ class NetworkStateEncoder:
         tcp_ratio = float(np.mean(W[:, _IDX_PROTOCOL] == 6))
         udp_ratio = float(np.mean(W[:, _IDX_PROTOCOL] == 17))
 
-        state_values.extend([
+        g4 = np.array([
             last_dst_port,
             last_proto,
             unique_dst,
             unique_src,
             tcp_ratio,
             udp_ratio,
-        ])
+        ], dtype=np.float32)
 
         # ── Group 5: Macro Network Indicators (10 derived metrics) ──────────
         total_fwd_bytes = float(np.sum(W[:, _IDX_TOT_FWD_BYTES]))
@@ -322,10 +324,9 @@ class NetworkStateEncoder:
             "macro_flow_density": flow_density,
         }
 
-        for m_name in GROUP_MACRO_INDICATORS:
-            state_values.append(macro_dict[m_name])
+        g5 = np.array([macro_dict[m_name] for m_name in GROUP_MACRO_INDICATORS], dtype=np.float32)
 
-        state_arr = np.array(state_values, dtype=np.float32)
+        state_arr = np.concatenate((g1, g2, g3, g4, g5)).astype(np.float32, copy=False)
         # Ensure exact finiteness
         state_arr = np.nan_to_num(state_arr, nan=0.0, posinf=0.0, neginf=0.0)
         return state_arr, macro_dict

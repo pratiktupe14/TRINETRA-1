@@ -1,0 +1,67 @@
+{
+  "manifest_version": "3.2.0",
+  "phase": "3.2",
+  "generated_at": "2026-11-15T04:08:29.371661+00:00",
+  "safety_mode": true,
+  "evaluation_mode": "Isolated Offline Scientific Research",
+  "checkpoints": {
+    "production_checkpoint": {
+      "path": "artifacts/world_model/best_model.pt",
+      "expected_sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "verified_sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "status": "UNTOUCHED_BIT_IDENTICAL"
+    },
+    "candidate_c_checkpoint": {
+      "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt",
+      "expected_sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "verified_sha256": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "status": "UNTOUCHED_BIT_IDENTICAL"
+    },
+    "candidate_c_scaler": {
+      "path": "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib",
+      "expected_sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "verified_sha256": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "status": "UNTOUCHED_BIT_IDENTICAL"
+    }
+  },
+  "datasets": [
+    {
+      "name": "CIC-IDS2017 Archive",
+      "path": "D:\\TRINETRA\\file\\archive.zip",
+      "sha256": "51c868a526d3ad493ca0cdd6630d9cb608b6818c19a5bb883c017bf3ad48b666",
+      "sessions": [
+        "Friday-WorkingHours-Morning",
+        "Thursday-WorkingHours-Afternoon-Infilteration"
+      ]
+    },
+    {
+      "name": "CTU-13 Scenario 10",
+      "path": "D:\\software download\\CTU13\\CTU-13-Dataset\\10\\capture20110818.binetflow",
+      "sha256": "8ae44d50e48fdff5b810b741b7824999ccf474081676562a54aa2b23d55d556f",
+      "scenario": "Neris Botnet Capture 10"
+    }
+  ],
+  "feature_architecture": {
+    "canonical_dimensions": 280,
+    "label_free_verified": true,
+    "forbidden_attributes_excluded": [
+      "label",
+      "y_true",
+      "ground_truth",
+      "attack",
+      "class"
+    ]
+  },
+  "configurations": [
+    "Config 1: World Model Only",
+    "Config 2: Sentinel Only",
+    "Config 3: Temporal Signal Only",
+    "Config 4: Adaptive Baseline Only",
+    "Config 5: Behaviour Plus Temporal",
+    "Config 6: Behaviour Plus Adaptive Baseline",
+    "Config 7: World Model Plus Temporal",
+    "Config 8: Full Research Correlation",
+    "Config 9: Full Research Correlation w/o World Model",
+    "Config 10: Simple Statistical Baseline"
+  ]
+}

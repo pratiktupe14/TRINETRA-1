@@ -1,0 +1,102 @@
+# TRINETRA — Phase 6.1.2 Candidate D (MultiScaleGroupGatedTCN) Training & Acceptance Configuration
+# Pre-registered configuration before full Candidate D training (NOT executed in Phase 6.1.2).
+
+phase: "6.1.2"
+candidate_name: "CandidateD_MultiScaleGroupGatedTCN"
+training_executed: false
+safe_mode: true
+promote_candidate_c: false
+promote_candidate_d: false
+disconnect_from_cyberheal_executor: true
+
+environment:
+  cuda_python: "D:\\TRINETRA\\.venv_cuda\\Scripts\\python.exe"
+  app_python_preserved: "D:\\TRINETRA\\TRINETRA-main\\.venv\\Scripts\\python.exe"
+  cache_and_memmap_root: "D:\\TRINETRA"
+  env_vars:
+    TMP: "D:\\TRINETRA\\tmp"
+    TEMP: "D:\\TRINETRA\\tmp"
+    TRINETRA_TEMP_DIR: "D:\\TRINETRA\\tmp"
+    PIP_CACHE_DIR: "D:\\TRINETRA\\pip_cache"
+    TORCH_HOME: "D:\\TRINETRA\\torch_cache"
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    PYTORCH_CUDA_ALLOC_CONF: "max_split_size_mb:32"
+
+resource_preflight_gates:
+  min_c_drive_free_gb: 15.0
+  min_ram_available_gb: 4.0
+  min_d_drive_free_gb: 15.0
+  initial_streaming_chunksize: 50000
+  min_streaming_chunksize: 10000
+  use_base_state_sequence_index_memmap: true
+
+model_architecture:
+  class: "shield_rca.world_model.candidate_d.MultiScaleGroupGatedTCN"
+  parameter_budget_max: 500000
+  domain_a_cic_280d:
+    state_dim: 280
+    measured_params: 297233
+    hidden_dim: 96
+    tcn_dilations: [1, 2, 4]
+    context_len: 8
+    horizons: [1, 3, 5]
+    provenance_dim: 4
+  domain_b_ctu13_netflow_65d:
+    state_dim: 65
+    measured_params: 252003
+    hidden_dim: 96
+    tcn_dilations: [1, 2, 4]
+    context_len: 8
+    horizons: [1, 3, 5]
+    provenance_dim: 4
+
+training_hyperparameters:
+  device: "cuda:0"
+  precision: "FP32"
+  batch_size: 256
+  num_workers: 0
+  pin_memory: false
+  optimizer: "AdamW"
+  lr: 0.001
+  weight_decay: 0.0001
+  seeds: [42, 1337, 2026]
+  early_stopping_patience: 4
+  checkpoint_every_epoch: true
+  cpu_fallback_supported: true
+
+preprocessing_v2:
+  class: "shield_rca.forecasting_research.memmap_streaming.ResearchFeaturePreprocessorV2"
+  schema_version: "2.0.0-research"
+  transform: "symlog_then_train_only_masked_welford_standardize"
+  clip_abs_before_symlog: 1000000000000.0
+  clip_z: 12.0
+  constant_std_threshold: 0.000001
+  boundary_exclusion_buffer: 12  # (T - 1) + k_max = (8 - 1) + 5
+
+frozen_baselines_to_compare:
+  - "Persistence"
+  - "MeanStateBaseline"
+  - "StateResidualDynamicsModel_Production_v1"
+  - "GRUDynamicsWorldModel"
+  - "GRUAttentionDynamicsWorldModel"
+  - "TemporalContextResidualModel_CandidateC"
+  - "MultiScaleGroupGatedTCN_CandidateD"
+
+pre_registered_acceptance_criteria:
+  forecasting_cic2017_z_mae_max: 0.220
+  forecasting_cse2018_30s_bins_gain_vs_persistence_pct_min: 0.0
+  protocol_c_botnet_roc_auc_min: 0.70
+  protocol_c_botnet_pr_auc_min: 0.25
+  protocol_c_botnet_precision_min: 0.25
+  protocol_c_botnet_fpr_max: 0.01
+  false_warnings_per_1k_benign_max: 5.0
+  cse2018_known_event_recall_min: 0.714
+  cse2018_unseen_event_recall_min: 0.40
+  ctu13_unseen_bot_recall_min: 0.33
+  validation_ece_max: 0.05
+  conformal_90pct_shift_coverage_min: 0.85
+  single_sample_cpu_latency_p99_ms_max: 5.0
+  negative_control_permutation_roc_auc_range: [0.45, 0.55]
+

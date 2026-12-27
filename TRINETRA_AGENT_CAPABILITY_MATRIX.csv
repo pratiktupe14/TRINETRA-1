@@ -1,0 +1,16 @@
+component,file,role,inputs,outputs,status
+IntakeAgent,src/shield_rca/langgraph_core.py,Alert normalization & provenance stamping,"alert_payload, incident_type","normalized_alert, ALERT_INTAKE evidence",VERIFIED
+SentinelAgent,src/shield_rca/langgraph_core.py,Telemetry & anomaly extraction,"normalized_alert, state vectors","anomalies list, ANOMALY evidence",VERIFIED
+ThreatIntelAgent,src/shield_rca/langgraph_core.py,100% offline IOC & AssetContext correlation,"target_ip, offline stores","threat_intel, CONTEXT evidence",VERIFIED
+DiagnosisAgent,src/shield_rca/agent_orchestrator.py,Composite Intake + Sentinel orchestrator,AgentState,normalized_alert + persisted anomalies,VERIFIED
+CausorAgent,src/shield_rca/langgraph_core.py,Multi-hypothesis Root Cause Analysis,"anomalies, threat_intel, assets, drivers",root_cause (supporting/conflicting/missing/alt),VERIFIED
+PlannerAgent,src/shield_rca/langgraph_core.py,Least-disruptive typed ResponseProposal,"diagnosis_status, asset_criticality, experimental flags","remediation_plan, rollback_plan, plan_hash",VERIFIED
+GuardianAgent,src/shield_rca/langgraph_core.py,"18-check safety, OOD/exp, scope & injection veto","response_proposal, asset, evidence, experimental flags","GuardianDecisionRecord, approved_for_pipeline",VERIFIED
+ApprovalGate,src/shield_rca/agent_orchestrator.py,SHA-256 plan-bound human authorization gate,"AgentState, GuardianDecisionRecord",ApprovalRecord (PENDING/EXPIRED/REVOKED),VERIFIED
+ExecutorAgent,src/shield_rca/langgraph_core.py,Isolated SAFE_MODE=True simulation execution,"approved plan, SafeSimulationEnvironment","execution_results, virtual state_before/after",VERIFIED
+VerifierAgent,src/shield_rca/langgraph_core.py,TRR & residual risk verification,"execution_results, before/after metrics",VerificationReport (VERIFIED_SIMULATED/FAILED),VERIFIED
+FinalStatusAgent,src/shield_rca/agent_orchestrator.py,Honest finite-state lifecycle terminal setter,"verification_passed, guardian_approved, status",IncidentStatus + final_outcome,VERIFIED
+EscalationAgent,src/shield_rca/langgraph_core.py,Human SOC escalation on timeout/failure,failed/blocked state,status=ESCALATED,VERIFIED
+ReflectiveLearningAgent,src/shield_rca/langgraph_core.py,Offline RLM capture (autonomous mutation forbidden),completed/rejected AgentState,LearningRecord JSONL + SQLite row,VERIFIED
+ScribeAgent,src/shield_rca/langgraph_core.py,Hash-linked audit closure & log finalization,final AgentState,Audit chain event + blockchain hash,VERIFIED
+CommanderAgent,src/shield_rca/agent_orchestrator.py,"Central async workflow, timeout & rollback coordinator",AgentState / approval_id,Full orchestrated incident lifecycle,VERIFIED
