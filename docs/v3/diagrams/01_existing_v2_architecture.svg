@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+  <rect width="1100" height="440" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="550" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">TRINETRA v2.0 — Existing Verified Baseline Architecture (v2.0.0)</text>
+  <text x="550" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">SAFE_MODE=True • Physical-host remediation HOST_DISABLED • Level 4 DESIGN_ONLY_DISABLED</text>
+
+  <rect x="30" y="76" width="330" height="106" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="195" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">Network Telemetry (EXISTING)</text>
+  <text x="195" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#0f172a" text-anchor="middle">Domain A: 280-D Zero-IP (CIC-17 / CSE-18 / Wi-Fi)</text>
+  <text x="195" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Domain B: 31-D/65-D CTU-13 (Strictly Isolated)</text>
+  <text x="195" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0369a1" text-anchor="middle">OPERATIONAL_READ_ONLY • Zero payload storage</text>
+
+  <rect x="385" y="76" width="330" height="106" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="550" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">v2.0 Domain Packages (9 EXISTING)</text>
+  <text x="550" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#0f172a" text-anchor="middle">endpoint • malware • firewall • system_recovery</text>
+  <text x="550" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">code_security • containment • backup_recovery</text>
+  <text x="550" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#15803d" text-anchor="middle">Read-only on host • Fixture-verified in lab</text>
+
+  <rect x="740" y="76" width="330" height="106" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="905" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">Research Intelligence (SHADOW/SIM)</text>
+  <text x="905" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#0f172a" text-anchor="middle">Frozen WM + 25 unpromoted shadows (C–G)</text>
+  <text x="905" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">action_world_model (B2 Ridge, 128 sim records)</text>
+  <text x="905" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#b45309" text-anchor="middle">0/25 experimental models promoted</text>
+
+  <rect x="30" y="210" width="1040" height="84" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="550" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Unified CyberHeal v2.0 Orchestrator (14 Roles) + Guardian Safety Engine (19+ Checks)</text>
+  <text x="550" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">SHA-256 Approval CAS • ExecutionFence • Simulation &amp; Disposable Fixtures Only • Physical Host HOST_DISABLED</text>
+  <text x="550" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#dc2626" font-weight="600" text-anchor="middle">Autonomous Level 4: DESIGN_ONLY_DISABLED</text>
+
+  <rect x="30" y="320" width="505" height="90" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="282" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">FastAPI Backend (260 Paths / 265 Operations)</text>
+  <text x="282" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">27 API modules • Operator token auth • WAL SQLite v2</text>
+  <text x="282" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">13 tables (12 app + sqlite_sequence) • Hash-chained audit_events</text>
+
+  <rect x="565" y="320" width="505" height="90" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="817" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">React 18 + Vite 6 Console (75 Pages)</text>
+  <text x="817" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">18 core + 57 v2.0 domain pages • 1,676 build modules</text>
+  <text x="817" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Enterprise light theme • WebSocket telemetry</text>
+
+  <line x1="195" y1="182" x2="195" y2="210" stroke="#475569" stroke-width="1.5"/>
+  <line x1="550" y1="182" x2="550" y2="210" stroke="#475569" stroke-width="1.5"/>
+  <line x1="905" y1="182" x2="905" y2="210" stroke="#475569" stroke-width="1.5"/>
+  <line x1="282" y1="294" x2="282" y2="320" stroke="#475569" stroke-width="1.5"/>
+  <line x1="817" y1="294" x2="817" y2="320" stroke="#475569" stroke-width="1.5"/>
+</svg>

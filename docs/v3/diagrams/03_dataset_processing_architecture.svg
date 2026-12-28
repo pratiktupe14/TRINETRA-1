@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="240" viewBox="0 0 1100 240">
+  <rect width="1100" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="550" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">TRINETRA v3.0 — Dataset Processing Pipeline (Streaming &amp; Integrity-Gated)</text>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="28" y="64" width="190" height="118" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="123" y="90" font-size="12" font-weight="700" fill="#0369a1">1. Raw Verified Store</text>
+    <text x="123" y="112" font-size="10" fill="#0f172a">393 files • 01–07_</text>
+    <text x="123" y="130" font-size="10" fill="#334155">SHA-256 + 7z CRC OK</text>
+    <text x="123" y="148" font-size="10" fill="#64748b">Do not bulk-extract</text>
+    <text x="123" y="166" font-size="9" fill="#0369a1">EXISTING</text>
+
+    <rect x="242" y="64" width="190" height="118" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="337" y="90" font-size="12" font-weight="700" fill="#15803d">2. Streaming Parser</text>
+    <text x="337" y="112" font-size="10" fill="#0f172a">Chunked gz / zip / csv</text>
+    <text x="337" y="130" font-size="10" fill="#334155">Schema &amp; domain guard</text>
+    <text x="337" y="148" font-size="10" fill="#64748b">Bounded RAM footprint</text>
+    <text x="337" y="166" font-size="9" fill="#15803d">PLANNED (Phase 9.0)</text>
+
+    <rect x="456" y="64" width="190" height="118" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="551" y="90" font-size="12" font-weight="700" fill="#0369a1">3. Parquet &amp; DuckDB</text>
+    <text x="551" y="112" font-size="10" fill="#0f172a">12_processed/parquet/</text>
+    <text x="551" y="130" font-size="10" fill="#334155">Temporal partitioning</text>
+    <text x="551" y="148" font-size="10" fill="#64748b">Leakage-free splits</text>
+    <text x="551" y="166" font-size="9" fill="#0369a1">PLANNED</text>
+
+    <rect x="670" y="64" width="190" height="118" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="765" y="90" font-size="12" font-weight="700" fill="#b45309">4. Feature &amp; Knowledge</text>
+    <text x="765" y="112" font-size="10" fill="#0f172a">Domain A/B separated</text>
+    <text x="765" y="130" font-size="10" fill="#334155">KB/Rules NOT ML labels</text>
+    <text x="765" y="148" font-size="10" fill="#64748b">Train-only scalers</text>
+    <text x="765" y="166" font-size="9" fill="#b45309">PLANNED</text>
+
+    <rect x="884" y="64" width="190" height="118" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="979" y="90" font-size="12" font-weight="700" fill="#6d28d9">5. Model / Eval Sets</text>
+    <text x="979" y="112" font-size="10" fill="#0f172a">12_processed/training</text>
+    <text x="979" y="130" font-size="10" fill="#334155">Causal 08_/09_ future</text>
+    <text x="979" y="148" font-size="10" fill="#64748b">Provenance manifests</text>
+    <text x="979" y="166" font-size="9" fill="#6d28d9">PLANNED</text>
+  </g>
+  <line x1="218" y1="123" x2="242" y2="123" stroke="#475569" stroke-width="2"/>
+  <line x1="432" y1="123" x2="456" y2="123" stroke="#475569" stroke-width="2"/>
+  <line x1="646" y1="123" x2="670" y2="123" stroke="#475569" stroke-width="2"/>
+  <line x1="860" y1="123" x2="884" y2="123" stroke="#475569" stroke-width="2"/>
+  <text x="550" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">External refs kept read-only (CIC-IDS2017, CSE-CIC-IDS2018, CTU-13.zip) • HTML web assets quarantined in 99_unclassified/</text>
+</svg>

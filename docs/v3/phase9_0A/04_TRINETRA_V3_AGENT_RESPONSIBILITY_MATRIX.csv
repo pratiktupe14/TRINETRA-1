@@ -1,0 +1,15 @@
+role_name,type,execution_authority,v3_plan
+CommanderAgent,Helper,COORDINATOR,EXTEND_EXISTING
+IntakeAgent,LangGraph Node,NONE,REUSE_AS_IS
+SentinelAgent,LangGraph Node,NONE,EXTEND_EXISTING
+ThreatIntelAgent,LangGraph Node,NONE,EXTEND_EXISTING
+DiagnosisAgent,Helper,NONE,EXTEND_EXISTING
+CausorAgent,LangGraph Node,NONE,EXTEND_EXISTING
+PlannerAgent,LangGraph Node,NONE,EXTEND_EXISTING
+GuardianAgent,LangGraph Node,POLICY_GATE,EXTEND_EXISTING
+ApprovalGate,Helper,HUMAN_APPROVAL_GATE,REUSE_AS_IS
+ExecutorAgent,LangGraph Node,FIXTURE_OR_LAB_ONLY,EXTEND_EXISTING
+VerifierAgent,LangGraph Node,NONE,EXTEND_EXISTING
+FinalStatusAgent,Helper,NONE,REUSE_AS_IS
+ScribeAgent,LangGraph Node,NONE,REUSE_AS_IS
+ReflectiveLearningAgent,Helper,ADVISORY_ONLY,EXTEND_EXISTING

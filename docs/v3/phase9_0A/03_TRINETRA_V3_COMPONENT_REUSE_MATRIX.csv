@@ -1,0 +1,18 @@
+component,path_rel,classification,notes
+Network Telemetry & 280-D Encoder,src/shield_rca/,REUSE_AS_IS,Domain A/B strictly isolated
+Production World Model (Frozen),artifacts/world_model/,REUSE_AS_IS,Bit-identical to v1.0.0
+Shadow Models C-G (25 entries),artifacts/world_model/candidates/,EXPERIMENTAL,0/25 promoted
+CyberHeal Orchestrator (14 roles),src/shield_rca/v2/cyberheal_v2/,EXTEND_EXISTING,Zero duplicate agents
+Protected Guard & Isolation,src/shield_rca/v2/protected_guard.py,REUSE_AS_IS,build_isolated_test_env()
+Endpoint Package (6 files),src/shield_rca/v2/endpoint/,REUSE_AS_IS,Read-only host telemetry
+Malware Package (6 files),src/shield_rca/v2/malware/,EXTEND_EXISTING,Removal HOST_DISABLED
+Firewall Package (6 files),src/shield_rca/v2/firewall/,EXTEND_EXISTING,Host writes HOST_DISABLED
+Code Security Package (7 files),src/shield_rca/v2/code_security/,EXTEND_EXISTING,Fixture patch/rollback OK
+System Recovery Package (7 files),src/shield_rca/v2/system_recovery/,EXTEND_EXISTING,Fixture recovery OK
+Containment Package (7 files),src/shield_rca/v2/containment/,REQUIRES_VALIDATION,VM isolation pending
+Backup Recovery Package (7 files),src/shield_rca/v2/backup_recovery/,EXTEND_EXISTING,Immutable tier planned
+Action World Model Package (6 files),src/shield_rca/v2/action_world_model/,EXPERIMENTAL,Simulated B2 Ridge baseline
+FastAPI Backend (27 modules),configs/api/,EXTEND_EXISTING,260 paths / 265 operations
+React Frontend (75 pages),src/pages/,EXTEND_EXISTING,"1,676 Vite modules"
+SQLite WAL v2 Operational DB,artifacts/incidents/cyberheal.db,REUSE_AS_IS,"13 tables, 801 audit links intact"
+PostgreSQL / DuckDB / Parquet,PLANNED,PLANNED,Not installed yet
