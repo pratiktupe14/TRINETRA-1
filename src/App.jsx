@@ -102,6 +102,10 @@ const ParquetStorageExplorerPage = lazy(() => import('./pages/data_engineering/P
 const FeatureEngineeringWorkspacePage = lazy(() => import('./pages/data_engineering/FeatureEngineeringWorkspacePage'));
 const AnalyticalQueryExplorerPage = lazy(() => import('./pages/data_engineering/AnalyticalQueryExplorerPage'));
 const ProcessingHistoryProvenancePage = lazy(() => import('./pages/data_engineering/ProcessingHistoryProvenancePage'));
+const ProcessingWorkerMonitorPage = lazy(() => import('./pages/data_engineering/ProcessingWorkerMonitorPage'));
+const SecurityKnowledgeNormalizationPage = lazy(() => import('./pages/data_engineering/SecurityKnowledgeNormalizationPage'));
+const DataRelationshipExplorerPage = lazy(() => import('./pages/data_engineering/DataRelationshipExplorerPage'));
+const DatasetLineageIntegrityPage = lazy(() => import('./pages/data_engineering/DatasetLineageIntegrityPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -592,6 +596,14 @@ export default function App() {
         return <AnalyticalQueryExplorerPage refreshSignal={refreshSignal} />;
       case 'de_provenance_history':
         return <ProcessingHistoryProvenancePage refreshSignal={refreshSignal} />;
+      case 'de_worker_monitor':
+        return <ProcessingWorkerMonitorPage refreshSignal={refreshSignal} />;
+      case 'de_semantic_knowledge':
+        return <SecurityKnowledgeNormalizationPage refreshSignal={refreshSignal} />;
+      case 'de_relationship_explorer':
+        return <DataRelationshipExplorerPage refreshSignal={refreshSignal} />;
+      case 'de_lineage_integrity':
+        return <DatasetLineageIntegrityPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

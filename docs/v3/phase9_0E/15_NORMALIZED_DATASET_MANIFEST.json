@@ -1,0 +1,11 @@
+{
+  "phase": "9.0E",
+  "schema_version": "3.1.0",
+  "manifest_location": "<DATASET_ROOT>/12_processed/manifests/semantic_knowledge_manifest_v3_1.json",
+  "datasets_processed": 11,
+  "total_output_rows": 83317,
+  "total_output_bytes": 1377826,
+  "parquet_tables_created": 18,
+  "phase9_0d_outputs_preserved": true,
+  "raw_datasets_unchanged": true
+}

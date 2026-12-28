@@ -9,12 +9,14 @@ Namespace: /api/v3/data-engineering
 
 from __future__ import annotations
 
+import json
 import os
 import time
 import uuid
 from pathlib import Path
 from typing import Any
 
+import polars as pl
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
@@ -24,6 +26,11 @@ from shield_rca.v3.data_engineering.adapters import DATASET_ADAPTERS
 from shield_rca.v3.data_engineering.jobs import ProcessingJobStore
 from shield_rca.v3.data_engineering.quality import assess_parquet_quality, prepare_lazy_summary
 from shield_rca.v3.data_engineering.schemas import list_schemas
+from shield_rca.v3.data_engineering.benchmark_reconciliation import reconcile_phase9_0d_ratios
+from shield_rca.v3.data_engineering.job_lifecycle import InvalidJobTransitionError, JobState
+from shield_rca.v3.data_engineering.job_repository import JobRepository
+from shield_rca.v3.data_engineering.resource_governor import ResourceGovernor
+from shield_rca.v3.data_engineering.semantic_schemas import list_semantic_schemas
 from shield_rca.v3.data_engineering.service import (
     get_overview,
     load_processed_manifest,
@@ -288,3 +295,235 @@ async def de_cancel_job(job_id: str, request: Request):
         provenance=existing.get("provenance"),
     )
     return {"job_id": job_id, "status": "CANCELLED"}
+
+
+# ---------------------------------------------------------------------------
+# Phase 9.0E: Worker Monitor, Semantic Knowledge, Relationships & Lineage
+# ---------------------------------------------------------------------------
+
+def _job_repo() -> JobRepository:
+    override = os.getenv("TRINETRA_DE_JOBS_V2_DB", "").strip()
+    if override:
+        return JobRepository(Path(override))
+    pr = _processed_root()
+    if pr is not None:
+        return JobRepository(pr / "processing_metadata" / "de_jobs_v2.sqlite")
+    raise HTTPException(status_code=503, detail="Dataset root is not configured for worker job repository.")
+
+
+def _load_semantic_manifest() -> dict[str, Any]:
+    pr = _processed_root()
+    if pr is None:
+        return {"status": "UNCONFIGURED", "items": []}
+    mf = pr / "manifests" / "semantic_knowledge_manifest_v3_1.json"
+    if not mf.exists():
+        return {"status": "EMPTY", "items": []}
+    try:
+        return json.loads(mf.read_text(encoding="utf-8"))
+    except Exception:
+        return {"status": "ERROR", "items": []}
+
+
+class CreateWorkerJobRequest(BaseModel):
+    adapter_id: str = Field(..., min_length=2, max_length=64)
+    processing_scope: str = Field(default="BOUNDED_SAMPLE", pattern="^(FULL_DATASET|BOUNDED_SAMPLE|SYNTHETIC_FIXTURE)$")
+    max_rows: int = Field(default=2000, ge=1, le=50000)
+    idempotency_key: str | None = Field(default=None, max_length=128)
+
+
+class TransitionWorkerJobRequest(BaseModel):
+    target_state: str = Field(..., min_length=3, max_length=32)
+    stage: str | None = Field(default=None, max_length=64)
+
+
+@v3_data_engineering_router.get("/resources")
+async def de_resources():
+    adm = ResourceGovernor().evaluate(active_workers=0)
+    return {"allowed": adm.allowed, "status": adm.status, "reasons": adm.reasons, "snapshot": adm.snapshot}
+
+
+@v3_data_engineering_router.get("/worker/status")
+async def de_worker_status():
+    adm = ResourceGovernor().evaluate(active_workers=0)
+    try:
+        repo = _job_repo()
+        jobs = repo.list_jobs(limit=100)
+    except HTTPException:
+        jobs = []
+    by_state: dict[str, int] = {}
+    for j in jobs:
+        by_state[j["status"]] = by_state.get(j["status"], 0) + 1
+    active = next((j for j in jobs if j["status"] == JobState.RUNNING.value), None)
+    latest_cp = None
+    if active:
+        try:
+            latest_cp = _job_repo().get_latest_checkpoint(active["job_id"])
+        except Exception:
+            latest_cp = None
+    return {
+        "worker_mode": "SINGLE_WORKER_GOVERNED",
+        "active_job": active,
+        "latest_checkpoint": latest_cp,
+        "queue_length": by_state.get(JobState.QUEUED.value, 0),
+        "resource_blocked_count": by_state.get(JobState.RESOURCE_BLOCKED.value, 0),
+        "counts_by_state": by_state,
+        "resource_admission": {"allowed": adm.allowed, "status": adm.status, "reasons": adm.reasons, "snapshot": adm.snapshot},
+        "safe_mode": True,
+        "physical_host_remediation": "HOST_DISABLED",
+        "level4_autonomy": "DESIGN_ONLY_DISABLED",
+    }
+
+
+@v3_data_engineering_router.get("/worker/jobs")
+async def de_worker_jobs(status: str = Query(default=""), limit: int = Query(default=50, ge=1, le=200)):
+    try:
+        repo = _job_repo()
+        items = repo.list_jobs(status=status.strip().upper() or None, limit=limit)
+    except HTTPException:
+        return {"items": [], "total": 0, "status": "UNCONFIGURED"}
+    return {"items": items, "total": len(items), "status": "OK"}
+
+
+@v3_data_engineering_router.post("/worker/jobs")
+async def de_worker_create_job(body: CreateWorkerJobRequest, request: Request):
+    _require_operator_token(request)
+    adapter = next((a for a in DATASET_ADAPTERS if a["adapter_id"] == body.adapter_id), None)
+    if adapter is None:
+        raise HTTPException(status_code=404, detail=f"Unknown adapter_id: {body.adapter_id}")
+    if adapter["mode"] == "NO_EXECUTION":
+        raise HTTPException(status_code=400, detail="Code security benchmark sources are NO_EXECUTION isolated.")
+    job = _job_repo().create_job(
+        adapter_id=body.adapter_id,
+        processing_scope=body.processing_scope,
+        max_rows=body.max_rows,
+        idempotency_key=body.idempotency_key,
+    )
+    return job
+
+
+@v3_data_engineering_router.post("/worker/jobs/{job_id}/transition")
+async def de_worker_transition_job(job_id: str, body: TransitionWorkerJobRequest, request: Request):
+    _require_operator_token(request)
+    try:
+        return _job_repo().transition(job_id, body.target_state.upper(), stage=body.stage)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (InvalidJobTransitionError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@v3_data_engineering_router.get("/semantic/schemas")
+async def de_semantic_schemas():
+    items = list_semantic_schemas()
+    return {"schema_version": "3.1.0", "total": len(items), "items": items}
+
+
+@v3_data_engineering_router.get("/semantic/overview")
+async def de_semantic_overview():
+    mf = _load_semantic_manifest()
+    items = mf.get("items") or []
+    return {
+        "phase": mf.get("phase", "9.0E"),
+        "schema_version": mf.get("schema_version", "3.1.0"),
+        "generated_at": mf.get("generated_at"),
+        "datasets_processed": len(items),
+        "items": [
+            {
+                "dataset_id": it.get("dataset_id"),
+                "scope": it.get("scope"),
+                "outputs": [
+                    {"relative_path": o.get("relative_path"), "rows": o.get("rows"), "size_bytes": o.get("size_bytes"), "sha256_prefix": (o.get("sha256") or "")[:12]}
+                    for o in (it.get("outputs") or [])
+                ],
+                "validation_passed": (it.get("validation") or {}).get("passed", False),
+                "warnings": (it.get("validation") or {}).get("warnings", []),
+                "benchmark": it.get("benchmark"),
+            }
+            for it in items
+        ],
+    }
+
+
+@v3_data_engineering_router.get("/relationships")
+async def de_relationships(
+    source: str = Query(default="d3fend", pattern="^(d3fend|attack)$"),
+    search: str = Query(default="", max_length=80),
+    rel_type: str = Query(default="", max_length=64),
+    limit: int = Query(default=40, ge=1, le=100),
+):
+    pq_root = _parquet_root()
+    if pq_root is None:
+        return {"source": source, "entities_total": 0, "relationships_total": 0, "items": []}
+    if source == "d3fend":
+        ent_p = pq_root / "security_knowledge" / "mitre_d3fend" / "d3fend_entities.parquet"
+        rel_p = pq_root / "security_knowledge" / "mitre_d3fend" / "d3fend_relationships.parquet"
+        type_col = "relationship_type"
+        s_col, p_col, t_col = "source_entity_id", "predicate", "target_entity_id"
+    else:
+        ent_p = pq_root / "security_knowledge" / "mitre_attack" / "attack_entities_ics_mobile.parquet"
+        rel_p = pq_root / "security_knowledge" / "mitre_attack" / "attack_relationships_ics_mobile.parquet"
+        type_col = "relationship_type"
+        s_col, p_col, t_col = "source_ref", "relationship_type", "target_ref"
+
+    if not rel_p.exists():
+        return {"source": source, "entities_total": 0, "relationships_total": 0, "items": [], "status": "NOT_PROCESSED"}
+
+    ent_total = int(pl.scan_parquet(ent_p).select(pl.len()).collect().item()) if ent_p.exists() else 0
+    lf = pl.scan_parquet(rel_p)
+    rel_total = int(lf.select(pl.len()).collect().item())
+    if rel_type.strip():
+        lf = lf.filter(pl.col(type_col).str.to_lowercase().str.contains(rel_type.strip().lower(), literal=True))
+    if search.strip():
+        q = search.strip().lower()
+        lf = lf.filter(
+            pl.col(s_col).str.to_lowercase().str.contains(q, literal=True)
+            | pl.col(t_col).str.to_lowercase().str.contains(q, literal=True)
+        )
+    df = lf.limit(limit).collect()
+    rel_types_df = pl.scan_parquet(rel_p).group_by(type_col).len().sort("len", descending=True).limit(20).collect()
+    return {
+        "source": source,
+        "entities_total": ent_total,
+        "relationships_total": rel_total,
+        "relationship_types": rel_types_df.to_dicts(),
+        "items": df.to_dicts(),
+        "bounded_limit": limit,
+    }
+
+
+@v3_data_engineering_router.get("/lineage")
+async def de_lineage():
+    mf_90e = _load_semantic_manifest()
+    mf_90d = load_processed_manifest(_dataset_root())
+    try:
+        db_lineage = _job_repo().list_lineage(limit=100)
+    except HTTPException:
+        db_lineage = []
+    return {
+        "phase9_0d_manifest_items": len(mf_90d.get("items") or []),
+        "phase9_0e_manifest_items": len(mf_90e.get("items") or []),
+        "worker_lineage_records": db_lineage,
+        "semantic_items": [
+            {
+                "dataset_id": it.get("dataset_id"),
+                "scope": it.get("scope"),
+                "source_bytes_consumed": (it.get("benchmark") or {}).get("source_bytes_consumed"),
+                "outputs": [
+                    {"relative_path": o.get("relative_path"), "sha256_prefix": (o.get("sha256") or "")[:12], "rows": o.get("rows"), "size_bytes": o.get("size_bytes")}
+                    for o in (it.get("outputs") or [])
+                ],
+                "validation_passed": (it.get("validation") or {}).get("passed", False),
+            }
+            for it in (mf_90e.get("items") or [])
+        ],
+    }
+
+
+@v3_data_engineering_router.get("/benchmarks/reconciliation")
+async def de_benchmarks_reconciliation():
+    mf_90d = load_processed_manifest(_dataset_root())
+    mf_90e = _load_semantic_manifest()
+    return {
+        "phase9_0d_reconciliation": reconcile_phase9_0d_ratios(mf_90d.get("items") or []),
+        "phase9_0e_benchmarks": [it.get("benchmark") for it in (mf_90e.get("items") or []) if it.get("benchmark")],
+    }

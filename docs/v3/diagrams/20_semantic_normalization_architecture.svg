@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="300" fill="#f8fafc" rx="12"/>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Phase 9.0E Semantic Normalization Architecture (Schema v3.1.0)</text>
+  <rect x="30" y="75" width="190" height="165" rx="8" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="125" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Verified Sources (RO)</text>
+  <text x="125" y="124" text-anchor="middle" font-size="11" fill="#334155">D3FEND (26-col + catalog)</text>
+  <text x="125" y="144" text-anchor="middle" font-size="11" fill="#334155">ATT&amp;CK (ICS / Mobile)</text>
+  <text x="125" y="164" text-anchor="middle" font-size="11" fill="#334155">CWE v5.1 • CAPEC v3.9</text>
+  <text x="125" y="184" text-anchor="middle" font-size="11" fill="#334155">NVD 2.0 • OSV PyPI/npm</text>
+  <text x="125" y="204" text-anchor="middle" font-size="11" fill="#334155">KEV • EPSS • Vulnrich • VEX</text>
+  <rect x="260" y="75" width="210" height="165" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="365" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Dedicated Adapters</text>
+  <text x="365" y="128" text-anchor="middle" font-size="11" fill="#1e40af">URI &amp; STIX ID preservation</text>
+  <text x="365" y="150" text-anchor="middle" font-size="11" fill="#1e40af">Missing (None) != False</text>
+  <text x="365" y="172" text-anchor="middle" font-size="11" fill="#1e40af">Multi-assessment NVD kept</text>
+  <text x="365" y="194" text-anchor="middle" font-size="11" fill="#1e40af">PEP 440 / SemVer ordering</text>
+  <text x="365" y="216" text-anchor="middle" font-size="11" fill="#1e40af">Archive member guards</text>
+  <rect x="510" y="75" width="200" height="165" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="610" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Quality &amp; Graph Check</text>
+  <text x="610" y="128" text-anchor="middle" font-size="11" fill="#166534">Dangling internal refs</text>
+  <text x="610" y="150" text-anchor="middle" font-size="11" fill="#166534">External ref separation</text>
+  <text x="610" y="172" text-anchor="middle" font-size="11" fill="#166534">Same-label distinct IDs</text>
+  <text x="610" y="194" text-anchor="middle" font-size="11" fill="#166534">Prob/score range gates</text>
+  <rect x="750" y="75" width="180" height="165" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="840" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">Versioned Parquet</text>
+  <text x="840" y="128" text-anchor="middle" font-size="11" fill="#5b21b6">16 Typed Schemas</text>
+  <text x="840" y="150" text-anchor="middle" font-size="11" fill="#5b21b6">ZSTD atomic commits</text>
+  <text x="840" y="172" text-anchor="middle" font-size="11" fill="#5b21b6">9.0D outputs untouched</text>
+  <text x="840" y="194" text-anchor="middle" font-size="10" fill="#6d28d9">Advisory Only (SAFE_MODE)</text>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#a20)">
+    <line x1="220" y1="158" x2="258" y2="158"/><line x1="470" y1="158" x2="508" y2="158"/><line x1="710" y1="158" x2="748" y2="158"/>
+  </g>
+  <defs><marker id="a20" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#475569"/></marker></defs>
+  <text x="480" y="274" text-anchor="middle" font-size="11" fill="#64748b">Operational: SQLite/Parquet/PyArrow/Polars/DuckDB • Optional: PostgreSQL • Future: Redis/pgvector/S3</text>
+</svg>

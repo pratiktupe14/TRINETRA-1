@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="270" fill="#f8fafc" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Normalized Knowledge Storage Layout (12_processed)</text>
+  <rect x="40" y="65" width="270" height="150" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="58" y="92" font-size="12" font-weight="700" fill="#1e3a8a">parquet/security_knowledge/</text>
+  <text x="58" y="116" font-size="11" fill="#1e40af">• mitre_d3fend/ (entities + rels)</text>
+  <text x="58" y="138" font-size="11" fill="#1e40af">• mitre_attack/ (ICS + Mobile)</text>
+  <text x="58" y="160" font-size="11" fill="#1e40af">• mitre_cwe/ (weaknesses + rels)</text>
+  <text x="58" y="182" font-size="11" fill="#1e40af">• mitre_capec/ (patterns + rels)</text>
+  <rect x="330" y="65" width="290" height="150" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="348" y="92" font-size="12" font-weight="700" fill="#065f46">parquet/vulnerability_intelligence/</text>
+  <text x="348" y="116" font-size="11" fill="#047857">• nvd/ (vulns + assessments)</text>
+  <text x="348" y="138" font-size="11" fill="#047857">• osv_pypi/ &amp; osv_npm/</text>
+  <text x="348" y="160" font-size="11" fill="#047857">• cisa_kev/ &amp; first_epss/</text>
+  <text x="348" y="182" font-size="11" fill="#047857">• cisa_vulnrichment/ &amp; vex/</text>
+  <rect x="640" y="65" width="240" height="150" rx="8" fill="#fefce8" stroke="#eab308"/>
+  <text x="658" y="92" font-size="12" font-weight="700" fill="#713f12">processing_metadata/</text>
+  <text x="658" y="116" font-size="11" fill="#854d0e">• de_jobs_v2.sqlite (OPERATIONAL)</text>
+  <text x="658" y="138" font-size="11" fill="#854d0e">• semantic_knowledge_manifest</text>
+  <text x="658" y="164" font-size="10" fill="#a16207">Future: PostgreSQL / Redis /</text>
+  <text x="658" y="180" font-size="10" fill="#a16207">pgvector / S3 (NOT operational)</text>
+  <text x="460" y="242" text-anchor="middle" font-size="11" fill="#64748b">All artifacts excluded from Git • Legacy operational cyberheal.db never written by workers</text>
+</svg>

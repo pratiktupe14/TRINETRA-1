@@ -1,0 +1,12 @@
+dataset_id,adapter_function,format,scope_executed,output_rows,output_bytes,eq_compression_ratio,status
+ti_mitre_d3fend_v3_1,normalize_d3fend,CSV(26-col+catalog),FULL_DATASET,44544,318055,23.159,PASS
+ti_mitre_attack_ics_mobile_v3_1,normalize_mitre_attack_stix,STIX_JSON,FULL_DATASET,5221,292411,39.116,PASS
+vuln_mitre_cwe_v3_1,normalize_mitre_cwe_zip,ZIP(XML),FULL_DATASET,2615,96825,198.309,PASS
+ti_mitre_capec_v3_1,normalize_mitre_capec_zip,ZIP(XML),FULL_DATASET,2554,119306,32.27,PASS
+vuln_nvd_2003_v3_1,normalize_nvd_zip,ZIP(JSON_2.0),FULL_DATASET,3094,46264,171.067,PASS
+vuln_osv_pypi_sample_500,normalize_osv_zip,ZIP(JSON),BOUNDED_SAMPLE,1381,63137,39.073,PASS
+vuln_osv_npm_sample_500,normalize_osv_zip,ZIP(JSON),BOUNDED_SAMPLE,1199,59357,27.107,PASS
+vuln_cisa_kev_v3_1,normalize_cisa_kev_csv,CSV(12-col),FULL_DATASET,1867,106311,11.566,PASS
+vuln_first_epss_sample_5k_v3_1,normalize_first_epss_gz,GZ(CSV),BOUNDED_SAMPLE,5000,74270,2.006,PASS
+vuln_cisa_vulnrichment_500,normalize_cisa_vulnrichment_zip,ZIP(CVE5_JSON),BOUNDED_SAMPLE,500,10268,484.151,PASS
+vuln_vexhub_sample_100,normalize_vexhub_zip,ZIP(OpenVEX),BOUNDED_SAMPLE,15342,191622,47.322,PASS

@@ -428,6 +428,30 @@ export const NAV_GROUPS = [
         icon: History,
         description: 'End-to-end SHA-256 lineage, throughput & DuckDB cold/warm latency',
       },
+      {
+        id: 'de_worker_monitor',
+        label: 'Worker Monitor',
+        icon: Cpu,
+        description: 'Governed single-worker status, queue, leases, heartbeats & resource guards',
+      },
+      {
+        id: 'de_semantic_knowledge',
+        label: 'Knowledge Normalization',
+        icon: Boxes,
+        description: 'D3FEND, ATT&CK, CWE, CAPEC, NVD, OSV, KEV, EPSS, Vulnrichment & VEX tables',
+      },
+      {
+        id: 'de_relationship_explorer',
+        label: 'Relationship Explorer',
+        icon: Share2,
+        description: 'Bounded searchable entity & predicate graph explorer',
+      },
+      {
+        id: 'de_lineage_integrity',
+        label: 'Lineage & Integrity',
+        icon: FileCheck2,
+        description: 'Source-to-output lineage & Phase 9.0D equivalent-scope reconciliation',
+      },
     ],
   },
 ];

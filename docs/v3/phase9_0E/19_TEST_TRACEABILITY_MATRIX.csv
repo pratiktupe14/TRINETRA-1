@@ -1,0 +1,7 @@
+requirement,test_file,test_function,status
+D3FEND predicate & same-label distinct entities,tests/test_phase9_0e_data_engineering_hardening.py,test_d3fend_preserves_predicates_and_distinct_same_label_entities,PASS
+Ecosystem-aware version semantics (PEP440/SemVer),tests/test_phase9_0e_data_engineering_hardening.py,test_knowledge_adapters_and_ecosystem_version_semantics,PASS
+ATT&CK/CWE/CAPEC/NVD/OSV/KEV/EPSS/Vulnrichment/VEX,tests/test_phase9_0e_data_engineering_hardening.py,test_knowledge_adapters_and_ecosystem_version_semantics,PASS
+Worker lifecycle/idempotency/claim/stale recovery/resource guard/mutation,tests/test_phase9_0e_data_engineering_hardening.py,test_job_lifecycle_worker_pause_resume_cancel_recovery_and_resource_guard,PASS
+Equivalent-scope compression & 9.0D reconciliation,tests/test_phase9_0e_data_engineering_hardening.py,test_equivalent_scope_benchmarks_and_reconciliation,PASS
+Phase 9.0E API routes & operator auth (401) & state machine (400),tests/test_phase9_0e_data_engineering_hardening.py,test_phase9_0e_api_endpoints_and_operator_auth,PASS

@@ -1,0 +1,24 @@
+{
+  "schema_version": "3.1.0",
+  "phase": "9.0E",
+  "legacy_domain_a_280d_isolated": true,
+  "legacy_domain_b_ctu13_isolated": true,
+  "tables": [
+    {"schema_id": "d3fend_entities", "primary_key": "entity_id", "domain": "SECURITY_KNOWLEDGE"},
+    {"schema_id": "d3fend_relationships", "primary_key": "relationship_id", "domain": "SECURITY_KNOWLEDGE"},
+    {"schema_id": "attack_entities", "primary_key": "stix_id", "domain": "SECURITY_KNOWLEDGE"},
+    {"schema_id": "attack_relationships", "primary_key": "stix_id", "domain": "SECURITY_KNOWLEDGE"},
+    {"schema_id": "cwe_weaknesses", "primary_key": "cwe_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "cwe_relationships", "primary_key": "relationship_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "capec_patterns", "primary_key": "capec_id", "domain": "SECURITY_KNOWLEDGE"},
+    {"schema_id": "capec_relationships", "primary_key": "relationship_id", "domain": "SECURITY_KNOWLEDGE"},
+    {"schema_id": "nvd_vulnerabilities", "primary_key": "cve_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "nvd_assessments", "primary_key": "assessment_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "osv_vulnerabilities", "primary_key": "osv_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "osv_affected_packages", "primary_key": "record_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "kev_entries", "primary_key": "cve_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "epss_scores", "primary_key": "cve_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "vulnrichment_entries", "primary_key": "cve_id", "domain": "VULNERABILITY_INTELLIGENCE"},
+    {"schema_id": "vex_statements", "primary_key": "statement_id", "domain": "VULNERABILITY_INTELLIGENCE"}
+  ]
+}

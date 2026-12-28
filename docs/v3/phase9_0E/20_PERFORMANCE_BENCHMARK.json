@@ -1,0 +1,16 @@
+{
+  "phase": "9.0E",
+  "api_latencies_ms": {
+    "/api/v3/data-engineering/overview": 197.37,
+    "/api/v3/data-engineering/worker/status": 65.36,
+    "/api/v3/data-engineering/semantic/overview": 17.3,
+    "/api/v3/data-engineering/relationships?source=d3fend&limit=40": 38.47,
+    "/api/v3/data-engineering/lineage": 39.68,
+    "/api/v3/data-engineering/benchmarks/reconciliation": 22.64
+  },
+  "vite_build_seconds": 7.38,
+  "vite_modules_transformed": 1700,
+  "full_pytest_seconds": 184.83,
+  "experiments_a_to_m_duration_seconds": 26,
+  "duckdb_warm_latency_range_ms": [32.271, 44.963]
+}

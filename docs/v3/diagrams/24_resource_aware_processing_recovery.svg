@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="240" fill="#f8fafc" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Resource-Aware Admission &amp; Checkpoint Recovery</text>
+  <rect x="40" y="75" width="210" height="95" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="145" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">ResourceGovernor</text>
+  <text x="145" y="130" text-anchor="middle" font-size="11" fill="#92400e">RAM &gt;= 0.75 GB • C: &gt;= 1 GB</text>
+  <text x="145" y="150" text-anchor="middle" font-size="11" fill="#92400e">D: &gt;= 5 GB • max_workers = 1</text>
+  <rect x="305" y="75" width="180" height="95" rx="8" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="395" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">RESOURCE_BLOCKED</text>
+  <text x="395" y="135" text-anchor="middle" font-size="11" fill="#c2410c">Explicit reason codes</text>
+  <rect x="540" y="75" width="160" height="95" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="620" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">de_checkpoints</text>
+  <text x="620" y="135" text-anchor="middle" font-size="11" fill="#1e40af">Batch IDs + SHA fp</text>
+  <rect x="750" y="75" width="135" height="95" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="817" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Safe Resume</text>
+  <text x="817" y="135" text-anchor="middle" font-size="11" fill="#166534">Zero duplicates</text>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#a24)">
+    <line x1="250" y1="122" x2="303" y2="122"/><line x1="485" y1="122" x2="538" y2="122"/><line x1="700" y1="122" x2="748" y2="122"/>
+  </g>
+  <defs><marker id="a24" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#475569"/></marker></defs>
+  <text x="460" y="205" text-anchor="middle" font-size="11" fill="#64748b">Stale worker lease recovery requeues abandoned jobs up to max_attempts=3</text>
+</svg>

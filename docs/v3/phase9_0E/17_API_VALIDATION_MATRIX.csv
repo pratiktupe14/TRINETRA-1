@@ -1,0 +1,24 @@
+method,path,auth,phase,status
+GET,/api/v3/data-engineering/overview,Read-only,9.0D/9.0E,PASS
+GET,/api/v3/data-engineering/schemas,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/adapters,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/artifacts,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/quality,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/statistics,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/provenance,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/jobs,Read-only,9.0D,PASS
+GET,/api/v3/data-engineering/analytics/summary,Read-only,9.0D,PASS
+POST,/api/v3/data-engineering/jobs/start,X-TRINETRA-Token (401),9.0D,PASS
+POST,/api/v3/data-engineering/jobs/{job_id}/pause,X-TRINETRA-Token (401),9.0D,PASS
+POST,/api/v3/data-engineering/jobs/{job_id}/resume,X-TRINETRA-Token (401),9.0D,PASS
+POST,/api/v3/data-engineering/jobs/{job_id}/cancel,X-TRINETRA-Token (401),9.0D,PASS
+GET,/api/v3/data-engineering/resources,Read-only,9.0E,PASS
+GET,/api/v3/data-engineering/worker/status,Read-only,9.0E,PASS
+GET,/api/v3/data-engineering/worker/jobs,Read-only,9.0E,PASS
+POST,/api/v3/data-engineering/worker/jobs,X-TRINETRA-Token (401),9.0E,PASS
+POST,/api/v3/data-engineering/worker/jobs/{job_id}/transition,X-TRINETRA-Token (401),9.0E,PASS
+GET,/api/v3/data-engineering/semantic/schemas,Read-only,9.0E,PASS
+GET,/api/v3/data-engineering/semantic/overview,Read-only,9.0E,PASS
+GET,/api/v3/data-engineering/relationships,Read-only,9.0E,PASS
+GET,/api/v3/data-engineering/lineage,Read-only,9.0E,PASS
+GET,/api/v3/data-engineering/benchmarks/reconciliation,Read-only,9.0E,PASS

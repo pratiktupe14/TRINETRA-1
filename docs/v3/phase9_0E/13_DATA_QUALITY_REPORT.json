@@ -1,0 +1,9 @@
+{
+  "phase": "9.0E",
+  "d3fend_graph": {"entities": 824, "distinct_ids": 824, "exact_entity_dups": 0, "same_label_distinct": 10, "relationships": 43720, "distinct_edges": 1430, "dangling_internal": 0},
+  "attack_ics_mobile_graph": {"ics_entities": 706, "mobile_entities": 738, "total_entities": 1444, "distinct_ids": 1425, "shared_stix_ids": 19, "same_label_distinct": 64, "relationships": 3777, "dangling_internal": 0, "external_refs": 161},
+  "nvd_2003": {"vulnerabilities": 1556, "assessments": 1538, "quality_passed": true},
+  "kev_epss_reconciliation": {"kev_cves": 1867, "epss_sample_cves": 5000, "overlap": 1, "epss_model_version": "v2026.06.15", "epss_score_date": "2026-12-28T12:00:19Z", "is_probability_estimate": true},
+  "vulnrichment_sample": 500,
+  "vex_statements": 15342
+}
