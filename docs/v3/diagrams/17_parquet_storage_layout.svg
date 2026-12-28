@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="280" fill="#f8fafc" rx="12"/>
+  <text x="450" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Approved Apache Parquet Storage Layout (Excluded from Git)</text>
+  <rect x="40" y="65" width="820" height="175" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="65" y="92" font-size="13" font-weight="700" fill="#0f172a">&lt;DATASET_ROOT&gt;/12_processed/</text>
+  <rect x="75" y="108" width="245" height="110" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="90" y="130" font-size="12" font-weight="700" fill="#1e3a8a">parquet/system_intelligence/</text>
+  <text x="90" y="152" font-size="11" fill="#1e40af">• openssh_2k.parquet</text>
+  <text x="90" y="170" font-size="11" fill="#1e40af">• openstack_2k.parquet</text>
+  <text x="90" y="188" font-size="11" fill="#1e40af">• linux_2k.parquet</text>
+  <text x="90" y="206" font-size="11" fill="#1e40af">• apache_2k.parquet</text>
+  <rect x="335" y="108" width="245" height="110" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="350" y="130" font-size="12" font-weight="700" fill="#065f46">parquet/vulnerability &amp; threat/</text>
+  <text x="350" y="152" font-size="11" fill="#047857">• cisa_kev.parquet (full)</text>
+  <text x="350" y="170" font-size="11" fill="#047857">• first_epss_sample_5k.parquet</text>
+  <text x="350" y="188" font-size="11" fill="#047857">• mitre_d3fend_sample_5k.parquet</text>
+  <text x="350" y="206" font-size="10" fill="#64748b">ZSTD • row_group_size=5000</text>
+  <rect x="595" y="108" width="245" height="110" rx="6" fill="#fefce8" stroke="#eab308"/>
+  <text x="610" y="130" font-size="12" font-weight="700" fill="#713f12">manifests/</text>
+  <text x="610" y="152" font-size="11" fill="#854d0e">• processed_manifest.json</text>
+  <text x="610" y="170" font-size="11" fill="#854d0e">• de_jobs.sqlite</text>
+  <text x="610" y="192" font-size="10" fill="#a16207">SHA-256 lineage + checkpoints</text>
+  <text x="450" y="262" text-anchor="middle" font-size="11" fill="#64748b">Domain A (280-D) &amp; Domain B (65-D CTU-13) remain strictly separate from v3 Parquet outputs</text>
+</svg>

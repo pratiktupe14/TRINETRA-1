@@ -376,6 +376,60 @@ export const NAV_GROUPS = [
       },
     ],
   },
+  {
+    id: 'data_engineering',
+    label: 'DATA ENGINEERING',
+    items: [
+      {
+        id: 'de_overview',
+        label: 'DE Overview',
+        icon: Database,
+        description: 'PyArrow, Polars & DuckDB status, adapters, schemas & Parquet inventory',
+      },
+      {
+        id: 'de_processing_centre',
+        label: 'Processing Centre',
+        icon: Workflow,
+        description: '30 dataset adapters across 6 domains & resumable checkpoint jobs',
+      },
+      {
+        id: 'de_schema_explorer',
+        label: 'DE Schema Explorer',
+        icon: ListTree,
+        description: 'Isolated legacy 280-D/65-D schemas & v3 analytical Parquet schemas',
+      },
+      {
+        id: 'de_quality_dashboard',
+        label: 'Data Quality',
+        icon: ShieldCheck,
+        description: 'Polars lazy null counts, duplicate audits & completeness ratios',
+      },
+      {
+        id: 'de_parquet_explorer',
+        label: 'Parquet Explorer',
+        icon: HardDrive,
+        description: 'Approved ZSTD-compressed Parquet files in 12_processed/parquet',
+      },
+      {
+        id: 'de_feature_workspace',
+        label: 'Feature Workspace',
+        icon: Sliders,
+        description: 'Chronological & entity-grouped splits with train-only scaling guarantees',
+      },
+      {
+        id: 'de_analytics_explorer',
+        label: 'Analytics Explorer',
+        icon: BarChart3,
+        description: 'Bounded DuckDB read-only Parquet summaries & Polars group distributions',
+      },
+      {
+        id: 'de_provenance_history',
+        label: 'Provenance History',
+        icon: History,
+        description: 'End-to-end SHA-256 lineage, throughput & DuckDB cold/warm latency',
+      },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

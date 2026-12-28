@@ -94,6 +94,14 @@ const DatabaseHealthConnectionsPage = lazy(() => import('./pages/database/Databa
 const DataIntegrityMigrationPage = lazy(() => import('./pages/database/DataIntegrityMigrationPage'));
 const AnalyticalStoragePage = lazy(() => import('./pages/database/AnalyticalStoragePage'));
 const DatabaseBackupRecoveryPage = lazy(() => import('./pages/database/DatabaseBackupRecoveryPage'));
+const DataEngineeringOverviewPage = lazy(() => import('./pages/data_engineering/DataEngineeringOverviewPage'));
+const DatasetProcessingCentrePage = lazy(() => import('./pages/data_engineering/DatasetProcessingCentrePage'));
+const DeSchemaExplorerPage = lazy(() => import('./pages/data_engineering/DeSchemaExplorerPage'));
+const DataQualityDashboardPage = lazy(() => import('./pages/data_engineering/DataQualityDashboardPage'));
+const ParquetStorageExplorerPage = lazy(() => import('./pages/data_engineering/ParquetStorageExplorerPage'));
+const FeatureEngineeringWorkspacePage = lazy(() => import('./pages/data_engineering/FeatureEngineeringWorkspacePage'));
+const AnalyticalQueryExplorerPage = lazy(() => import('./pages/data_engineering/AnalyticalQueryExplorerPage'));
+const ProcessingHistoryProvenancePage = lazy(() => import('./pages/data_engineering/ProcessingHistoryProvenancePage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -568,6 +576,22 @@ export default function App() {
         return <AnalyticalStoragePage refreshSignal={refreshSignal} />;
       case 'database_backup_recovery':
         return <DatabaseBackupRecoveryPage refreshSignal={refreshSignal} />;
+      case 'de_overview':
+        return <DataEngineeringOverviewPage refreshSignal={refreshSignal} />;
+      case 'de_processing_centre':
+        return <DatasetProcessingCentrePage refreshSignal={refreshSignal} />;
+      case 'de_schema_explorer':
+        return <DeSchemaExplorerPage refreshSignal={refreshSignal} />;
+      case 'de_quality_dashboard':
+        return <DataQualityDashboardPage refreshSignal={refreshSignal} />;
+      case 'de_parquet_explorer':
+        return <ParquetStorageExplorerPage refreshSignal={refreshSignal} />;
+      case 'de_feature_workspace':
+        return <FeatureEngineeringWorkspacePage refreshSignal={refreshSignal} />;
+      case 'de_analytics_explorer':
+        return <AnalyticalQueryExplorerPage refreshSignal={refreshSignal} />;
+      case 'de_provenance_history':
+        return <ProcessingHistoryProvenancePage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

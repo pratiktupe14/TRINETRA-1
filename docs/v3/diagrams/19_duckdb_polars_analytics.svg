@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="260" fill="#f8fafc" rx="12"/>
+  <text x="450" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Bounded DuckDB &amp; Polars Analytical Architecture</text>
+  <rect x="45" y="75" width="240" height="125" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="165" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">FastAPI Router</text>
+  <text x="165" y="128" text-anchor="middle" font-size="11" fill="#1e40af">Relative path allowlist</text>
+  <text x="165" y="148" text-anchor="middle" font-size="11" fill="#1e40af">Column allowlist check</text>
+  <text x="165" y="168" text-anchor="middle" font-size="11" fill="#1e40af">Zero arbitrary SQL</text>
+  <rect x="330" y="75" width="240" height="125" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="450" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">DuckDB In-Memory</text>
+  <text x="450" y="128" text-anchor="middle" font-size="11" fill="#92400e">memory_limit = 256MB</text>
+  <text x="450" y="148" text-anchor="middle" font-size="11" fill="#92400e">threads = 2 (max 4)</text>
+  <text x="450" y="168" text-anchor="middle" font-size="11" fill="#92400e">COUNT(*) &amp; DESCRIBE</text>
+  <rect x="615" y="75" width="240" height="125" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="735" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Polars Lazy Scan</text>
+  <text x="735" y="128" text-anchor="middle" font-size="11" fill="#166534">Null counts &amp; dup audit</text>
+  <text x="735" y="148" text-anchor="middle" font-size="11" fill="#166534">Top-20 group summary</text>
+  <text x="735" y="168" text-anchor="middle" font-size="11" fill="#166534">Read-only Parquet input</text>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#arr3)">
+    <line x1="285" y1="138" x2="328" y2="138"/>
+    <line x1="570" y1="138" x2="613" y2="138"/>
+  </g>
+  <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#475569"/></marker></defs>
+  <text x="450" y="232" text-anchor="middle" font-size="11" fill="#64748b">Measured sample latency: 49–69 ms warm/cold (301 ms first DuckDB initialization on OpenSSH 2k)</text>
+</svg>
