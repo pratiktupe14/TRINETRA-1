@@ -1,0 +1,9 @@
+{
+  "dry_run_tested": true,
+  "idempotent_import_tested": true,
+  "historical_approvals_forced_inactive": true,
+  "audit_chain_preserved_verbatim": true,
+  "target_used_for_tests": "isolated_sqlite_sqlalchemy_target",
+  "real_postgresql_server_tested": false,
+  "reason": "PostgreSQL server not installed on Windows host (port 5432 closed)."
+}

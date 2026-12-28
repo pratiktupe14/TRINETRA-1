@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="280" viewBox="0 0 1060 280">
+  <rect width="1060" height="280" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="530" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">TRINETRA v3.0 — Database Architecture (Phase 9.0C)</text>
+  <rect x="28" y="60" width="235" height="150" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="145" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">PostgreSQL (PRIMARY TARGET)</text>
+  <text x="145" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">SQLAlchemy 2.1 + Alembic 1.20</text>
+  <text x="145" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">18 normalized ORM tables</text>
+  <text x="145" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">psycopg 3.3.11 driver ready</text>
+  <text x="145" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#b45309" text-anchor="middle">SERVER NOT INSTALLED YET</text>
+
+  <rect x="283" y="60" width="235" height="150" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="400" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">SQLite Legacy RO (ACTIVE)</text>
+  <text x="400" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">URI ?mode=ro adapter</text>
+  <text x="400" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">257 incidents • 801 audits</text>
+  <text x="400" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Zero approval expiry side effect</text>
+  <text x="400" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#15803d" text-anchor="middle">SHA-256 PRESERVED</text>
+
+  <rect x="538" y="60" width="235" height="150" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="655" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">DuckDB 2.0.1 (OPERATIONAL)</text>
+  <text x="655" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">256MB mem • 2 threads</text>
+  <text x="655" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Registry metadata analytics</text>
+  <text x="655" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">No arbitrary SQL exposed</text>
+  <text x="655" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0369a1" text-anchor="middle">Parquet planned (Phase 9.0D)</text>
+
+  <rect x="793" y="60" width="239" height="150" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="912" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">Offline &amp; Future Tiers</text>
+  <text x="912" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">V3 Offline SQLite (READY)</text>
+  <text x="912" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Redis • pgvector (PLANNED)</text>
+  <text x="912" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">S3-Compatible Backups (PLANNED)</text>
+  <text x="912" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">NOT INSTALLED YET</text>
+  <text x="530" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">API surface: /api/v3/storage/* (10 read-only routes, zero credentials, zero arbitrary SQL, zero destructive endpoints)</text>
+</svg>

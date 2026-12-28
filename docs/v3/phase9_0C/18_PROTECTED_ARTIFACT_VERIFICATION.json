@@ -1,0 +1,52 @@
+{
+  "verified_utc": "2026-12-28T18:22:13Z",
+  "matched": 9,
+  "total": 9,
+  "items": {
+    "artifacts/world_model/best_model.pt": {
+      "expected": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "actual": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "matched": true
+    },
+    "artifacts/world_model/state_scaler.joblib": {
+      "expected": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952",
+      "actual": "05c489b7c02ec778657299f566e755c31a002b208fab299ec8a1579f14d83952",
+      "matched": true
+    },
+    "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/candidate_model.pt": {
+      "expected": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "actual": "77ecac277112416efbd44c810540644ab81e00e556de1b57eff5bc0897296592",
+      "matched": true
+    },
+    "artifacts/world_model/candidates/cic_ids2017/phase2_3_temporal_residual_corrected/state_scaler.joblib": {
+      "expected": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "actual": "91c97144e87e14522bcc74b832440a504a74d73dd96dd465703d35ba03bd361e",
+      "matched": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D1_cicids2017/checkpoint_best.pt": {
+      "expected": "e86c909aabb313e097580767a7f4bb48947c0f8b03d721d112de49ca48c2a55b",
+      "actual": "e86c909aabb313e097580767a7f4bb48947c0f8b03d721d112de49ca48c2a55b",
+      "matched": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D2_cse_cicids2018/checkpoint_best.pt": {
+      "expected": "cd83af8f335aae154364e1df7b7fc5480e6ca4b01d1afce23a3d9e8b05f3c34f",
+      "actual": "cd83af8f335aae154364e1df7b7fc5480e6ca4b01d1afce23a3d9e8b05f3c34f",
+      "matched": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D3_joint_domain_a/checkpoint_best.pt": {
+      "expected": "4bc157842aaeb181b2d5e2f19f7447ae5c77e7b19045b2552f29cae89efcbcfc",
+      "actual": "4bc157842aaeb181b2d5e2f19f7447ae5c77e7b19045b2552f29cae89efcbcfc",
+      "matched": true
+    },
+    "artifacts/world_model/candidates/candidate_d/D4_ctu13_domain_b/checkpoint_best.pt": {
+      "expected": "5ee6bdc4334e64a445660d16b321d4cb35ee0240eb992f30e78b36a9bfdb6c05",
+      "actual": "5ee6bdc4334e64a445660d16b321d4cb35ee0240eb992f30e78b36a9bfdb6c05",
+      "matched": true
+    },
+    "artifacts/incidents/cyberheal.db": {
+      "expected": "8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72",
+      "actual": "8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72",
+      "matched": true
+    }
+  }
+}

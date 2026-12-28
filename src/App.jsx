@@ -88,6 +88,12 @@ const DatasetIntegrityPage = lazy(() => import('./pages/foundation/DatasetIntegr
 const ResourceMonitorPage = lazy(() => import('./pages/foundation/ResourceMonitorPage'));
 const SystemCapabilitiesPage = lazy(() => import('./pages/foundation/SystemCapabilitiesPage'));
 const ConfigurationReadinessPage = lazy(() => import('./pages/foundation/ConfigurationReadinessPage'));
+const DatabaseOverviewPage = lazy(() => import('./pages/database/DatabaseOverviewPage'));
+const DatabaseSchemaExplorerPage = lazy(() => import('./pages/database/DatabaseSchemaExplorerPage'));
+const DatabaseHealthConnectionsPage = lazy(() => import('./pages/database/DatabaseHealthConnectionsPage'));
+const DataIntegrityMigrationPage = lazy(() => import('./pages/database/DataIntegrityMigrationPage'));
+const AnalyticalStoragePage = lazy(() => import('./pages/database/AnalyticalStoragePage'));
+const DatabaseBackupRecoveryPage = lazy(() => import('./pages/database/DatabaseBackupRecoveryPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -550,6 +556,18 @@ export default function App() {
         return <SystemCapabilitiesPage refreshSignal={refreshSignal} />;
       case 'configuration_readiness':
         return <ConfigurationReadinessPage refreshSignal={refreshSignal} />;
+      case 'database_overview':
+        return <DatabaseOverviewPage refreshSignal={refreshSignal} />;
+      case 'database_schema_explorer':
+        return <DatabaseSchemaExplorerPage refreshSignal={refreshSignal} />;
+      case 'database_health_connections':
+        return <DatabaseHealthConnectionsPage refreshSignal={refreshSignal} />;
+      case 'data_integrity_migration':
+        return <DataIntegrityMigrationPage refreshSignal={refreshSignal} />;
+      case 'analytical_storage':
+        return <AnalyticalStoragePage refreshSignal={refreshSignal} />;
+      case 'database_backup_recovery':
+        return <DatabaseBackupRecoveryPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

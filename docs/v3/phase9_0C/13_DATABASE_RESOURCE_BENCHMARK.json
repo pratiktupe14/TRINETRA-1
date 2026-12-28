@@ -1,0 +1,13 @@
+{
+  "legacy_sqlite_ro_summary_ms": 104.25,
+  "legacy_incidents": 257,
+  "legacy_audit_events": 801,
+  "legacy_audit_chain_broken_links": 0,
+  "duckdb_ingest_44_rows_ms": 588.87,
+  "duckdb_agg_p50_ms": 80.51,
+  "duckdb_agg_p95_ms": 122.55,
+  "duckdb_agg_max_ms": 122.55,
+  "duckdb_total_entries": 44,
+  "duckdb_by_category_count": 10,
+  "postgresql_server_status": "NOT_INSTALLED_PORT_5432_CLOSED"
+}

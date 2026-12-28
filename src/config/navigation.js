@@ -338,6 +338,42 @@ export const NAV_GROUPS = [
         icon: Sliders,
         description: 'Sanitized configuration, storage adapters & separated feature flags',
       },
+      {
+        id: 'database_overview',
+        label: 'Database Overview',
+        icon: Database,
+        description: 'PostgreSQL, SQLite & DuckDB status, roles & ORM table count',
+      },
+      {
+        id: 'database_schema_explorer',
+        label: 'Schema Explorer',
+        icon: ListTree,
+        description: 'Normalized V3 SQLAlchemy tables, columns, PKs & foreign keys',
+      },
+      {
+        id: 'database_health_connections',
+        label: 'DB Health & Pools',
+        icon: HeartPulse,
+        description: 'Connection status, pool sizing & latency (credentials redacted)',
+      },
+      {
+        id: 'data_integrity_migration',
+        label: 'Integrity & Migration',
+        icon: FileCheck2,
+        description: 'Legacy SQLite read-only protection & Alembic revision readiness',
+      },
+      {
+        id: 'analytical_storage',
+        label: 'Analytical Storage',
+        icon: BarChart3,
+        description: 'Bounded DuckDB metadata analytics & planned Parquet support',
+      },
+      {
+        id: 'database_backup_recovery',
+        label: 'DB Backup & Recovery',
+        icon: Archive,
+        description: 'Local backup manifests, verification status & S3 off-device status',
+      },
     ],
   },
 ];

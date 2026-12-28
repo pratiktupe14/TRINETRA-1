@@ -1,0 +1,43 @@
+"""Re-export all TRINETRA v3.0 SQLAlchemy models."""
+
+from shield_rca.v3.database.models.schema import (
+    V3AgentExecution,
+    V3ApprovalRecord,
+    V3AuditEvent,
+    V3BackupRecord,
+    V3CyberHealWorkflow,
+    V3DatasetRef,
+    V3DefensiveIntervention,
+    V3Endpoint,
+    V3GuardianDecision,
+    V3Incident,
+    V3IncidentEvidence,
+    V3PlatformSetting,
+    V3PrincipalRef,
+    V3RecoveryOutcome,
+    V3ResearchExperiment,
+    V3ResponseProposal,
+    V3RoleRef,
+    V3SchemaVersion,
+)
+
+__all__ = [
+    "V3PlatformSetting",
+    "V3SchemaVersion",
+    "V3RoleRef",
+    "V3PrincipalRef",
+    "V3Endpoint",
+    "V3Incident",
+    "V3IncidentEvidence",
+    "V3CyberHealWorkflow",
+    "V3AgentExecution",
+    "V3ResponseProposal",
+    "V3GuardianDecision",
+    "V3ApprovalRecord",
+    "V3DefensiveIntervention",
+    "V3RecoveryOutcome",
+    "V3DatasetRef",
+    "V3ResearchExperiment",
+    "V3AuditEvent",
+    "V3BackupRecord",
+]
