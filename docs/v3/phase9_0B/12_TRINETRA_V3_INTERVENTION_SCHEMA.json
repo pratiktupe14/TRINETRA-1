@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "EvidenceOrigin": {
+      "enum": [
+        "OBSERVATIONAL",
+        "SIMULATED",
+        "CONTROLLED_FIXTURE",
+        "ISOLATED_VM",
+        "AUTHORIZED_ENDPOINT",
+        "UNKNOWN"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "3.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "intervention_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Intervention Id",
+      "type": "string"
+    },
+    "episode_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "environment_type": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Environment Type",
+      "type": "string"
+    },
+    "evidence_origin": {
+      "$ref": "#/$defs/EvidenceOrigin"
+    },
+    "state_before": {
+      "additionalProperties": true,
+      "title": "State Before",
+      "type": "object"
+    },
+    "incident_type": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Incident Type",
+      "type": "string"
+    },
+    "verified_root_cause": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Verified Root Cause",
+      "type": "string"
+    },
+    "proposed_action": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Proposed Action",
+      "type": "string"
+    },
+    "action_taken": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Action Taken",
+      "type": "string"
+    },
+    "approval_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Reference"
+    },
+    "guardian_decision": {
+      "additionalProperties": true,
+      "title": "Guardian Decision",
+      "type": "object"
+    },
+    "control_group_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Control Group Reference"
+    },
+    "state_after": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State After"
+    },
+    "verification_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verification Reference"
+    },
+    "side_effects": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Side Effects",
+      "type": "array"
+    },
+    "rollback_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rollback Reference"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uncertainty"
+    }
+  },
+  "required": [
+    "intervention_id",
+    "episode_id",
+    "timestamp",
+    "environment_type",
+    "evidence_origin",
+    "state_before",
+    "incident_type",
+    "verified_root_cause",
+    "proposed_action",
+    "action_taken"
+  ],
+  "title": "DefensiveIntervention",
+  "type": "object"
+}

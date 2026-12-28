@@ -1,0 +1,23 @@
+capability_id,name,availability,planned_phase,safety_restrictions
+cap_network_intel,Network Intelligence,OPERATIONAL_READ_ONLY,Phase 9.2,Zero payload storage; authorized interfaces only.
+cap_endpoint_intel,Endpoint Intelligence,OPERATIONAL_READ_ONLY,Phase 9.1,Read-only on physical host.
+cap_firewall_protect,Firewall Protection,HOST_DISABLED,Phase 9.2,Physical-host firewall writes disabled.
+cap_malware_intel,Malware Intelligence,HOST_DISABLED,Phase 9.3,Physical-host malware removal disabled.
+cap_vuln_mgmt,Vulnerability Management,PLANNED,Phase 9.4,"Knowledge base, not supervised ML set."
+cap_code_security,Code Security,OPERATIONAL_FIXTURE,Phase 9.5,External CLIs unavailable; disposable fixtures only.
+cap_system_recovery,System Recovery,OPERATIONAL_FIXTURE,Phase 9.6,SFC/DISM host repair disabled.
+cap_endpoint_containment,Endpoint Containment,OPERATIONAL_FIXTURE,Phase 9.7,Physical-host isolation disabled.
+cap_backup_recovery,Backup Recovery,OPERATIONAL_FIXTURE,Phase 9.8,Writable local backups are NOT immutable.
+cap_threat_intel,Threat Intelligence,AVAILABLE,Phase 9.9,Knowledge base integration.
+cap_identity_security,Identity Security,PLANNED,Phase 9.10,Planned v3.0 domain.
+cap_cloud_security,Cloud Security,PLANNED,Phase 9.11,Not implemented yet.
+cap_edr_xdr,EDR/XDR Correlation,PLANNED,Phase 9.12,SigmaHQ missing; Elastic unconfirmed.
+cap_cyber_digital_twin,Cyber Digital Twin,SIMULATION_ONLY,Phase 9.13,No physical-host causal claims.
+cap_action_world_model,Action-Conditioned World Model,RESOURCE_BLOCKED,Phase 9.14,0/25 experimental models promoted.
+cap_predictive_healing,Predictive Self-Healing,PLANNED,Phase 9.15,Awaiting causal intervention dataset.
+cap_cyberheal_orchestration,CyberHeal Orchestration,OPERATIONAL_FIXTURE,Phase 9.16,Level 4 autonomy locked DESIGN_ONLY_DISABLED.
+cap_guardian_governance,Guardian Governance,OPERATIONAL_READ_ONLY,Phase 9.17,Non-bypassable across all phases.
+cap_reflective_learning,Reflective Learning,OPERATIONAL_READ_ONLY,Phase 9.18,Autonomous mutation forbidden.
+cap_dataset_registry,Dataset Registry,AVAILABLE,Phase 9.0B,Read-only; never extracts archives.
+cap_resource_monitor,Resource Monitoring,OPERATIONAL_READ_ONLY,Phase 9.0B,Never terminates user applications.
+cap_lab_infrastructure,Laboratory Infrastructure,RESOURCE_BLOCKED,Phase 9.19,BIOS virtualization disabled on host.

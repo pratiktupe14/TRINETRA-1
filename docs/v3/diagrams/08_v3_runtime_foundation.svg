@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="320" viewBox="0 0 1060 320">
+  <rect width="1060" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="530" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">TRINETRA v3.0 — Runtime Foundation Architecture (Phase 9.0B)</text>
+  <rect x="30" y="60" width="230" height="100" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="145" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">v3.core (OPERATIONAL)</text>
+  <text x="145" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">config • paths • feature_flags</text>
+  <text x="145" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">resources • capabilities • health</text>
+  <text x="145" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#0369a1" text-anchor="middle">Zero side effects on import</text>
+
+  <rect x="285" y="60" width="230" height="100" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="400" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">v3.datasets (READ_ONLY)</text>
+  <text x="400" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">registry • discovery • integrity</text>
+  <text x="400" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">classification • JSON manifest</text>
+  <text x="400" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#15803d" text-anchor="middle">Never extracts archives</text>
+
+  <rect x="540" y="60" width="230" height="100" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="655" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">v3.contracts (VERSIONED)</text>
+  <text x="655" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">Dataset • Resource • Capability</text>
+  <text x="655" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">DefensiveIntervention • Recovery</text>
+  <text x="655" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#b45309" text-anchor="middle">Strict evidence-origin rules</text>
+
+  <rect x="795" y="60" width="235" height="100" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="912" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">v3.governance (BRIDGE)</text>
+  <text x="912" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">protected_guard reuse</text>
+  <text x="912" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">SAFE_MODE • Operator token</text>
+  <text x="912" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#dc2626" text-anchor="middle">Host writes HOST_DISABLED</text>
+
+  <rect x="30" y="190" width="500" height="90" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="280" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">FastAPI /api/v3/foundation (17 Operations)</text>
+  <text x="280" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Read-only metadata • Auth-gated bounded jobs • Cancellation</text>
+  <text x="280" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">All existing v1/v2 API routes preserved untouched</text>
+
+  <rect x="550" y="190" width="480" height="90" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="790" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">React Platform Foundation (6 New Pages → 81 Total)</text>
+  <text x="790" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Overview • Registry • Integrity • Resources • Capabilities • Config</text>
+  <text x="790" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Enterprise light theme • Real backend data &amp; empty states</text>
+
+  <line x1="145" y1="160" x2="220" y2="190" stroke="#475569" stroke-width="1.5"/>
+  <line x1="400" y1="160" x2="310" y2="190" stroke="#475569" stroke-width="1.5"/>
+  <line x1="655" y1="160" x2="720" y2="190" stroke="#475569" stroke-width="1.5"/>
+  <line x1="912" y1="160" x2="840" y2="190" stroke="#475569" stroke-width="1.5"/>
+</svg>

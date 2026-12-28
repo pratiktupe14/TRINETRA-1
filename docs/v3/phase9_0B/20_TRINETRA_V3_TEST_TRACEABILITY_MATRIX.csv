@@ -1,0 +1,7 @@
+test_name,component,status
+test_config_validation_precedence_and_redaction,v3.core.config,PASSED
+test_path_manager_traversal_readonly_and_protected_guards,v3.core.paths,PASSED
+test_registry_discovery_and_integrity_checks,v3.datasets.*,PASSED
+test_resource_manager_profiles_and_hysteresis,v3.core.resources,PASSED
+test_contracts_capabilities_flags_and_governance,v3.contracts/core/governance,PASSED
+test_foundation_api_auth_pagination_and_isolation,api.v3_foundation_routes,PASSED

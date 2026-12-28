@@ -82,6 +82,12 @@ const PredictiveActionAssessmentPage = lazy(() => import('./pages/cyberheal_v2/P
 const AutonomyGovernanceCentrePage = lazy(() => import('./pages/cyberheal_v2/AutonomyGovernanceCentrePage'));
 const ControlledExecVerificationPage = lazy(() => import('./pages/cyberheal_v2/ControlledExecVerificationPage'));
 const ReflectiveLearningAnalyticsPage = lazy(() => import('./pages/cyberheal_v2/ReflectiveLearningAnalyticsPage'));
+const PlatformOverviewPage = lazy(() => import('./pages/foundation/PlatformOverviewPage'));
+const DatasetRegistryPage = lazy(() => import('./pages/foundation/DatasetRegistryPage'));
+const DatasetIntegrityPage = lazy(() => import('./pages/foundation/DatasetIntegrityPage'));
+const ResourceMonitorPage = lazy(() => import('./pages/foundation/ResourceMonitorPage'));
+const SystemCapabilitiesPage = lazy(() => import('./pages/foundation/SystemCapabilitiesPage'));
+const ConfigurationReadinessPage = lazy(() => import('./pages/foundation/ConfigurationReadinessPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -532,6 +538,18 @@ export default function App() {
         return <ControlledExecVerificationPage refreshSignal={refreshSignal} />;
       case 'reflective_learning_analytics':
         return <ReflectiveLearningAnalyticsPage refreshSignal={refreshSignal} />;
+      case 'platform_overview':
+        return <PlatformOverviewPage refreshSignal={refreshSignal} />;
+      case 'dataset_registry':
+        return <DatasetRegistryPage refreshSignal={refreshSignal} />;
+      case 'dataset_integrity':
+        return <DatasetIntegrityPage refreshSignal={refreshSignal} />;
+      case 'resource_monitor':
+        return <ResourceMonitorPage refreshSignal={refreshSignal} />;
+      case 'system_capabilities':
+        return <SystemCapabilitiesPage refreshSignal={refreshSignal} />;
+      case 'configuration_readiness':
+        return <ConfigurationReadinessPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

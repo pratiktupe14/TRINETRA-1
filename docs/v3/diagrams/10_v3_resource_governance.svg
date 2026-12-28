@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="240" viewBox="0 0 1060 240">
+  <rect width="1060" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="530" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">TRINETRA v3.0 — Resource Governance &amp; Hysteresis Guard</text>
+  <rect x="30" y="62" width="300" height="130" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="180" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">Lightweight Probes</text>
+  <text x="180" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">psutil RAM / CPU / RSS</text>
+  <text x="180" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">shutil disk free (Sys + Data)</text>
+  <text x="180" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">nvidia-smi (no PyTorch init)</text>
+  <text x="180" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#0369a1" text-anchor="middle">TTL-cached • Graceful fallback</text>
+
+  <rect x="380" y="62" width="300" height="130" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="530" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">9 Workload Profiles</text>
+  <text x="530" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">Lightweight • Discovery • Verify</text>
+  <text x="530" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Preprocess • CPU • GPU (&gt;=15GB C:)</text>
+  <text x="530" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">Browser • VM Lab • Multi-Endpoint</text>
+  <text x="530" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#b45309" text-anchor="middle">5s hysteresis anti-flap cooldown</text>
+
+  <rect x="730" y="62" width="300" height="130" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="880" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">Safe Decisions Only</text>
+  <text x="880" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0f172a" text-anchor="middle">READY • DEGRADED • PAUSED</text>
+  <text x="880" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">BLOCKED_LOW_RAM / STORAGE</text>
+  <text x="880" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155" text-anchor="middle">BLOCKED_GPU / VIRTUALIZATION</text>
+  <text x="880" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#dc2626" text-anchor="middle">Never kills user processes</text>
+
+  <line x1="330" y1="127" x2="380" y2="127" stroke="#475569" stroke-width="2"/>
+  <line x1="680" y1="127" x2="730" y2="127" stroke="#475569" stroke-width="2"/>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "config_init_ms": 0.48,
+  "registry_summary": {
+    "cold_ms": 378.3,
+    "p50_ms": 0.0,
+    "p95_ms": 0.02,
+    "reps": 10
+  },
+  "dataset_list": {
+    "cold_ms": 0.02,
+    "p50_ms": 0.01,
+    "p95_ms": 0.02,
+    "reps": 10
+  },
+  "dataset_search": {
+    "cold_ms": 0.05,
+    "p50_ms": 0.03,
+    "p95_ms": 0.04,
+    "reps": 10
+  },
+  "resource_snapshot": {
+    "cold_ms": 107.61,
+    "p50_ms": 0.0,
+    "p95_ms": 0.01,
+    "reps": 10
+  },
+  "capability_discovery": {
+    "cold_ms": 0.26,
+    "p50_ms": 0.22,
+    "p95_ms": 0.26,
+    "reps": 10
+  },
+  "health_check": {
+    "cold_ms": 0.35,
+    "p50_ms": 0.3,
+    "p95_ms": 0.45,
+    "reps": 10
+  },
+  "rss_before_mb": 344.47,
+  "rss_after_mb": 344.71,
+  "rss_delta_mb": 0.24,
+  "live_dataset_summary": {
+    "registry_status": "AVAILABLE",
+    "recognized_datasets": 44,
+    "available_datasets": 36,
+    "verified_datasets": 35,
+    "missing_datasets": 1,
+    "planned_datasets": 4,
+    "external_references": 2,
+    "unconfirmed_downloads": 1,
+    "training_eligible_datasets": 17,
+    "knowledge_sources": 14,
+    "detection_rule_sets": 3,
+    "physical_files_discovered": 81,
+    "quarantined_files": 312,
+    "incomplete_download_files": [],
+    "unconfirmed_download_files": [
+      "07_detection_rules/elastic_protection/Unconfirmed 715650.crdownload"
+    ],
+    "manifest_files_count": 393,
+    "manifest_total_gib": 17.901,
+    "last_checked_at": "2026-12-28T17:08:51Z"
+  },
+  "live_health_status": "DEGRADED",
+  "live_capabilities_count": 22
+}

@@ -1,0 +1,6 @@
+"""Version constants for TRINETRA v3.0 foundation."""
+
+TRINETRA_V3_VERSION = "3.0.0-dev"
+TRINETRA_V3_PHASE = "9.0B"
+CONFIG_SCHEMA_VERSION = "3.0.0"
+CONTRACT_SCHEMA_VERSION = "3.0.0"

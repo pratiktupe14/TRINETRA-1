@@ -1,0 +1,19 @@
+metric,measured_value,notes
+registry_status,AVAILABLE,Live read-only reconciliation
+recognized_datasets,44,Live read-only reconciliation
+available_datasets,36,Live read-only reconciliation
+verified_datasets,35,Live read-only reconciliation
+missing_datasets,1,Live read-only reconciliation
+planned_datasets,4,Live read-only reconciliation
+external_references,2,Live read-only reconciliation
+unconfirmed_downloads,1,Live read-only reconciliation
+training_eligible_datasets,17,Live read-only reconciliation
+knowledge_sources,14,Live read-only reconciliation
+detection_rule_sets,3,Live read-only reconciliation
+physical_files_discovered,81,Live read-only reconciliation
+quarantined_files,312,Live read-only reconciliation
+incomplete_download_files,[],Live read-only reconciliation
+unconfirmed_download_files,"[""07_detection_rules/elastic_protection/Unconfirmed 715650.crdownload""]",Live read-only reconciliation
+manifest_files_count,393,Live read-only reconciliation
+manifest_total_gib,17.901,Live read-only reconciliation
+last_checked_at,2026-12-28T17:08:51Z,Live read-only reconciliation

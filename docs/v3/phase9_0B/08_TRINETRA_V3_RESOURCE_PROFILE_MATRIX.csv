@@ -1,0 +1,10 @@
+profile_id,min_free_ram_gb,min_system_disk_gb,min_dataset_disk_gb,requires_gpu,requires_virtualization
+LIGHTWEIGHT_DEVELOPMENT,0.5,1.0,0.0,False,False
+DATASET_DISCOVERY,1.0,2.0,0.0,False,False
+ARCHIVE_VERIFICATION,1.5,2.0,0.0,False,False
+DATA_PREPROCESSING,3.0,5.0,15.0,False,False
+CPU_MODEL_TRAINING,4.0,5.0,5.0,False,False
+GPU_MODEL_TRAINING,4.0,15.0,10.0,True,False
+BROWSER_VALIDATION,3.0,2.0,0.0,False,False
+ISOLATED_VM_LAB,8.0,10.0,40.0,False,True
+MULTI_ENDPOINT_LAB,16.0,15.0,60.0,False,True

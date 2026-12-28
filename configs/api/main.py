@@ -28,6 +28,7 @@ from api.containment_routes import containment_router
 from api.backup_recovery_routes import backup_recovery_router
 from api.action_world_model_routes import action_world_model_router
 from api.cyberheal_v2_routes import cyberheal_v2_router
+from api.v3_foundation_routes import v3_foundation_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -69,6 +70,11 @@ async def lifespan(app_instance: FastAPI):
         try:
             from shield_rca.streaming import live_monitoring_service
             live_monitoring_service.stop_monitoring()
+        except Exception:
+            pass
+        try:
+            from shield_rca.v3.infrastructure.runtime import get_v3_runtime
+            get_v3_runtime().shutdown()
         except Exception:
             pass
 
@@ -117,6 +123,7 @@ app.include_router(containment_router)
 app.include_router(backup_recovery_router)
 app.include_router(action_world_model_router)
 app.include_router(cyberheal_v2_router)
+app.include_router(v3_foundation_router)
 
 @app.get("/")
 async def root():

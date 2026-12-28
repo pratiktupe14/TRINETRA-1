@@ -298,6 +298,48 @@ export const NAV_GROUPS = [
       },
     ],
   },
+  {
+    id: 'platform_foundation',
+    label: 'PLATFORM FOUNDATION',
+    items: [
+      {
+        id: 'platform_overview',
+        label: 'Platform Overview',
+        icon: LayoutDashboard,
+        description: 'V3 foundation health, safe mode, dataset readiness & active jobs',
+      },
+      {
+        id: 'dataset_registry',
+        label: 'Dataset Registry',
+        icon: Database,
+        description: 'Searchable, reconciled dataset inventory with eligibility & provenance',
+      },
+      {
+        id: 'dataset_integrity',
+        label: 'Dataset Integrity',
+        icon: FileCheck2,
+        description: 'Bounded streaming SHA-256 verification, status & job cancellation',
+      },
+      {
+        id: 'resource_monitor',
+        label: 'Resource Monitor',
+        icon: Gauge,
+        description: 'Measured CPU/RAM/disk/GPU telemetry & workload readiness guards',
+      },
+      {
+        id: 'system_capabilities',
+        label: 'System Capabilities',
+        icon: ListChecks,
+        description: 'Runtime capability matrix across operational, research & disabled items',
+      },
+      {
+        id: 'configuration_readiness',
+        label: 'Config & Readiness',
+        icon: Sliders,
+        description: 'Sanitized configuration, storage adapters & separated feature flags',
+      },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

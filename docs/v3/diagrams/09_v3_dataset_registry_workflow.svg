@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="220" viewBox="0 0 1060 220">
+  <rect width="1060" height="220" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="530" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Dataset Registry &amp; Bounded Verification Workflow</text>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="28" y="64" width="180" height="106" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="118" y="96" font-size="12" font-weight="700" fill="#0369a1">JSON Manifest</text>
+    <text x="118" y="118" font-size="10" fill="#334155">44 cataloged records</text>
+    <text x="118" y="138" font-size="9" fill="#64748b">Read-only adapter</text>
+
+    <rect x="234" y="64" width="180" height="106" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="324" y="96" font-size="12" font-weight="700" fill="#15803d">Bounded Discovery</text>
+    <text x="324" y="118" font-size="10" fill="#334155">No symlink/junction</text>
+    <text x="324" y="138" font-size="9" fill="#64748b">Excludes 99_unclassified</text>
+
+    <rect x="440" y="64" width="180" height="106" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="530" y="96" font-size="12" font-weight="700" fill="#b45309">Classification</text>
+    <text x="530" y="118" font-size="10" fill="#334155">Availability vs</text>
+    <text x="530" y="138" font-size="10" fill="#334155">ML eligibility split</text>
+
+    <rect x="646" y="64" width="180" height="106" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="736" y="96" font-size="12" font-weight="700" fill="#0369a1">TTL Cache API</text>
+    <text x="736" y="118" font-size="10" fill="#334155">p50 &lt; 1 ms warm</text>
+    <text x="736" y="138" font-size="9" fill="#64748b">No full hash on GET</text>
+
+    <rect x="852" y="64" width="180" height="106" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="942" y="96" font-size="12" font-weight="700" fill="#5b21b6">Auth Verify Job</text>
+    <text x="942" y="118" font-size="10" fill="#334155">Streaming SHA-256</text>
+    <text x="942" y="138" font-size="9" fill="#64748b">Cancelable &amp; bounded</text>
+  </g>
+  <line x1="208" y1="117" x2="234" y2="117" stroke="#475569" stroke-width="2"/>
+  <line x1="414" y1="117" x2="440" y2="117" stroke="#475569" stroke-width="2"/>
+  <line x1="620" y1="117" x2="646" y2="117" stroke="#475569" stroke-width="2"/>
+  <line x1="826" y1="117" x2="852" y2="117" stroke="#475569" stroke-width="2"/>
+</svg>

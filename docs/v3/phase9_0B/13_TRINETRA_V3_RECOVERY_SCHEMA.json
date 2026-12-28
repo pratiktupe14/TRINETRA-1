@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "EvidenceOrigin": {
+      "enum": [
+        "OBSERVATIONAL",
+        "SIMULATED",
+        "CONTROLLED_FIXTURE",
+        "ISOLATED_VM",
+        "AUTHORIZED_ENDPOINT",
+        "UNKNOWN"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "3.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "recovery_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Recovery Id",
+      "type": "string"
+    },
+    "intervention_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Intervention Id",
+      "type": "string"
+    },
+    "episode_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "recovery_action": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Recovery Action",
+      "type": "string"
+    },
+    "health_before": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Health Before",
+      "type": "number"
+    },
+    "health_after": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Health After",
+      "type": "number"
+    },
+    "recovery_duration_ms": {
+      "minimum": 0.0,
+      "title": "Recovery Duration Ms",
+      "type": "number"
+    },
+    "service_availability": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Service Availability",
+      "type": "number"
+    },
+    "integrity_status": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Integrity Status",
+      "type": "string"
+    },
+    "verification_status": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "recovery_outcome": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Recovery Outcome",
+      "type": "string"
+    },
+    "recurrence_observed": {
+      "default": false,
+      "title": "Recurrence Observed",
+      "type": "boolean"
+    },
+    "recurrence_window": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recurrence Window"
+    },
+    "rollback_required": {
+      "default": false,
+      "title": "Rollback Required",
+      "type": "boolean"
+    },
+    "rollback_status": {
+      "default": "NOT_REQUIRED",
+      "title": "Rollback Status",
+      "type": "string"
+    },
+    "human_intervention_required": {
+      "default": false,
+      "title": "Human Intervention Required",
+      "type": "boolean"
+    },
+    "evidence_origin": {
+      "$ref": "#/$defs/EvidenceOrigin"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "recovery_id",
+    "intervention_id",
+    "episode_id",
+    "recovery_action",
+    "health_before",
+    "health_after",
+    "recovery_duration_ms",
+    "service_availability",
+    "integrity_status",
+    "verification_status",
+    "recovery_outcome",
+    "evidence_origin"
+  ],
+  "title": "RecoveryOutcome",
+  "type": "object"
+}
