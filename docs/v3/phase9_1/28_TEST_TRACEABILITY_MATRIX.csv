@@ -1,0 +1,5 @@
+requirement,test_file,test_function,status
+Identifier normalization & alias resolution,tests/test_phase9_1_vulnerability_intelligence.py,test_identifier_normalization_and_alias_resolution,PASS
+Version matching & SBOM import/size limit,tests/test_phase9_1_vulnerability_intelligence.py,test_version_matching_ecosystems_and_sbom_import,PASS
+Applicability/VEX/Prioritization/Remediation/Bridge/Rollback,tests/test_phase9_1_vulnerability_intelligence.py,test_applicability_vex_prioritization_remediation_and_guardian_bridge,PASS
+FastAPI routes & operator auth (401),tests/test_phase9_1_vulnerability_intelligence.py,test_vulnerability_api_endpoints_and_operator_auth,PASS

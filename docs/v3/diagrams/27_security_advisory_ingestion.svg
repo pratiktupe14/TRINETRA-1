@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="220" fill="#f8fafc" rx="12"/>
+  <text x="450" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Sequential Resource-Aware Advisory Ingestion</text>
+  <rect x="35" y="72" width="160" height="80" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="115" y="106" text-anchor="middle" font-size="11" font-weight="700">Priority Feeds</text><text x="115" y="126" text-anchor="middle" font-size="10">KEV -&gt; EPSS -&gt; NVD Mod</text>
+  <rect x="235" y="72" width="160" height="80" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="315" y="106" text-anchor="middle" font-size="11" font-weight="700">NVD Recent Annual</text><text x="315" y="126" text-anchor="middle" font-size="10">2024 Full • 2003 Full</text>
+  <rect x="435" y="72" width="180" height="80" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="525" y="106" text-anchor="middle" font-size="11" font-weight="700">Bounded Samples</text><text x="525" y="126" text-anchor="middle" font-size="10">OSV 2k • Vulnrich 2k • VEX</text>
+  <rect x="655" y="72" width="210" height="80" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="760" y="106" text-anchor="middle" font-size="11" font-weight="700">Atomic ZSTD Parquet</text><text x="760" y="126" text-anchor="middle" font-size="10">Manifest + SHA-256</text>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#a27)"><line x1="195" y1="112" x2="233" y2="112"/><line x1="395" y1="112" x2="433" y2="112"/><line x1="615" y1="112" x2="653" y2="112"/></g>
+  <defs><marker id="a27" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#475569"/></marker></defs>
+  <text x="450" y="190" text-anchor="middle" font-size="11" fill="#64748b">Deferred: Remaining 23 NVD annual files (2002, 2004–2023, 2025–2026) &amp; full OSV archives</text>
+</svg>

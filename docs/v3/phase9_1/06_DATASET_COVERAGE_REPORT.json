@@ -1,0 +1,12 @@
+{
+  "phase": "9.1",
+  "nvd_annual_files_total": 25,
+  "nvd_annual_processed": 2,
+  "nvd_annual_processed_years": ["2003", "2024"],
+  "nvd_annual_not_processed_count": 23,
+  "nvd_modified_processed": true,
+  "first_epss_full_rows": 435181,
+  "cisa_kev_full_rows": 1867,
+  "kev_epss_overlap": 1867,
+  "kev_epss_coverage_pct": 100.0
+}

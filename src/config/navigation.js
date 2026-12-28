@@ -454,6 +454,24 @@ export const NAV_GROUPS = [
       },
     ],
   },
+  {
+    id: 'vulnerability_intelligence',
+    label: 'VULNERABILITY INTELLIGENCE',
+    items: [
+      { id: 'vi_overview', label: 'VI Overview', icon: ShieldAlert, description: 'Catalog KPIs, coverage, freshness & active snapshot' },
+      { id: 'vi_knowledge_base', label: 'Knowledge Base', icon: BookOpen, description: 'Searchable NVD, KEV & OSV advisory catalog' },
+      { id: 'vi_cve_investigation', label: 'CVE Investigation', icon: FileSearch, description: 'Multi-source CVE evidence without conflict collapse' },
+      { id: 'vi_cvss_intelligence', label: 'CVSS Intelligence', icon: BarChart3, description: 'Version-specific CVSS distributions' },
+      { id: 'vi_epss_intelligence', label: 'EPSS Intelligence', icon: Gauge, description: 'Exploitation probability estimates (435k+ CVEs)' },
+      { id: 'vi_kev', label: 'CISA KEV', icon: Flame, description: 'Known Exploited Vulnerabilities catalog' },
+      { id: 'vi_dependency_intel', label: 'Dependency Intel', icon: Package, description: 'PyPI & npm OSV advisory explorer' },
+      { id: 'vi_sbom_inventory', label: 'SBOM & Inventory', icon: ListChecks, description: 'Authorized & synthetic SBOM components' },
+      { id: 'vi_weakness_intel', label: 'Weakness (CWE)', icon: Bug, description: 'MITRE CWE defensive classification' },
+      { id: 'vi_applicability_vex', label: 'Applicability & VEX', icon: Scale, description: 'Product-specific OpenVEX evidence' },
+      { id: 'vi_risk_prioritization', label: 'Risk Prioritization', icon: ListFilter, description: 'Explainable P1-P4 heuristic prioritization' },
+      { id: 'vi_remediation_centre', label: 'Remediation Advisory', icon: ClipboardCheck, description: 'Advisory-only plans & Guardian bridge' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

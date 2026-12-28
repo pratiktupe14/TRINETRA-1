@@ -31,6 +31,7 @@ from api.cyberheal_v2_routes import cyberheal_v2_router
 from api.v3_foundation_routes import v3_foundation_router
 from api.v3_storage_routes import v3_storage_router
 from api.v3_data_engineering_routes import v3_data_engineering_router
+from api.v3_vulnerability_routes import v3_vulnerability_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -128,6 +129,7 @@ app.include_router(cyberheal_v2_router)
 app.include_router(v3_foundation_router)
 app.include_router(v3_storage_router)
 app.include_router(v3_data_engineering_router)
+app.include_router(v3_vulnerability_router)
 
 @app.get("/")
 async def root():

@@ -1,0 +1,19 @@
+method,path,auth,status
+GET,/api/v3/vulnerabilities/overview,Read-only,PASS
+GET,/api/v3/vulnerabilities/sources/coverage,Read-only,PASS
+GET,/api/v3/vulnerabilities/advisories,Read-only,PASS
+GET,/api/v3/vulnerabilities/cve/{cve_id},Read-only,PASS
+GET,/api/v3/vulnerabilities/cvss/summary,Read-only,PASS
+GET,/api/v3/vulnerabilities/epss/summary,Read-only,PASS
+GET,/api/v3/vulnerabilities/kev,Read-only,PASS
+GET,/api/v3/vulnerabilities/cwe,Read-only,PASS
+GET,/api/v3/vulnerabilities/vex,Read-only,PASS
+GET,/api/v3/vulnerabilities/sboms,Read-only,PASS
+GET,/api/v3/vulnerabilities/assessments,Read-only,PASS
+GET,/api/v3/vulnerabilities/reviews,Read-only,PASS
+GET,/api/v3/vulnerabilities/bridge,Read-only,PASS
+GET,/api/v3/vulnerabilities/snapshot,Read-only,PASS
+POST,/api/v3/vulnerabilities/sboms/import,X-TRINETRA-Token (401),PASS
+POST,/api/v3/vulnerabilities/assess,X-TRINETRA-Token (401),PASS
+POST,/api/v3/vulnerabilities/reviews,X-TRINETRA-Token (401),PASS
+POST,/api/v3/vulnerabilities/snapshots/refresh,X-TRINETRA-Token (401),PASS

@@ -1,0 +1,19 @@
+{
+  "phase": "9.1",
+  "ingestion_peak_rss_mb": 717.21,
+  "cve_lookup_cold_ms": 71.75,
+  "cve_lookup_warm_p50_ms": 40.98,
+  "cve_lookup_warm_p95_ms": 44.1,
+  "api_latencies_ms": {
+    "/api/v3/vulnerabilities/overview": 614.31,
+    "/api/v3/vulnerabilities/sources/coverage": 48.77,
+    "/api/v3/vulnerabilities/cve/CVE-2024-3094": 131.46,
+    "/api/v3/vulnerabilities/cvss/summary": 58.22,
+    "/api/v3/vulnerabilities/epss/summary?limit=25": 51.37,
+    "/api/v3/vulnerabilities/kev?limit=40": 42.89,
+    "/api/v3/vulnerabilities/cwe?limit=50": 31.0,
+    "/api/v3/vulnerabilities/vex?limit=50": 35.37
+  },
+  "vite_build_seconds": 10.92,
+  "full_pytest_seconds": 216.47
+}

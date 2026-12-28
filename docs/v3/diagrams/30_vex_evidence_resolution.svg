@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="220" fill="#f8fafc" rx="12"/>
+  <text x="450" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Product-Specific VEX Evidence Resolution</text>
+  <rect x="40" y="76" width="210" height="76" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="145" y="108" text-anchor="middle" font-size="11" font-weight="700">Exact PURL Match?</text><text x="145" y="126" text-anchor="middle" font-size="10">Unrelated VEX ignored</text>
+  <rect x="315" y="55" width="240" height="52" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="435" y="86" text-anchor="middle" font-size="11">Conflict w/ Range -&gt; REVIEW_REQUIRED</text>
+  <rect x="315" y="125" width="240" height="52" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="435" y="156" text-anchor="middle" font-size="11">Consistent not_affected -&gt; P4</text>
+  <rect x="620" y="76" width="235" height="76" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="737" y="108" text-anchor="middle" font-size="11" font-weight="700">Human Review Gate</text><text x="737" y="126" text-anchor="middle" font-size="10">Advisory never auto-suppresses</text>
+  <g stroke="#475569" stroke-width="1.8" marker-end="url(#a30)"><line x1="250" y1="98" x2="313" y2="82"/><line x1="250" y1="130" x2="313" y2="150"/><line x1="555" y1="82" x2="618" y2="104"/></g>
+  <defs><marker id="a30" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#475569"/></marker></defs>
+</svg>

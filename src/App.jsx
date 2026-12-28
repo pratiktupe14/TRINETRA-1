@@ -106,6 +106,18 @@ const ProcessingWorkerMonitorPage = lazy(() => import('./pages/data_engineering/
 const SecurityKnowledgeNormalizationPage = lazy(() => import('./pages/data_engineering/SecurityKnowledgeNormalizationPage'));
 const DataRelationshipExplorerPage = lazy(() => import('./pages/data_engineering/DataRelationshipExplorerPage'));
 const DatasetLineageIntegrityPage = lazy(() => import('./pages/data_engineering/DatasetLineageIntegrityPage'));
+const ViOverviewPage = lazy(() => import('./pages/vulnerability_intelligence/ViOverviewPage'));
+const ViKnowledgeBasePage = lazy(() => import('./pages/vulnerability_intelligence/ViKnowledgeBasePage'));
+const ViCveInvestigationPage = lazy(() => import('./pages/vulnerability_intelligence/ViCveInvestigationPage'));
+const ViCvssIntelligencePage = lazy(() => import('./pages/vulnerability_intelligence/ViCvssIntelligencePage'));
+const ViEpssIntelligencePage = lazy(() => import('./pages/vulnerability_intelligence/ViEpssIntelligencePage'));
+const ViKevPage = lazy(() => import('./pages/vulnerability_intelligence/ViKevPage'));
+const ViDependencyIntelPage = lazy(() => import('./pages/vulnerability_intelligence/ViDependencyIntelPage'));
+const ViSbomInventoryPage = lazy(() => import('./pages/vulnerability_intelligence/ViSbomInventoryPage'));
+const ViWeaknessIntelPage = lazy(() => import('./pages/vulnerability_intelligence/ViWeaknessIntelPage'));
+const ViApplicabilityVexPage = lazy(() => import('./pages/vulnerability_intelligence/ViApplicabilityVexPage'));
+const ViRiskPrioritizationPage = lazy(() => import('./pages/vulnerability_intelligence/ViRiskPrioritizationPage'));
+const ViRemediationCentrePage = lazy(() => import('./pages/vulnerability_intelligence/ViRemediationCentrePage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -604,6 +616,30 @@ export default function App() {
         return <DataRelationshipExplorerPage refreshSignal={refreshSignal} />;
       case 'de_lineage_integrity':
         return <DatasetLineageIntegrityPage refreshSignal={refreshSignal} />;
+      case 'vi_overview':
+        return <ViOverviewPage refreshSignal={refreshSignal} />;
+      case 'vi_knowledge_base':
+        return <ViKnowledgeBasePage refreshSignal={refreshSignal} />;
+      case 'vi_cve_investigation':
+        return <ViCveInvestigationPage refreshSignal={refreshSignal} />;
+      case 'vi_cvss_intelligence':
+        return <ViCvssIntelligencePage refreshSignal={refreshSignal} />;
+      case 'vi_epss_intelligence':
+        return <ViEpssIntelligencePage refreshSignal={refreshSignal} />;
+      case 'vi_kev':
+        return <ViKevPage refreshSignal={refreshSignal} />;
+      case 'vi_dependency_intel':
+        return <ViDependencyIntelPage refreshSignal={refreshSignal} />;
+      case 'vi_sbom_inventory':
+        return <ViSbomInventoryPage refreshSignal={refreshSignal} />;
+      case 'vi_weakness_intel':
+        return <ViWeaknessIntelPage refreshSignal={refreshSignal} />;
+      case 'vi_applicability_vex':
+        return <ViApplicabilityVexPage refreshSignal={refreshSignal} />;
+      case 'vi_risk_prioritization':
+        return <ViRiskPrioritizationPage refreshSignal={refreshSignal} />;
+      case 'vi_remediation_centre':
+        return <ViRemediationCentrePage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

@@ -1,0 +1,28 @@
+{
+  "phase": "9.1",
+  "experiments_total": 20,
+  "experiments_passed": 20,
+  "all_pass": true,
+  "highlights": {
+    "A_nvd_annual_2024": "PASS (39,393 vulns, 101,654 assessments)",
+    "B_nvd_modified": "PASS (6,984 vulns, 73 overlap w/ 2024)",
+    "C_kev_nvd_correlation": "PASS (208 overlap w/ 2024+mod)",
+    "D_epss_full": "PASS (435,181 rows, 0 invalid probs)",
+    "E_kev_epss_overlap": "PASS (1,867/1,867 = 100.0%)",
+    "F_osv_pypi": "PASS (2,000 bounded sample)",
+    "G_osv_npm": "PASS (2,000 bounded sample)",
+    "H_version_boundaries": "PASS",
+    "I_synthetic_sbom": "PASS (2 components, 1 deduped)",
+    "J_cwe_relationships": "PASS (1,630 edges)",
+    "K_vex_product_specific": "PASS (unrelated VEX did not suppress)",
+    "L_contradictory_evidence": "PASS (REVIEW_REQUIRED)",
+    "M_missing_version": "PASS (UNKNOWN_VERSION)",
+    "N_prioritization_repro": "PASS (P1, vi-priority-v1.0)",
+    "O_remediation_advisory": "PASS (advisory-only)",
+    "P_cyberheal_bridge_dedup": "PASS",
+    "Q_snapshot_rollback": "PASS",
+    "R_resource_guard": "PASS (RESOURCE_BLOCKED)",
+    "S_protected_artifacts": "PASS (9/9)",
+    "T_query_latency": "PASS (cold 71.75ms, warm p50 40.98ms, p95 44.10ms)"
+  }
+}
