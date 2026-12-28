@@ -1,0 +1,9 @@
+{
+  "snapshot_id": "kgs_cbc15565d2",
+  "passed": true,
+  "entity_count": 10401,
+  "relationship_count": 32569,
+  "raw_source_assertions": 73059,
+  "dangling_internal_references": 0,
+  "legitimate_external_references": 1687
+}

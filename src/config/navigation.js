@@ -472,6 +472,24 @@ export const NAV_GROUPS = [
       { id: 'vi_remediation_centre', label: 'Remediation Advisory', icon: ClipboardCheck, description: 'Advisory-only plans & Guardian bridge' },
     ],
   },
+  {
+    id: 'threat_intelligence_v3',
+    label: 'THREAT INTELLIGENCE',
+    items: [
+      { id: 'ti_overview', label: 'TI Overview', icon: Radar, description: 'Entities, edges, malware metadata & snapshot status' },
+      { id: 'ti_knowledge_graph', label: 'Knowledge Graph', icon: Share2, description: 'Bounded interactive entity & relationship explorer' },
+      { id: 'ti_mitre_attack', label: 'MITRE ATT&CK', icon: ShieldAlert, description: 'Enterprise, ICS & Mobile defensive taxonomy' },
+      { id: 'ti_mitre_d3fend', label: 'MITRE D3FEND', icon: ShieldCheck, description: 'Defensive ontology & artifact catalog' },
+      { id: 'ti_indicators', label: 'Indicators (Offline)', icon: ListFilter, description: 'Defanged offline validator & hash lookup' },
+      { id: 'ti_malware_meta', label: 'Malware Metadata', icon: Bug, description: 'Metadata-only hash catalog (no downloads)' },
+      { id: 'ti_weakness_patterns', label: 'Weakness & CAPEC', icon: Layers, description: 'CAPEC patterns & source-declared CWE links' },
+      { id: 'ti_evidence_correlation', label: 'Evidence Correlation', icon: Workflow, description: 'Advisory correlation counts by entity/edge type' },
+      { id: 'ti_defensive_coverage', label: 'Defensive Coverage', icon: Shield, description: 'Documented vs implemented vs validated controls' },
+      { id: 'ti_timeline', label: 'TI Timeline', icon: History, description: 'Source event timestamps distinct from ingestion' },
+      { id: 'ti_sources_freshness', label: 'Sources & Freshness', icon: Database, description: 'Registered offline sources & scope labels' },
+      { id: 'ti_provenance_audit', label: 'KG Provenance Audit', icon: FileCheck2, description: 'Graph validation, dangling checks & snapshots' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

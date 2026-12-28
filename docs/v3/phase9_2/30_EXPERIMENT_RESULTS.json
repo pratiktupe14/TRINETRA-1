@@ -1,0 +1,12 @@
+{
+  "phase": "9.2",
+  "experiments_total": 24,
+  "experiments_passed": 24,
+  "all_pass": true,
+  "kg_snapshot_id": "kgs_cbc15565d2",
+  "kg_entities": 10401,
+  "kg_relationships": 32569,
+  "dangling_internal_references": 0,
+  "legitimate_external_references": 1687,
+  "defang_bug_fixed_after_exp_i": true
+}

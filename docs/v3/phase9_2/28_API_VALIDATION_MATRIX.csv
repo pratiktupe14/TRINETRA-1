@@ -1,0 +1,19 @@
+method,path,auth,status
+GET,/api/v3/threat-intelligence/overview,Read-only,PASS
+GET,/api/v3/threat-intelligence/sources,Read-only,PASS
+GET,/api/v3/threat-intelligence/attack,Read-only,PASS
+GET,/api/v3/threat-intelligence/d3fend,Read-only,PASS
+GET,/api/v3/threat-intelligence/capec,Read-only,PASS
+GET,/api/v3/threat-intelligence/malware-metadata,Read-only,PASS
+GET,/api/v3/threat-intelligence/indicators/lookup,Read-only,PASS
+GET,/api/v3/threat-intelligence/defensive-coverage,Read-only,PASS
+GET,/api/v3/threat-intelligence/timeline,Read-only,PASS
+POST,/api/v3/threat-intelligence/confidence/assess,X-TRINETRA-Token (401),PASS
+POST,/api/v3/threat-intelligence/bridge/preview,X-TRINETRA-Token (401),PASS
+GET,/api/v3/knowledge-graph/overview,Read-only,PASS
+GET,/api/v3/knowledge-graph/entities,Read-only,PASS
+GET,/api/v3/knowledge-graph/entity/{entity_id},Read-only,PASS
+GET,/api/v3/knowledge-graph/neighborhood/{entity_id},Read-only,PASS
+GET,/api/v3/knowledge-graph/snapshots,Read-only,PASS
+GET,/api/v3/knowledge-graph/validation,Read-only,PASS
+POST,/api/v3/knowledge-graph/rebuild,X-TRINETRA-Token (401),PASS

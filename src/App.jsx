@@ -118,6 +118,18 @@ const ViWeaknessIntelPage = lazy(() => import('./pages/vulnerability_intelligenc
 const ViApplicabilityVexPage = lazy(() => import('./pages/vulnerability_intelligence/ViApplicabilityVexPage'));
 const ViRiskPrioritizationPage = lazy(() => import('./pages/vulnerability_intelligence/ViRiskPrioritizationPage'));
 const ViRemediationCentrePage = lazy(() => import('./pages/vulnerability_intelligence/ViRemediationCentrePage'));
+const TiOverviewPage = lazy(() => import('./pages/threat_intelligence/TiOverviewPage'));
+const TiKnowledgeGraphPage = lazy(() => import('./pages/threat_intelligence/TiKnowledgeGraphPage'));
+const TiMitreAttackPage = lazy(() => import('./pages/threat_intelligence/TiMitreAttackPage'));
+const TiMitreD3fendPage = lazy(() => import('./pages/threat_intelligence/TiMitreD3fendPage'));
+const TiIndicatorIntelPage = lazy(() => import('./pages/threat_intelligence/TiIndicatorIntelPage'));
+const TiMalwareMetadataPage = lazy(() => import('./pages/threat_intelligence/TiMalwareMetadataPage'));
+const TiWeaknessPatternsPage = lazy(() => import('./pages/threat_intelligence/TiWeaknessPatternsPage'));
+const TiEvidenceCorrelationPage = lazy(() => import('./pages/threat_intelligence/TiEvidenceCorrelationPage'));
+const TiDefensiveCoveragePage = lazy(() => import('./pages/threat_intelligence/TiDefensiveCoveragePage'));
+const TiTimelinePage = lazy(() => import('./pages/threat_intelligence/TiTimelinePage'));
+const TiSourcesFreshnessPage = lazy(() => import('./pages/threat_intelligence/TiSourcesFreshnessPage'));
+const TiProvenanceAuditPage = lazy(() => import('./pages/threat_intelligence/TiProvenanceAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -640,6 +652,30 @@ export default function App() {
         return <ViRiskPrioritizationPage refreshSignal={refreshSignal} />;
       case 'vi_remediation_centre':
         return <ViRemediationCentrePage refreshSignal={refreshSignal} />;
+      case 'ti_overview':
+        return <TiOverviewPage refreshSignal={refreshSignal} />;
+      case 'ti_knowledge_graph':
+        return <TiKnowledgeGraphPage refreshSignal={refreshSignal} />;
+      case 'ti_mitre_attack':
+        return <TiMitreAttackPage refreshSignal={refreshSignal} />;
+      case 'ti_mitre_d3fend':
+        return <TiMitreD3fendPage refreshSignal={refreshSignal} />;
+      case 'ti_indicators':
+        return <TiIndicatorIntelPage refreshSignal={refreshSignal} />;
+      case 'ti_malware_meta':
+        return <TiMalwareMetadataPage refreshSignal={refreshSignal} />;
+      case 'ti_weakness_patterns':
+        return <TiWeaknessPatternsPage refreshSignal={refreshSignal} />;
+      case 'ti_evidence_correlation':
+        return <TiEvidenceCorrelationPage refreshSignal={refreshSignal} />;
+      case 'ti_defensive_coverage':
+        return <TiDefensiveCoveragePage refreshSignal={refreshSignal} />;
+      case 'ti_timeline':
+        return <TiTimelinePage refreshSignal={refreshSignal} />;
+      case 'ti_sources_freshness':
+        return <TiSourcesFreshnessPage refreshSignal={refreshSignal} />;
+      case 'ti_provenance_audit':
+        return <TiProvenanceAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

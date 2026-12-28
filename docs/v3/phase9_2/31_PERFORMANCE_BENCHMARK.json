@@ -1,0 +1,22 @@
+{
+  "phase": "9.2",
+  "kg_build_ms": 1289.29,
+  "kg_db_bytes": 25018368,
+  "kg_search_cold_ms": 41.69,
+  "kg_search_warm_p50_ms": 36.72,
+  "kg_search_warm_p95_ms": 39.95,
+  "kg_neighborhood_cwe79_ms": 49.5,
+  "peak_rss_mb": 500.45,
+  "api_latencies_ms": {
+    "/api/v3/threat-intelligence/overview": 376.53,
+    "/api/v3/knowledge-graph/overview": 25.21,
+    "/api/v3/knowledge-graph/neighborhood/CWE-79": 56.33,
+    "/api/v3/threat-intelligence/attack?domain=ENTERPRISE": 28.49,
+    "/api/v3/threat-intelligence/d3fend": 12.05,
+    "/api/v3/threat-intelligence/malware-metadata": 32.67,
+    "/api/v3/threat-intelligence/indicators/lookup": 5.57,
+    "/api/v3/threat-intelligence/defensive-coverage": 19.8
+  },
+  "vite_build_seconds": 7.25,
+  "full_pytest_seconds": 218.24
+}

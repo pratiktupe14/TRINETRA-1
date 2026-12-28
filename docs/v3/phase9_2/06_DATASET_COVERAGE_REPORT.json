@@ -1,0 +1,17 @@
+{
+  "phase": "9.2",
+  "attack_enterprise_entities": 4781,
+  "attack_enterprise_relationships": 21993,
+  "attack_ics_mobile_entities": 1444,
+  "d3fend_entities": 824,
+  "d3fend_raw_assertions": 43720,
+  "d3fend_unique_edges": 1430,
+  "cwe_weaknesses": 985,
+  "capec_patterns": 615,
+  "malwarebazaar_metadata_sample": 10000,
+  "nvd_annual_processed": 3,
+  "nvd_annual_total": 25,
+  "nvd_unique_cves_2024_2025_mod": 92043,
+  "kg_entities": 10401,
+  "kg_relationships": 32569
+}

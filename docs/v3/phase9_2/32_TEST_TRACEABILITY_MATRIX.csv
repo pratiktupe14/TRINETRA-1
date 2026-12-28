@@ -1,0 +1,6 @@
+requirement,test_file,test_function,status
+Indicator validation/defanging/expiry/revocation,tests/test_phase9_2_threat_intel_kg.py,test_indicator_validation_defanging_and_expiration,PASS
+Confidence dedup/conflict & defensive coverage,tests/test_phase9_2_threat_intel_kg.py,test_confidence_corroboration_conflict_and_defensive_coverage,PASS
+CyberHeal bridge Guardian & WM invariants,tests/test_phase9_2_threat_intel_kg.py,test_bridge_guardian_and_world_model_invariants,PASS
+KG bounded traversal/protected refusal/rollback,tests/test_phase9_2_threat_intel_kg.py,test_knowledge_graph_repository_bounded_traversal_and_rollback,PASS
+Phase 9.2 API routes & operator auth (401),tests/test_phase9_2_threat_intel_kg.py,test_phase9_2_api_routes_and_operator_auth,PASS

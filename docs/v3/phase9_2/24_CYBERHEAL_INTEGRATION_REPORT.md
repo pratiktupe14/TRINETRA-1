@@ -1,0 +1,2 @@
+# 24 — CyberHeal Integration Report
+`cyberheal_bridge.py` emits deduplicated advisory packets targeting existing `ThreatIntelAgent` context (zero duplicate agents). All action flags remain `False`: `remediation_authorized`, `host_execution_enabled`, `automatic_blocking_enabled`, `automatic_quarantine_enabled`, `automatic_patching_enabled`. See [41_cyberheal_knowledge_integration.svg](../diagrams/41_cyberheal_knowledge_integration.svg).
