@@ -1,0 +1,18 @@
+method,path,auth_policy,status,notes
+GET,/api/v3/foundation/health,public_sanitized,VERIFIED,Returns FoundationHealth + correlation_id
+GET,/api/v3/foundation/version,public_sanitized,VERIFIED,Version & schema metadata
+GET,/api/v3/foundation/config-summary,public_sanitized,VERIFIED,Redacted config snapshot
+GET,/api/v3/foundation/resources,public_sanitized,VERIFIED,TTL-cached RAM/CPU/disk/GPU snapshot
+GET,/api/v3/foundation/resource-profiles,public_sanitized,VERIFIED,9 workload profile readiness decisions
+GET,/api/v3/foundation/capabilities,public_sanitized,VERIFIED,22 real-status capabilities with filter
+GET,/api/v3/foundation/feature-flags,public_sanitized,VERIFIED,Flags separated from authorization
+GET,/api/v3/foundation/storage,public_sanitized,VERIFIED,8 storage adapters + root disk statuses
+GET,/api/v3/foundation/events,public_sanitized,VERIFIED,17th route added to power PlatformOverviewPage event feed (redacted ring buffer)
+GET,/api/v3/foundation/datasets/summary,public_sanitized,VERIFIED,Cached summary (fixed route before {dataset_id})
+GET,/api/v3/foundation/datasets,public_sanitized,VERIFIED,Paginated/searchable/filtered dataset listing
+GET,/api/v3/foundation/datasets/{dataset_id},public_sanitized,VERIFIED,Single dataset detail or HTTP 404
+GET,/api/v3/foundation/jobs,public_sanitized,VERIFIED,Bounded verification job list
+GET,/api/v3/foundation/jobs/{job_id},public_sanitized,VERIFIED,Job detail or HTTP 404
+POST,/api/v3/foundation/datasets/refresh,operator_token_401,VERIFIED,Bounded refresh job; HTTP 401 unauthenticated
+POST,/api/v3/foundation/datasets/verify,operator_token_401,VERIFIED,Bounded streaming SHA-256 job; HTTP 401 unauthenticated
+POST,/api/v3/foundation/jobs/{job_id}/cancel,operator_token_401,VERIFIED,Job cancellation; HTTP 401 unauthenticated / 404 unknown

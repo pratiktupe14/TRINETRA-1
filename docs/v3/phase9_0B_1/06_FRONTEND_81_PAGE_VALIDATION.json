@@ -1,0 +1,53 @@
+{
+  "total_pages": 81,
+  "new_foundation_pages_verified_live_playwright": 6,
+  "new_foundation_details": {
+    "pages_tested": [
+      {
+        "label": "Platform Overview",
+        "heading_found": true
+      },
+      {
+        "label": "Dataset Registry",
+        "heading_found": true
+      },
+      {
+        "label": "Dataset Integrity",
+        "heading_found": true
+      },
+      {
+        "label": "Resource Monitor",
+        "heading_found": true
+      },
+      {
+        "label": "System Capabilities",
+        "heading_found": true
+      },
+      {
+        "label": "Config & Readiness",
+        "heading_found": true
+      }
+    ],
+    "console_errors": [],
+    "page_errors": [],
+    "http_failures": [],
+    "viewports_checked": [
+      {
+        "viewport": "1920x1080",
+        "horizontal_overflow": false
+      },
+      {
+        "viewport": "1366x768",
+        "horizontal_overflow": false
+      },
+      {
+        "viewport": "1024x768",
+        "horizontal_overflow": false
+      }
+    ],
+    "db_unchanged": true,
+    "search_filter_ok": true
+  },
+  "existing_75_pages_status": "NOT_RE_RUN_LOW_RAM (0.57 GB free RAM measured during single-tab Chrome; previously verified in phase batches 6.9.3-7.9)",
+  "vite_build_modules": 1682
+}

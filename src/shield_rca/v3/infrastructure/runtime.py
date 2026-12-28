@@ -90,6 +90,17 @@ class V3Runtime:
             }
             self._jobs[job_id] = job
             self._cancel_flags[job_id] = ev
+            # Bound retained terminal job history to avoid unbounded memory growth
+            terminal = [
+                (k, v["created_at"])
+                for k, v in self._jobs.items()
+                if v["status"] in {"COMPLETED", "FAILED", "CANCELLED"}
+            ]
+            if len(terminal) > 100:
+                terminal.sort(key=lambda x: x[1])
+                for old_id, _ in terminal[: len(terminal) - 100]:
+                    self._jobs.pop(old_id, None)
+                    self._cancel_flags.pop(old_id, None)
 
         def _runner() -> None:
             t0 = time.monotonic()

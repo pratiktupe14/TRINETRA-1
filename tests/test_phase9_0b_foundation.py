@@ -307,3 +307,122 @@ def test_foundation_api_auth_pagination_and_isolation(tmp_path: Path, monkeypatc
     # Authorized cancel of unknown job -> 404
     hdr = {"X-TRINETRA-Token": "test-v3-operator-token-90b"}
     assert client.post("/api/v3/foundation/jobs/missing/cancel", headers=hdr).status_code == 404
+
+    # 17th route: events feed + pagination/filtering bounds
+    ev_resp = client.get("/api/v3/foundation/events?limit=10")
+    assert ev_resp.status_code == 200 and "items" in ev_resp.json()
+    assert client.get("/api/v3/foundation/datasets?page=1&page_size=5&category=NETWORK_SECURITY").status_code == 200
+    assert client.get("/api/v3/foundation/capabilities?availability=HOST_DISABLED").json()["total"] >= 2
+    assert len(client.get("/api/v3/foundation/storage").json()["adapters"]) == 8
+
+
+def test_expanded_edge_cases_jobs_and_contracts(tmp_path: Path):
+    import threading
+    import time
+    from shield_rca.v3.core.exceptions import V3JobError
+
+    # 1. Missing dataset root returns clean empty summary without crashing
+    missing_cfg = load_v3_config(environ={"TRINETRA_DATASET_ROOT": str(tmp_path / "does_not_exist")})
+    missing_svc = V3DatasetRegistryService(missing_cfg)
+    assert missing_svc.get_summary()["registry_status"] == "MISSING"
+    assert missing_svc.list_datasets()["total"] == 0
+
+    # 2. Empty file & stale SHA-256 checksum detection
+    empty_f = tmp_path / "empty.csv"
+    empty_f.write_bytes(b"")
+    assert verify_single_file(empty_f, "empty.csv")["empty_file"] is True
+
+    valid_f = tmp_path / "ok.txt"
+    valid_f.write_text("hello", encoding="utf-8")
+    stale = verify_single_file(valid_f, "ok.txt", expected_sha256="0" * 64)
+    assert stale["status"] == "STALE_MANIFEST" and stale["checksum_match"] is False
+
+    # 3. GPU unavailable fallback & resource guard decisions
+    rm = V3ResourceManager(missing_cfg)
+    no_gpu = {
+        "measured_at": "2026-12-28T00:00:00Z",
+        "available_ram_gb": 12.0,
+        "system_drive_free_gb": 40.0,
+        "dataset_drive_free_gb": 100.0,
+        "gpu": {"available": False},
+        "virtualization_enabled": None,
+    }
+    assert rm.evaluate_profile("GPU_MODEL_TRAINING", no_gpu)["decision"] == "BLOCKED_GPU_UNAVAILABLE"
+    assert rm.evaluate_profile("ISOLATED_VM_LAB", no_gpu)["decision"] == "DEGRADED"
+    assert rm.evaluate_profile("NO_SUCH_PROFILE", no_gpu)["decision"] == "UNKNOWN"
+
+    # 4. Concurrent duplicate job prevention & cancellation
+    rt = reset_v3_runtime_for_tests(load_v3_config(environ={"TRINETRA_DATASET_ROOT": str(tmp_path)}))
+    gate = threading.Event()
+
+    def _blocker(ev: threading.Event, job: dict) -> None:
+        while not ev.is_set() and not gate.is_set():
+            time.sleep(0.02)
+
+    j1 = rt._start_bounded_job("dataset_verify", _blocker)
+    with pytest.raises(V3JobError):
+        rt._start_bounded_job("dataset_verify", _blocker)
+    c1 = rt.cancel_job(j1["job_id"])
+    assert c1["status"] in {"CANCELLING", "CANCELLED"}
+    gate.set()
+    time.sleep(0.1)
+    assert rt.get_job(j1["job_id"])["status"] == "CANCELLED"
+
+    # 5. Terminal job history bounded to <= 100
+    for i in range(105):
+        rt._jobs[f"old_{i}"] = {
+            "job_id": f"old_{i}",
+            "job_type": "t",
+            "status": "COMPLETED",
+            "created_at": f"2026-12-28T00:00:{i%60:02d}Z",
+        }
+    j_last = rt._start_bounded_job("dataset_refresh", lambda ev, job: None)
+    time.sleep(0.05)
+    assert len(rt._jobs) <= 101
+
+    # 6. Contract edge cases: AUTHORIZED_ENDPOINT needs approval_reference; rollback_required needs non-default status
+    now = datetime.now(timezone.utc)
+    with pytest.raises(ValidationError):
+        DefensiveIntervention(
+            intervention_id="i-auth",
+            episode_id="ep-auth",
+            timestamp=now,
+            environment_type="AUTHORIZED_ENDPOINT",
+            evidence_origin=EvidenceOrigin.AUTHORIZED_ENDPOINT,
+            state_before={},
+            incident_type="X",
+            verified_root_cause="Y",
+            proposed_action="A",
+            action_taken="A",
+            approval_reference=None,
+            guardian_decision={"allowed": True},
+        )
+    with pytest.raises(ValidationError):
+        RecoveryOutcome(
+            recovery_id="r-rb",
+            intervention_id="i-1",
+            episode_id="ep-1",
+            recovery_action="A",
+            health_before=0.2,
+            health_after=0.2,
+            recovery_duration_ms=10.0,
+            service_availability=0.5,
+            integrity_status="OK",
+            verification_status="FAILED",
+            recovery_outcome="ROLLED_BACK",
+            rollback_required=True,
+            rollback_status="NOT_REQUIRED",
+            evidence_origin=EvidenceOrigin.CONTROLLED_FIXTURE,
+        )
+
+    # 7. Event logger redacts secrets
+    evt = rt.events.emit(
+        severity="INFO",
+        component="test",
+        event_type="auth_check",
+        status="OK",
+        details={"operator_token": "super-secret", "safe": 1},
+    )
+    assert evt["details"]["operator_token"] == "[REDACTED]"
+    assert evt["details"]["safe"] == 1
+

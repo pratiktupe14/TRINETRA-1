@@ -1,0 +1,23 @@
+{
+  "total_entries": 44,
+  "mutually_exclusive_by_status": {
+    "EXTERNAL_REFERENCE": 2,
+    "PARTIALLY_VERIFIED": 1,
+    "VERIFIED": 35,
+    "MISSING": 1,
+    "UNCONFIRMED_DOWNLOAD": 1,
+    "PLANNED_NOT_GENERATED": 4
+  },
+  "sum_check": 44,
+  "external_only_entries": [
+    "cic_ids2017",
+    "cse_cic_ids2018"
+  ],
+  "entries_with_external_full_archive_note": [
+    "cic_ids2017",
+    "cse_cic_ids2018",
+    "ctu13"
+  ],
+  "physical_usable_files": 81,
+  "quarantined_html_files": 312
+}

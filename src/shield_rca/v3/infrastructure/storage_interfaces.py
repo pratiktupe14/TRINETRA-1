@@ -38,9 +38,12 @@ class _PlannedStorageAdapter:
 
 def get_storage_adapter_statuses() -> list[dict[str, str]]:
     return [
-        {"adapter": "SQLite WAL v2 (Existing)", "status": "AVAILABLE", "planned_phase": "v1/v2", "note": "Preserved operational store; untouched by v3 foundation."},
+        {"adapter": "SQLite WAL v2 (Existing)", "status": "AVAILABLE", "planned_phase": "v1/v2", "note": "Local-first compatibility & offline endpoint store; untouched by v3 foundation."},
         {"adapter": "JSON Manifest Adapter", "status": "AVAILABLE", "planned_phase": "Phase 9.0B", "note": "Read-only registry & checksum loader."},
-        _PlannedStorageAdapter("PostgreSQL Adapter", "PLANNED", "Phase 9.0C", "Not installed or configured yet.").describe(),
-        _PlannedStorageAdapter("DuckDB Analytical Engine", "PLANNED", "Phase 9.0D", "Reserved for offline Parquet SQL analytics.").describe(),
-        _PlannedStorageAdapter("Apache Parquet Store", "PLANNED", "Phase 9.0D", "Columnar feature & training partitions.").describe(),
+        _PlannedStorageAdapter("PostgreSQL Adapter (SQLAlchemy/Alembic)", "PLANNED", "Phase 9.0C", "Primary centralized operational database; not installed yet.").describe(),
+        _PlannedStorageAdapter("DuckDB Analytical Engine", "PLANNED", "Phase 9.0D", "Offline analytical SQL & dataset research; not installed yet.").describe(),
+        _PlannedStorageAdapter("Apache Parquet Store (PyArrow/Polars)", "PLANNED", "Phase 9.0D", "Processed datasets & ML feature partitions.").describe(),
+        _PlannedStorageAdapter("Redis Cache / Queue", "UNCONFIGURED", "Optional Future", "Optional bounded caching and queue infrastructure.").describe(),
+        _PlannedStorageAdapter("pgvector Semantic Retrieval", "PLANNED", "Future Research", "Semantic knowledge retrieval once PostgreSQL is deployed.").describe(),
+        _PlannedStorageAdapter("S3-Compatible Object Storage", "UNCONFIGURED", "Future Backup", "Independent off-device backups & large artifacts.").describe(),
     ]

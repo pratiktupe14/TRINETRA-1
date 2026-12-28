@@ -1,0 +1,99 @@
+{
+  "unit": "microseconds (us) via time.perf_counter_ns()",
+  "config_init_us": 460.6,
+  "in_process": {
+    "registry_summary": {
+      "cold_us": 368129.3,
+      "p50_us": 2.6,
+      "p95_us": 7.9,
+      "max_us": 21.1,
+      "reps": 30
+    },
+    "dataset_list": {
+      "cold_us": 25.1,
+      "p50_us": 8.3,
+      "p95_us": 11.4,
+      "max_us": 17.0,
+      "reps": 30
+    },
+    "dataset_search": {
+      "cold_us": 64.2,
+      "p50_us": 31.55,
+      "p95_us": 39.3,
+      "max_us": 75.2,
+      "reps": 30
+    },
+    "resource_snapshot": {
+      "cold_us": 138381.6,
+      "p50_us": 1.7,
+      "p95_us": 5.5,
+      "max_us": 15.4,
+      "reps": 30
+    },
+    "capability_discovery": {
+      "cold_us": 363.8,
+      "p50_us": 266.45,
+      "p95_us": 329.3,
+      "max_us": 495.0,
+      "reps": 30
+    },
+    "health_check": {
+      "cold_us": 447.1,
+      "p50_us": 323.0,
+      "p95_us": 429.5,
+      "max_us": 455.6,
+      "reps": 30
+    }
+  },
+  "http_testclient": {
+    "get_health": {
+      "cold_us": 487071.2,
+      "p50_us": 9729.3,
+      "p95_us": 16573.0,
+      "max_us": 16573.0,
+      "reps": 20
+    },
+    "get_datasets_summary": {
+      "cold_us": 15208.4,
+      "p50_us": 10556.95,
+      "p95_us": 27383.6,
+      "max_us": 27383.6,
+      "reps": 20
+    },
+    "get_datasets_list": {
+      "cold_us": 19243.8,
+      "p50_us": 15316.15,
+      "p95_us": 21288.4,
+      "max_us": 21288.4,
+      "reps": 20
+    }
+  },
+  "memory": {
+    "rss_before_mb": 345.77,
+    "rss_after_mb": 353.98,
+    "rss_delta_mb": 8.21
+  },
+  "dataset_reconciliation": {
+    "total_entries": 44,
+    "mutually_exclusive_by_status": {
+      "EXTERNAL_REFERENCE": 2,
+      "PARTIALLY_VERIFIED": 1,
+      "VERIFIED": 35,
+      "MISSING": 1,
+      "UNCONFIRMED_DOWNLOAD": 1,
+      "PLANNED_NOT_GENERATED": 4
+    },
+    "sum_check": 44,
+    "external_only_entries": [
+      "cic_ids2017",
+      "cse_cic_ids2018"
+    ],
+    "entries_with_external_full_archive_note": [
+      "cic_ids2017",
+      "cse_cic_ids2018",
+      "ctu13"
+    ],
+    "physical_usable_files": 81,
+    "quarantined_html_files": 312
+  }
+}
