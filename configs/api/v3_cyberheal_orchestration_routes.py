@@ -11,8 +11,10 @@ from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
+from pydantic import BaseModel
 
 from api.security import verify_sensitive_operator_token
+from shield_rca.v3.cyberheal_orchestration.interactive_store import InteractiveWorkflowStore
 from shield_rca.v3.cyberheal_orchestration.service import CyberHealOrchestrationService
 from shield_rca.v3.network_intelligence.universal_viewer import export_rows, get_supported_formats
 
@@ -88,6 +90,93 @@ async def cho_export(fmt: str, request: Request):
     if res.get("status") != "OK":
         raise HTTPException(status_code=500, detail=res)
     return FileResponse(path=str(out_path), filename=out_path.name)
+
+
+class CreateWorkflowReq(BaseModel):
+    scenario_id: str = "F05"
+    action_id: str = "RESTORE_FIXTURE_BACKUP"
+
+
+class OperatorActionReq(BaseModel):
+    operator: str = "verified_operator"
+    reason: str = ""
+    force_verify_fail: bool = False
+
+
+def _istore() -> InteractiveWorkflowStore:
+    return InteractiveWorkflowStore()
+
+
+@v3_cho_router.get("/interactive")
+async def cho_interactive_list():
+    return {"items": _istore().list_all()}
+
+
+@v3_cho_router.post("/interactive/create")
+async def cho_interactive_create(body: CreateWorkflowReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    return _istore().create(scenario_id=body.scenario_id, action_id=body.action_id)
+
+
+@v3_cho_router.post("/interactive/{wf_id}/approve")
+async def cho_interactive_approve(wf_id: str, body: OperatorActionReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _istore().approve(wf_id, operator=body.operator)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Workflow not found.") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@v3_cho_router.post("/interactive/{wf_id}/reject")
+async def cho_interactive_reject(wf_id: str, body: OperatorActionReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _istore().reject(wf_id, operator=body.operator, reason=body.reason)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Workflow not found.") from exc
+
+
+@v3_cho_router.post("/interactive/{wf_id}/revoke")
+async def cho_interactive_revoke(wf_id: str, body: OperatorActionReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _istore().revoke(wf_id, operator=body.operator)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Workflow not found.") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@v3_cho_router.post("/interactive/{wf_id}/execute-fixture")
+async def cho_interactive_exec(wf_id: str, body: OperatorActionReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _istore().execute_fixture(wf_id, force_verify_fail=body.force_verify_fail)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Workflow not found.") from exc
+
+
+@v3_cho_router.post("/interactive/{wf_id}/rollback")
+async def cho_interactive_rollback(wf_id: str, body: OperatorActionReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _istore().rollback(wf_id, operator=body.operator)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Workflow not found.") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 @v3_cho_router.post("/execute-host")
