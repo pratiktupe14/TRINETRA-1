@@ -1,0 +1,214 @@
+{
+  "report_version": "pre_phase9_3_detection_integrity_v1",
+  "generated_utc": "2026-12-29T04:32:53Z",
+  "dataset_root_subdir": "07_detection_rules",
+  "historical_manifest_preserved": "13_reports/pre_phase9_final/TRINETRA_V3_FINAL_SHA256_MANIFEST.json",
+  "versioned_manifest_written": "11_metadata/manifests/TRINETRA_V3_DETECTION_SHA256_MANIFEST_v20261229.json",
+  "runtime_engines_installed": {
+    "python_tomllib_stdlib": true,
+    "yara_python": false,
+    "pysigma": false
+  },
+  "safety_attestation": {
+    "downloaded_content_executed": false,
+    "crdownload_files_renamed_or_deleted": false,
+    "safe_mode": true,
+    "physical_host_remediation": "HOST_DISABLED",
+    "level4_autonomy": "DESIGN_ONLY_DISABLED"
+  },
+  "archives": {
+    "sigma_hq": {
+      "expected_path": "07_detection_rules/sigma/sigma-master.zip",
+      "actual_dir_entries": [],
+      "downloads_folder_match": false,
+      "present": false,
+      "status": "MISSING_EMPTY_FOLDER"
+    },
+    "elastic_protection": {
+      "expected_path": "07_detection_rules/elastic_protection/protections-artifacts-main.zip",
+      "actual_dir_entries": [
+        "Unconfirmed 692008.crdownload",
+        "Unconfirmed 715650.crdownload"
+      ],
+      "bit_identical_pair": true,
+      "size_bytes": 3355698,
+      "sha256": "5ca35cb44ed9388b29a4e46d6ad114395cd2269d9bd32bd07db2cf5edc33521d",
+      "top_dirs": [
+        "protections-artifacts-main"
+      ],
+      "total_entries": 2449,
+      "file_entries": 2435,
+      "crc_ok": true,
+      "crc_bad_member": null,
+      "unsafe_paths_count": 0,
+      "extension_counts": {
+        ".toml": 1341,
+        ".yar": 1074,
+        ".md": 13,
+        "(no_ext)": 2,
+        ".yml": 1,
+        ".txt": 1,
+        ".lua": 1,
+        ".ps1": 1,
+        ".py": 1
+      },
+      "potential_executable_members_do_not_execute": [
+        "protections-artifacts-main/ransomware/artifact.lua",
+        "protections-artifacts-main/ransomware/testing/mock_ransomware.ps1",
+        "protections-artifacts-main/ransomware/testing/mock_ransomware.py"
+      ],
+      "status": "CRC_OK_UNCONFIRMED_CRDOWNLOAD_FILENAME",
+      "toml_summary": {
+        "total_files": 1341,
+        "parsed_ok": 1341,
+        "parse_errors": 0,
+        "unique_rule_ids": 1332,
+        "duplicate_rule_ids_count": 9,
+        "rules_with_eql_query": 1341,
+        "sequence_eql_rules": 488,
+        "os_counts": {
+          "windows": 803,
+          "macos": 304,
+          "linux": 270
+        },
+        "eql_event_sources": {
+          "process": 874,
+          "file": 264,
+          "api": 176,
+          "library": 129,
+          "network": 105,
+          "registry": 83,
+          "any": 49,
+          "dns": 30,
+          "authentication": 7
+        },
+        "rules_with_threat_block": 1341,
+        "rules_with_attack_regex": 1333,
+        "unique_attack_techniques": 100,
+        "unique_attack_subtechniques": 148,
+        "unique_attack_total": 248,
+        "unique_tactics": 12,
+        "tactics": {
+          "Defense Evasion": 628,
+          "Execution": 478,
+          "Command and Control": 215,
+          "Persistence": 140,
+          "Privilege Escalation": 128,
+          "Initial Access": 124,
+          "Credential Access": 114,
+          "Discovery": 40,
+          "Lateral Movement": 32,
+          "Impact": 30,
+          "Collection": 26,
+          "Exfiltration": 7
+        },
+        "kill_process_action_entries": 1984
+      },
+      "yara_summary": {
+        "total_files": 1074,
+        "parsed_ok": 1074,
+        "total_rule_defs": 3154,
+        "unique_rule_names": 3154,
+        "duplicate_rule_names_count": 0,
+        "syntax_heuristic_valid": 1074,
+        "os_breakdown": {
+          "windows": 750,
+          "linux": 249,
+          "macos": 49,
+          "multi": 26
+        },
+        "creation_years": {
+          "2020": 12,
+          "2021": 265,
+          "2022": 179,
+          "2023": 82,
+          "2024": 109,
+          "2025": 42,
+          "2026": 385
+        },
+        "attack_refs_in_yara": 0
+      }
+    },
+    "yara_community": {
+      "expected_path": "07_detection_rules/yara/rules-master.zip",
+      "actual_path": "07_detection_rules/yara_community/rules-master.zip",
+      "actual_dir_entries": [
+        "rules-master.zip"
+      ],
+      "size_bytes": 1676832,
+      "sha256": "c7e686d2e80241d17a21b17ccb17c813b2167a1b7fca41c9bde6c44fc0043139",
+      "top_dirs": [
+        "rules-master"
+      ],
+      "total_entries": 604,
+      "file_entries": 582,
+      "crc_ok": true,
+      "crc_bad_member": null,
+      "unsafe_paths_count": 0,
+      "extension_counts": {
+        ".yar": 523,
+        ".yara": 43,
+        "(no_ext)": 6,
+        ".yml": 3,
+        ".md": 3,
+        ".eml": 3,
+        ".sh": 1
+      },
+      "potential_executable_members_do_not_execute": [
+        "rules-master/index_gen.sh"
+      ],
+      "status": "ARCHIVE_ZIP_CRC_OK",
+      "yara_summary": {
+        "total_rule_files": 566,
+        "yar_files": 523,
+        "yara_files": 43,
+        "index_files": 13,
+        "index_files_byte_identical_note": "index.yar and index_w_mobile.yar are byte-identical (generated 12-04-2022)",
+        "non_index_rule_files": 553,
+        "parsed_ok": 566,
+        "parse_errors": 0,
+        "total_rule_defs": 12950,
+        "unique_rule_names": 12950,
+        "duplicate_rule_names_count": 0,
+        "syntax_heuristic_valid_non_index": 553,
+        "categories": {
+          "malware": 406,
+          "deprecated": 66,
+          "maldocs": 20,
+          "cve_rules": 14,
+          "(root_index)": 13,
+          "email": 11,
+          "exploit_kits": 11,
+          "webshells": 9,
+          "utils": 7,
+          "packers": 6,
+          "antidebug_antivm": 1,
+          "capabilities": 1,
+          "crypto": 1
+        },
+        "imports_used": {
+          "pe": 159,
+          "androguard": 46,
+          "hash": 7,
+          "cuckoo": 4,
+          "math": 3
+        },
+        "includes_count": 1440,
+        "rule_date_years": {
+          "304": 1,
+          "2012": 3,
+          "2013": 17,
+          "2014": 32,
+          "2015": 76,
+          "2016": 66,
+          "2017": 32,
+          "2018": 26,
+          "2019": 9,
+          "2020": 6,
+          "2021": 4
+        },
+        "raw_regex_t_hits_note": "1 hit 'T5000' (non-ATT&CK ID); effective ATT&CK mappings = 0"
+      }
+    }
+  }
+}
