@@ -1,0 +1,158 @@
+[
+  {
+    "code": "A",
+    "name": "Hardware & CUDA readiness",
+    "actual_result": "GPU gate BLOCKED_RESOURCE (C:<15GB, RAM<4GB)",
+    "status": "BLOCKED_RESOURCE"
+  },
+  {
+    "code": "B",
+    "name": "Production checkpoint invariance",
+    "actual_result": "9/9 MATCHED",
+    "status": "PASS"
+  },
+  {
+    "code": "C",
+    "name": "Dataset partition validation",
+    "actual_result": "Mon/Tue/Wed aligned",
+    "status": "PASS"
+  },
+  {
+    "code": "D",
+    "name": "Feature mask correctness",
+    "actual_result": "244/280 non-constant mask",
+    "status": "PASS"
+  },
+  {
+    "code": "E",
+    "name": "Temporal leakage prevention",
+    "actual_result": "Future-perturbation causal checks PASS",
+    "status": "PASS"
+  },
+  {
+    "code": "F",
+    "name": "Persistence reproduction",
+    "actual_result": "K=1 MAE=0.705293",
+    "status": "PASS"
+  },
+  {
+    "code": "G",
+    "name": "RidgeResidual reproduction",
+    "actual_result": "K=1 MAE=0.676275",
+    "status": "PASS"
+  },
+  {
+    "code": "H",
+    "name": "Residual MLP training",
+    "actual_result": "3 seeds completed",
+    "status": "PASS"
+  },
+  {
+    "code": "I",
+    "name": "GRU training",
+    "actual_result": "3 seeds completed",
+    "status": "PASS"
+  },
+  {
+    "code": "J",
+    "name": "GRU-Attention training",
+    "actual_result": "3 seeds completed",
+    "status": "PASS"
+  },
+  {
+    "code": "K",
+    "name": "LSTM training",
+    "actual_result": "3 seeds completed",
+    "status": "PASS"
+  },
+  {
+    "code": "L",
+    "name": "TCN training",
+    "actual_result": "3 seeds + MAE/Huber/MSE ablation",
+    "status": "PASS"
+  },
+  {
+    "code": "M",
+    "name": "Transformer training",
+    "actual_result": "3 seeds completed",
+    "status": "PASS"
+  },
+  {
+    "code": "N",
+    "name": "Parameter update verification",
+    "actual_result": "18/18 param_changed=True",
+    "status": "PASS"
+  },
+  {
+    "code": "O",
+    "name": "Independent checkpoint reload",
+    "actual_result": "6/6 fresh subprocess reload verified",
+    "status": "PASS"
+  },
+  {
+    "code": "P",
+    "name": "Training cancellation",
+    "actual_result": "{'status': 'CANCELLED', 'epochs': 0}",
+    "status": "PASS"
+  },
+  {
+    "code": "Q",
+    "name": "Interrupted training recovery",
+    "actual_result": "{'partial_ep': 2, 'resumed_status': 'COMPLETED', 'resumed_ep': 4}",
+    "status": "PASS"
+  },
+  {
+    "code": "R",
+    "name": "Multi-horizon forecasting",
+    "actual_result": "K=1,3,5,10 evaluated identically",
+    "status": "PASS"
+  },
+  {
+    "code": "S",
+    "name": "Recursive/direct contract",
+    "actual_result": "Direct multi-horizon residual verified",
+    "status": "PASS"
+  },
+  {
+    "code": "T",
+    "name": "Multiple-seed reproducibility",
+    "actual_result": "3 seeds x 6 archs = 18 runs",
+    "status": "PASS"
+  },
+  {
+    "code": "U",
+    "name": "Feature-group attribution",
+    "actual_result": "5 state groups evaluated",
+    "status": "PASS"
+  },
+  {
+    "code": "V",
+    "name": "External generalization",
+    "actual_result": "CSE18 frozen-scaler evaluated",
+    "status": "PASS"
+  },
+  {
+    "code": "W",
+    "name": "Resource monitoring",
+    "actual_result": "Peak RSS 714.89 MB",
+    "status": "PASS"
+  },
+  {
+    "code": "X",
+    "name": "Research API authorization",
+    "actual_result": "401/409 enforced",
+    "status": "PASS"
+  },
+  {
+    "code": "Y",
+    "name": "Shadow inference isolation",
+    "actual_result": "Disabled by default",
+    "status": "PASS"
+  },
+  {
+    "code": "Z",
+    "name": "Regression & safety",
+    "actual_result": "741 passed, 42 warnings in 174.63s (0 fail, 0 skip \u2014 clean single pass)",
+    "status": "PASS"
+  }
+]

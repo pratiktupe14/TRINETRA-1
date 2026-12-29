@@ -1,0 +1,13 @@
+{
+  "train": "CIC17_Monday[0:6000] (used [0:4000] for neural)",
+  "val": "CIC17_Tuesday[0:3000] (used [0:2000])",
+  "test": "CIC17_Wednesday[0:3000]",
+  "external": "CSE18_Wednesday-14-02-2018 (1,085 rows)",
+  "context_len": 8,
+  "horizons": [
+    1,
+    3,
+    5,
+    10
+  ]
+}

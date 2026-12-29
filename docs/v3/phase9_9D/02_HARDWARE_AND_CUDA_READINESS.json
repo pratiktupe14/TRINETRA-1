@@ -1,0 +1,9 @@
+{
+  "ram_avail_gb": 3.04,
+  "ram_total_gb": 15.71,
+  "c_free_gb": 8.69,
+  "d_free_gb": 104.36,
+  "gpu_training_gate": "BLOCKED_RESOURCE",
+  "gpu_used": false,
+  "policy": "GPU training refused while C:<15GB or RAM<4GB."
+}

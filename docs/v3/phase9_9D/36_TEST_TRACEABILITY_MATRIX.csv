@@ -1,0 +1,6 @@
+test,covers,status
+test_multi_horizon_alignment_strictly_future,Horizon alignment,PASS
+test_all_six_wm_architectures_train_and_update,6 archs train & update,PASS
+test_causal_perturbation_tcn_and_transformer,Causality,PASS
+test_wm_fresh_reload_and_cancel_resume,Reload/cancel/resume,PASS
+test_pwm_99d_api_endpoints,API routes,PASS

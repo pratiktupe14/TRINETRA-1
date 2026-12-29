@@ -1,0 +1,12 @@
+{
+  "total_duration_ms": 223441.53,
+  "peak_rss_mb": 714.89,
+  "mean_duration_ms_by_arch": {
+    "WM_N1_RESIDUAL_MLP": 4616.8,
+    "WM_N2_GRU": 9461.7,
+    "WM_N3_GRU_ATTENTION": 8888.5,
+    "WM_N4_LSTM": 7366.2,
+    "WM_N5_CAUSAL_TCN": 7457.7,
+    "WM_N6_COMPACT_TRANSFORMER": 9504.2
+  }
+}

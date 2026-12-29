@@ -1,0 +1,5 @@
+horizon,winner,imp_vs_persist_pct,target_20pct_status
+K1,B6_RidgeResidual,4.11,PARTIAL_IMPROVEMENT
+K3,B6_RidgeResidual,12.85,PARTIAL_IMPROVEMENT
+K5,B6_RidgeResidual,15.23,PARTIAL_IMPROVEMENT
+K10,B6_RidgeResidual,16.8,PARTIAL_IMPROVEMENT

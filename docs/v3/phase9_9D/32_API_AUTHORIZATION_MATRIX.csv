@@ -1,0 +1,4 @@
+endpoint,method,auth
+/api/v3/predictive-world-model/phase9-9d/summary,GET,PUBLIC_READ
+/api/v3/predictive-world-model/phase9-9d/runs,GET,PUBLIC_READ
+/api/v3/predictive-world-model/training/lock,POST,HTTP_401_AND_409

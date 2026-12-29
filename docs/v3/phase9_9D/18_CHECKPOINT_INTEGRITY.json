@@ -1,0 +1,180 @@
+{
+  "reload_checks_seed42": {
+    "WM_N1_RESIDUAL_MLP": {
+      "reload_verified": true,
+      "max_abs_diff": 0.0,
+      "exit": 0
+    },
+    "WM_N2_GRU": {
+      "reload_verified": true,
+      "max_abs_diff": 0.0,
+      "exit": 0
+    },
+    "WM_N3_GRU_ATTENTION": {
+      "reload_verified": true,
+      "max_abs_diff": 0.0,
+      "exit": 0
+    },
+    "WM_N4_LSTM": {
+      "reload_verified": true,
+      "max_abs_diff": 0.0,
+      "exit": 0
+    },
+    "WM_N5_CAUSAL_TCN": {
+      "reload_verified": true,
+      "max_abs_diff": 0.0,
+      "exit": 0
+    },
+    "WM_N6_COMPACT_TRANSFORMER": {
+      "reload_verified": true,
+      "max_abs_diff": 0.0,
+      "exit": 0
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "wm_n1_residual_mlp_s42_huber_fcd2ac",
+      "arch": "WM_N1_RESIDUAL_MLP",
+      "seed": 42,
+      "sha256": "f3dce8119a0fa6d6030ac257a54ada20c4fbf0687cf75531012976aceb5ee8d6",
+      "size_bytes": 286537,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n1_residual_mlp_s101_huber_70bc6c",
+      "arch": "WM_N1_RESIDUAL_MLP",
+      "seed": 101,
+      "sha256": "8804d7174eaa08c886785f691ea5e5ac428b4a9eaa4bad84f96e76fd8a3fe427",
+      "size_bytes": 286549,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n1_residual_mlp_s202_huber_92d64f",
+      "arch": "WM_N1_RESIDUAL_MLP",
+      "seed": 202,
+      "sha256": "462a88adad0b84e844570639f0149f4bc356109a302847c43b123e03e521b41d",
+      "size_bytes": 286549,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n2_gru_s42_huber_1815c1",
+      "arch": "WM_N2_GRU",
+      "seed": 42,
+      "sha256": "90690479d1137f46eeb21789424ddab0de89cc46f9ca8324cf88b7879ac446ce",
+      "size_bytes": 413149,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n2_gru_s101_huber_11e827",
+      "arch": "WM_N2_GRU",
+      "seed": 101,
+      "sha256": "66af83c2f34a8f57538adc81cdb4b2b0385cd90fd75f4867197784e81b833f5c",
+      "size_bytes": 413161,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n2_gru_s202_huber_bd7fb9",
+      "arch": "WM_N2_GRU",
+      "seed": 202,
+      "sha256": "46b3d9469cf1a84fb2dcd81521e01cf407d4405180f02d9c20b5ddd2c9839051",
+      "size_bytes": 413161,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n3_gru_attention_s42_huber_8124e5",
+      "arch": "WM_N3_GRU_ATTENTION",
+      "seed": 42,
+      "sha256": "861fa80854a41bd87f6ad1dda2e17b68b7741ceec37feb2816589f641cae02b7",
+      "size_bytes": 629133,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n3_gru_attention_s101_huber_b4775d",
+      "arch": "WM_N3_GRU_ATTENTION",
+      "seed": 101,
+      "sha256": "1044e8395c0145ddf273b8d82b6ff17bc111bcb3ea10910e61f9d46e965c9542",
+      "size_bytes": 629147,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n3_gru_attention_s202_huber_af0b72",
+      "arch": "WM_N3_GRU_ATTENTION",
+      "seed": 202,
+      "sha256": "9e090796d5d0b5b25252c3c46a8bcff0bf16497a00af4f1e0ecdbee30557ad45",
+      "size_bytes": 629147,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n4_lstm_s42_huber_3b18b8",
+      "arch": "WM_N4_LSTM",
+      "seed": 42,
+      "sha256": "752e357c41b9f4b737b92c524d96afafd3fbbe8e54065be59153e56cbc7f64ed",
+      "size_bytes": 476521,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n4_lstm_s101_huber_ff73de",
+      "arch": "WM_N4_LSTM",
+      "seed": 101,
+      "sha256": "fb6b8b32dbf4c60a4c50bb8e2aac8639f22c05d55859f26c763d233dc86fe585",
+      "size_bytes": 476533,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n4_lstm_s202_huber_eb4484",
+      "arch": "WM_N4_LSTM",
+      "seed": 202,
+      "sha256": "22780083036b7b4abffc75b5d20a5f5d97454d951f6371b7e8714f5a44987cac",
+      "size_bytes": 476533,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n5_causal_tcn_s42_huber_7c954b",
+      "arch": "WM_N5_CAUSAL_TCN",
+      "seed": 42,
+      "sha256": "fa4b142a6ab3523f44d529f57139a7249279bd4192cb30cd33e344ba76ff5946",
+      "size_bytes": 412465,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n5_causal_tcn_s101_huber_a8413f",
+      "arch": "WM_N5_CAUSAL_TCN",
+      "seed": 101,
+      "sha256": "c2e9c6d07426edf89e65fdca980c673382832a1878c938b9b3b8961fe1ad877f",
+      "size_bytes": 412477,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n5_causal_tcn_s202_huber_3382af",
+      "arch": "WM_N5_CAUSAL_TCN",
+      "seed": 202,
+      "sha256": "a8d1e82547620c0aecb289529e50a94cf4b67f1496a691ebf738200d87b190fd",
+      "size_bytes": 412477,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n6_compact_transformer_s42_huber_b44471",
+      "arch": "WM_N6_COMPACT_TRANSFORMER",
+      "seed": 42,
+      "sha256": "e4dff37284bee77d2e6bc7031e98382f944a64b770e2e99f436a1d2c121b0591",
+      "size_bytes": 368858,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n6_compact_transformer_s101_huber_25e6d3",
+      "arch": "WM_N6_COMPACT_TRANSFORMER",
+      "seed": 101,
+      "sha256": "3f536014192da86d94f96fcdd7bb2dcea7e24800f40cc3fa531a59a043dce9f4",
+      "size_bytes": 368881,
+      "param_changed": true
+    },
+    {
+      "id": "wm_n6_compact_transformer_s202_huber_9c429b",
+      "arch": "WM_N6_COMPACT_TRANSFORMER",
+      "seed": 202,
+      "sha256": "9b3e5f59d00625c75feae7904d5d2ce40ebb76ba455bc8ee018db183ec77c6a6",
+      "size_bytes": 368881,
+      "param_changed": true
+    }
+  ]
+}

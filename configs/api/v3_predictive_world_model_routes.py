@@ -80,6 +80,48 @@ async def pwm_neural_readiness():
     return {"items": _svc().get_neural_readiness()}
 
 
+@v3_pwm_router.get("/phase9-9d/summary")
+async def pwm_99d_summary():
+    import json
+    p = Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9D\manifests\phase9_9d_results.json")
+    if not p.exists():
+        return {"status": "NOT_RUN", "gpu_used": False, "runs": []}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return {
+        "phase": "9.9D",
+        "hardware": d.get("hardware"),
+        "gpu_used": d.get("gpu_used", False),
+        "strongest_by_horizon": d.get("strongest_by_horizon"),
+        "multi_seed_summary": d.get("multi_seed_summary"),
+        "tcn_loss_ablation": d.get("tcn_loss_ablation"),
+        "causality_checks": d.get("causality_checks"),
+        "reload_checks_seed42": d.get("reload_checks_seed42"),
+        "feature_group_attribution_gru_k1": d.get("feature_group_attribution_gru_k1"),
+        "runs_count": len(d.get("neural_runs", [])),
+    }
+
+
+@v3_pwm_router.get("/phase9-9d/runs")
+async def pwm_99d_runs():
+    import json
+    p = Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9D\manifests\phase9_9d_results.json")
+    if not p.exists():
+        return {"items": []}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    items = [
+        {
+            "experiment_id": r["experiment_id"], "arch": r["arch"], "seed": r["seed"],
+            "device_used": r["device_used"], "status": r["status"], "epochs_completed": r["epochs_completed"],
+            "best_val_loss": r["best_val_loss"], "param_delta_l2": r["param_delta_l2"],
+            "k1_mae": r["horizon_metrics"][0]["mae"], "k10_mae": r["horizon_metrics"][3]["mae"],
+            "k1_imp_pct": r["horizon_metrics"][0]["improvement_vs_persistence_mae_pct"],
+            "checkpoint_sha256": r["checkpoint_sha256"][:12],
+        }
+        for r in d.get("neural_runs", [])
+    ]
+    return {"items": items}
+
+
 @v3_pwm_router.get("/export-formats")
 async def pwm_export_formats():
     return get_supported_formats()
