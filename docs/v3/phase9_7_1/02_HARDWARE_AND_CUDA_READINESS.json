@@ -1,0 +1,37 @@
+{
+  "cpu_gate": {
+    "device_requested": "cpu",
+    "ram_available_gb": 3.63,
+    "ram_total_gb": 15.71,
+    "c_free_gb": 8.72,
+    "d_free_gb": 104.41,
+    "allowed": true,
+    "blockers": []
+  },
+  "cuda_gate": {
+    "device_requested": "cuda",
+    "ram_available_gb": 3.63,
+    "ram_total_gb": 15.71,
+    "c_free_gb": 8.72,
+    "d_free_gb": 104.41,
+    "allowed": false,
+    "blockers": [
+      "BLOCKED_LOW_DISK_C (8.72 GB < 15.0 GB)",
+      "BLOCKED_LOW_RAM (3.63 GB < 4.0 GB)",
+      "CUDA_UNAVAILABLE_IN_CURRENT_ENV"
+    ]
+  },
+  "venv_cuda_smoke_grad": {
+    "status": "CUDA_SMOKE_GRAD_PASS",
+    "torch": "2.14.0+cu126",
+    "cuda_ver": "12.6",
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "loss_before": 1.318662,
+    "loss_after": 1.258461,
+    "grad_norm": 0.968655,
+    "weight_delta_l2": 0.08008,
+    "peak_vram_mb": 16.257,
+    "elapsed_ms": 5848.89
+  },
+  "policy": "GPU model training strictly refused while C: < 15 GB or RAM < 4 GB; zero gate bypass."
+}

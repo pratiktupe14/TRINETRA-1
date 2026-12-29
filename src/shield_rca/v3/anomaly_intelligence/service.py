@@ -23,7 +23,12 @@ from shield_rca.v3.anomaly_intelligence.storage import AnomalyResearchRepository
 
 class AnomalyIntelligenceV3Service:
     def __init__(self, research_root: Path | None = None, db_path: Path | None = None) -> None:
-        self.research_root = ensure_research_dirs(research_root or Path(DEFAULT_RESEARCH_ROOT))
+        if research_root is None and db_path is None:
+            p971 = Path(r"D:\TRINETRA\research\v3\phase9_7_1")
+            default_root = p971 if (p971 / "trinetra_anomaly_v3.sqlite").exists() else Path(DEFAULT_RESEARCH_ROOT)
+        else:
+            default_root = Path(research_root) if research_root else Path(DEFAULT_RESEARCH_ROOT)
+        self.research_root = ensure_research_dirs(default_root)
         self.db_path = Path(db_path) if db_path else (self.research_root / "trinetra_anomaly_v3.sqlite")
         self.repo = AnomalyResearchRepository(self.db_path)
 
@@ -50,17 +55,29 @@ class AnomalyIntelligenceV3Service:
         }
 
     def get_overview(self) -> dict[str, Any]:
+        counts = self.repo.get_counts()
+        is_971 = counts.get("ai_training_jobs", 0) > 0
         return {
-            "phase": "9.7",
-            "schema_version": "anomaly-research-v3.0",
+            "phase": "9.7.1" if is_971 else "9.7",
+            "schema_version": "anomaly-research-v3.1" if is_971 else "anomaly-research-v3.0",
             "safe_mode": SAFE_MODE,
             "shadow_default_state": SHADOW_DEFAULT_STATE,
             "production_promotion_enabled": PRODUCTION_PROMOTION_ENABLED,
             "feature_contracts_count": len(FEATURE_CONTRACTS),
             "neural_architectures_count": len(get_neural_catalog()),
-            "counts": self.repo.get_counts(),
+            "counts": counts,
             "hardware": self.get_hardware_status(),
+            "research_root_name": self.research_root.name,
         }
+
+    def get_training_jobs(self, limit: int = 100) -> list[dict[str, Any]]:
+        return self.repo.list_rows("ai_training_jobs", "created_at", limit=limit)
+
+    def get_training_job(self, job_id: str) -> dict[str, Any] | None:
+        for row in self.repo.list_rows("ai_training_jobs", "created_at", limit=500):
+            if row.get("job_id") == job_id:
+                return row
+        return None
 
     def get_feature_contracts(self) -> list[dict[str, Any]]:
         return FEATURE_CONTRACTS

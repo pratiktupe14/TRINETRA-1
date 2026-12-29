@@ -1,0 +1,16 @@
+{
+  "gpu_training_status": "BLOCKED_RESOURCE",
+  "blockers": [
+    "BLOCKED_LOW_DISK_C (8.72 GB < 15.0 GB)",
+    "BLOCKED_LOW_RAM (3.63 GB < 4.0 GB)",
+    "CUDA_UNAVAILABLE_IN_CURRENT_ENV"
+  ],
+  "cuda_smoke_grad": {
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "peak_vram_mb": 16.257,
+    "vram_reserved_mb": 22.0,
+    "elapsed_ms": 5848.89
+  },
+  "cpu_training_total_duration_ms": 284085.34,
+  "cpu_runs_completed": 18
+}

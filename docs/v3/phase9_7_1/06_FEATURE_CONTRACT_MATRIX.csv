@@ -1,0 +1,7 @@
+contract_id,domain,dim,source_verified,legacy_altered,notes
+DomainA_CIC17_280D,NETWORK_280D,280,stage_a_cic2017_280d,False,Primary Phase 9.7.1 neural & classical eval
+DomainA_CSE18_30s_280D,NETWORK_280D,280,stage_b_cse2018_30sbins_280d,False,Cross-dataset unseen test
+CTU13_65D,BOTNET_65D,65,stage_c_ctu13_65d,False,Scenario-isolated botnet benchmark
+canonical_flow_78,NETWORK_FLOW,78,feature_schema.py,False,Preserved untouched
+packet_18,NETWORK_PACKET,18,historical_contract,False,Unavailable in CSV flows; not fabricated
+net_behaviour_v3,NETWORK,8,features_splits.py,False,Phase 9.7 compact contract preserved

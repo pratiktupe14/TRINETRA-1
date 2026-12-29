@@ -1,0 +1,158 @@
+[
+  {
+    "code": "A",
+    "name": "Hardware & CUDA readiness",
+    "actual_result": "RTX 3050 smoke grad PASS; full GPU gate BLOCKED_RESOURCE (C:<15GB, RAM<4GB)",
+    "status": "BLOCKED_RESOURCE"
+  },
+  {
+    "code": "B",
+    "name": "Candidate parameter update verification",
+    "actual_result": "18/18 neural runs param_changed=True & dW L2 > 9.4",
+    "status": "PASS"
+  },
+  {
+    "code": "C",
+    "name": "Dataset representativeness",
+    "actual_result": "CIC17 283,052x280, CSE18 10,569x280, CTU13 15,802x65 & 2,824,636 raw S1 audited",
+    "status": "PASS"
+  },
+  {
+    "code": "D",
+    "name": "Split accounting",
+    "actual_result": "14,000+2+3,000+2+2,996=20,000; CIC17 mon=4,000/tue=2,400/wed=3,000",
+    "status": "PASS"
+  },
+  {
+    "code": "E",
+    "name": "Temporal leakage prevention",
+    "actual_result": "Session-isolated splits; leakage_clean=True",
+    "status": "PASS"
+  },
+  {
+    "code": "F",
+    "name": "Training-only preprocessing",
+    "actual_result": "RobustScaler fit on Monday benign-only train",
+    "status": "PASS"
+  },
+  {
+    "code": "G",
+    "name": "Statistical baseline comparison",
+    "actual_result": "B0-B4 evaluated on CIC17 & CTU13",
+    "status": "PASS"
+  },
+  {
+    "code": "H",
+    "name": "Classical model evaluation",
+    "actual_result": "M1-M4 fitted & evaluated with positives/negatives",
+    "status": "PASS"
+  },
+  {
+    "code": "I",
+    "name": "PCA reconstruction",
+    "actual_result": "M4 PCA ROC-AUC=0.8028 (CIC17), 0.6358 (CTU13)",
+    "status": "PASS"
+  },
+  {
+    "code": "J",
+    "name": "Dense Autoencoder training",
+    "actual_result": "M5 3-seed CPU trained, ROC-AUC=0.7952\u00b10.0065",
+    "status": "PASS"
+  },
+  {
+    "code": "K",
+    "name": "LSTM Autoencoder training",
+    "actual_result": "M6 3-seed CPU trained, ROC-AUC=0.6344\u00b10.0008",
+    "status": "PASS"
+  },
+  {
+    "code": "L",
+    "name": "GRU Autoencoder training",
+    "actual_result": "M7 3-seed CPU trained, ROC-AUC=0.6325\u00b10.0008 (3.4x faster than LSTM)",
+    "status": "PASS"
+  },
+  {
+    "code": "M",
+    "name": "TCN training",
+    "actual_result": "M8 3-seed CPU causal trained, early-stopped ep 8-11",
+    "status": "PASS"
+  },
+  {
+    "code": "N",
+    "name": "Transformer training",
+    "actual_result": "M9 3-seed CPU causal trained, ROC-AUC=0.6769\u00b10.0070",
+    "status": "PASS"
+  },
+  {
+    "code": "O",
+    "name": "VAE training",
+    "actual_result": "M10 3-seed CPU ELBO trained, ROC-AUC=0.7900\u00b10.0088",
+    "status": "PASS"
+  },
+  {
+    "code": "P",
+    "name": "Checkpoint reload consistency",
+    "actual_result": "6/6 fresh subprocess reload max_abs_diff=0.0",
+    "status": "PASS"
+  },
+  {
+    "code": "Q",
+    "name": "Validation threshold calibration",
+    "actual_result": "val_benign_p95 frozen before test",
+    "status": "PASS"
+  },
+  {
+    "code": "R",
+    "name": "Independent final evaluation",
+    "actual_result": "Unseen Wednesday CIC17 + unseen CSE18 + unseen CTU13 S2",
+    "status": "PASS"
+  },
+  {
+    "code": "S",
+    "name": "Multiple-seed reproducibility",
+    "actual_result": "3 seeds (42,101,202) x 6 archs = 18 runs retained",
+    "status": "PASS"
+  },
+  {
+    "code": "T",
+    "name": "Ensemble evaluation",
+    "actual_result": "M11 Classical ROC-AUC=0.8195; M11 Hybrid PR-AUC=0.1856",
+    "status": "PASS"
+  },
+  {
+    "code": "U",
+    "name": "Explanation correctness",
+    "actual_result": "Top-5 residual attribution, causality_claimed=False",
+    "status": "PASS"
+  },
+  {
+    "code": "V",
+    "name": "OOD and missing evidence",
+    "actual_result": "20% mask finite=True, shift_ratio=1.3894",
+    "status": "PASS"
+  },
+  {
+    "code": "W",
+    "name": "Controlled shadow inference",
+    "actual_result": "25 shadow rows logged, 28/200 disagreements, read-only",
+    "status": "PASS"
+  },
+  {
+    "code": "X",
+    "name": "Training cancellation & recovery",
+    "actual_result": "Cancel ep=0 & resume ep 2->5 COMPLETED",
+    "status": "PASS"
+  },
+  {
+    "code": "Y",
+    "name": "Resource protection",
+    "actual_result": "GPU gate refused CUDA training cleanly; HTTP 409 enforced",
+    "status": "PASS"
+  },
+  {
+    "code": "Z",
+    "name": "Complete production invariance",
+    "actual_result": "Protected artifacts 9/9 MATCHED",
+    "status": "PASS"
+  }
+]

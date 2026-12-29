@@ -10,9 +10,12 @@ Namespace: /api/v3/anomaly-intelligence
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Query, Request
+
+_SAFE_JOB_ID_RE = re.compile(r"^[A-Za-z0-9_-]{3,80}$")
 
 from api.security import verify_sensitive_operator_token
 from shield_rca.v3.anomaly_intelligence.service import AnomalyIntelligenceV3Service
@@ -98,6 +101,34 @@ async def aii_audit(limit: int = Query(default=50, ge=1, le=150)):
 @v3_anomaly_intel_router.get("/export-formats")
 async def aii_export_formats():
     return get_supported_formats()
+
+
+@v3_anomaly_intel_router.get("/training/jobs")
+async def aii_training_jobs(limit: int = Query(default=100, ge=1, le=200)):
+    return {"items": _svc().get_training_jobs(limit=limit)}
+
+
+@v3_anomaly_intel_router.get("/training/jobs/{job_id}")
+async def aii_training_job_detail(job_id: str):
+    if not _SAFE_JOB_ID_RE.match(job_id):
+        raise HTTPException(status_code=400, detail="Invalid job_id format.")
+    job = _svc().get_training_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Training job not found.")
+    return job
+
+
+@v3_anomaly_intel_router.post("/training/jobs/{job_id}/cancel")
+async def aii_cancel_training_job(job_id: str, request: Request):
+    _require_operator_token(request)
+    if not _SAFE_JOB_ID_RE.match(job_id):
+        raise HTTPException(status_code=400, detail="Invalid job_id format.")
+    svc = _svc()
+    flag = svc.research_root / "temporary" / f"cancel_{job_id}.flag"
+    flag.parent.mkdir(parents=True, exist_ok=True)
+    flag.write_text("OPERATOR_CANCELLED", encoding="utf-8")
+    svc.repo.record_audit("CANCEL_TRAINING_JOB", "authenticated_local_operator", f"Cancel flag written for {job_id}")
+    return {"job_id": job_id, "status": "CANCEL_REQUESTED", "production_model_modified": False}
 
 
 @v3_anomaly_intel_router.post("/training/request")

@@ -1,0 +1,19 @@
+{
+  "total_script_ms": 284085.34,
+  "mean_training_ms_by_arch": {
+    "M5_DENSE_AE": 6124.53,
+    "M6_LSTM_AE": 35786.62,
+    "M7_GRU_AE": 10572.73,
+    "M8_CAUSAL_TCN": 1794.93,
+    "M9_TRANSFORMER": 4855.91,
+    "M10_VAE": 2575.6
+  },
+  "frontend_build_s": 8.72,
+  "playwright_summary": {
+    "total": 30,
+    "passed": 30,
+    "ports_released": true,
+    "total_ms": 59106.71,
+    "shutdown_ms": 1796.32
+  }
+}

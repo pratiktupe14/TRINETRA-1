@@ -1,0 +1,78 @@
+{
+  "cic17_280d_split": {
+    "train": {
+      "session": "CIC17_Monday-WorkingHours",
+      "n": 4000,
+      "pos": 0,
+      "neg": 4000
+    },
+    "val": {
+      "session": "CIC17_Tuesday-WorkingHours",
+      "n": 2400,
+      "pos": 763,
+      "neg": 1637
+    },
+    "test": {
+      "session": "CIC17_Wednesday-workingHours",
+      "n": 3000,
+      "pos": 80,
+      "neg": 2920
+    },
+    "cross_dataset_unseen": {
+      "session": "CSE18_Wednesday-14-02-2018",
+      "n": 1085,
+      "pos": 378,
+      "neg": 707
+    },
+    "scaler_sha256": "19397567dc4e604df1b6d33755d9dc61e7dd2dab1fe56b785f337181e2f8109e",
+    "split_hash": "948dd6aae444315c",
+    "leakage_audit": {
+      "index_overlap": false,
+      "temporal_ordering_valid": true,
+      "exact_row_overlap_train_test": 0,
+      "scaler_fit_train_only": true,
+      "leakage_clean": true,
+      "note": "Exact identical benign baseline vectors across chronological splits are reported honestly and not silently deleted."
+    }
+  },
+  "ctu13_65d_split": {
+    "train": {
+      "session": "CTU13_scenario_3[0:2500]",
+      "n": 2500,
+      "pos": 26,
+      "neg": 2474
+    },
+    "val": {
+      "session": "CTU13_scenario_1",
+      "n": 735,
+      "pos": 570,
+      "neg": 165
+    },
+    "test": {
+      "session": "CTU13_scenario_2",
+      "n": 504,
+      "pos": 406,
+      "neg": 98
+    }
+  },
+  "ctu13_s1_20k_reconciliation": {
+    "range": [
+      0,
+      20000
+    ],
+    "counts": {
+      "NORMAL": 206,
+      "BACKGROUND": 19794,
+      "BOTNET": 0,
+      "UNKNOWN": 0
+    },
+    "split_reconciliation": {
+      "train": 14000,
+      "purge_1": 2,
+      "val": 3000,
+      "purge_2": 2,
+      "test": 2996,
+      "total": 20000
+    }
+  }
+}

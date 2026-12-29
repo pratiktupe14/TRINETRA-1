@@ -47,6 +47,14 @@ CREATE TABLE IF NOT EXISTS ai_audit_log (
     audit_id INTEGER PRIMARY KEY AUTOINCREMENT, action_type TEXT NOT NULL,
     actor TEXT NOT NULL, summary TEXT NOT NULL, created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS ai_training_jobs (
+    job_id TEXT PRIMARY KEY, arch TEXT NOT NULL, dataset_id TEXT NOT NULL,
+    status TEXT NOT NULL, device_used TEXT NOT NULL, seed INTEGER NOT NULL,
+    epochs_completed INTEGER NOT NULL, best_epoch INTEGER NOT NULL,
+    best_val_loss REAL, param_changed INTEGER NOT NULL, param_delta_l2 REAL NOT NULL,
+    checkpoint_sha256 TEXT, checkpoint_size_bytes INTEGER NOT NULL,
+    duration_ms REAL NOT NULL, details_json TEXT NOT NULL, created_at TEXT NOT NULL
+);
 """
 
 
@@ -86,7 +94,7 @@ class AnomalyResearchRepository:
     def save_rows(self, table: str, cols: tuple[str, ...], rows: list[tuple[Any, ...]]) -> None:
         if not rows:
             return
-        allowed = {"ai_models", "ai_experiments", "ai_splits", "ai_drift_reports", "ai_shadow_events", "ai_advisories"}
+        allowed = {"ai_models", "ai_experiments", "ai_splits", "ai_drift_reports", "ai_shadow_events", "ai_advisories", "ai_training_jobs"}
         if table not in allowed:
             raise ValueError(f"Disallowed table: {table}")
         ph = ",".join("?" for _ in cols)
@@ -98,7 +106,7 @@ class AnomalyResearchRepository:
             con.close()
 
     def list_rows(self, table: str, order_col: str, limit: int = 100) -> list[dict[str, Any]]:
-        allowed = {"ai_models", "ai_experiments", "ai_splits", "ai_drift_reports", "ai_shadow_events", "ai_advisories", "ai_audit_log"}
+        allowed = {"ai_models", "ai_experiments", "ai_splits", "ai_drift_reports", "ai_shadow_events", "ai_advisories", "ai_audit_log", "ai_training_jobs"}
         if table not in allowed:
             raise ValueError(f"Disallowed table: {table}")
         con = self._connect()
@@ -126,6 +134,6 @@ class AnomalyResearchRepository:
     def get_counts(self) -> dict[str, int]:
         con = self._connect()
         try:
-            return {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("ai_models", "ai_experiments", "ai_splits", "ai_drift_reports", "ai_shadow_events", "ai_advisories", "ai_audit_log")}
+            return {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("ai_models", "ai_experiments", "ai_splits", "ai_drift_reports", "ai_shadow_events", "ai_advisories", "ai_audit_log", "ai_training_jobs")}
         finally:
             con.close()

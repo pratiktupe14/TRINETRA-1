@@ -1,0 +1,7 @@
+endpoint,method,auth,safety_check
+/api/v3/anomaly-intelligence/overview,GET,PUBLIC_READ,Read-only; shows production_promotion_enabled=False
+/api/v3/anomaly-intelligence/training/jobs,GET,PUBLIC_READ,Read-only metadata from isolated SQLite
+/api/v3/anomaly-intelligence/training/jobs/{job_id},GET,PUBLIC_READ,"Regex allowlist [A-Za-z0-9_-]{3,80} (HTTP 400 on bad ID)"
+/api/v3/anomaly-intelligence/training/jobs/{job_id}/cancel,POST,HTTP_401_OPERATOR_TOKEN,Writes flag file inside research temp dir only
+/api/v3/anomaly-intelligence/training/request,POST,HTTP_401_OPERATOR_TOKEN,HTTP 409 BLOCKED_RESOURCE when GPU gates fail
+/api/v3/anomaly-intelligence/shadow-events,GET,HTTP_401_OPERATOR_TOKEN,Auth enforced

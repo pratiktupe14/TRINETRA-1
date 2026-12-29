@@ -1,0 +1,240 @@
+{
+  "reload_checks_seed42": {
+    "M5_DENSE_AE": {
+      "reload_verified": true,
+      "n_samples": 32,
+      "max_abs_diff": 0.0,
+      "fresh_process_exit": 0
+    },
+    "M6_LSTM_AE": {
+      "reload_verified": true,
+      "n_samples": 25,
+      "max_abs_diff": 0.0,
+      "fresh_process_exit": 0
+    },
+    "M7_GRU_AE": {
+      "reload_verified": true,
+      "n_samples": 25,
+      "max_abs_diff": 0.0,
+      "fresh_process_exit": 0
+    },
+    "M8_CAUSAL_TCN": {
+      "reload_verified": true,
+      "n_samples": 25,
+      "max_abs_diff": 0.0,
+      "fresh_process_exit": 0
+    },
+    "M9_TRANSFORMER": {
+      "reload_verified": true,
+      "n_samples": 25,
+      "max_abs_diff": 0.0,
+      "fresh_process_exit": 0
+    },
+    "M10_VAE": {
+      "reload_verified": true,
+      "n_samples": 32,
+      "max_abs_diff": 0.0,
+      "fresh_process_exit": 0
+    }
+  },
+  "checkpoints": [
+    {
+      "experiment_id": "exp_m5_dense_ae_s42_3f3cb7eb",
+      "arch": "M5_DENSE_AE",
+      "seed": 42,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m5_dense_ae_s42_3f3cb7eb.pt",
+      "sha256": "04056f83fcd437f187fa3e3bcfb2217e43c87f41241b6fa68b574dab88285125",
+      "size_bytes": 60701,
+      "param_changed": true,
+      "initial_fp": "7025156fd7f41f00",
+      "final_fp": "fe98a902f46debee"
+    },
+    {
+      "experiment_id": "exp_m5_dense_ae_s101_55588f11",
+      "arch": "M5_DENSE_AE",
+      "seed": 101,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m5_dense_ae_s101_55588f11.pt",
+      "sha256": "8151dae9fd91ddab380794206a314490c1db0d44acd7e53d8cfccbdd5c7a65e5",
+      "size_bytes": 60715,
+      "param_changed": true,
+      "initial_fp": "9b76e7c7fdbf42ba",
+      "final_fp": "4270ebe108ed7b5c"
+    },
+    {
+      "experiment_id": "exp_m5_dense_ae_s202_41c07c52",
+      "arch": "M5_DENSE_AE",
+      "seed": 202,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m5_dense_ae_s202_41c07c52.pt",
+      "sha256": "ef9827bd453807b731bb88cc7eec1767d31bd247362e31b238d37bc0fc17510e",
+      "size_bytes": 60715,
+      "param_changed": true,
+      "initial_fp": "04f77a7400ac6d7f",
+      "final_fp": "e04acf778413d0b5"
+    },
+    {
+      "experiment_id": "exp_m6_lstm_ae_s42_00e375b8",
+      "arch": "M6_LSTM_AE",
+      "seed": 42,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m6_lstm_ae_s42_00e375b8.pt",
+      "sha256": "5df2d24e5a284ae9bf698256b3bbee152491e286673cdf4b82ab5c2a919097d4",
+      "size_bytes": 1492559,
+      "param_changed": true,
+      "initial_fp": "76ccbfc30a357397",
+      "final_fp": "a7e8ab2ac896069d"
+    },
+    {
+      "experiment_id": "exp_m6_lstm_ae_s101_e1c8530f",
+      "arch": "M6_LSTM_AE",
+      "seed": 101,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m6_lstm_ae_s101_e1c8530f.pt",
+      "sha256": "b43f8b8e3e3b07cdf5487651a196b9591c6448d7fc3f91f959b4110948f5e0ab",
+      "size_bytes": 1492573,
+      "param_changed": true,
+      "initial_fp": "08a48dda0c4e3265",
+      "final_fp": "71599caec62e8da5"
+    },
+    {
+      "experiment_id": "exp_m6_lstm_ae_s202_b4b371d1",
+      "arch": "M6_LSTM_AE",
+      "seed": 202,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m6_lstm_ae_s202_b4b371d1.pt",
+      "sha256": "5537bf8fdef7af4f496b921d68da527c7c9724b9e2092ad9fd0638349107674b",
+      "size_bytes": 1492573,
+      "param_changed": true,
+      "initial_fp": "c5f6e468fbad3fd8",
+      "final_fp": "493a6d646de9de88"
+    },
+    {
+      "experiment_id": "exp_m7_gru_ae_s42_1ab189ea",
+      "arch": "M7_GRU_AE",
+      "seed": 42,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m7_gru_ae_s42_1ab189ea.pt",
+      "sha256": "51b0aae9f06fc775d3e8d0c995002f3108f2146f71ee9a2ef7e02dd064fcf7e1",
+      "size_bytes": 1120321,
+      "param_changed": true,
+      "initial_fp": "b406955c209ed4db",
+      "final_fp": "e9c71e9f81d3c1b5"
+    },
+    {
+      "experiment_id": "exp_m7_gru_ae_s101_b596b358",
+      "arch": "M7_GRU_AE",
+      "seed": 101,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m7_gru_ae_s101_b596b358.pt",
+      "sha256": "3060fd8720bbeff1be03d2615f1fc4a6af04eb65afd1457af21ae5b8c35e1109",
+      "size_bytes": 1120335,
+      "param_changed": true,
+      "initial_fp": "5bf3872e90ee2722",
+      "final_fp": "d58e6757da7d5c3a"
+    },
+    {
+      "experiment_id": "exp_m7_gru_ae_s202_4c997aa7",
+      "arch": "M7_GRU_AE",
+      "seed": 202,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m7_gru_ae_s202_4c997aa7.pt",
+      "sha256": "a624ce98d1ed6ff9a8cee4b7df53195d2a4fe85f3323bfb71d92a7310efc701c",
+      "size_bytes": 1120335,
+      "param_changed": true,
+      "initial_fp": "ece6766273d1b413",
+      "final_fp": "09c59fa2276c9f67"
+    },
+    {
+      "experiment_id": "exp_m8_causal_tcn_s42_52cce858",
+      "arch": "M8_CAUSAL_TCN",
+      "seed": 42,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m8_causal_tcn_s42_52cce858.pt",
+      "sha256": "8a1fb660198e17c60e916d50514605d62788923cef63ebfa704a9ae2e07413f1",
+      "size_bytes": 111777,
+      "param_changed": true,
+      "initial_fp": "8bae1fd6c3c69ad7",
+      "final_fp": "48eea110a03a4036"
+    },
+    {
+      "experiment_id": "exp_m8_causal_tcn_s101_0570e93d",
+      "arch": "M8_CAUSAL_TCN",
+      "seed": 101,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m8_causal_tcn_s101_0570e93d.pt",
+      "sha256": "df8b439074940f8c53d3da5ab9711ae9235edb53181fdbf8ff2907642aa046d3",
+      "size_bytes": 111787,
+      "param_changed": true,
+      "initial_fp": "ffb8170bd36f1c21",
+      "final_fp": "99992c3ad3e8817a"
+    },
+    {
+      "experiment_id": "exp_m8_causal_tcn_s202_2fd838d6",
+      "arch": "M8_CAUSAL_TCN",
+      "seed": 202,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m8_causal_tcn_s202_2fd838d6.pt",
+      "sha256": "d8d66f5d433fa3d267953d8972fba22ced398bf891d442681493d9e7c05c5e37",
+      "size_bytes": 111787,
+      "param_changed": true,
+      "initial_fp": "bf239ee2aba21bc9",
+      "final_fp": "842872f2d12e7129"
+    },
+    {
+      "experiment_id": "exp_m9_transformer_s42_221aaaf5",
+      "arch": "M9_TRANSFORMER",
+      "seed": 42,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m9_transformer_s42_221aaaf5.pt",
+      "sha256": "274458f56c3f3fd51b00f3b0261d1e4b8dd43868ea0e060b7608d9db12ae6f3d",
+      "size_bytes": 52613,
+      "param_changed": true,
+      "initial_fp": "7a6d96379253ae3d",
+      "final_fp": "b0ef7c068771f1db"
+    },
+    {
+      "experiment_id": "exp_m9_transformer_s101_d5de9213",
+      "arch": "M9_TRANSFORMER",
+      "seed": 101,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m9_transformer_s101_d5de9213.pt",
+      "sha256": "73e31ca7fe9b073feb365ef04f78cce0e5effa2b76aec1c783b0faaf6a243237",
+      "size_bytes": 52635,
+      "param_changed": true,
+      "initial_fp": "b41749bdfa09e2e3",
+      "final_fp": "edae6af88628a3e2"
+    },
+    {
+      "experiment_id": "exp_m9_transformer_s202_9d7e10a1",
+      "arch": "M9_TRANSFORMER",
+      "seed": 202,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m9_transformer_s202_9d7e10a1.pt",
+      "sha256": "a837e8bf38264f9b4b89f6a9b2512f2dd7beba7373bb2f39975a96a42c87002b",
+      "size_bytes": 52635,
+      "param_changed": true,
+      "initial_fp": "e28344d6e00cec78",
+      "final_fp": "101d69c2e587c67b"
+    },
+    {
+      "experiment_id": "exp_m10_vae_s42_8159b70a",
+      "arch": "M10_VAE",
+      "seed": 42,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m10_vae_s42_8159b70a.pt",
+      "sha256": "3d1c56281ffb38003785edcb4f1ae5bea43c24cc13ab0dc6a4a66c83c432ed4e",
+      "size_bytes": 61893,
+      "param_changed": true,
+      "initial_fp": "c24b4cca47563384",
+      "final_fp": "a8903fb486ed0f0a"
+    },
+    {
+      "experiment_id": "exp_m10_vae_s101_cd7c765a",
+      "arch": "M10_VAE",
+      "seed": 101,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m10_vae_s101_cd7c765a.pt",
+      "sha256": "6ec33884b2a24bb1e7720b3201b7ee98a854a767f0c4301b641205470a002ac3",
+      "size_bytes": 61909,
+      "param_changed": true,
+      "initial_fp": "47a09ac8202c2c37",
+      "final_fp": "ecf57e24678a2d90"
+    },
+    {
+      "experiment_id": "exp_m10_vae_s202_114e63f9",
+      "arch": "M10_VAE",
+      "seed": 202,
+      "checkpoint_path": "D:\\TRINETRA\\research\\v3\\phase9_7_1\\candidate_models\\neural\\exp_m10_vae_s202_114e63f9.pt",
+      "sha256": "17c1aa828aaf45134f499029967da936c38fea92a6df79550c8cfcba04ec0a42",
+      "size_bytes": 61909,
+      "param_changed": true,
+      "initial_fp": "f60deda2231081ab",
+      "final_fp": "9d4ee67d5fe561aa"
+    }
+  ]
+}
