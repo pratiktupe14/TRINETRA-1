@@ -1,0 +1,4 @@
+stage,fields
+before_phase9_4,Timestamp; Host; Service; Message
+after_phase9_4,Timestamp; Host; ProcessName; PID; PPID; CreateTime; MemoryMB; ServiceName; FIM_SHA256; AV_Enabled; FW_Enabled
+still_missing_by_policy_or_os,CommandLine (disabled by default for privacy); Hashes (opt-in FIM allowlist only); Sysmon EventID (requires authorized Sysmon/pywin32)

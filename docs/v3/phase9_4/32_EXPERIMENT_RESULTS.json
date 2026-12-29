@@ -1,0 +1,163 @@
+{
+  "total": 26,
+  "passed": 25,
+  "blocked": 1,
+  "experiments": [
+    {
+      "id": "A",
+      "name": "Device capability discovery",
+      "status": "PASS",
+      "metric": "10 collectors discovered"
+    },
+    {
+      "id": "B",
+      "name": "Collector authorization enforcement",
+      "status": "PASS",
+      "metric": "default=COLLECTION_DISABLED allowed_before_auth=False"
+    },
+    {
+      "id": "C",
+      "name": "Authorization lifecycle & stop",
+      "status": "PASS",
+      "metric": "DRAFT->PENDING->APPROVED->ACTIVE->STOPPED"
+    },
+    {
+      "id": "D",
+      "name": "Resource monitoring accuracy",
+      "status": "PASS",
+      "metric": "cpu=58.2% ram=94.4%"
+    },
+    {
+      "id": "E",
+      "name": "Process metadata observation",
+      "status": "PASS",
+      "metric": "30 processes (no cmdline)"
+    },
+    {
+      "id": "F",
+      "name": "Process identity & PID reuse",
+      "status": "PASS",
+      "metric": "distinct_keys=True"
+    },
+    {
+      "id": "G",
+      "name": "Service status collection",
+      "status": "PASS",
+      "metric": "40 Windows services read-only"
+    },
+    {
+      "id": "H",
+      "name": "Application health fixtures",
+      "status": "PASS",
+      "metric": "ok=HEALTHY down=UNAVAILABLE"
+    },
+    {
+      "id": "I",
+      "name": "Windows Event Log adapter",
+      "status": "BLOCKED",
+      "metric": "status=INSUFFICIENT_PERMISSIONS (no pywin32/auto-elevate)"
+    },
+    {
+      "id": "J",
+      "name": "Permission-denied handling",
+      "status": "PASS",
+      "metric": "Returns INSUFFICIENT_PERMISSIONS cleanly without fabrication"
+    },
+    {
+      "id": "K",
+      "name": "Offline Linux normalization",
+      "status": "PASS",
+      "metric": "5 OpenSSH lines normalized"
+    },
+    {
+      "id": "L",
+      "name": "Authorized FIM baseline",
+      "status": "PASS",
+      "metric": "files=1 ver=1"
+    },
+    {
+      "id": "M",
+      "name": "FIM modification detection",
+      "status": "PASS",
+      "metric": "changes=2 (MODIFIED+CREATED)"
+    },
+    {
+      "id": "N",
+      "name": "Protected-path refusal",
+      "status": "PASS",
+      "metric": "cyberheal.db refused=True (REFUSED_PROTECTED_FILE: cyberheal.db)"
+    },
+    {
+      "id": "O",
+      "name": "Software inventory normalization",
+      "status": "PASS",
+      "metric": "120 Python packages"
+    },
+    {
+      "id": "P",
+      "name": "Security posture capability",
+      "status": "PASS",
+      "metric": "3 findings"
+    },
+    {
+      "id": "Q",
+      "name": "Behavioural baseline warm-up",
+      "status": "PASS",
+      "metric": "warmup_states={'WARMING_UP'}"
+    },
+    {
+      "id": "R",
+      "name": "Synthetic resource anomaly",
+      "status": "PASS",
+      "metric": "norm=NORMAL spike=HEALTH_DEGRADATION z=50.587"
+    },
+    {
+      "id": "S",
+      "name": "Missing/stale data handling",
+      "status": "PASS",
+      "metric": "none_value=INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "T",
+      "name": "Detection field compatibility",
+      "status": "PASS",
+      "metric": "9 newly available fields"
+    },
+    {
+      "id": "U",
+      "name": "Endpoint timeline correlation",
+      "status": "PASS",
+      "metric": "12 timeline entries"
+    },
+    {
+      "id": "V",
+      "name": "CyberHeal advisory bridge",
+      "status": "PASS",
+      "metric": "1 advisory packets (0 auto-exec)"
+    },
+    {
+      "id": "W",
+      "name": "Guardian isolation",
+      "status": "PASS",
+      "metric": "remediation_authorized=False host_execution_enabled=False"
+    },
+    {
+      "id": "X",
+      "name": "Telemetry privacy & redaction",
+      "status": "PASS",
+      "metric": "redacted=True vals={'CommandLine': 'tool --password=[REDACTED]', 'email': '[EMAIL_REDACTED]'}"
+    },
+    {
+      "id": "Y",
+      "name": "Parquet/DuckDB archive & stop",
+      "status": "PASS",
+      "metric": "parquet=True duck_rows=1"
+    },
+    {
+      "id": "Z",
+      "name": "Resource & performance benchmark",
+      "status": "PASS",
+      "metric": "snap=14870.18ms overview=9.05ms rss_delta=25.57MB"
+    }
+  ]
+}

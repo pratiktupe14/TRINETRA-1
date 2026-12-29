@@ -1,0 +1,25 @@
+method,path,operator_auth,purpose
+GET,/api/v3/endpoint-intelligence/overview,No,"KPIs, collection state, DB counts"
+GET,/api/v3/endpoint-intelligence/capabilities,No,OS collector capability matrix
+GET,/api/v3/endpoint-intelligence/authorizations,No,List telemetry authorizations
+POST,/api/v3/endpoint-intelligence/authorizations,Yes (401),Create DRAFT authorization
+POST,/api/v3/endpoint-intelligence/authorizations/{id}/transition,Yes (401),Lifecycle transition / stop / revoke
+POST,/api/v3/endpoint-intelligence/collect/snapshot,Yes (401),Run one-shot authorized snapshot
+GET,/api/v3/endpoint-intelligence/inventory,No,Pseudonymous versioned inventory
+GET,/api/v3/endpoint-intelligence/resources,No,Resource telemetry samples
+GET,/api/v3/endpoint-intelligence/processes,Yes (401),Metadata-only process list
+GET,/api/v3/endpoint-intelligence/services,No,Read-only service health
+GET,/api/v3/endpoint-intelligence/applications,No,Owned app fixture health
+GET,/api/v3/endpoint-intelligence/events/windows,No,Windows event adapter status
+GET,/api/v3/endpoint-intelligence/events/linux,No,Offline LogHub Linux/OpenSSH
+GET,/api/v3/endpoint-intelligence/file-integrity,No,FIM baselines & drift events
+GET,/api/v3/endpoint-intelligence/software,No,Authorized package inventory
+GET,/api/v3/endpoint-intelligence/posture,No,AV/FW/Backup posture
+GET,/api/v3/endpoint-intelligence/anomalies,No,Causal baseline observations
+GET,/api/v3/endpoint-intelligence/detection-compatibility,No,Before/after field compatibility
+GET,/api/v3/endpoint-intelligence/timeline,No,Chronological timeline
+GET,/api/v3/endpoint-intelligence/knowledge-context,No,Private KG reference
+GET,/api/v3/endpoint-intelligence/cyberheal-recommendations,No,Advisory packets
+GET,/api/v3/endpoint-intelligence/world-model-interface,No,Future read-only WM schema
+GET,/api/v3/endpoint-intelligence/privacy,No,Retention & privacy policy
+GET,/api/v3/endpoint-intelligence/audit,No,Append-only audit log

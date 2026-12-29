@@ -1,0 +1,6 @@
+test_file,test_name,covers
+tests/test_phase9_4_endpoint_intelligence.py,test_default_collection_disabled_and_authorization_lifecycle,Default-off & 8-state auth
+tests/test_phase9_4_endpoint_intelligence.py,test_privacy_redaction_pseudonymization_and_fim_guards,Privacy & FIM refusal
+tests/test_phase9_4_endpoint_intelligence.py,test_causal_baseline_warmup_anomaly_freeze_and_pid_reuse,Baselines & PID reuse
+tests/test_phase9_4_endpoint_intelligence.py,test_app_health_windows_linux_adapters_and_bridges,Adapters & advisory bridges
+tests/test_phase9_4_endpoint_intelligence.py,test_endpoint_v3_api_auth_and_isolation,HTTP 401 & API isolation

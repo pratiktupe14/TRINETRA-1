@@ -144,6 +144,20 @@ const DeAttackCoveragePage = lazy(() => import('./pages/detection_engineering/De
 const DeCoverageGapsPage = lazy(() => import('./pages/detection_engineering/DeCoverageGapsPage'));
 const DeTuningSuppressionsPage = lazy(() => import('./pages/detection_engineering/DeTuningSuppressionsPage'));
 const DeCyberHealBridgePage = lazy(() => import('./pages/detection_engineering/DeCyberHealBridgePage'));
+const EpiCommandCentrePage = lazy(() => import('./pages/endpoint_intelligence/EpiCommandCentrePage'));
+const EpiDeviceInventoryPage = lazy(() => import('./pages/endpoint_intelligence/EpiDeviceInventoryPage'));
+const EpiResourceMonitorPage = lazy(() => import('./pages/endpoint_intelligence/EpiResourceMonitorPage'));
+const EpiProcessIntelPage = lazy(() => import('./pages/endpoint_intelligence/EpiProcessIntelPage'));
+const EpiServiceIntelPage = lazy(() => import('./pages/endpoint_intelligence/EpiServiceIntelPage'));
+const EpiAppHealthPage = lazy(() => import('./pages/endpoint_intelligence/EpiAppHealthPage'));
+const EpiWindowsEventsPage = lazy(() => import('./pages/endpoint_intelligence/EpiWindowsEventsPage'));
+const EpiLinuxEventsPage = lazy(() => import('./pages/endpoint_intelligence/EpiLinuxEventsPage'));
+const EpiFileIntegrityPage = lazy(() => import('./pages/endpoint_intelligence/EpiFileIntegrityPage'));
+const EpiSoftwareInventoryPage = lazy(() => import('./pages/endpoint_intelligence/EpiSoftwareInventoryPage'));
+const EpiSecurityPosturePage = lazy(() => import('./pages/endpoint_intelligence/EpiSecurityPosturePage'));
+const EpiBehaviourAnomalyPage = lazy(() => import('./pages/endpoint_intelligence/EpiBehaviourAnomalyPage'));
+const EpiTimelinePage = lazy(() => import('./pages/endpoint_intelligence/EpiTimelinePage'));
+const EpiTelemetryGovernancePage = lazy(() => import('./pages/endpoint_intelligence/EpiTelemetryGovernancePage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -718,6 +732,34 @@ export default function App() {
         return <DeTuningSuppressionsPage refreshSignal={refreshSignal} />;
       case 'det_cyberheal_bridge':
         return <DeCyberHealBridgePage refreshSignal={refreshSignal} />;
+      case 'epi_command_centre':
+        return <EpiCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'epi_device_inventory':
+        return <EpiDeviceInventoryPage refreshSignal={refreshSignal} />;
+      case 'epi_resource_monitor':
+        return <EpiResourceMonitorPage refreshSignal={refreshSignal} />;
+      case 'epi_process_intel':
+        return <EpiProcessIntelPage refreshSignal={refreshSignal} />;
+      case 'epi_service_intel':
+        return <EpiServiceIntelPage refreshSignal={refreshSignal} />;
+      case 'epi_app_health':
+        return <EpiAppHealthPage refreshSignal={refreshSignal} />;
+      case 'epi_windows_events':
+        return <EpiWindowsEventsPage refreshSignal={refreshSignal} />;
+      case 'epi_linux_events':
+        return <EpiLinuxEventsPage refreshSignal={refreshSignal} />;
+      case 'epi_file_integrity':
+        return <EpiFileIntegrityPage refreshSignal={refreshSignal} />;
+      case 'epi_software_inventory':
+        return <EpiSoftwareInventoryPage refreshSignal={refreshSignal} />;
+      case 'epi_security_posture':
+        return <EpiSecurityPosturePage refreshSignal={refreshSignal} />;
+      case 'epi_behaviour_anomaly':
+        return <EpiBehaviourAnomalyPage refreshSignal={refreshSignal} />;
+      case 'epi_timeline':
+        return <EpiTimelinePage refreshSignal={refreshSignal} />;
+      case 'epi_telemetry_governance':
+        return <EpiTelemetryGovernancePage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

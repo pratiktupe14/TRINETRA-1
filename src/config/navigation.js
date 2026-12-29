@@ -510,6 +510,26 @@ export const NAV_GROUPS = [
       { id: 'det_cyberheal_bridge', label: 'CyberHeal Bridge', icon: Shield, description: 'Guardian-isolated advisory escalation packets' },
     ],
   },
+  {
+    id: 'endpoint_intelligence_v3',
+    label: 'ADVANCED ENDPOINT INTELLIGENCE',
+    items: [
+      { id: 'epi_command_centre', label: 'Endpoint Command Centre', icon: ShieldCheck, description: 'Authorized status, health, posture & capabilities' },
+      { id: 'epi_device_inventory', label: 'EP Device Inventory', icon: Database, description: 'Pseudonymous hardware, OS & capability versions' },
+      { id: 'epi_resource_monitor', label: 'Live Resource Monitor', icon: Radar, description: 'Authorized CPU, RAM, disk & battery summaries' },
+      { id: 'epi_process_intel', label: 'EP Process Intelligence', icon: Layers, description: 'Metadata-only process list (token required)' },
+      { id: 'epi_service_intel', label: 'Service Intelligence', icon: Workflow, description: 'Read-only Windows service health & availability' },
+      { id: 'epi_app_health', label: 'Application Health', icon: ClipboardCheck, description: 'Owned app & test fixture health states' },
+      { id: 'epi_windows_events', label: 'Windows Event Intel', icon: ShieldAlert, description: 'Read-only Windows event adapter status' },
+      { id: 'epi_linux_events', label: 'Linux Event Intel', icon: FileCheck2, description: 'Offline LogHub Linux/OpenSSH adapters' },
+      { id: 'epi_file_integrity', label: 'File Integrity Centre', icon: Shield, description: 'Allowlisted SHA-256 baselines & drift' },
+      { id: 'epi_software_inventory', label: 'Software & Updates', icon: ListFilter, description: 'Authorized package inventory & provenance' },
+      { id: 'epi_security_posture', label: 'EP Security Posture', icon: Scale, description: 'Transparent AV, firewall & backup status' },
+      { id: 'epi_behaviour_anomaly', label: 'Behaviour & Anomaly', icon: Bug, description: 'Causal MAD/EWMA baselines & explanations' },
+      { id: 'epi_timeline', label: 'EP Timeline', icon: History, description: 'Chronological events & CyberHeal advisory' },
+      { id: 'epi_telemetry_governance', label: 'Telemetry Governance', icon: Share2, description: 'Opt-in authorizations, privacy & audit log' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

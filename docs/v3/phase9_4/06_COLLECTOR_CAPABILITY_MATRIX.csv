@@ -1,0 +1,11 @@
+collector,status,mode,provider
+device_inventory,AVAILABLE,READ_ONLY,v2.endpoint.collectors+psutil
+resource_monitor,AVAILABLE,READ_ONLY,v2.endpoint.collectors+psutil
+process_monitor,AVAILABLE,READ_ONLY_NO_CMDLINE,psutil
+service_monitor,AVAILABLE,READ_ONLY,psutil.win_service_iter
+application_health,AVAILABLE,OWNED_FIXTURE_ONLY,trinetra.app_health
+software_inventory,AVAILABLE,READ_ONLY_PYTHON_ENV,importlib.metadata
+windows_events,INSUFFICIENT_PERMISSIONS,READ_ONLY_BOUNDED,unavailable (no pywin32/no auto-elevation)
+linux_events,UNSUPPORTED,OFFLINE_LOGHUB_ADAPTER_ONLY,phase9_3_1.event_adapters (LogHub Linux/OpenSSH)
+file_integrity,AVAILABLE,ALLOWLISTED_HASH_ONLY,v2.FileIntegrityMonitor+v3_guards
+security_posture,AVAILABLE,READ_ONLY,v2.endpoint.collectors (AV/FW)

@@ -1,0 +1,16 @@
+{
+  "schema_version": "endpoint-event-v3.0",
+  "required_fields": [
+    "event_id",
+    "endpoint_ref",
+    "event_source",
+    "event_category",
+    "event_timestamp",
+    "collection_timestamp",
+    "authorization_id",
+    "missing_fields",
+    "redaction_applied",
+    "payload"
+  ],
+  "privacy": "Pseudonymous ep_* IDs; no raw command lines, passwords, tokens, cookies, keystrokes, or process memory."
+}

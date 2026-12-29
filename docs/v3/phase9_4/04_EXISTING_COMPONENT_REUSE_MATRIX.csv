@@ -1,0 +1,7 @@
+existing_module,v3_consumer,reuse_mode
+v2/endpoint/collectors.py,collectors_adapter.py,DIRECT_ADAPTER
+v2/endpoint/encoder_anomaly.py,baselines_anomaly.py,EXTENDED_CAUSAL_ENGINE
+v2/endpoint/collectors.py:FileIntegrityMonitor,file_integrity_v3.py,GUARD_EXTENDED
+v3/detection_engineering/event_adapters.py,collectors_adapter.py,DIRECT_REUSE
+v3/knowledge_graph (kgs_cbc15565d2),bridges.py,READ_ONLY_PRIVATE_CONTEXT
+v2/cyberheal_v2 agents,bridges.py,ADVISORY_ONLY_NO_DUPLICATE

@@ -1,0 +1,11 @@
+{
+  "generated_utc": "2026-12-29T06:24:51Z",
+  "raw_datasets_modified": false,
+  "endpoint_db_isolated": "12_processed/endpoint_intelligence/trinetra_endpoint_v3.sqlite",
+  "parquet_archive": {
+    "exported": true,
+    "path": "D:\\TRINETRA\\dataset\\12_processed\\endpoint_intelligence\\resource_samples_archive.parquet",
+    "rows": 1,
+    "duckdb_verified_rows": 1
+  }
+}
