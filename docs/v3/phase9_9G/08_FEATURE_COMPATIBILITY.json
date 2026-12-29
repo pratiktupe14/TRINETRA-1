@@ -1,0 +1,16 @@
+[
+  {
+    "model_a": "wm_n1_residual_mlp_s101_huber_70bc6c",
+    "model_b": "wm_n1_residual_mlp_s101_huber_70bc6c",
+    "compatible": true,
+    "zero_padding_allowed": false,
+    "reason": "Identical feature contract."
+  },
+  {
+    "model_a": "wm_n1_residual_mlp_s101_huber_70bc6c",
+    "model_b": "ac_n1_residual_mlp_s101",
+    "compatible": false,
+    "zero_padding_allowed": false,
+    "reason": "Incompatible (CIC17_280D_STATE_SEQ vs ACWM_15D_STATE); zero-padding prohibited."
+  }
+]

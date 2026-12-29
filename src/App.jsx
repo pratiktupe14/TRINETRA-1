@@ -286,6 +286,10 @@ const ChoWorkflowsPage = lazy(() => import('./pages/cyberheal_orchestration/ChoW
 const ChoMessagesPage = lazy(() => import('./pages/cyberheal_orchestration/ChoMessagesPage'));
 const ChoLearningPage = lazy(() => import('./pages/cyberheal_orchestration/ChoLearningPage'));
 const ChoExperimentsPage = lazy(() => import('./pages/cyberheal_orchestration/ChoExperimentsPage'));
+const UpiOverviewPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiOverviewPage'));
+const UpiModelRegistryPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiModelRegistryPage'));
+const UpiDecisionPacketsPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiDecisionPacketsPage'));
+const UpiExperimentsPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiExperimentsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1144,6 +1148,14 @@ export default function App() {
         return <ChoLearningPage refreshSignal={refreshSignal} />;
       case 'cho_experiments':
         return <ChoExperimentsPage refreshSignal={refreshSignal} />;
+      case 'upi_overview':
+        return <UpiOverviewPage refreshSignal={refreshSignal} />;
+      case 'upi_models':
+        return <UpiModelRegistryPage refreshSignal={refreshSignal} />;
+      case 'upi_decisions':
+        return <UpiDecisionPacketsPage refreshSignal={refreshSignal} />;
+      case 'upi_experiments':
+        return <UpiExperimentsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

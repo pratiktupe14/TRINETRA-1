@@ -700,6 +700,16 @@ export const NAV_GROUPS = [
       { id: 'cho_experiments', label: 'Orchestration Experiments A–Z', icon: Activity, description: 'Measured governance & recovery matrix' },
     ],
   },
+  {
+    id: 'predictive_intelligence_centre',
+    label: 'PREDICTIVE INTELLIGENCE CENTRE',
+    items: [
+      { id: 'upi_overview', label: 'Unified Intelligence Overview', icon: Activity, description: 'Phase 9.9G registry, abstention & safety' },
+      { id: 'upi_models', label: 'Central Model Registry (57)', icon: Activity, description: 'All retained checkpoints & compatibility' },
+      { id: 'upi_decisions', label: 'Unified Decision Support', icon: Activity, description: 'Shift/expiry abstention & Guardian gates' },
+      { id: 'upi_experiments', label: 'Unified Experiments A–Z', icon: Activity, description: 'Consolidated 9.9F.1–9.10.1 matrix' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
