@@ -36,6 +36,7 @@ from api.v3_threat_intelligence_routes import v3_threat_intel_router
 from api.v3_knowledge_graph_routes import v3_knowledge_graph_router
 from api.v3_detection_routes import v3_detection_router
 from api.v3_endpoint_intelligence_routes import v3_endpoint_intel_router
+from api.v3_network_intelligence_routes import v3_network_intel_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -138,6 +139,7 @@ app.include_router(v3_threat_intel_router)
 app.include_router(v3_knowledge_graph_router)
 app.include_router(v3_detection_router)
 app.include_router(v3_endpoint_intel_router)
+app.include_router(v3_network_intel_router)
 
 @app.get("/")
 async def root():

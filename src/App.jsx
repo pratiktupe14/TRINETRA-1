@@ -158,6 +158,24 @@ const EpiSecurityPosturePage = lazy(() => import('./pages/endpoint_intelligence/
 const EpiBehaviourAnomalyPage = lazy(() => import('./pages/endpoint_intelligence/EpiBehaviourAnomalyPage'));
 const EpiTimelinePage = lazy(() => import('./pages/endpoint_intelligence/EpiTimelinePage'));
 const EpiTelemetryGovernancePage = lazy(() => import('./pages/endpoint_intelligence/EpiTelemetryGovernancePage'));
+const NetiCommandCentrePage = lazy(() => import('./pages/network_intelligence/NetiCommandCentrePage'));
+const NetiSourceRegistryPage = lazy(() => import('./pages/network_intelligence/NetiSourceRegistryPage'));
+const NetiAuthorizationsPage = lazy(() => import('./pages/network_intelligence/NetiAuthorizationsPage'));
+const NetiFlowWindowsPage = lazy(() => import('./pages/network_intelligence/NetiFlowWindowsPage'));
+const NetiDeviceInventoryPage = lazy(() => import('./pages/network_intelligence/NetiDeviceInventoryPage'));
+const NetiTopologyPage = lazy(() => import('./pages/network_intelligence/NetiTopologyPage'));
+const NetiDnsIntelligencePage = lazy(() => import('./pages/network_intelligence/NetiDnsIntelligencePage'));
+const NetiHealthPage = lazy(() => import('./pages/network_intelligence/NetiHealthPage'));
+const NetiBaselinesPage = lazy(() => import('./pages/network_intelligence/NetiBaselinesPage'));
+const NetiAnomaliesPage = lazy(() => import('./pages/network_intelligence/NetiAnomaliesPage'));
+const NetiRisksPage = lazy(() => import('./pages/network_intelligence/NetiRisksPage'));
+const NetiCorrelationsPage = lazy(() => import('./pages/network_intelligence/NetiCorrelationsPage'));
+const NetiDigitalTwinPage = lazy(() => import('./pages/network_intelligence/NetiDigitalTwinPage'));
+const NetiReplayStudioPage = lazy(() => import('./pages/network_intelligence/NetiReplayStudioPage'));
+const NetiCompatibilityPage = lazy(() => import('./pages/network_intelligence/NetiCompatibilityPage'));
+const NetiCyberHealPage = lazy(() => import('./pages/network_intelligence/NetiCyberHealPage'));
+const NetiUniversalViewerPage = lazy(() => import('./pages/network_intelligence/NetiUniversalViewerPage'));
+const NetiPrivacyAuditPage = lazy(() => import('./pages/network_intelligence/NetiPrivacyAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -760,6 +778,42 @@ export default function App() {
         return <EpiTimelinePage refreshSignal={refreshSignal} />;
       case 'epi_telemetry_governance':
         return <EpiTelemetryGovernancePage refreshSignal={refreshSignal} />;
+      case 'neti_command_centre':
+        return <NetiCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'neti_sources':
+        return <NetiSourceRegistryPage refreshSignal={refreshSignal} />;
+      case 'neti_authorizations':
+        return <NetiAuthorizationsPage refreshSignal={refreshSignal} />;
+      case 'neti_flow_windows':
+        return <NetiFlowWindowsPage refreshSignal={refreshSignal} />;
+      case 'neti_devices':
+        return <NetiDeviceInventoryPage refreshSignal={refreshSignal} />;
+      case 'neti_topology':
+        return <NetiTopologyPage refreshSignal={refreshSignal} />;
+      case 'neti_dns':
+        return <NetiDnsIntelligencePage refreshSignal={refreshSignal} />;
+      case 'neti_health':
+        return <NetiHealthPage refreshSignal={refreshSignal} />;
+      case 'neti_baselines':
+        return <NetiBaselinesPage refreshSignal={refreshSignal} />;
+      case 'neti_anomalies':
+        return <NetiAnomaliesPage refreshSignal={refreshSignal} />;
+      case 'neti_risks':
+        return <NetiRisksPage refreshSignal={refreshSignal} />;
+      case 'neti_correlations':
+        return <NetiCorrelationsPage refreshSignal={refreshSignal} />;
+      case 'neti_digital_twin':
+        return <NetiDigitalTwinPage refreshSignal={refreshSignal} />;
+      case 'neti_replays':
+        return <NetiReplayStudioPage refreshSignal={refreshSignal} />;
+      case 'neti_compatibility':
+        return <NetiCompatibilityPage refreshSignal={refreshSignal} />;
+      case 'neti_cyberheal':
+        return <NetiCyberHealPage refreshSignal={refreshSignal} />;
+      case 'neti_viewer':
+        return <NetiUniversalViewerPage refreshSignal={refreshSignal} />;
+      case 'neti_privacy_audit':
+        return <NetiPrivacyAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

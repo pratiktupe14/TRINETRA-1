@@ -530,6 +530,30 @@ export const NAV_GROUPS = [
       { id: 'epi_telemetry_governance', label: 'Telemetry Governance', icon: Share2, description: 'Opt-in authorizations, privacy & audit log' },
     ],
   },
+  {
+    id: 'network_intelligence_v3',
+    label: 'ADVANCED NETWORK INTELLIGENCE',
+    items: [
+      { id: 'neti_command_centre', label: 'Network Command Centre', icon: ShieldCheck, description: 'Phase 9.5 KPIs, posture & export status' },
+      { id: 'neti_sources', label: 'Net Source Registry', icon: Database, description: 'LANL, CTU-13 S1 & honest IoT subset tags' },
+      { id: 'neti_authorizations', label: 'Net Authorizations', icon: ClipboardCheck, description: 'Scoped time-bounded authorization records' },
+      { id: 'neti_flow_windows', label: 'Flow Windows', icon: Layers, description: '10s / 60s / 300s / 900s / 3600s aggregates' },
+      { id: 'neti_devices', label: 'Passive Device Inventory', icon: Radar, description: 'Pseudonymized devices from passive metadata' },
+      { id: 'neti_topology', label: 'Private Topology', icon: Share2, description: 'Communication graph & edge explorer' },
+      { id: 'neti_dns', label: 'DNS Intelligence', icon: ListFilter, description: 'LANL DNS aggregates (no fake NXDOMAIN)' },
+      { id: 'neti_health', label: 'Network Health', icon: HeartPulse, description: 'Health separated from attack claims' },
+      { id: 'neti_baselines', label: 'Causal Baselines', icon: Scale, description: 'Past-only median/MAD/EWMA/P95 baselines' },
+      { id: 'neti_anomalies', label: 'Explainable Anomalies', icon: Bug, description: 'Deviations with benign alternatives' },
+      { id: 'neti_risks', label: 'Risk Assessments', icon: ShieldAlert, description: 'Non-autonomous multi-factor risk scores' },
+      { id: 'neti_correlations', label: 'Cross-Domain Correlation', icon: Workflow, description: 'Network + endpoint linkage & conflicts' },
+      { id: 'neti_digital_twin', label: 'Network Digital Twin', icon: Network, description: 'Observed vs estimated vs simulated state' },
+      { id: 'neti_replays', label: 'Net Replay Studio', icon: History, description: 'Bounded streaming replay run history' },
+      { id: 'neti_compatibility', label: 'Subsystem Compat', icon: FileCheck2, description: 'World Model, 9.3.1 & 9.2 bridges' },
+      { id: 'neti_cyberheal', label: 'Net CyberHeal Bridge', icon: Shield, description: 'Guardian-isolated advisory packets' },
+      { id: 'neti_viewer', label: 'Universal Data Viewer', icon: FileSearch, description: 'Filter, stats & safe multi-format export' },
+      { id: 'neti_privacy_audit', label: 'Net Privacy & Audit', icon: FileText, description: 'Redaction policy, export SHA-256 & audit' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

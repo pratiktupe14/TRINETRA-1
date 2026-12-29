@@ -102,7 +102,7 @@ def test_app_health_windows_linux_adapters_and_bridges(tmp_path: Path):
     assert assess_application_health(endpoint_ref="ep", app_name="a", is_running=False)["health_state"] == AppHealthState.UNAVAILABLE.value
     assert assess_application_health(endpoint_ref="ep", app_name="a", is_running=None)["health_state"] == AppHealthState.INSUFFICIENT_EVIDENCE.value
     win = read_windows_events_safe("Application")
-    assert win["status"] in {"AVAILABLE", "INSUFFICIENT_PERMISSIONS", "UNSUPPORTED"}
+    assert win["status"] in {"AVAILABLE", "DEPENDENCY_MISSING", "INSUFFICIENT_PERMISSIONS", "UNSUPPORTED_PLATFORM", "UNSUPPORTED"}
     ds = Path(r"D:\TRINETRA\dataset")
     if ds.exists():
         lnx = read_linux_events_offline(ds, "loghub_openssh", max_events=5)

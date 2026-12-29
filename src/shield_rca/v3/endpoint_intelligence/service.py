@@ -89,16 +89,23 @@ class EndpointIntelligenceV3Service:
         return transition_authorization(self.repo, authorization_id=authorization_id, target_state=target_state, operator=operator, rationale=rationale)
 
     def collect_authorized_snapshot(self, operator: str = "operator", collectors: list[str] | None = None) -> dict[str, Any]:
-        """Collect ONE bounded read-only snapshot ONLY for explicitly authorized collectors."""
+        """Collect ONE bounded read-only snapshot ONLY for explicitly authorized collectors.
+
+        Tracks per-collector execution duration (`collector_timings_ms`) to prevent slow
+        collectors from being hidden behind aggregate latency.
+        """
         requested = collectors or list(ALL_COLLECTOR_CATEGORIES)
         results: dict[str, Any] = {}
         denied: dict[str, str] = {}
+        timings_ms: dict[str, float] = {}
         now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
         for cat in requested:
+            t_cat = time.perf_counter()
             allowed, reason, auth = is_collector_authorized(self.repo, self.endpoint_ref, cat)
             if not allowed or auth is None:
                 denied[cat] = reason
+                timings_ms[cat] = round((time.perf_counter() - t_cat) * 1000.0, 2)
                 continue
             aid = auth["authorization_id"]
             if cat == "device_inventory":
@@ -152,9 +159,10 @@ class EndpointIntelligenceV3Service:
                 "redaction_applied": True,
                 "payload": {"status": results[cat].get("status", "OK")},
             })
+            timings_ms[cat] = round((time.perf_counter() - t_cat) * 1000.0, 2)
 
-        self.repo.record_audit("SNAPSHOT_RUN", operator, f"Collected {len(results)} authorized, denied {len(denied)}", {"collected": list(results.keys()), "denied": denied})
-        return {"endpoint_ref": self.endpoint_ref, "collected": results, "denied": denied, "observed_at": now}
+        self.repo.record_audit("SNAPSHOT_RUN", operator, f"Collected {len(results)} authorized, denied {len(denied)}", {"collected": list(results.keys()), "denied": denied, "timings_ms": timings_ms})
+        return {"endpoint_ref": self.endpoint_ref, "collected": results, "denied": denied, "collector_timings_ms": timings_ms, "observed_at": now}
 
     def get_timeline(self, limit: int = 50) -> list[dict[str, Any]]:
         events = self.repo.list_events(limit=limit)

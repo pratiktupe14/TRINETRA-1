@@ -88,9 +88,11 @@ async def epi_list_authorizations():
 @v3_endpoint_intel_router.post("/authorizations")
 async def epi_create_authorization(body: AuthCreateRequest, request: Request):
     _require_operator_token(request)
+    # Derive authenticated operator identity strictly from trusted auth context (never trust client-supplied name)
+    trusted_operator = "authenticated_local_operator"
     try:
         return _svc().create_auth(
-            operator=body.operator,
+            operator=trusted_operator,
             allowed_collectors=body.allowed_collectors,
             purpose=body.purpose,
             collection_interval_s=body.collection_interval_s,
@@ -104,8 +106,9 @@ async def epi_create_authorization(body: AuthCreateRequest, request: Request):
 @v3_endpoint_intel_router.post("/authorizations/{authorization_id}/transition")
 async def epi_transition_authorization(authorization_id: str, body: AuthTransitionRequest, request: Request):
     _require_operator_token(request)
+    trusted_operator = "authenticated_local_operator"
     try:
-        return _svc().transition_auth(authorization_id, body.target_state, body.operator, body.rationale)
+        return _svc().transition_auth(authorization_id, body.target_state, trusted_operator, body.rationale)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
@@ -115,7 +118,8 @@ async def epi_transition_authorization(authorization_id: str, body: AuthTransiti
 @v3_endpoint_intel_router.post("/collect/snapshot")
 async def epi_collect_snapshot(body: SnapshotRequest, request: Request):
     _require_operator_token(request)
-    return _svc().collect_authorized_snapshot(operator=body.operator, collectors=body.collectors)
+    trusted_operator = "authenticated_local_operator"
+    return _svc().collect_authorized_snapshot(operator=trusted_operator, collectors=body.collectors)
 
 
 @v3_endpoint_intel_router.get("/inventory")

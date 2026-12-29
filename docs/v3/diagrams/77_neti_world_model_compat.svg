@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260">
+<rect width="100%" height="100%" fill="#F8FAFC" rx="12"/>
+<rect x="1" y="1" width="918" height="258" fill="none" stroke="#CBD5E1" rx="12"/>
+<text x="28" y="38" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">77 — Legacy World Model Isolation</text>
+<text x="28" y="58" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748B">TRINETRA v3.0 Phase 9.5 • SAFE_MODE=True • Light Enterprise Diagram</text>
+<rect x="28.0" y="86" width="201.0" height="128" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="128.5" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Phase 9.5</text>
+<text x="128.5" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Cross-Domain</text>
+<line x1="231.0" y1="150" x2="247.0" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="247.0,150 241.0,145 241.0,155" fill="#64748B"/>
+<rect x="249.0" y="86" width="201.0" height="128" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+<text x="349.5" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Compat Gate</text>
+<text x="349.5" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">INCOMPATIBLE</text>
+<line x1="452.0" y1="150" x2="468.0" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="468.0,150 462.0,145 462.0,155" fill="#64748B"/>
+<rect x="470.0" y="86" width="201.0" height="128" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+<text x="570.5" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">280-D Legacy</text>
+<text x="570.5" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Unaltered</text>
+<line x1="673.0" y1="150" x2="689.0" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="689.0,150 683.0,145 683.0,155" fill="#64748B"/>
+<rect x="691.0" y="86" width="201.0" height="128" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+<text x="791.5" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">31/65-D CTU</text>
+<text x="791.5" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Unaltered</text>
+<text x="28" y="242" font-family="monospace" font-size="10" fill="#64748B">COLLECTION_DISABLED default | Metadata-only | Zero active scanning or host enforcement</text>
+</svg>

@@ -47,9 +47,9 @@ def discover_capabilities() -> dict[str, Any]:
             "application_health": {"status": CollectorStatus.AVAILABLE.value, "mode": "OWNED_FIXTURE_ONLY", "provider": "trinetra.app_health"},
             "software_inventory": {"status": CollectorStatus.AVAILABLE.value, "mode": "READ_ONLY_PYTHON_ENV", "provider": "importlib.metadata"},
             "windows_events": {
-                "status": CollectorStatus.AVAILABLE.value if (is_win and WIN32EVTLOG_AVAILABLE) else (CollectorStatus.UNSUPPORTED.value if not is_win else CollectorStatus.INSUFFICIENT_PERMISSIONS.value),
+                "status": "AVAILABLE" if (is_win and WIN32EVTLOG_AVAILABLE) else ("UNSUPPORTED_PLATFORM" if not is_win else "DEPENDENCY_MISSING"),
                 "mode": "READ_ONLY_BOUNDED",
-                "provider": "pywin32.win32evtlog" if WIN32EVTLOG_AVAILABLE else "unavailable (no pywin32/no auto-elevation)",
+                "provider": "pywin32.win32evtlog" if WIN32EVTLOG_AVAILABLE else "DEPENDENCY_MISSING (pywin32 not installed; no permission failure inferred)",
             },
             "linux_events": {
                 "status": CollectorStatus.AVAILABLE.value if is_lnx else CollectorStatus.UNSUPPORTED.value,
@@ -241,17 +241,17 @@ def collect_security_posture_snapshot(endpoint_ref: str) -> dict[str, Any]:
 
 
 def read_windows_events_safe(channel: str = "Application", max_events: int = 20) -> dict[str, Any]:
-    """Read-only Windows event adapter; honestly returns INSUFFICIENT_PERMISSIONS/UNSUPPORTED."""
+    """Read-only Windows event adapter; separates DEPENDENCY_MISSING from INSUFFICIENT_PERMISSIONS."""
     if platform.system().lower() != "windows":
-        return {"status": CollectorStatus.UNSUPPORTED.value, "channel": channel, "events": [], "note": "Non-Windows host."}
+        return {"status": "UNSUPPORTED_PLATFORM", "channel": channel, "events": [], "note": "Non-Windows host."}
     if not WIN32EVTLOG_AVAILABLE:
         return {
-            "status": CollectorStatus.INSUFFICIENT_PERMISSIONS.value,
+            "status": "DEPENDENCY_MISSING",
             "channel": channel,
             "events": [],
-            "note": "pywin32/win32evtlog not installed; no automatic privilege escalation or Sysmon install performed.",
+            "note": "pywin32/win32evtlog dependency missing; permission denial is NOT inferred from missing library.",
         }
-    return {"status": CollectorStatus.AVAILABLE.value, "channel": channel, "events": []}
+    return {"status": "AVAILABLE", "channel": channel, "events": []}
 
 
 def read_linux_events_offline(dataset_root: Path | None, source: str = "loghub_openssh", max_events: int = 20) -> dict[str, Any]:

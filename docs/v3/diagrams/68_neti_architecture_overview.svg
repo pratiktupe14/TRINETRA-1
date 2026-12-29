@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260">
+<rect width="100%" height="100%" fill="#F8FAFC" rx="12"/>
+<rect x="1" y="1" width="918" height="258" fill="none" stroke="#CBD5E1" rx="12"/>
+<text x="28" y="38" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">68 — Network Intelligence Architecture</text>
+<text x="28" y="58" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748B">TRINETRA v3.0 Phase 9.5 • SAFE_MODE=True • Light Enterprise Diagram</text>
+<rect x="28.0" y="86" width="156.8" height="128" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="106.4" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Sources</text>
+<text x="106.4" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">LANL/CTU13/IoT</text>
+<line x1="186.8" y1="150" x2="202.8" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="202.8,150 196.8,145 196.8,155" fill="#64748B"/>
+<rect x="204.8" y="86" width="156.8" height="128" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+<text x="283.2" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Streaming</text>
+<text x="283.2" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Bounded &lt;=500</text>
+<line x1="363.6" y1="150" x2="379.6" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="379.6,150 373.6,145 373.6,155" fill="#64748B"/>
+<rect x="381.6" y="86" width="156.8" height="128" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<text x="460.0" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">SQLite WAL</text>
+<text x="460.0" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">16 Tables</text>
+<line x1="540.4" y1="150" x2="556.4" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="556.4,150 550.4,145 550.4,155" fill="#64748B"/>
+<rect x="558.4" y="86" width="156.8" height="128" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="636.8" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">FastAPI v3</text>
+<text x="636.8" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">HTTP 401 Auth</text>
+<line x1="717.2" y1="150" x2="733.2" y2="150" stroke="#64748B" stroke-width="2"/>
+<polygon points="733.2,150 727.2,145 727.2,155" fill="#64748B"/>
+<rect x="735.2" y="86" width="156.8" height="128" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="813.6" y="132" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">18 React Pages</text>
+<text x="813.6" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">neti_* Routes</text>
+<text x="28" y="242" font-family="monospace" font-size="10" fill="#64748B">COLLECTION_DISABLED default | Metadata-only | Zero active scanning or host enforcement</text>
+</svg>
