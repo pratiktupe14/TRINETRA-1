@@ -1,0 +1,9 @@
+{
+  "prior_99e_forecasting": "F3",
+  "revised_in_domain_forecasting": "F3 (Wednesday/Thursday positive vs persistence)",
+  "revised_shifted_cross_domain_forecasting": "F1 (negative raw MAE vs persistence on Fri-DDos & CSE18)",
+  "overall_forecasting_conservative": "F2",
+  "early_warning_strict_k10": "W1 (volumetric DDoS strong step ranking, 0/2 strict K=10 pre-onset recall!)",
+  "uncertainty_calibration": "U1 (target ECE <= 0.10 NOT achieved under severe shift without abstention)",
+  "deployment_status": "RESEARCH_ONLY"
+}
