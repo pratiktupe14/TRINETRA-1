@@ -1,0 +1,420 @@
+{
+  "phase": "9.11.1",
+  "platform": {
+    "platform": "windows",
+    "collection_mode": "AUTHORIZED_READ_ONLY",
+    "host_execution_enabled": false,
+    "supported_probes": [
+      "platform_detection",
+      "storage_health",
+      "memory_pressure",
+      "config_integrity",
+      "http_loopback_health",
+      "sqlite_pragma",
+      "service_contract_read_only",
+      "backup_readiness"
+    ],
+    "os_release": "11",
+    "host_linux_validated": false,
+    "host_windows_detected": true,
+    "endpoint_ref": "ep_c353f201bfe6",
+    "safe_mode": true
+  },
+  "storage_health": {
+    "overall_state": "LOW_HEADROOM",
+    "volumes": [
+      {
+        "mount": "C:/",
+        "free_gb": 7.06,
+        "total_gb": 174.18,
+        "pct_free": 4.06,
+        "state": "LOW_HEADROOM"
+      },
+      {
+        "mount": "D:/",
+        "free_gb": 112.55,
+        "total_gb": 335.54,
+        "pct_free": 33.54,
+        "state": "HEALTHY"
+      }
+    ],
+    "mode": "AUTHORIZED_READ_ONLY",
+    "timestamp": "2026-12-29T17:01:53Z"
+  },
+  "memory_pressure": {
+    "state": "HIGH_PRESSURE",
+    "available_gb": 1.21,
+    "total_gb": 16.87,
+    "used_percent": 92.9,
+    "mode": "AUTHORIZED_READ_ONLY",
+    "timestamp": "2026-12-29T17:01:53Z"
+  },
+  "backup_readiness": {
+    "status": "READY_FOR_DISPOSABLE_BACKUP",
+    "target_root": "D:\\TRINETRA\\dataset\\12_processed\\backup_disaster_recovery",
+    "same_drive_warning": true,
+    "off_device_configured": false,
+    "immutable_storage_verified": false,
+    "storage_ok": true,
+    "mode": "AUTHORIZED_READ_ONLY"
+  },
+  "app_health": {
+    "endpoint_ref": "ep_c353f201bfe6",
+    "observed_at": "2026-12-29T17:01:53Z",
+    "app_name": "trinetra_ep_fixture",
+    "health_state": "HEALTHY",
+    "cpu_percent": 1.5,
+    "memory_mb": 64.0,
+    "details": {
+      "is_running": true,
+      "responsive": true,
+      "recent_crashes": 0,
+      "auto_restart_enabled": false
+    }
+  },
+  "dependency_health": {
+    "healthy": false,
+    "available": [
+      "cryptography",
+      "python",
+      "sqlite"
+    ],
+    "missing": [
+      "postgresql",
+      "redis"
+    ],
+    "status": "DEGRADED"
+  },
+  "windows_style_fixture": {
+    "platform_style": "windows",
+    "evidence_class": "CONTROLLED_FIXTURE",
+    "actual_linux_host_validated": false,
+    "host_execution_enabled": false,
+    "pre_health": "DEGRADED_CONFIG",
+    "post_health": "HEALTHY",
+    "guardian_allowed": true,
+    "verified": true,
+    "rollback_verified": true,
+    "snapshot_sha256_prefix": "6f6a59249d419058",
+    "plan_id": "eprp_5508c9fb9787",
+    "cyberheal_advisory_id": "epadv_9642d5e8a0e306",
+    "digital_twin_confidence": "MEDIUM",
+    "learning_record": {
+      "record_id": "epl_d82d0076c011",
+      "plan_id": "eprp_5508c9fb9787",
+      "platform_style": "windows",
+      "verified": true,
+      "rollback_verified": true,
+      "evidence_class": "CONTROLLED_FIXTURE",
+      "actual_linux_host_validated": false
+    },
+    "duration_ms": 19.68
+  },
+  "linux_style_fixture": {
+    "platform_style": "linux",
+    "evidence_class": "CONTROLLED_FIXTURE",
+    "actual_linux_host_validated": false,
+    "host_execution_enabled": false,
+    "pre_health": "DEGRADED_CONFIG",
+    "post_health": "HEALTHY",
+    "guardian_allowed": true,
+    "verified": true,
+    "rollback_verified": true,
+    "snapshot_sha256_prefix": "1564a87544e91c1e",
+    "plan_id": "eprp_e754be9138a9",
+    "cyberheal_advisory_id": "epadv_2bff29ba858045",
+    "digital_twin_confidence": "MEDIUM",
+    "learning_record": {
+      "record_id": "epl_aa537bc11cbd",
+      "plan_id": "eprp_e754be9138a9",
+      "platform_style": "linux",
+      "verified": true,
+      "rollback_verified": true,
+      "evidence_class": "CONTROLLED_FIXTURE",
+      "actual_linux_host_validated": false
+    },
+    "duration_ms": 21.22
+  },
+  "host_remediation_blocked": true,
+  "actual_linux_host_validated": false,
+  "capability_registry": [
+    {
+      "capability_id": "EP_FIXTURE_CONFIG_RESTORE",
+      "scope": "DISPOSABLE_FIXTURE",
+      "host_allowed": false,
+      "guardian_required": true,
+      "rollback_supported": true,
+      "status": "IMPLEMENTED"
+    },
+    {
+      "capability_id": "EP_FIXTURE_SERVICE_RESTART_WIN",
+      "scope": "WINDOWS_STYLE_FIXTURE",
+      "host_allowed": false,
+      "guardian_required": true,
+      "rollback_supported": true,
+      "status": "CONTROLLED_FIXTURE"
+    },
+    {
+      "capability_id": "EP_FIXTURE_SERVICE_RESTART_LINUX",
+      "scope": "LINUX_STYLE_FIXTURE",
+      "host_allowed": false,
+      "guardian_required": true,
+      "rollback_supported": true,
+      "status": "CONTROLLED_FIXTURE"
+    },
+    {
+      "capability_id": "EP_READ_ONLY_DIAGNOSTICS",
+      "scope": "HOST_READ_ONLY",
+      "host_allowed": false,
+      "guardian_required": false,
+      "rollback_supported": false,
+      "status": "READ_ONLY"
+    },
+    {
+      "capability_id": "EP_HOST_SERVICE_RESTART",
+      "scope": "PHYSICAL_HOST",
+      "host_allowed": false,
+      "guardian_required": true,
+      "rollback_supported": false,
+      "status": "HOST_DISABLED"
+    },
+    {
+      "capability_id": "EP_HOST_REGISTRY_OR_SYSTEMD_EDIT",
+      "scope": "PHYSICAL_HOST",
+      "host_allowed": false,
+      "guardian_required": true,
+      "rollback_supported": false,
+      "status": "HOST_DISABLED"
+    }
+  ],
+  "audit_matrix": [
+    {
+      "requirement": "Shared Windows and Linux health contracts",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "detect_platform_contract / EndpointPlatformContract",
+      "api": "/api/v3/application-recovery/runtimes",
+      "ui": "ArAppsRuntimesPage.jsx",
+      "db": "ar_applications",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "windows_detected; linux_fixture_only",
+      "status": "IMPLEMENTED",
+      "correction": "Added platform detection & shared health helper"
+    },
+    {
+      "requirement": "Endpoint capability registry",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "build_endpoint_recovery_capability_registry",
+      "api": "service facade",
+      "ui": "ArSafetyGovernancePage.jsx",
+      "db": "in-memory registry",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "6 capabilities (2 host-disabled)",
+      "status": "IMPLEMENTED",
+      "correction": "Added explicit fixture vs host split"
+    },
+    {
+      "requirement": "Authorized read-only diagnostics",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/service.py",
+      "symbol": "EndpointIntelligenceV3Service.collect_authorized_snapshot",
+      "api": "/api/v3/endpoint-intelligence/",
+      "ui": "Endpoint pages (P9.4)",
+      "db": "trinetra_endpoint_v3.sqlite",
+      "test": "test_phase9_4_endpoint_intelligence.py",
+      "runtime": "COLLECTION_DISABLED by default",
+      "status": "READ_ONLY",
+      "correction": "Preserved & reused"
+    },
+    {
+      "requirement": "Platform detection",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "detect_platform_contract",
+      "api": "service facade",
+      "ui": "ArAppsRuntimesPage.jsx",
+      "db": "manifest JSON",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "Windows detected; host_linux_validated=False",
+      "status": "IMPLEMENTED",
+      "correction": "Added explicit non-fabrication flag"
+    },
+    {
+      "requirement": "Application health evidence",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/app_health.py",
+      "symbol": "assess_application_health",
+      "api": "/api/v3/endpoint-intelligence/",
+      "ui": "ArOverviewPage.jsx",
+      "db": "trinetra_endpoint_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "HEALTHY fixture verified",
+      "status": "READ_ONLY",
+      "correction": "Reused existing helper"
+    },
+    {
+      "requirement": "Service health contracts",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "assess_service_health_contract",
+      "api": "service facade",
+      "ui": "ArAppsRuntimesPage.jsx",
+      "db": "manifest JSON",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "Win & Linux-style fixtures",
+      "status": "CONTROLLED_FIXTURE",
+      "correction": "Added shared contract"
+    },
+    {
+      "requirement": "Configuration integrity",
+      "source_file": "src/shield_rca/v3/application_recovery/config_and_deps.py",
+      "symbol": "validate_config_text",
+      "api": "/api/v3/application-recovery/validate-config",
+      "ui": "ArConfigValidatorPage.jsx",
+      "db": "stateless validator",
+      "test": "test_phase9_12_app_recovery.py",
+      "runtime": "JSON/YAML/TOML/INI/XML-XXE/ENV",
+      "status": "IMPLEMENTED",
+      "correction": "Reused existing parser suite"
+    },
+    {
+      "requirement": "Storage health",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "assess_storage_health",
+      "api": "service facade",
+      "ui": "BdrOverviewPage.jsx",
+      "db": "manifest JSON",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "Live C:/ and D:/ read-only",
+      "status": "READ_ONLY",
+      "correction": "Added drive headroom classifier"
+    },
+    {
+      "requirement": "Memory pressure",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "assess_memory_pressure",
+      "api": "service facade",
+      "ui": "BdrOverviewPage.jsx",
+      "db": "manifest JSON",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "Live psutil RAM pressure",
+      "status": "READ_ONLY",
+      "correction": "Added pressure classifier"
+    },
+    {
+      "requirement": "Dependency health",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "assess_dependency_health_contract",
+      "api": "/api/v3/application-recovery/dependencies",
+      "ui": "ArDepsPredictivePage.jsx",
+      "db": "manifest JSON",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "Honest missing deps flagged",
+      "status": "IMPLEMENTED",
+      "correction": "Added missing-service contract"
+    },
+    {
+      "requirement": "Backup readiness",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "assess_backup_readiness",
+      "api": "/api/v3/backup-recovery/readiness",
+      "ui": "BdrOverviewPage.jsx",
+      "db": "trinetra_bdr_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "same_drive_warning=True",
+      "status": "IMPLEMENTED",
+      "correction": "Added & bridged to Phase 9.13"
+    },
+    {
+      "requirement": "Recovery planning",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "build_endpoint_recovery_plan",
+      "api": "/api/v3/application-recovery/interactive/create",
+      "ui": "ArScenariosPage.jsx",
+      "db": "trinetra_ar_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "SHA-256 plan_hash bound",
+      "status": "IMPLEMENTED",
+      "correction": "Added plan builder"
+    },
+    {
+      "requirement": "Guardian integration",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "evaluate_endpoint_recovery_plan",
+      "api": "/api/v3/application-recovery/interactive/approve",
+      "ui": "ArSafetyGovernancePage.jsx",
+      "db": "trinetra_ar_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "host_denied=True",
+      "status": "IMPLEMENTED",
+      "correction": "Fail-closed 8-check gate"
+    },
+    {
+      "requirement": "Controlled fixture execution",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "_run_style_fixture",
+      "api": "/api/v3/application-recovery/interactive/execute",
+      "ui": "ArScenariosPage.jsx",
+      "db": "disposable temp dir",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "win=True linux_style=True",
+      "status": "CONTROLLED_FIXTURE",
+      "correction": "Win & Linux-style fixtures verified; no Linux host claim"
+    },
+    {
+      "requirement": "Independent verification",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "_run_style_fixture (checksum + parse)",
+      "api": "/api/v3/application-recovery/interactive/verify",
+      "ui": "ArScenariosPage.jsx",
+      "db": "trinetra_ar_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "SHA-256 + parse independent check",
+      "status": "IMPLEMENTED",
+      "correction": "Verified both fixtures"
+    },
+    {
+      "requirement": "Rollback",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "_run_style_fixture (rollback step)",
+      "api": "/api/v3/application-recovery/interactive/rollback",
+      "ui": "ArScenariosPage.jsx",
+      "db": "trinetra_ar_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "win_rb=True linux_rb=True",
+      "status": "CONTROLLED_FIXTURE",
+      "correction": "Snapshot restore verified"
+    },
+    {
+      "requirement": "Digital Twin integration",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/bridges.py",
+      "symbol": "build_world_model_endpoint_interface",
+      "api": "/api/v3/endpoint-intelligence/",
+      "ui": "Digital Twin pages",
+      "db": "in-memory context",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "confidence=MEDIUM",
+      "status": "READ_ONLY",
+      "correction": "Reused existing bridge"
+    },
+    {
+      "requirement": "Learning records",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "_run_style_fixture (learning dict)",
+      "api": "manifest JSON",
+      "ui": "ArOverviewPage.jsx",
+      "db": "trinetra_ar_v3.sqlite",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "win_id=epl_d82d0076c011",
+      "status": "IMPLEMENTED",
+      "correction": "Added explicit non-host learning record"
+    },
+    {
+      "requirement": "Real Linux host validation",
+      "source_file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "symbol": "detect_platform_contract",
+      "api": "n/a",
+      "ui": "ArAppsRuntimesPage.jsx",
+      "db": "n/a",
+      "test": "test_phase9_11_1_endpoint_recovery.py",
+      "runtime": "host is Windows 11",
+      "status": "UNSUPPORTED_PLATFORM",
+      "correction": "Honestly flagged false"
+    }
+  ]
+}
