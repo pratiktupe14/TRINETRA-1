@@ -130,6 +130,20 @@ const TiDefensiveCoveragePage = lazy(() => import('./pages/threat_intelligence/T
 const TiTimelinePage = lazy(() => import('./pages/threat_intelligence/TiTimelinePage'));
 const TiSourcesFreshnessPage = lazy(() => import('./pages/threat_intelligence/TiSourcesFreshnessPage'));
 const TiProvenanceAuditPage = lazy(() => import('./pages/threat_intelligence/TiProvenanceAuditPage'));
+const DeOverviewPage = lazy(() => import('./pages/detection_engineering/DeOverviewPage'));
+const DeSourcesPage = lazy(() => import('./pages/detection_engineering/DeSourcesPage'));
+const DeRuleCatalogPage = lazy(() => import('./pages/detection_engineering/DeRuleCatalogPage'));
+const DeRuleDetailPage = lazy(() => import('./pages/detection_engineering/DeRuleDetailPage'));
+const DeSigmaWorkbenchPage = lazy(() => import('./pages/detection_engineering/DeSigmaWorkbenchPage'));
+const DeElasticWorkbenchPage = lazy(() => import('./pages/detection_engineering/DeElasticWorkbenchPage'));
+const DeYaraWorkbenchPage = lazy(() => import('./pages/detection_engineering/DeYaraWorkbenchPage'));
+const DeReplayStudioPage = lazy(() => import('./pages/detection_engineering/DeReplayStudioPage'));
+const DeAlertsPage = lazy(() => import('./pages/detection_engineering/DeAlertsPage'));
+const DeAlertDetailPage = lazy(() => import('./pages/detection_engineering/DeAlertDetailPage'));
+const DeAttackCoveragePage = lazy(() => import('./pages/detection_engineering/DeAttackCoveragePage'));
+const DeCoverageGapsPage = lazy(() => import('./pages/detection_engineering/DeCoverageGapsPage'));
+const DeTuningSuppressionsPage = lazy(() => import('./pages/detection_engineering/DeTuningSuppressionsPage'));
+const DeCyberHealBridgePage = lazy(() => import('./pages/detection_engineering/DeCyberHealBridgePage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -676,6 +690,34 @@ export default function App() {
         return <TiSourcesFreshnessPage refreshSignal={refreshSignal} />;
       case 'ti_provenance_audit':
         return <TiProvenanceAuditPage refreshSignal={refreshSignal} />;
+      case 'det_overview':
+        return <DeOverviewPage refreshSignal={refreshSignal} />;
+      case 'det_sources':
+        return <DeSourcesPage refreshSignal={refreshSignal} />;
+      case 'det_rule_catalog':
+        return <DeRuleCatalogPage refreshSignal={refreshSignal} />;
+      case 'det_rule_detail':
+        return <DeRuleDetailPage refreshSignal={refreshSignal} />;
+      case 'det_sigma_workbench':
+        return <DeSigmaWorkbenchPage refreshSignal={refreshSignal} />;
+      case 'det_elastic_workbench':
+        return <DeElasticWorkbenchPage refreshSignal={refreshSignal} />;
+      case 'det_yara_workbench':
+        return <DeYaraWorkbenchPage refreshSignal={refreshSignal} />;
+      case 'det_replay_studio':
+        return <DeReplayStudioPage refreshSignal={refreshSignal} />;
+      case 'det_alerts':
+        return <DeAlertsPage refreshSignal={refreshSignal} />;
+      case 'det_alert_detail':
+        return <DeAlertDetailPage refreshSignal={refreshSignal} />;
+      case 'det_attack_coverage':
+        return <DeAttackCoveragePage refreshSignal={refreshSignal} />;
+      case 'det_coverage_gaps':
+        return <DeCoverageGapsPage refreshSignal={refreshSignal} />;
+      case 'det_tuning_suppressions':
+        return <DeTuningSuppressionsPage refreshSignal={refreshSignal} />;
+      case 'det_cyberheal_bridge':
+        return <DeCyberHealBridgePage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

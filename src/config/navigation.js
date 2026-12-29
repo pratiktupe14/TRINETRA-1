@@ -490,6 +490,26 @@ export const NAV_GROUPS = [
       { id: 'ti_provenance_audit', label: 'KG Provenance Audit', icon: FileCheck2, description: 'Graph validation, dangling checks & snapshots' },
     ],
   },
+  {
+    id: 'detection_engineering_v3',
+    label: 'DETECTION ENGINEERING',
+    items: [
+      { id: 'det_overview', label: 'Detection Overview', icon: ShieldCheck, description: 'Multi-format rules, engines & ATT&CK coverage KPIs' },
+      { id: 'det_sources', label: 'Rule Sources', icon: Database, description: 'SigmaHQ, Elastic & YARA hashes, licenses & safety' },
+      { id: 'det_rule_catalog', label: 'Rule Catalog', icon: ListFilter, description: 'Unified searchable Sigma/Elastic/YARA rule browser' },
+      { id: 'det_rule_detail', label: 'Rule Inspector', icon: FileCheck2, description: 'Read-only metadata, ATT&CK refs & snippet view' },
+      { id: 'det_sigma_workbench', label: 'Sigma Workbench', icon: Layers, description: 'pySigma AST validation & offline draft validator' },
+      { id: 'det_elastic_workbench', label: 'Elastic Workbench', icon: ShieldAlert, description: 'EQL behavior rules & suppressed kill_process audit' },
+      { id: 'det_yara_workbench', label: 'YARA Workbench', icon: Bug, description: 'yara-python compile stats & synthetic fixture scan' },
+      { id: 'det_replay_studio', label: 'Replay Studio', icon: Workflow, description: 'Offline telemetry replay, TP/FP/FN/TN & dedup' },
+      { id: 'det_alerts', label: 'Detection Alerts', icon: Radar, description: 'Deduplicated alert queue & lifecycle triage' },
+      { id: 'det_alert_detail', label: 'Alert Evidence', icon: History, description: 'Matched evidence & append-only transition log' },
+      { id: 'det_attack_coverage', label: 'ATT&CK Coverage', icon: Share2, description: 'Rule-to-KG Enterprise technique coverage map' },
+      { id: 'det_coverage_gaps', label: 'Coverage Gaps', icon: Scale, description: 'Prioritized zero-rule ATT&CK technique gaps' },
+      { id: 'det_tuning_suppressions', label: 'Tuning & Suppressions', icon: ClipboardCheck, description: 'Time-bounded false-positive allowlist controls' },
+      { id: 'det_cyberheal_bridge', label: 'CyberHeal Bridge', icon: Shield, description: 'Guardian-isolated advisory escalation packets' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
