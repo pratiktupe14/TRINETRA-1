@@ -722,6 +722,20 @@ export const NAV_GROUPS = [
       { id: 'ar_safety', label: 'App Recovery Governance', icon: Activity, description: 'Immutable safety & host blocks' },
     ],
   },
+  {
+    id: 'backup_disaster_recovery',
+    label: 'BACKUP AND DISASTER RECOVERY',
+    items: [
+      { id: 'bdr_overview', label: 'Backup Command Centre', icon: Activity, description: '3-2-1 readiness & encryption status' },
+      { id: 'bdr_sources_repos', label: 'Sources & Repositories', icon: Activity, description: 'Disposable registry & provider matrix' },
+      { id: 'bdr_backup_ops', label: 'Create Backup & History', icon: Activity, description: 'Full, incremental, diff & versions' },
+      { id: 'bdr_restore', label: 'Guardian Restore & Rollback', icon: Activity, description: 'Approval, isolated restore & verify' },
+      { id: 'bdr_retention', label: 'Retention & Capacity', icon: Activity, description: 'Parent protection & benchmarks' },
+      { id: 'bdr_twin', label: 'Resilience & Digital Twin', icon: Activity, description: 'Benign sim & RTO/RPO analytics' },
+      { id: 'bdr_experiments', label: 'BR01–BR40 Experiments', icon: Activity, description: 'Controlled backup/DR scenarios' },
+      { id: 'bdr_audit', label: 'Audit & Redacted Exports', icon: Activity, description: 'Governance log & 9 export formats' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

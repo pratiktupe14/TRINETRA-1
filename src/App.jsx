@@ -296,6 +296,14 @@ const ArScenariosPage = lazy(() => import('./pages/application_recovery/ArScenar
 const ArDepsPredictivePage = lazy(() => import('./pages/application_recovery/ArDepsPredictivePage'));
 const ArConfigValidatorPage = lazy(() => import('./pages/application_recovery/ArConfigValidatorPage'));
 const ArSafetyGovernancePage = lazy(() => import('./pages/application_recovery/ArSafetyGovernancePage'));
+const BdrCommandCentrePage = lazy(() => import('./pages/backup_disaster_recovery/BdrCommandCentrePage'));
+const BdrSourcesReposPage = lazy(() => import('./pages/backup_disaster_recovery/BdrSourcesReposPage'));
+const BdrBackupOpsPage = lazy(() => import('./pages/backup_disaster_recovery/BdrBackupOpsPage'));
+const BdrRestoreLifecyclePage = lazy(() => import('./pages/backup_disaster_recovery/BdrRestoreLifecyclePage'));
+const BdrRetentionCapacityPage = lazy(() => import('./pages/backup_disaster_recovery/BdrRetentionCapacityPage'));
+const BdrResilienceTwinPage = lazy(() => import('./pages/backup_disaster_recovery/BdrResilienceTwinPage'));
+const BdrExperimentsPage = lazy(() => import('./pages/backup_disaster_recovery/BdrExperimentsPage'));
+const BdrAuditExportsPage = lazy(() => import('./pages/backup_disaster_recovery/BdrAuditExportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1174,6 +1182,22 @@ export default function App() {
         return <ArConfigValidatorPage refreshSignal={refreshSignal} />;
       case 'ar_safety':
         return <ArSafetyGovernancePage refreshSignal={refreshSignal} />;
+      case 'bdr_overview':
+        return <BdrCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'bdr_sources_repos':
+        return <BdrSourcesReposPage refreshSignal={refreshSignal} />;
+      case 'bdr_backup_ops':
+        return <BdrBackupOpsPage refreshSignal={refreshSignal} />;
+      case 'bdr_restore':
+        return <BdrRestoreLifecyclePage refreshSignal={refreshSignal} />;
+      case 'bdr_retention':
+        return <BdrRetentionCapacityPage refreshSignal={refreshSignal} />;
+      case 'bdr_twin':
+        return <BdrResilienceTwinPage refreshSignal={refreshSignal} />;
+      case 'bdr_experiments':
+        return <BdrExperimentsPage refreshSignal={refreshSignal} />;
+      case 'bdr_audit':
+        return <BdrAuditExportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

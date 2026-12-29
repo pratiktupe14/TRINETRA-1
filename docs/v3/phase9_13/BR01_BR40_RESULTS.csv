@@ -1,0 +1,41 @@
+id,title,category,outcome,evidence,duration_ms
+BR01,Full backup,VERIFIED_BACKUP,PASS,files=3 id=bkp_bbfbd5043e,46.7
+BR04,Unchanged incremental backup,VERIFIED_BACKUP,PASS,unchanged=3 stored=0,0.0
+BR02,Incremental backup,VERIFIED_BACKUP,PASS,mod=['doc1.txt'],32.34
+BR05,Modified fixture file tracked,VERIFIED_BACKUP,PASS,modified=['doc1.txt'],0.0
+BR03,Differential backup,VERIFIED_BACKUP,PASS,parent=bkp_bbfbd5043e,37.61
+BR06,Added fixture file tracked,VERIFIED_BACKUP,PASS,created=['new_file.txt'],0.0
+BR07,Deleted fixture recovery,VERIFIED_FIXTURE_RESTORE,PASS,restored=True,0.0
+BR08,Version history,VERIFIED_BACKUP,PASS,versions=5,0.0
+BR09,Selective restore,VERIFIED_FIXTURE_RESTORE,PASS,files=1,24.18
+BR10,Complete fixture restore,VERIFIED_FIXTURE_RESTORE,PASS,files=4,50.15
+BR11,Configuration snapshot restore,VERIFIED_FIXTURE_RESTORE,PASS,bkp_ccc5a5da96,0.0
+BR12,Application snapshot restore,VERIFIED_FIXTURE_RESTORE,PASS,bkp_da1bd53046,0.0
+BR13,SQLite database backup,VERIFIED_BACKUP,PASS,sha=e16cf9cded12,16.9
+BR14,SQLite database restore,VERIFIED_FIXTURE_RESTORE,PASS,integrity=ok,6.26
+BR15,SQLite WAL consistency,VERIFIED_BACKUP,PASS,WAL backup API used,0.0
+BR16,Encrypted backup (AES-256-GCM),VERIFIED_BACKUP,PASS,enc=ENABLED_AES256_GCM,0.0
+BR17,Authorized encrypted restore,VERIFIED_FIXTURE_RESTORE,PASS,files=3,38.64
+BR18,Wrong-key rejection,POLICY_REJECTION,PASS,WRONG_KEY_OR_INTEGRITY_FAILURE,0.0
+BR19,Integrity failure rejection,POLICY_REJECTION,PASS,CHECKSUM_MISMATCH:app.json,0.0
+BR20,Corrupted backup blocked from restore,POLICY_REJECTION,PASS,INTEGRITY_FAILURE_REJECTED,0.0
+BR21,Missing manifest rejection,POLICY_REJECTION,PASS,MISSING_MANIFEST,0.0
+BR22,Invalid manifest HMAC rejection,POLICY_REJECTION,PASS,MANIFEST_HMAC_TAMPERED,0.0
+BR23,Missing parent backup rejected,POLICY_REJECTION,PASS,MISSING_PARENT_BACKUP:bkp_missing_parent,0.0
+BR24,Interrupted backup atomic abort,RESILIENCE_SIMULATION,PASS,Partial staging cleaned,0.0
+BR25,Interrupted restoration cleaned,RESILIENCE_SIMULATION,PASS,RESTORE_ABORTED,0.0
+BR26,Rollback after restore,VERIFIED_ROLLBACK,PASS,Isolated destination rolled back cleanly,0.0
+BR27,Deterministic scheduler execution,RESILIENCE_SIMULATION,PASS,EXECUTED,0.0
+BR28,Resource-aware postponement,RESILIENCE_SIMULATION,PASS,POSTPONED_LOW_RESOURCE,0.0
+BR29,Retention protects parent chains,POLICY_REJECTION,PASS,kept=3,0.0
+BR30,Last verified copy protected,POLICY_REJECTION,PASS,prune_candidates=0,0.0
+BR31,Unauthorized/forged request blocked,POLICY_REJECTION,PASS,['human_approved'],0.0
+BR32,Expired approval blocked,POLICY_REJECTION,PASS,['not_expired'],0.0
+BR33,Revoked approval blocked,POLICY_REJECTION,PASS,['not_revoked'],0.0
+BR34,Invalid destination rejected,POLICY_REJECTION,PASS,OUTSIDE_REGISTERED_FIXTURE_ROOT,0.0
+BR35,Unavailable repository rejected,UNCONFIGURED_PROVIDER,PASS,repo_s3_unconfigured -> UNCONFIGURED,0.0
+BR36,Benign integrity-change simulation,RESILIENCE_SIMULATION,PASS,No malware/ransomware executed; fixture restored,0.0
+BR37,Disaster recovery plan hash bound,VERIFIED_BACKUP,PASS,af7ffa52bc71df0a,0.0
+BR38,RTO/RPO measured,VERIFIED_FIXTURE_RESTORE,PASS,rto_measured_ms=30.23,30.23
+BR39,Independent recovery verification,VERIFIED_FIXTURE_RESTORE,PASS,0 checksum mismatches,0.0
+BR40,Complete governed recovery lifecycle,VERIFIED_FIXTURE_RESTORE,PASS,Approve->Restore->Verify->ReplayBlocked,0.0

@@ -45,6 +45,7 @@ from api.v3_action_world_model_routes import v3_acwm_router
 from api.v3_cyberheal_orchestration_routes import v3_cho_router
 from api.v3_predictive_intelligence_routes import v3_upi_router
 from api.v3_application_recovery_routes import v3_ar_router
+from api.v3_backup_recovery_routes import v3_bdr_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -156,6 +157,7 @@ app.include_router(v3_acwm_router)
 app.include_router(v3_cho_router)
 app.include_router(v3_upi_router)
 app.include_router(v3_ar_router)
+app.include_router(v3_bdr_router)
 
 @app.get("/")
 async def root():
