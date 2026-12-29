@@ -290,6 +290,12 @@ const UpiOverviewPage = lazy(() => import('./pages/unified_predictive_intelligen
 const UpiModelRegistryPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiModelRegistryPage'));
 const UpiDecisionPacketsPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiDecisionPacketsPage'));
 const UpiExperimentsPage = lazy(() => import('./pages/unified_predictive_intelligence/UpiExperimentsPage'));
+const ArOverviewPage = lazy(() => import('./pages/application_recovery/ArOverviewPage'));
+const ArAppsRuntimesPage = lazy(() => import('./pages/application_recovery/ArAppsRuntimesPage'));
+const ArScenariosPage = lazy(() => import('./pages/application_recovery/ArScenariosPage'));
+const ArDepsPredictivePage = lazy(() => import('./pages/application_recovery/ArDepsPredictivePage'));
+const ArConfigValidatorPage = lazy(() => import('./pages/application_recovery/ArConfigValidatorPage'));
+const ArSafetyGovernancePage = lazy(() => import('./pages/application_recovery/ArSafetyGovernancePage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1156,6 +1162,18 @@ export default function App() {
         return <UpiDecisionPacketsPage refreshSignal={refreshSignal} />;
       case 'upi_experiments':
         return <UpiExperimentsPage refreshSignal={refreshSignal} />;
+      case 'ar_overview':
+        return <ArOverviewPage refreshSignal={refreshSignal} />;
+      case 'ar_apps_runtimes':
+        return <ArAppsRuntimesPage refreshSignal={refreshSignal} />;
+      case 'ar_scenarios':
+        return <ArScenariosPage refreshSignal={refreshSignal} />;
+      case 'ar_deps_predictive':
+        return <ArDepsPredictivePage refreshSignal={refreshSignal} />;
+      case 'ar_config_validator':
+        return <ArConfigValidatorPage refreshSignal={refreshSignal} />;
+      case 'ar_safety':
+        return <ArSafetyGovernancePage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

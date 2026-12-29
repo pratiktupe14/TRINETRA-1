@@ -710,6 +710,18 @@ export const NAV_GROUPS = [
       { id: 'upi_experiments', label: 'Unified Experiments A–Z', icon: Activity, description: 'Consolidated 9.9F.1–9.10.1 matrix' },
     ],
   },
+  {
+    id: 'application_self_healing',
+    label: 'APPLICATION SELF-HEALING',
+    items: [
+      { id: 'ar_overview', label: 'Application Command Centre', icon: Activity, description: 'Phase 9.12 KPIs, runtimes & safety' },
+      { id: 'ar_apps_runtimes', label: 'App Registry & Runtimes', icon: Activity, description: '15 contracts & live runtime probes' },
+      { id: 'ar_scenarios', label: 'Recovery Scenarios (AR01–AR40)', icon: Activity, description: 'Measured, rollback, policy & missing' },
+      { id: 'ar_deps_predictive', label: 'Dependencies & Maintenance', icon: Activity, description: 'SPOF/cycles & trend baselines' },
+      { id: 'ar_config_validator', label: 'Config Integrity Validator', icon: Activity, description: 'Secure parsers & secret redaction' },
+      { id: 'ar_safety', label: 'App Recovery Governance', icon: Activity, description: 'Immutable safety & host blocks' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

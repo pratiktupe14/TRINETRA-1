@@ -1,0 +1,17 @@
+{
+  "total_scenarios": 40,
+  "measured_verified_recoveries": 14,
+  "measured_fixture_total": 18,
+  "rollbacks_verified": 2,
+  "policy_rejections_and_escalations": 6,
+  "unavailable_runtimes": 6,
+  "simulated_only": 7,
+  "env_secret_redacted": true,
+  "dependency_graph_healthy": true,
+  "dependency_spofs": [
+    "cfg"
+  ],
+  "incorrect_recovery_claims": 0,
+  "host_remediations_executed": 0,
+  "duration_ms": 4795.29
+}
