@@ -1,0 +1,16 @@
+index,feature,mae,constant_in_train
+63,flow_packets_per_s_last,3.564602,False
+215,bwd_iat_std_last,3.207587,False
+68,fwd_bytes_per_s_last,3.143732,False
+241,fwd_iat_min_last,3.031242,False
+217,bwd_iat_total_last,2.957646,False
+58,flow_iat_total_last,2.908696,False
+38,flow_bytes_per_s_last,2.836827,False
+18,bwd_iat_mean_last,2.729852,False
+213,bwd_iat_min_last,2.641536,False
+245,fwd_iat_total_last,2.635881,False
+264,endpoint_last_dst_port,2.567172,False
+257,idle_std_last,2.474524,False
+201,active_std_last,2.472037,False
+3,active_max_last,2.46871,False
+43,flow_duration_us_last,2.420228,False

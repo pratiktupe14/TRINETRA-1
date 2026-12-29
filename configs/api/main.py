@@ -40,6 +40,7 @@ from api.v3_network_intelligence_routes import v3_network_intel_router
 from api.v3_identity_intelligence_routes import v3_identity_intel_router
 from api.v3_anomaly_intelligence_routes import v3_anomaly_intel_router
 from api.v3_incident_intelligence_routes import v3_incident_intel_router
+from api.v3_predictive_world_model_routes import v3_pwm_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -146,6 +147,7 @@ app.include_router(v3_network_intel_router)
 app.include_router(v3_identity_intel_router)
 app.include_router(v3_anomaly_intel_router)
 app.include_router(v3_incident_intel_router)
+app.include_router(v3_pwm_router)
 
 @app.get("/")
 async def root():

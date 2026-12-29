@@ -1,0 +1,47 @@
+{
+  "stage_a_cic2017_280d": {
+    "domain": "DomainA_CIC17_280D",
+    "rows": 283052,
+    "dim": 280,
+    "sessions": 8,
+    "time_unit": "window_step",
+    "dt_bin_sec": 0.0,
+    "median_dt": 10.0,
+    "p95_dt": 10.0,
+    "zero_dt_frac": 0.0,
+    "usable_dims": 244,
+    "constant_dims": 36,
+    "non_finite_sample": 0,
+    "checkpoint_sha256": "2afe03ca719e5680"
+  },
+  "stage_b_cse2018_30sbins_280d": {
+    "domain": "DomainA_CSE18_30s_280D",
+    "rows": 10569,
+    "dim": 280,
+    "sessions": 10,
+    "time_unit": "seconds",
+    "dt_bin_sec": 30.0,
+    "median_dt": 30.0,
+    "p95_dt": 30.0,
+    "zero_dt_frac": 0.0,
+    "usable_dims": 252,
+    "constant_dims": 28,
+    "non_finite_sample": 0,
+    "checkpoint_sha256": "f9ba84602bdb637e"
+  },
+  "stage_c_ctu13_65d": {
+    "domain": "CTU13_65D",
+    "rows": 15802,
+    "dim": 65,
+    "sessions": 13,
+    "time_unit": "seconds",
+    "dt_bin_sec": 30.0,
+    "median_dt": 30.0,
+    "p95_dt": 30.0,
+    "zero_dt_frac": 0.0,
+    "usable_dims": 51,
+    "constant_dims": 14,
+    "non_finite_sample": 0,
+    "checkpoint_sha256": "fd5515b25a897774"
+  }
+}

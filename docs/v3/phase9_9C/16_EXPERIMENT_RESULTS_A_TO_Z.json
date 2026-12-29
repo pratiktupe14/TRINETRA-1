@@ -1,0 +1,158 @@
+[
+  {
+    "code": "A",
+    "name": "Protected artifacts",
+    "actual_result": "9/9 MATCHED",
+    "status": "PASS"
+  },
+  {
+    "code": "B",
+    "name": "Phase 9.8 correlation fix",
+    "actual_result": "F1 0.8 -> 1.0",
+    "status": "PASS"
+  },
+  {
+    "code": "C",
+    "name": "CIC-IDS2017 integrity",
+    "actual_result": "283,052x280, 244 usable, 36 const, 0 non-finite",
+    "status": "PASS"
+  },
+  {
+    "code": "D",
+    "name": "CSE-CIC-IDS2018 integrity",
+    "actual_result": "10,569x280, 252 usable, 28 const, 0 non-finite",
+    "status": "PASS"
+  },
+  {
+    "code": "E",
+    "name": "CTU-13 integrity",
+    "actual_result": "15,802x65, 51 usable, 14 const, 0 non-finite",
+    "status": "PASS"
+  },
+  {
+    "code": "F",
+    "name": "280-D feature mapping",
+    "actual_result": "280/280 exact from state_schema.py",
+    "status": "PASS"
+  },
+  {
+    "code": "G",
+    "name": "Missing feature analysis",
+    "actual_result": "Mask fractions measured across all 3 corpora",
+    "status": "PASS"
+  },
+  {
+    "code": "H",
+    "name": "Timestamp semantics",
+    "actual_result": "window_step vs 30s bins verified",
+    "status": "PASS"
+  },
+  {
+    "code": "I",
+    "name": "Temporal sequence gen",
+    "actual_result": "Lazy index counts ctx 8..64, K=1..10",
+    "status": "PASS"
+  },
+  {
+    "code": "J",
+    "name": "Session boundaries",
+    "actual_result": "0 cross-session windows",
+    "status": "PASS"
+  },
+  {
+    "code": "K",
+    "name": "Chronological split",
+    "actual_result": "Mon/Tue/Wed isolated",
+    "status": "PASS"
+  },
+  {
+    "code": "L",
+    "name": "Leakage prevention",
+    "actual_result": "Clean=True; 5/5 negative fixtures caught",
+    "status": "PASS"
+  },
+  {
+    "code": "M",
+    "name": "Train-only scaling",
+    "actual_result": "RobustScaler fit Mon[0:6000] only",
+    "status": "PASS"
+  },
+  {
+    "code": "N",
+    "name": "Persistence baseline",
+    "actual_result": "B0 K=1,3,5,10 verified",
+    "status": "PASS"
+  },
+  {
+    "code": "O",
+    "name": "Rolling mean",
+    "actual_result": "B2 verified",
+    "status": "PASS"
+  },
+  {
+    "code": "P",
+    "name": "Rolling median",
+    "actual_result": "B3 verified",
+    "status": "PASS"
+  },
+  {
+    "code": "Q",
+    "name": "EWMA forecasting",
+    "actual_result": "B4 verified",
+    "status": "PASS"
+  },
+  {
+    "code": "R",
+    "name": "Seasonal feasibility",
+    "actual_result": "Check run; status reported honestly",
+    "status": "PASS"
+  },
+  {
+    "code": "S",
+    "name": "Ridge forecasting",
+    "actual_result": "K=1 res +4.05% vs persist",
+    "status": "PASS"
+  },
+  {
+    "code": "T",
+    "name": "Direct multi-horizon",
+    "actual_result": "K=1,3,5,10 all evaluated",
+    "status": "PASS"
+  },
+  {
+    "code": "U",
+    "name": "Metric correctness",
+    "actual_result": "MASE separated from Relative MAE",
+    "status": "PASS"
+  },
+  {
+    "code": "V",
+    "name": "External generalization",
+    "actual_result": "CSE18 K=1 MAE=0.788878 (-23.84%)",
+    "status": "PASS"
+  },
+  {
+    "code": "W",
+    "name": "Feature attribution",
+    "actual_result": "Top-15 MAE dims exported",
+    "status": "PASS"
+  },
+  {
+    "code": "X",
+    "name": "Artifact reload",
+    "actual_result": "Ridge reload diff=7.62939453125e-06",
+    "status": "PASS"
+  },
+  {
+    "code": "Y",
+    "name": "Resource governance",
+    "actual_result": "CPU-only, GPU unused, RSS 491.16 MB",
+    "status": "PASS"
+  },
+  {
+    "code": "Z",
+    "name": "Production invariance",
+    "actual_result": "9/9 protected artifacts intact",
+    "status": "PASS"
+  }
+]

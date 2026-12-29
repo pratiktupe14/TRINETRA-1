@@ -23,6 +23,19 @@ def _effective_root_id(ev: EvidenceRecord) -> str:
     return ev.derived_from_id or ev.evidence_id
 
 
+def _is_compatible_cross_domain(a: EvidenceRecord, b: EvidenceRecord) -> bool:
+    """Prevent unrelated DERIVED/PREDICTED evidence from generating false CORRELATED edges."""
+    pair = frozenset({a.source_domain, b.source_domain})
+    # DERIVED detection alerts should corroborate their source telemetry (NETWORK/ENDPOINT),
+    # not unrelated IDENTITY auth bursts unless they share an explicit root observation.
+    if (a.evidence_class == "DERIVED" or b.evidence_class == "DERIVED") and "DETECTION" in pair and "IDENTITY" in pair:
+        return False
+    # PREDICTED AI scores only corroborate disruptive/telemetry domains, not passive HEALTHY checks
+    if (a.evidence_class == "PREDICTED" or b.evidence_class == "PREDICTED") and "SYSTEM_HEALTH" in pair:
+        return False
+    return True
+
+
 def correlate_events(
     events: list[EvidenceRecord],
     *,
@@ -79,18 +92,23 @@ def correlate_events(
                 same_root = (_effective_root_id(a) == _effective_root_id(b))
                 cross_domain = (a.source_domain != b.source_domain)
                 ambiguous = bool(shared_devices and ent in shared_devices)
-                conflicting = (a.raw_attributes.get("status") == "HEALTHY" and b.severity in {"HIGH", "CRITICAL"}) or (
-                    b.raw_attributes.get("status") == "HEALTHY" and a.severity in {"HIGH", "CRITICAL"}
+                conflicting = (a.raw_attributes.get("status") == "HEALTHY" and b.severity in {"MEDIUM", "HIGH", "CRITICAL"}) or (
+                    b.raw_attributes.get("status") == "HEALTHY" and a.severity in {"MEDIUM", "HIGH", "CRITICAL"}
                 )
+                compat = _is_compatible_cross_domain(a, b)
 
                 if conflicting:
                     outcome = CorrelationOutcome.CONFLICTING_EVIDENCE.value
                     conf = 0.25
-                    alt = ["Stale health check or partial failure across redundant replicas"]
+                    alt = ["Stale health check or partial failure across redundant replicas; predicted/alert severity conflicts with HEALTHY report"]
                 elif same_root:
                     outcome = CorrelationOutcome.POSSIBLY_RELATED.value
                     conf = 0.35
                     alt = ["Derived representation of identical source observation (not independent corroboration)"]
+                elif cross_domain and not compat:
+                    outcome = CorrelationOutcome.POSSIBLY_RELATED.value
+                    conf = 0.40
+                    alt = ["Derived/predicted evidence shares entity & window but lacks direct semantic compatibility with peer domain"]
                 elif cross_domain and not ambiguous:
                     outcome = CorrelationOutcome.CORRELATED.value
                     conf = round(max(0.4, min(0.92, 0.5 * (a.confidence + b.confidence) + (0.15 if dt <= 60 else 0.05))), 3)
@@ -117,7 +135,7 @@ def correlate_events(
                     "delta_sec": round(dt, 3),
                     "method": "INDEXED_EVENT_TIME_WINDOW",
                     "outcome": outcome,
-                    "independent_corroboration": bool(cross_domain and not same_root and not conflicting),
+                    "independent_corroboration": bool(cross_domain and compat and not same_root and not conflicting and a.evidence_class != "DERIVED" and b.evidence_class != "DERIVED"),
                     "confidence": conf,
                     "alternative_explanations": alt,
                     "conflicting_evidence": conflicting,

@@ -258,6 +258,18 @@ const InciReplayStudioPage = lazy(() => import('./pages/incident_intelligence/In
 const InciVerificationPage = lazy(() => import('./pages/incident_intelligence/InciVerificationPage'));
 const InciReflectiveLearningPage = lazy(() => import('./pages/incident_intelligence/InciReflectiveLearningPage'));
 const InciReportsAuditPage = lazy(() => import('./pages/incident_intelligence/InciReportsAuditPage'));
+const PwmOverviewPage = lazy(() => import('./pages/predictive_world_model/PwmOverviewPage'));
+const PwmStateExplorerPage = lazy(() => import('./pages/predictive_world_model/PwmStateExplorerPage'));
+const PwmFeatureInspectorPage = lazy(() => import('./pages/predictive_world_model/PwmFeatureInspectorPage'));
+const PwmDatasetQualityPage = lazy(() => import('./pages/predictive_world_model/PwmDatasetQualityPage'));
+const PwmSequenceStudioPage = lazy(() => import('./pages/predictive_world_model/PwmSequenceStudioPage'));
+const PwmSplitsPage = lazy(() => import('./pages/predictive_world_model/PwmSplitsPage'));
+const PwmLeakageAuditPage = lazy(() => import('./pages/predictive_world_model/PwmLeakageAuditPage'));
+const PwmStatBaselinesPage = lazy(() => import('./pages/predictive_world_model/PwmStatBaselinesPage'));
+const PwmRidgeResearchPage = lazy(() => import('./pages/predictive_world_model/PwmRidgeResearchPage'));
+const PwmMultiHorizonPage = lazy(() => import('./pages/predictive_world_model/PwmMultiHorizonPage'));
+const PwmExternalGenPage = lazy(() => import('./pages/predictive_world_model/PwmExternalGenPage'));
+const PwmNeuralReadinessPage = lazy(() => import('./pages/predictive_world_model/PwmNeuralReadinessPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1060,6 +1072,30 @@ export default function App() {
         return <InciReflectiveLearningPage refreshSignal={refreshSignal} />;
       case 'inci_reports_audit':
         return <InciReportsAuditPage refreshSignal={refreshSignal} />;
+      case 'pwm_overview':
+        return <PwmOverviewPage refreshSignal={refreshSignal} />;
+      case 'pwm_state_explorer':
+        return <PwmStateExplorerPage refreshSignal={refreshSignal} />;
+      case 'pwm_feature_inspector':
+        return <PwmFeatureInspectorPage refreshSignal={refreshSignal} />;
+      case 'pwm_dataset_quality':
+        return <PwmDatasetQualityPage refreshSignal={refreshSignal} />;
+      case 'pwm_sequence_studio':
+        return <PwmSequenceStudioPage refreshSignal={refreshSignal} />;
+      case 'pwm_splits':
+        return <PwmSplitsPage refreshSignal={refreshSignal} />;
+      case 'pwm_leakage_audit':
+        return <PwmLeakageAuditPage refreshSignal={refreshSignal} />;
+      case 'pwm_stat_baselines':
+        return <PwmStatBaselinesPage refreshSignal={refreshSignal} />;
+      case 'pwm_ridge_research':
+        return <PwmRidgeResearchPage refreshSignal={refreshSignal} />;
+      case 'pwm_multi_horizon':
+        return <PwmMultiHorizonPage refreshSignal={refreshSignal} />;
+      case 'pwm_external_gen':
+        return <PwmExternalGenPage refreshSignal={refreshSignal} />;
+      case 'pwm_neural_readiness':
+        return <PwmNeuralReadinessPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

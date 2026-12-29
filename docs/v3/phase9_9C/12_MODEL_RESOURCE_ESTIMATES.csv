@@ -1,0 +1,7 @@
+architecture,input_dim,output_dim,hidden_dim,context_len,batch_size,estimated_params,estimated_weights_mb,estimated_optimizer_mb,estimated_batch_act_mb,estimated_total_vram_mb,fits_rtx3050_6gb,is_estimate_not_measured,status
+ResidualMLP,280,280,128,16,16,215040,0.82,1.64,0.75,260.0,True,True,CONFIG_PREPARED_NOT_TRAINED
+GRU,280,280,128,16,16,192512,0.73,1.47,0.75,259.7,True,True,CONFIG_PREPARED_NOT_TRAINED
+GRU_Attention,280,280,128,16,16,225280,0.86,1.72,0.75,260.2,True,True,CONFIG_PREPARED_NOT_TRAINED
+LSTM,280,280,128,16,16,244736,0.93,1.87,0.75,260.5,True,True,CONFIG_PREPARED_NOT_TRAINED
+CausalTCN,280,280,96,16,16,296448,1.13,2.26,0.56,261.1,True,True,CONFIG_PREPARED_NOT_TRAINED
+CompactTransformer,280,280,96,16,16,201216,0.77,1.54,0.56,259.6,True,True,CONFIG_PREPARED_NOT_TRAINED

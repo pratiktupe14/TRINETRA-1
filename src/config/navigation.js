@@ -654,6 +654,24 @@ export const NAV_GROUPS = [
       { id: 'inci_reports_audit', label: 'Incident Reports & Audit', icon: Shield, description: 'Protected append-only audit trail & redacted exports' },
     ],
   },
+  {
+    id: 'predictive_world_model',
+    label: 'PREDICTIVE WORLD MODEL',
+    items: [
+      { id: 'pwm_overview', label: 'Predictive Research Overview', icon: Activity, description: 'Phase 9.9B/9.9C CPU research status (Phase 9.9D NOT started)' },
+      { id: 'pwm_state_explorer', label: 'Network State Explorer', icon: Activity, description: 'Verified materialized datasets & temporal semantics' },
+      { id: 'pwm_feature_inspector', label: '280-D Feature Inspector', icon: Activity, description: 'Exact state_schema.py mapping (150+48+66+6+10=280)' },
+      { id: 'pwm_dataset_quality', label: 'Dataset Quality Explorer', icon: Activity, description: 'Variance, constant dims, non-finite & missing-mask audit' },
+      { id: 'pwm_sequence_studio', label: 'Temporal Sequence Studio', icon: Activity, description: 'Lazy session-isolated window specifications (ctx 8..64, K=1..10)' },
+      { id: 'pwm_splits', label: 'Training & Evaluation Splits', icon: Activity, description: 'Zero-overlap chronological session-isolated partitions' },
+      { id: 'pwm_leakage_audit', label: 'Data Leakage Audit', icon: Activity, description: 'Automated leakage checks + negative controlled fixtures' },
+      { id: 'pwm_stat_baselines', label: 'Statistical Baseline Comparison', icon: Activity, description: 'B0 Persistence, B1 Expanding, B2 Rolling Mean, B3 Median, B4 EWMA' },
+      { id: 'pwm_ridge_research', label: 'Ridge Forecasting Research', icon: Activity, description: 'Bounded multivariate Ridge direct & residual state-delta models' },
+      { id: 'pwm_multi_horizon', label: 'Multi-Horizon Forecast Explorer', icon: Activity, description: 'K=1, 3, 5, 10 exact MASE & persistence-relative metrics' },
+      { id: 'pwm_external_gen', label: 'External Generalization', icon: Activity, description: 'Top-15 error dimensions & cross-dataset attribution' },
+      { id: 'pwm_neural_readiness', label: 'Neural Training Readiness', icon: Activity, description: 'Phase 9.9D mathematical estimates ONLY (NO neural training run)' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

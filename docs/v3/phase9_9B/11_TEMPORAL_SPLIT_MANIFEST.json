@@ -1,0 +1,18 @@
+{
+  "cic17_280d": {
+    "train": "Monday[0:6000]",
+    "val": "Tuesday[0:3000]",
+    "test": "Wednesday[0:3000]",
+    "train_naive_mae": 0.713668
+  },
+  "cse18_external": {
+    "session": "CSE18_Wednesday-14-02-2018",
+    "n": 1085
+  },
+  "ctu13_65d": {
+    "train": "scenario_3[0:2500]",
+    "val": "scenario_1",
+    "test": "scenario_2",
+    "train_naive_mae": 0.62185
+  }
+}

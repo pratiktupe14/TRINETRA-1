@@ -1,0 +1,5 @@
+source_domain,target_domain,compatibility,notes
+CIC-IDS2017_280D,CSE-CIC-IDS2018_280D,EXACT,Same 280-D Domain A contract
+CIC-IDS2017_280D,CTU-13_65D,INCOMPATIBLE,Keep Domain A and B strictly separate; no zero-padding
+CTU-13_65D,CTU-13_31D,PARTIALLY_COMPATIBLE,Distinct schema revisions
+CIC-IDS2017_78,Packet_18,MISSING,Raw packet-18 unavailable in CSV flows

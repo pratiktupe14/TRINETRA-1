@@ -1,0 +1,258 @@
+{
+  "stage_a_cic2017_280d": {
+    "n_rows_sampled": 20000,
+    "total_dims": 280,
+    "usable_non_constant_dims": 244,
+    "constant_dims_count": 36,
+    "all_zero_dims_count": 35,
+    "always_missing_dims_count": 0,
+    "non_finite_count": 0,
+    "observed_mask_fraction": 0.9893,
+    "constant_dim_names": [
+      "bwd_psh_flags_mean",
+      "bwd_psh_flags_max",
+      "bwd_psh_flags_last",
+      "bwd_psh_flags_delta",
+      "bwd_urg_flags_mean",
+      "bwd_urg_flags_max",
+      "bwd_urg_flags_last",
+      "bwd_urg_flags_delta",
+      "cwr_flag_cnt_mean",
+      "cwr_flag_cnt_max",
+      "cwr_flag_cnt_last",
+      "cwr_flag_cnt_delta",
+      "fwd_urg_flags_mean",
+      "fwd_urg_flags_max",
+      "fwd_urg_flags_last",
+      "fwd_urg_flags_delta",
+      "bwd_avg_bulk_rate_mean",
+      "bwd_avg_bulk_rate_last",
+      "bwd_avg_bytes_per_bulk_mean",
+      "bwd_avg_bytes_per_bulk_last",
+      "bwd_avg_pkts_per_bulk_mean",
+      "bwd_avg_pkts_per_bulk_last",
+      "bwd_pkt_len_skew_mean",
+      "bwd_pkt_len_skew_last",
+      "fwd_avg_bulk_rate_mean"
+    ],
+    "top_variance_dims": [
+      {
+        "dim": "flow_iat_total_max",
+        "std": 90478984.0,
+        "mean": 137417424.0
+      },
+      {
+        "dim": "fwd_bytes_per_s_max",
+        "std": 84790368.0,
+        "mean": 22183028.0
+      },
+      {
+        "dim": "flow_bytes_per_s_max",
+        "std": 84755472.0,
+        "mean": 22365804.0
+      },
+      {
+        "dim": "flow_iat_total_last",
+        "std": 62074620.0,
+        "mean": 25739786.0
+      },
+      {
+        "dim": "flow_duration_us_max",
+        "std": 44418816.0,
+        "mean": 72168960.0
+      },
+      {
+        "dim": "bwd_iat_mean_max",
+        "std": 35791396.0,
+        "mean": 29785364.0
+      },
+      {
+        "dim": "fwd_iat_mean_max",
+        "std": 35709096.0,
+        "mean": 32846010.0
+      },
+      {
+        "dim": "idle_max_max",
+        "std": 35446132.0,
+        "mean": 41105856.0
+      },
+      {
+        "dim": "idle_mean_max",
+        "std": 35252824.0,
+        "mean": 39651664.0
+      },
+      {
+        "dim": "flow_iat_max_max",
+        "std": 34508580.0,
+        "mean": 44568300.0
+      }
+    ]
+  },
+  "stage_b_cse2018_30sbins_280d": {
+    "n_rows_sampled": 10569,
+    "total_dims": 280,
+    "usable_non_constant_dims": 252,
+    "constant_dims_count": 28,
+    "all_zero_dims_count": 28,
+    "always_missing_dims_count": 0,
+    "non_finite_count": 0,
+    "observed_mask_fraction": 1.0,
+    "constant_dim_names": [
+      "bwd_psh_flags_mean",
+      "bwd_psh_flags_max",
+      "bwd_psh_flags_last",
+      "bwd_psh_flags_delta",
+      "bwd_urg_flags_mean",
+      "bwd_urg_flags_max",
+      "bwd_urg_flags_last",
+      "bwd_urg_flags_delta",
+      "cwr_flag_cnt_last",
+      "fwd_urg_flags_last",
+      "bwd_avg_bulk_rate_mean",
+      "bwd_avg_bulk_rate_last",
+      "bwd_avg_bytes_per_bulk_mean",
+      "bwd_avg_bytes_per_bulk_last",
+      "bwd_avg_pkts_per_bulk_mean",
+      "bwd_avg_pkts_per_bulk_last",
+      "bwd_pkt_len_skew_mean",
+      "bwd_pkt_len_skew_last",
+      "fwd_avg_bulk_rate_mean",
+      "fwd_avg_bulk_rate_last",
+      "fwd_avg_bytes_per_bulk_mean",
+      "fwd_avg_bytes_per_bulk_last",
+      "fwd_avg_pkts_per_bulk_mean",
+      "fwd_avg_pkts_per_bulk_last",
+      "fwd_pkt_len_skew_mean"
+    ],
+    "top_variance_dims": [
+      {
+        "dim": "flow_iat_total_max",
+        "std": 70759696.0,
+        "mean": 199642448.0
+      },
+      {
+        "dim": "fwd_bytes_per_s_max",
+        "std": 66734188.0,
+        "mean": 41705368.0
+      },
+      {
+        "dim": "flow_bytes_per_s_max",
+        "std": 62113304.0,
+        "mean": 40522748.0
+      },
+      {
+        "dim": "flow_iat_total_last",
+        "std": 51268552.0,
+        "mean": 26744950.0
+      },
+      {
+        "dim": "flow_duration_us_last",
+        "std": 35373576.0,
+        "mean": 20444760.0
+      },
+      {
+        "dim": "fwd_iat_total_last",
+        "std": 35369940.0,
+        "mean": 19997252.0
+      },
+      {
+        "dim": "idle_mean_max",
+        "std": 29994046.0,
+        "mean": 69683640.0
+      },
+      {
+        "dim": "idle_max_max",
+        "std": 28714518.0,
+        "mean": 70872584.0
+      },
+      {
+        "dim": "bwd_iat_mean_max",
+        "std": 28628988.0,
+        "mean": 34067008.0
+      },
+      {
+        "dim": "active_max_max",
+        "std": 28343556.0,
+        "mean": 23474306.0
+      }
+    ]
+  },
+  "stage_c_ctu13_65d": {
+    "n_rows_sampled": 15802,
+    "total_dims": 65,
+    "usable_non_constant_dims": 51,
+    "constant_dims_count": 14,
+    "all_zero_dims_count": 5,
+    "always_missing_dims_count": 0,
+    "non_finite_count": 0,
+    "observed_mask_fraction": 1.0,
+    "constant_dim_names": [
+      "ctu13_f18",
+      "ctu13_f19",
+      "ctu13_f40",
+      "ctu13_f41",
+      "ctu13_f43",
+      "ctu13_f44",
+      "ctu13_f45",
+      "ctu13_f46",
+      "ctu13_f47",
+      "ctu13_f49",
+      "ctu13_f50",
+      "ctu13_f54",
+      "ctu13_f61",
+      "ctu13_f64"
+    ],
+    "top_variance_dims": [
+      {
+        "dim": "ctu13_f58",
+        "std": 80422576.0,
+        "mean": 11657474.0
+      },
+      {
+        "dim": "ctu13_f59",
+        "std": 60550184.0,
+        "mean": 16741023.0
+      },
+      {
+        "dim": "ctu13_f39",
+        "std": 6094118.0,
+        "mean": 5648866.0
+      },
+      {
+        "dim": "ctu13_f28",
+        "std": 309969.7188,
+        "mean": 71268.1484
+      },
+      {
+        "dim": "ctu13_f08",
+        "std": 235608.5938,
+        "mean": 564484.875
+      },
+      {
+        "dim": "ctu13_f27",
+        "std": 173628.7812,
+        "mean": 32011.8125
+      },
+      {
+        "dim": "ctu13_f55",
+        "std": 7201.5684,
+        "mean": 5389.6787
+      },
+      {
+        "dim": "ctu13_f38",
+        "std": 4400.3594,
+        "mean": 21165.6465
+      },
+      {
+        "dim": "ctu13_f56",
+        "std": 3903.5713,
+        "mean": 2944.6763
+      },
+      {
+        "dim": "ctu13_f07",
+        "std": 1046.7247,
+        "mean": 4563.6313
+      }
+    ]
+  }
+}
