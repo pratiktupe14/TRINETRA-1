@@ -274,6 +274,12 @@ const PwmEarlyWarningPage = lazy(() => import('./pages/predictive_world_model/Pw
 const PwmUncertaintyPage = lazy(() => import('./pages/predictive_world_model/PwmUncertaintyPage'));
 const PwmAttributionPage = lazy(() => import('./pages/predictive_world_model/PwmAttributionPage'));
 const PwmDigitalTwinPage = lazy(() => import('./pages/predictive_world_model/PwmDigitalTwinPage'));
+const AcwmOverviewPage = lazy(() => import('./pages/action_world_model/AcwmOverviewPage'));
+const AcwmRegistryDatasetsPage = lazy(() => import('./pages/action_world_model/AcwmRegistryDatasetsPage'));
+const AcwmModelLeaderboardPage = lazy(() => import('./pages/action_world_model/AcwmModelLeaderboardPage'));
+const AcwmCounterfactualPage = lazy(() => import('./pages/action_world_model/AcwmCounterfactualPage'));
+const AcwmDecisionTwinPage = lazy(() => import('./pages/action_world_model/AcwmDecisionTwinPage'));
+const AcwmExperimentsAuditPage = lazy(() => import('./pages/action_world_model/AcwmExperimentsAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1108,6 +1114,18 @@ export default function App() {
         return <PwmAttributionPage refreshSignal={refreshSignal} />;
       case 'pwm_digital_twin':
         return <PwmDigitalTwinPage refreshSignal={refreshSignal} />;
+      case 'acwm_overview':
+        return <AcwmOverviewPage refreshSignal={refreshSignal} />;
+      case 'acwm_registries':
+        return <AcwmRegistryDatasetsPage refreshSignal={refreshSignal} />;
+      case 'acwm_leaderboard':
+        return <AcwmModelLeaderboardPage refreshSignal={refreshSignal} />;
+      case 'acwm_counterfactuals':
+        return <AcwmCounterfactualPage refreshSignal={refreshSignal} />;
+      case 'acwm_decision_twin':
+        return <AcwmDecisionTwinPage refreshSignal={refreshSignal} />;
+      case 'acwm_experiments':
+        return <AcwmExperimentsAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

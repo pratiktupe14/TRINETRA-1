@@ -1,0 +1,17 @@
+{
+  "schema_version": "acwm-v3.9f",
+  "parquet_bytes": {
+    "interventions_fix": 338250,
+    "outcomes_fix": 221502,
+    "interventions_syn": 2417444
+  },
+  "db_integrity": "ok",
+  "db_counts": {
+    "ac_interventions": 3810,
+    "ac_outcomes": 3810,
+    "ac_model_runs": 18,
+    "ac_counterfactuals": 0,
+    "ac_audit_log": 1
+  },
+  "all_fixtures_cleaned_up": true
+}

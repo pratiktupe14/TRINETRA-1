@@ -1,0 +1,18 @@
+{
+  "synthetic": {
+    "train_eps": 2700,
+    "val_eps": 675,
+    "cal_eps": 450,
+    "test_eps": 675,
+    "unseen_eps": 500,
+    "cross_split_overlap": 0
+  },
+  "controlled_fixture": {
+    "train_eps": 324,
+    "val_eps": 81,
+    "cal_eps": 54,
+    "test_eps": 81,
+    "unseen_eps": 60,
+    "cross_split_overlap": 0
+  }
+}

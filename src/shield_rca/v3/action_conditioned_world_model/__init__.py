@@ -1,0 +1,5 @@
+"""TRINETRA v3.0 Phase 9.9F — Action-Conditioned World Model & Governed Recovery Intelligence."""
+
+from .config import SCHEMA_VERSION, SAFE_MODE, PRODUCTION_PROMOTION_ENABLED, AUTO_RETRAIN_ENABLED
+
+__all__ = ["SCHEMA_VERSION", "SAFE_MODE", "PRODUCTION_PROMOTION_ENABLED", "AUTO_RETRAIN_ENABLED"]

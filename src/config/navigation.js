@@ -676,6 +676,18 @@ export const NAV_GROUPS = [
       { id: 'pwm_digital_twin', label: 'Predictive Digital Twin', icon: Activity, description: 'OBSERVED vs PREDICTED timelines & CyberHeal advisories' },
     ],
   },
+  {
+    id: 'action_world_model',
+    label: 'ACTION WORLD MODEL & RECOVERY',
+    items: [
+      { id: 'acwm_overview', label: 'Action World Model Overview', icon: Activity, description: 'Phase 9.9F datasets, models & safety gates' },
+      { id: 'acwm_registries', label: 'Action & Scenario Registries', icon: Activity, description: '15 controlled actions & F01–F20 scenarios' },
+      { id: 'acwm_leaderboard', label: 'Action Model Leaderboard', icon: Activity, description: 'AC_B0–B6, ablations & 18 AC_N1–N6 runs' },
+      { id: 'acwm_counterfactuals', label: 'Counterfactual Explorer', icon: Activity, description: 'Matched-state recovery vs NO_ACTION' },
+      { id: 'acwm_decision_twin', label: 'Decision Support & Twin', icon: Activity, description: 'Ranked advisories, Digital Twin & CyberHeal' },
+      { id: 'acwm_experiments', label: 'Controlled Experiments A–Z', icon: Activity, description: 'Measured experiment evidence matrix' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

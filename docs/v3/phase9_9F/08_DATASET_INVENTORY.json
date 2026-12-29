@@ -1,0 +1,32 @@
+{
+  "schema_version": "acwm-v3.9f",
+  "generated_at_utc": "2026-12-29T14:52:48Z",
+  "synthetic_episodes": 5000,
+  "synthetic_interventions": 10000,
+  "synthetic_outcomes": 10000,
+  "synthetic_status_counts": {
+    "RecoveryStatus.INCONCLUSIVE": 347,
+    "RecoveryStatus.NOT_RECOVERED": 7262,
+    "RecoveryStatus.PARTIALLY_RECOVERED": 1118,
+    "RecoveryStatus.RECOVERY_FAILED": 27,
+    "RecoveryStatus.ROLLED_BACK": 114,
+    "RecoveryStatus.SIMULATED_RECOVERY": 1132
+  },
+  "fixture_reps_per_scenario": 30,
+  "fixture_scenarios_count": 20,
+  "fixture_interventions": 1860,
+  "fixture_outcomes": 1860,
+  "fixture_measured_only_count": 1050,
+  "fixture_status_counts": {
+    "RecoveryStatus.INCONCLUSIVE": 210,
+    "RecoveryStatus.NOT_RECOVERED": 780,
+    "RecoveryStatus.PARTIALLY_RECOVERED": 300,
+    "RecoveryStatus.RECOVERED_VERIFIED_FIXTURE": 300,
+    "RecoveryStatus.ROLLED_BACK": 60,
+    "RecoveryStatus.SIMULATED_RECOVERY": 180,
+    "RecoveryStatus.VERIFICATION_FAILED": 30
+  },
+  "all_fixtures_cleaned_up": true,
+  "no_action_controls_total": 5699,
+  "duration_ms": 10181.94
+}
