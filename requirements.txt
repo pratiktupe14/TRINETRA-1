@@ -29,3 +29,5 @@ supabase>=2.5.0
 # omium>=0.4.3  (disabled when TRINETRA_OFFLINE_ONLY=true; tracing.py uses stdlib JSON + optional requests)
 pytest>=8.0.0
 playwright>=1.48.0
+openpyxl>=3.1.5
+reportlab>=5.2.0

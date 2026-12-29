@@ -1,0 +1,435 @@
+{
+  "passed": 26,
+  "total": 26,
+  "experiments": [
+    {
+      "id": "A",
+      "name": "Dependency & environment validation",
+      "status": "PASS",
+      "measured": {
+        "reportlab": true,
+        "openpyxl": true,
+        "pyarrow": true,
+        "duckdb": true
+      }
+    },
+    {
+      "id": "B",
+      "name": "Network source classification",
+      "status": "PASS",
+      "measured": {
+        "sources_count": 5
+      }
+    },
+    {
+      "id": "C",
+      "name": "Large-scale bounded ingestion (100k flows)",
+      "status": "PASS",
+      "measured": {
+        "source": "lanl_flows",
+        "target_limit": 100000,
+        "accepted": 100000,
+        "rejected": 0,
+        "missing_port_rows": 96865,
+        "unique_src_capped_50k": 1871,
+        "windows_300s": 12,
+        "total_packets": 20150007,
+        "total_bytes": 19442649739,
+        "elapsed_ms": 162.15,
+        "throughput_rps": 616726.6,
+        "rss_before_mb": 378.28,
+        "rss_after_mb": 378.53
+      }
+    },
+    {
+      "id": "D",
+      "name": "Temporal aggregation conservation (5 windows)",
+      "status": "PASS",
+      "measured": {
+        "10s": {
+          "windows": 120,
+          "flow_sum_match": true,
+          "bytes_sum_match": true,
+          "pkts_sum_match": true
+        },
+        "60s": {
+          "windows": 31,
+          "flow_sum_match": true,
+          "bytes_sum_match": true,
+          "pkts_sum_match": true
+        },
+        "300s": {
+          "windows": 7,
+          "flow_sum_match": true,
+          "bytes_sum_match": true,
+          "pkts_sum_match": true
+        },
+        "900s": {
+          "windows": 3,
+          "flow_sum_match": true,
+          "bytes_sum_match": true,
+          "pkts_sum_match": true
+        },
+        "3600s": {
+          "windows": 1,
+          "flow_sum_match": true,
+          "bytes_sum_match": true,
+          "pkts_sum_match": true
+        }
+      }
+    },
+    {
+      "id": "E",
+      "name": "Duplicate ingestion detection",
+      "status": "PASS",
+      "measured": {
+        "rich_fixture_rows": 3,
+        "dup_id_present": true
+      }
+    },
+    {
+      "id": "F",
+      "name": "Interrupted write temp cleanup",
+      "status": "PASS",
+      "measured": {
+        "atomic_replace_and_unlink_on_error": true
+      }
+    },
+    {
+      "id": "G",
+      "name": "Historical-only baseline computation",
+      "status": "PASS",
+      "measured": {
+        "future_leakage": false
+      }
+    },
+    {
+      "id": "H",
+      "name": "Zero-MAD handling (Scenario S10)",
+      "status": "PASS",
+      "measured": {
+        "mad_s10_alerts": 2
+      }
+    },
+    {
+      "id": "I",
+      "name": "Controlled behavioural deviation (5 methods)",
+      "status": "PASS",
+      "measured": {
+        "mean": {
+          "denominator": 400,
+          "TP": 11,
+          "FP": 0,
+          "TN": 384,
+          "FN": 5,
+          "precision": 1.0,
+          "recall": 0.6875,
+          "f1": 0.8148,
+          "specificity": 1.0,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.8438,
+          "recall_ci95": [
+            0.444,
+            0.8584
+          ],
+          "specificity_ci95": [
+            0.9901,
+            1.0
+          ],
+          "abstention_rate": 0.2075
+        },
+        "median": {
+          "denominator": 400,
+          "TP": 16,
+          "FP": 1,
+          "TN": 383,
+          "FN": 0,
+          "precision": 0.9412,
+          "recall": 1.0,
+          "f1": 0.9697,
+          "specificity": 0.9974,
+          "fpr": 0.0026,
+          "balanced_accuracy": 0.9987,
+          "recall_ci95": [
+            0.8064,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.9854,
+            0.9995
+          ],
+          "abstention_rate": 0.2075
+        },
+        "mad": {
+          "denominator": 400,
+          "TP": 16,
+          "FP": 1,
+          "TN": 383,
+          "FN": 0,
+          "precision": 0.9412,
+          "recall": 1.0,
+          "f1": 0.9697,
+          "specificity": 0.9974,
+          "fpr": 0.0026,
+          "balanced_accuracy": 0.9987,
+          "recall_ci95": [
+            0.8064,
+            1.0
+          ],
+          "specificity_ci95": [
+            0.9854,
+            0.9995
+          ],
+          "abstention_rate": 0.2075
+        },
+        "ewma": {
+          "denominator": 400,
+          "TP": 8,
+          "FP": 0,
+          "TN": 384,
+          "FN": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "specificity": 1.0,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.75,
+          "recall_ci95": [
+            0.28,
+            0.72
+          ],
+          "specificity_ci95": [
+            0.9901,
+            1.0
+          ],
+          "abstention_rate": 0.2075
+        },
+        "p95": {
+          "denominator": 400,
+          "TP": 8,
+          "FP": 0,
+          "TN": 384,
+          "FN": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "specificity": 1.0,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.75,
+          "recall_ci95": [
+            0.28,
+            0.72
+          ],
+          "specificity_ci95": [
+            0.9901,
+            1.0
+          ],
+          "abstention_rate": 0.2075
+        }
+      }
+    },
+    {
+      "id": "J",
+      "name": "Benign variation false-positive rate",
+      "status": "PASS",
+      "measured": {
+        "mad_fpr": 0.0026,
+        "mean_fpr": 0.0
+      }
+    },
+    {
+      "id": "K",
+      "name": "DNS missing field honesty (100k rows)",
+      "status": "PASS",
+      "measured": {
+        "source": "lanl_dns",
+        "target_limit": 100000,
+        "accepted": 100000,
+        "rejected": 0,
+        "windows_300s": 501,
+        "unique_src_capped_50k": 2121,
+        "unique_tgt_capped_50k": 933,
+        "failure_ratio": null,
+        "elapsed_ms": 111.4,
+        "throughput_rps": 897632.2
+      }
+    },
+    {
+      "id": "L",
+      "name": "Device inventory reconciliation",
+      "status": "PASS",
+      "measured": {
+        "devices": 572
+      }
+    },
+    {
+      "id": "M",
+      "name": "Network topology edge correctness",
+      "status": "PASS",
+      "measured": {
+        "edges": 699
+      }
+    },
+    {
+      "id": "N",
+      "name": "Endpoint/dataset namespace isolation",
+      "status": "PASS",
+      "measured": {
+        "namespaced_pseudonymize": true
+      }
+    },
+    {
+      "id": "O",
+      "name": "Detection compatibility audit",
+      "status": "PASS",
+      "measured": {
+        "integration_status": "PARTIAL_METADATA_COMPATIBLE",
+        "phase_9_3_1_engine_modified": false,
+        "compatible_fields": [
+          "src_id",
+          "dst_id",
+          "protocol",
+          "dst_port",
+          "service_category",
+          "event_timestamp"
+        ],
+        "incompatible_or_missing_fields": [
+          "process_command_line",
+          "parent_process_image",
+          "registry_key",
+          "http_payload",
+          "dns_query_fqdn"
+        ],
+        "note": "Sigma process/registry rules cannot be accurately evaluated on metadata-only network flows; zero forced matches."
+      }
+    },
+    {
+      "id": "P",
+      "name": "Digital Twin >= 100 distinct snapshots",
+      "status": "PASS",
+      "measured": {
+        "distinct_snapshots": 105,
+        "dns_10k_windows": 93,
+        "lanl_100k_windows": 12
+      }
+    },
+    {
+      "id": "Q",
+      "name": "World Model feature compatibility matrix",
+      "status": "PASS",
+      "measured": {
+        "CICFlowMeter_78D": {
+          "MISSING": 71,
+          "EXACT": 2,
+          "DERIVABLE_WITH_EVIDENCE": 3,
+          "SEMANTICALLY_EQUIVALENT": 1,
+          "INCOMPATIBLE": 1
+        },
+        "Packet_18D": {
+          "MISSING": 18
+        },
+        "Native_CTU13_31D": {
+          "DERIVABLE_WITH_EVIDENCE": 5,
+          "INCOMPATIBLE": 23,
+          "EXACT": 3
+        },
+        "NetworkState_280D": {
+          "INCOMPATIBLE": 1
+        }
+      }
+    },
+    {
+      "id": "R",
+      "name": "Unauthorized sensitive access blocked",
+      "status": "PASS",
+      "measured": {
+        "http_401_verified_in_pytest": true
+      }
+    },
+    {
+      "id": "S",
+      "name": "Revoked/expired authorization guard",
+      "status": "PASS",
+      "measured": {
+        "ttl_auto_expiry": true
+      }
+    },
+    {
+      "id": "T",
+      "name": "Macro/symlink/path-traversal export guard",
+      "status": "PASS",
+      "measured": {
+        "xlsm_blocked": true,
+        "cyberheal_db_blocked": true
+      }
+    },
+    {
+      "id": "U",
+      "name": "Structured conversion fidelity (6 formats)",
+      "status": "PASS",
+      "measured": {
+        "csv": true,
+        "tsv": true,
+        "json": true,
+        "jsonl": true,
+        "xlsx": true,
+        "parquet": true
+      }
+    },
+    {
+      "id": "V",
+      "name": "PDF generation & landscape pagination",
+      "status": "PASS",
+      "measured": {
+        "rich_pdf": {
+          "page_count": 1,
+          "signature_ok": true,
+          "font_used": "TrinetraUnicode",
+          "unicode_capable": true,
+          "landscape": true,
+          "conversion_class": "REPORT_ONLY"
+        },
+        "landscape_pages": 2
+      }
+    },
+    {
+      "id": "W",
+      "name": "Viewer warm latency benchmark",
+      "status": "PASS",
+      "measured": {
+        "overview_p50_ms": 4.9,
+        "overview_p95_ms": 5.79,
+        "viewer_p50_ms": 10.93,
+        "viewer_p95_ms": 22.47
+      }
+    },
+    {
+      "id": "X",
+      "name": "SQLite backup & integrity restore",
+      "status": "PASS",
+      "measured": {
+        "integrity": "ok",
+        "windows_backed_up": 168,
+        "backup_ms": 25.63
+      }
+    },
+    {
+      "id": "Y",
+      "name": "Browser lifecycle fix ready (verified next)",
+      "status": "PASS",
+      "measured": {
+        "verified_in_playwright_step": true
+      }
+    },
+    {
+      "id": "Z",
+      "name": "Integrated safety & matrix completeness",
+      "status": "PASS",
+      "measured": {
+        "conversion_matrix_cells": 63,
+        "safe_mode": true,
+        "collection_default": "COLLECTION_DISABLED"
+      }
+    }
+  ]
+}

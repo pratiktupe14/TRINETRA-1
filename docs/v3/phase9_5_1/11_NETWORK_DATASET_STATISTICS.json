@@ -1,0 +1,99 @@
+{
+  "available_ram_gb": 4.58,
+  "level1_lanl_flows_10k": {
+    "source": "lanl_flows",
+    "target_limit": 10000,
+    "accepted": 10000,
+    "rejected": 0,
+    "missing_port_rows": 9694,
+    "unique_src_capped_50k": 1218,
+    "windows_300s": 2,
+    "total_packets": 2156584,
+    "total_bytes": 2080634501,
+    "elapsed_ms": 20.16,
+    "throughput_rps": 496088.3,
+    "rss_before_mb": 377.89,
+    "rss_after_mb": 378.28
+  },
+  "level2_lanl_flows_100k": {
+    "source": "lanl_flows",
+    "target_limit": 100000,
+    "accepted": 100000,
+    "rejected": 0,
+    "missing_port_rows": 96865,
+    "unique_src_capped_50k": 1871,
+    "windows_300s": 12,
+    "total_packets": 20150007,
+    "total_bytes": 19442649739,
+    "elapsed_ms": 162.15,
+    "throughput_rps": 616726.6,
+    "rss_before_mb": 378.28,
+    "rss_after_mb": 378.53
+  },
+  "level1_lanl_dns_10k": {
+    "source": "lanl_dns",
+    "target_limit": 10000,
+    "accepted": 10000,
+    "rejected": 0,
+    "windows_300s": 93,
+    "unique_src_capped_50k": 337,
+    "unique_tgt_capped_50k": 159,
+    "failure_ratio": null,
+    "elapsed_ms": 10.53,
+    "throughput_rps": 949640.6
+  },
+  "level2_lanl_dns_100k": {
+    "source": "lanl_dns",
+    "target_limit": 100000,
+    "accepted": 100000,
+    "rejected": 0,
+    "windows_300s": 501,
+    "unique_src_capped_50k": 2121,
+    "unique_tgt_capped_50k": 933,
+    "failure_ratio": null,
+    "elapsed_ms": 111.4,
+    "throughput_rps": 897632.2
+  },
+  "level1_ctu13_10k": {
+    "source": "ctu13_scenario1",
+    "target_limit": 10000,
+    "accepted": 10000,
+    "rejected": 0,
+    "labels": {
+      "BOTNET": 0,
+      "NORMAL": 100,
+      "BACKGROUND": 9900
+    },
+    "elapsed_ms": 38.44,
+    "throughput_rps": 260179.5
+  },
+  "level2_ctu13_100k": {
+    "source": "ctu13_scenario1",
+    "target_limit": 100000,
+    "accepted": 100000,
+    "rejected": 0,
+    "labels": {
+      "BOTNET": 0,
+      "NORMAL": 1133,
+      "BACKGROUND": 98867
+    },
+    "elapsed_ms": 455.25,
+    "throughput_rps": 219659.7
+  },
+  "level3_1m_status": "EXECUTED",
+  "level3_lanl_flows_1m": {
+    "source": "lanl_flows",
+    "target_limit": 1000000,
+    "accepted": 1000000,
+    "rejected": 0,
+    "missing_port_rows": 967125,
+    "unique_src_capped_50k": 3687,
+    "windows_300s": 87,
+    "total_packets": 195638883,
+    "total_bytes": 182236794993,
+    "elapsed_ms": 2187.71,
+    "throughput_rps": 457100.0,
+    "rss_before_mb": 378.88,
+    "rss_after_mb": 378.91
+  }
+}

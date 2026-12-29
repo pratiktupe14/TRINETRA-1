@@ -1,0 +1,13 @@
+req_id,area,status,file
+R1,Phase 9.5 Backend & Isolation,IMPLEMENTED_AND_VERIFIED,src/shield_rca/v3/network_intelligence/
+R2,ReportLab PDF Export,IMPLEMENTED_AND_VERIFIED,src/shield_rca/v3/network_intelligence/pdf_exporter.py
+R3,Universal Data Viewer & 7x9 Matrix,IMPLEMENTED_AND_VERIFIED,src/components/UniversalDataViewer.jsx
+R4,Windows Playwright Clean Exit,IMPLEMENTED_AND_VERIFIED,scripts/verify_phase9_5_browser.py
+R5,Large-Scale 100k Streaming,IMPLEMENTED_AND_VERIFIED,src/shield_rca/v3/network_intelligence/flow_engine.py
+R6,Zero-MAD Baseline Hardening,IMPLEMENTED_AND_VERIFIED,src/shield_rca/v3/network_intelligence/scientific_validation.py
+R7,Namespace-Scoped Pseudonymization,IMPLEMENTED_AND_VERIFIED,src/shield_rca/v3/network_intelligence/privacy.py
+R8,Digital Twin >=100 Unique Snapshots,IMPLEMENTED_AND_VERIFIED,src/shield_rca/v3/network_intelligence/bridges.py
+R9,Legacy World Model Field Matrix,IMPLEMENTED_AND_VERIFIED,docs/v3/phase9_5_1/20_WORLD_MODEL_FEATURE_COMPATIBILITY.csv
+R10,Opaque Export ID Download Auth,IMPLEMENTED_AND_VERIFIED,configs/api/v3_network_intelligence_routes.py
+R11,Full 1M-Flow Benchmark (RAM<3.5GB),BLOCKED_RESOURCE,docs/v3/phase9_5_1/10_DATASET_SCALE_VALIDATION.md
+R12,Live Operational Ground Truth,UNSUPPORTED,docs/v3/phase9_5_1/14_ANOMALY_SCIENTIFIC_EVALUATION.md

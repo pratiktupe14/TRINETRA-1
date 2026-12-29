@@ -1,0 +1,9 @@
+{
+  "matched": "9/9",
+  "mismatches": [],
+  "cyberheal_db_ro": {
+    "integrity_check": "ok",
+    "tables_count": 13,
+    "incidents_count": 257
+  }
+}

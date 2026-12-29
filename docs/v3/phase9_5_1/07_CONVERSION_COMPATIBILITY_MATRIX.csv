@@ -1,0 +1,64 @@
+input_format,output_format,classification,note
+csv,csv,SCHEMA_PRESERVING,Tabular values preserved; types stored as strings; formulas neutralized.
+csv,tsv,SCHEMA_PRESERVING,Tabular values preserved; types stored as strings; formulas neutralized.
+csv,json,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+csv,jsonl,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+csv,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+csv,parquet,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+csv,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+csv,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+csv,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+tsv,csv,SCHEMA_PRESERVING,Tabular values preserved; types stored as strings; formulas neutralized.
+tsv,tsv,SCHEMA_PRESERVING,Tabular values preserved; types stored as strings; formulas neutralized.
+tsv,json,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+tsv,jsonl,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+tsv,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+tsv,parquet,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+tsv,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+tsv,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+tsv,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+json,csv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+json,tsv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+json,json,LOSSLESS_CONVERSION,"Preserves schema, types, nulls, and nested structures."
+json,jsonl,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+json,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+json,parquet,TYPE_COERCION_REQUIRED,Mixed/nested JSON columns coerced to Arrow strings or structs.
+json,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+json,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+json,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+jsonl,csv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+jsonl,tsv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+jsonl,json,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+jsonl,jsonl,LOSSLESS_CONVERSION,"Preserves schema, types, nulls, and nested structures."
+jsonl,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+jsonl,parquet,TYPE_COERCION_REQUIRED,Mixed/nested JSON columns coerced to Arrow strings or structs.
+jsonl,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+jsonl,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+jsonl,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+xlsx,csv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+xlsx,tsv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+xlsx,json,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+xlsx,jsonl,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+xlsx,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+xlsx,parquet,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+xlsx,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+xlsx,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+xlsx,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+parquet,csv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+parquet,tsv,TYPE_COERCION_REQUIRED,Standard tabular coercion; validate precision & nulls on read-back.
+parquet,json,SCHEMA_PRESERVING,Preserves values/nulls; int64/decimal precision depends on JSON reader.
+parquet,jsonl,SCHEMA_PRESERVING,Preserves values/nulls; int64/decimal precision depends on JSON reader.
+parquet,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+parquet,parquet,LOSSLESS_CONVERSION,"Preserves schema, types, nulls, and nested structures."
+parquet,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+parquet,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+parquet,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+txt,csv,LOSSY_CONVERSION,Unstructured log lines wrapped into line_number/message rows.
+txt,tsv,LOSSY_CONVERSION,Unstructured log lines wrapped into line_number/message rows.
+txt,json,LOSSY_CONVERSION,Unstructured log lines wrapped into line_number/message rows.
+txt,jsonl,LOSSY_CONVERSION,Unstructured log lines wrapped into line_number/message rows.
+txt,xlsx,TYPE_COERCION_REQUIRED,"Formulas neutralized with leading apostrophe; max cell length 32,767."
+txt,parquet,LOSSY_CONVERSION,Unstructured log lines wrapped into line_number/message rows.
+txt,txt,LOSSY_CONVERSION,Line-delimited plain text representation.
+txt,html,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.
+txt,pdf,REPORT_ONLY,Presentation report; NOT lossless structured-data interchange.

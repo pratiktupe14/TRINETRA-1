@@ -1,9 +1,10 @@
-"""Versioned FastAPI router for TRINETRA v3.0 Phase 9.5 Network Intelligence.
+"""Versioned FastAPI router for TRINETRA v3.0 Phase 9.5 / 9.5.1 Network Intelligence.
 
 Namespace: /api/v3/network-intelligence
 - Live collection is strictly COLLECTION_DISABLED by default.
-- ALL mutations enforce mandatory local operator token (HTTP 401) and server-derived identity.
-- Zero arbitrary file paths, raw SQL, active scanning, packet injection, or host remediation.
+- ALL mutations and export downloads enforce mandatory local operator token (HTTP 401)
+  and server-derived operator identity.
+- Opaque export IDs only; zero arbitrary file paths, raw SQL, active scanning, or host remediation.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import os
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from api.security import verify_sensitive_operator_token
@@ -71,6 +73,11 @@ class NetExportRequest(BaseModel):
     dataset: str = Field(..., pattern="^(devices|edges|windows|dns|anomalies|risks|sources|audit)$")
     fmt: str = Field(..., pattern="^(csv|json|jsonl|tsv|parquet|xlsx|html|txt|log|pdf)$")
     redact: bool = Field(default=True)
+    search: str = Field(default="", max_length=80)
+    selected_columns: list[str] | None = Field(default=None, max_length=40)
+    include_headers: bool = Field(default=True)
+    delimiter: str | None = Field(default=None, max_length=2)
+    encoding: str = Field(default="utf-8", pattern="^(utf-8|utf-8-sig)$")
 
 
 @v3_network_intel_router.get("/overview")
@@ -208,6 +215,11 @@ async def neti_compatibility():
     }
 
 
+@v3_network_intel_router.get("/compatibility/features")
+async def neti_compatibility_features():
+    return {"items": _svc().get_feature_compatibility_matrix()}
+
+
 @v3_network_intel_router.get("/cyberheal-advisories")
 async def neti_cyberheal_advisories():
     return {"items": _svc().get_cyberheal_advisories()}
@@ -223,6 +235,19 @@ async def neti_viewer_formats():
     return get_supported_formats()
 
 
+@v3_network_intel_router.get("/viewer/matrix")
+async def neti_viewer_matrix():
+    return {"items": _svc().get_conversion_matrix()}
+
+
+@v3_network_intel_router.get("/viewer/compare")
+async def neti_viewer_compare(
+    dataset_a: str = Query(default="devices", pattern="^(devices|edges|windows|dns|anomalies|risks|sources|audit)$"),
+    dataset_b: str = Query(default="edges", pattern="^(devices|edges|windows|dns|anomalies|risks|sources|audit)$"),
+):
+    return _svc().compare_viewer_datasets(dataset_a, dataset_b)
+
+
 @v3_network_intel_router.get("/viewer/data")
 async def neti_viewer_data(
     dataset: str = Query(default="devices", pattern="^(devices|edges|windows|dns|anomalies|risks|sources|audit)$"),
@@ -231,17 +256,52 @@ async def neti_viewer_data(
     sort_desc: bool = Query(default=False),
     page: int = Query(default=1, ge=1, le=1000),
     page_size: int = Query(default=25, ge=1, le=200),
+    filter_col: str = Query(default="", max_length=60),
+    filter_op: str = Query(default="contains", pattern="^(contains|eq|gt|lt|is_null)$"),
+    filter_val: str = Query(default="", max_length=80),
 ):
-    return _svc().get_viewer_dataset(dataset=dataset, search=search, sort_by=sort_by, sort_desc=sort_desc, page=page, page_size=page_size)
+    return _svc().get_viewer_dataset(
+        dataset=dataset,
+        search=search,
+        sort_by=sort_by,
+        sort_desc=sort_desc,
+        page=page,
+        page_size=page_size,
+        filter_col=filter_col,
+        filter_op=filter_op,
+        filter_val=filter_val,
+    )
 
 
 @v3_network_intel_router.post("/viewer/export")
 async def neti_viewer_export(body: NetExportRequest, request: Request):
     actor = _require_operator_token(request)
     try:
-        return _svc().export_viewer_dataset(dataset=body.dataset, fmt=body.fmt, operator=actor, redact=body.redact)
+        return _svc().export_viewer_dataset(
+            dataset=body.dataset,
+            fmt=body.fmt,
+            operator=actor,
+            redact=body.redact,
+            search=body.search,
+            selected_columns=body.selected_columns,
+            include_headers=body.include_headers,
+            delimiter=body.delimiter,
+            encoding=body.encoding,
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@v3_network_intel_router.get("/viewer/download/{export_id}")
+async def neti_viewer_download(export_id: str, request: Request):
+    _require_operator_token(request)
+    try:
+        target, fmt = _svc().resolve_export_file(export_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return FileResponse(path=str(target), filename=f"trinetra_export_{export_id}.{fmt}", media_type="application/octet-stream")
 
 
 @v3_network_intel_router.get("/exports")

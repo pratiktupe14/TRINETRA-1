@@ -159,7 +159,7 @@ def test_universal_viewer_round_trip_and_pdf_missing(tmp_path: Path):
             rb = read_back_for_fidelity(op, fmt)
             assert len(rb) == 2
     pdf = export_rows(rows, fmt="pdf", out_path=tmp_path / "rt.pdf", allowed_roots=[tmp_path])
-    assert pdf["status"] == "DEPENDENCY_MISSING"
+    assert pdf["status"] == "OK" and pdf["signature_ok"] is True
 
 
 def test_network_api_auth_enforcement_and_trusted_operator(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

@@ -79,9 +79,11 @@ def build_network_twin_state(
 ) -> NetworkTwinState:
     """Construct separated observed / estimated / simulated / missing Network Digital Twin state."""
     now_iso = _now_iso()
-    snap_id = "twin_" + hashlib.sha256(f"{window_seconds}|{len(devices)}|{len(edges)}|{now_iso}".encode("utf-8")).hexdigest()[:12]
     total_flows = sum(w.get("flow_count", 0) for w in windows)
     total_bytes = sum(w.get("total_bytes", 0) or 0 for w in windows)
+    snap_id = "twin_" + hashlib.sha256(
+        f"{window_seconds}|{len(devices)}|{len(edges)}|{total_flows}|{total_bytes}|{state_origin}|{now_iso}|{time.perf_counter_ns()}".encode("utf-8")
+    ).hexdigest()[:14]
     missing_mask = ["packet_payloads", "l7_http_headers", "dns_response_codes", "latency_rtt_ms", "packet_loss_pct"]
 
     return NetworkTwinState(

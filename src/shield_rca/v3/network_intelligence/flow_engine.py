@@ -131,9 +131,9 @@ def stream_lanl_flows(dataset_root: Path, *, max_lines: int = 500, authorization
                 continue
             ts = _safe_float(parts[0])
             dur = _safe_float(parts[1])
-            src_id = pseudonymize(parts[2], "host")
+            src_id = pseudonymize(parts[2], "host", namespace="lanl_flows")
             sport = _safe_port(parts[3])
-            dst_id = pseudonymize(parts[4], "host")
+            dst_id = pseudonymize(parts[4], "host", namespace="lanl_flows")
             dport = _safe_port(parts[5])
             proto = _proto_label(parts[6])
             pkts = _safe_int(parts[7])
@@ -236,8 +236,8 @@ def stream_ctu13_scenario1(dataset_root: Path, *, max_lines: int = 500, authoriz
                     continue
             dur = _safe_float(row.get("Dur"))
             proto = _proto_label(row.get("Proto"))
-            src_id = pseudonymize(row.get("SrcAddr") or "unknown", "ip")
-            dst_id = pseudonymize(row.get("DstAddr") or "unknown", "ip")
+            src_id = pseudonymize(row.get("SrcAddr") or "unknown", "ip", namespace="ctu13_scenario1")
+            dst_id = pseudonymize(row.get("DstAddr") or "unknown", "ip", namespace="ctu13_scenario1")
             sport = _safe_port(row.get("Sport"))
             dport = _safe_port(row.get("Dport"))
             state = (row.get("State") or "UNKNOWN").strip().upper()[:24]
@@ -338,8 +338,8 @@ def stream_lanl_dns(dataset_root: Path, *, max_lines: int = 500) -> dict[str, An
                 malformed += 1
                 continue
             bucket = int(ts // 300) * 300
-            src_h = pseudonymize(parts[1], "host")
-            res_h = pseudonymize(parts[2], "dns_tgt")
+            src_h = pseudonymize(parts[1], "host", namespace="lanl_dns")
+            res_h = pseudonymize(parts[2], "dns_tgt", namespace="lanl_dns")
             w = windows.setdefault(bucket, {"queries": 0, "sources": set(), "targets": set(), "per_src": Counter()})
             w["queries"] += 1
             w["sources"].add(src_h)

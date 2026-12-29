@@ -1,0 +1,129 @@
+schema,feature_name,mapping_status,phase9_5_source,dtype,missingness_policy,conversion_feasible
+CICFlowMeter_78D,ack_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,active_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,active_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,active_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,active_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_avg_bulk_rate,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_avg_bytes_per_bulk,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_avg_pkts_per_bulk,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_bytes_per_s,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_header_length,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_iat_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_iat_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_iat_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_iat_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_iat_total,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_pkt_len_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_pkt_len_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_pkt_len_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_pkt_len_skew,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_pkt_len_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_pkt_len_var,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_psh_flags,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,bwd_urg_flags,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,cwr_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,down_up_ratio,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,dst_port,EXACT,NetworkFlowRecord.dst_port,int|None,NEVER_ZERO_PAD,YES
+CICFlowMeter_78D,ece_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fin_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_bytes_per_s,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_duration_us,DERIVABLE_WITH_EVIDENCE,duration_s * 1e6 when duration_s present,float|None,NEVER_ZERO_PAD,YES
+CICFlowMeter_78D,flow_iat_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_iat_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_iat_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_iat_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_iat_total,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,flow_packets_per_s,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_avg_bulk_rate,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_avg_bytes_per_bulk,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_avg_pkts_per_bulk,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_bytes_per_s,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_header_length,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_iat_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_iat_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_iat_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_iat_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_iat_total,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_pkt_len_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_pkt_len_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_pkt_len_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_pkt_len_skew,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_pkt_len_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_pkt_len_var,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_psh_flags,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,fwd_urg_flags,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,idle_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,idle_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,idle_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,idle_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,pkt_len_max,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,pkt_len_mean,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,pkt_len_min,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,pkt_len_skew,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,pkt_len_std,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,pkt_len_var,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,protocol,SEMANTICALLY_EQUIVALENT,NetworkFlowRecord.protocol (string label -> int ID required),str,NEVER_ZERO_PAD,YES
+CICFlowMeter_78D,psh_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,rst_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,src_port,EXACT,NetworkFlowRecord.src_port,int|None,NEVER_ZERO_PAD,YES
+CICFlowMeter_78D,subflow_bwd_bytes,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,subflow_bwd_packets,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,subflow_fwd_bytes,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,subflow_fwd_packets,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,syn_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,tot_bwd_bytes,DERIVABLE_WITH_EVIDENCE,CTU-13 TotBytes-SrcBytes; missing in LANL,int|None,NEVER_ZERO_PAD,YES
+CICFlowMeter_78D,tot_bwd_pkts,MISSING,Not present in LANL/CTU-13 metadata schema,missing,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,tot_fwd_bytes,DERIVABLE_WITH_EVIDENCE,CTU-13 SrcBytes only; missing in LANL,int|None,NEVER_ZERO_PAD,YES
+CICFlowMeter_78D,tot_fwd_pkts,INCOMPATIBLE,Only aggregate packets available in LANL; CTU-13 lacks directional split,int|None,NEVER_ZERO_PAD,NO
+CICFlowMeter_78D,urg_flag_cnt,MISSING,Not extractable from flow-level metadata without raw PCAP / CICFlowMeter,missing,NEVER_ZERO_PAD,NO
+Packet_18D,bwd_tcp_retrans_count,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,bwd_ttl_mean,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,fwd_tcp_retrans_count,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,fwd_ttl_mean,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_jitter,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_max,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_mean,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_min,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_p50,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_p95,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,packet_iat_std,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,tcp_retransmission_count,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,tcp_retransmission_rate,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,ttl_max,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,ttl_mean,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,ttl_min,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,ttl_range,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Packet_18D,ttl_std,MISSING,"Requires raw packet headers (TTL, TCP seq/retrans, per-packet IAT)",missing,NEVER_ZERO_PAD,NO
+Native_CTU13_31D,log_dur,DERIVABLE_WITH_EVIDENCE,log1p(duration_s),float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,log_tot_pkts,DERIVABLE_WITH_EVIDENCE,log1p(packets),float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,log_tot_bytes,DERIVABLE_WITH_EVIDENCE,log1p(bytes_total),float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,log_src_bytes,DERIVABLE_WITH_EVIDENCE,log1p(bytes_out) — CTU-13 only,float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,log_dst_bytes,DERIVABLE_WITH_EVIDENCE,log1p(bytes_in) — CTU-13 only,float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,src_byte_ratio,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,bytes_per_pkt,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,pkts_per_sec,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,bytes_per_sec,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,is_tcp,EXACT,protocol == 'TCP',float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,is_udp,EXACT,protocol == 'UDP',float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,is_icmp,EXACT,protocol == 'ICMP',float32,EXPLICIT_MASK,YES
+Native_CTU13_31D,is_bidirectional,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,is_well_known_dport,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,is_registered_dport,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,is_ephemeral_sport,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,state_con,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,state_req,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,state_rst,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,state_fin,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_flow_rate,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_fanout_unique_dst,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_fanout_unique_dport,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_fanout_ratio,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_iat_mean,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_iat_std,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_iat_cv,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_rolling_bytes_mean,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_rolling_bytes_std,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_rolling_src_ratio_mean,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+Native_CTU13_31D,host_unanswered_ratio,INCOMPATIBLE,Requires 14-col Argus chronological stream + stateful LRU,float32,EXPLICIT_MASK,NO
+NetworkState_280D,ALL_280_FEATURES,INCOMPATIBLE,Requires full 78-D CICFlowMeter temporal matrix X_{t-T+1:t},float32[280],STRICT_BLOCK_INFERENCE,NO

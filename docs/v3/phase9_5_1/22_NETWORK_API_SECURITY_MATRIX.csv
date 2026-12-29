@@ -1,0 +1,10 @@
+method,path,class,unauth
+GET,/api/v3/network-intelligence/overview,PUBLIC_NON_SENSITIVE,200
+GET,/api/v3/network-intelligence/viewer/matrix,PUBLIC_NON_SENSITIVE,200
+GET,/api/v3/network-intelligence/viewer/compare,PUBLIC_NON_SENSITIVE,200
+GET,/api/v3/network-intelligence/compatibility/features,PUBLIC_NON_SENSITIVE,200
+POST,/api/v3/network-intelligence/sources/refresh,AUTHORIZED_MUTATION,401
+POST,/api/v3/network-intelligence/authorizations,AUTHORIZED_MUTATION,401
+POST,/api/v3/network-intelligence/replay,AUTHORIZED_MUTATION,401
+POST,/api/v3/network-intelligence/viewer/export,EXPORT,401
+GET,/api/v3/network-intelligence/viewer/download/{export_id},SENSITIVE_DOWNLOAD,401

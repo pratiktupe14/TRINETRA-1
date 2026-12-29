@@ -1,4 +1,4 @@
-"""Thread-safe facade service for TRINETRA v3.0 Phase 9.5 Network Intelligence.
+"""Thread-safe facade service for TRINETRA v3.0 Phase 9.5 / 9.5.1 Network Intelligence.
 
 Strictly passive, metadata-only, privacy-preserving, and COLLECTION_DISABLED by default.
 Zero import-time side effects, active probing, packet injection, or model training.
@@ -38,9 +38,17 @@ from shield_rca.v3.network_intelligence.health_baselines import (
     detect_causal_anomalies,
     evaluate_network_health,
 )
+from shield_rca.v3.network_intelligence.privacy import (
+    generate_opaque_export_id,
+    is_valid_opaque_id,
+    validate_safe_export_path,
+)
+from shield_rca.v3.network_intelligence.scientific_validation import build_feature_compatibility_matrix
 from shield_rca.v3.network_intelligence.source_registry import audit_network_sources
 from shield_rca.v3.network_intelligence.storage import NetworkV3Repository
 from shield_rca.v3.network_intelligence.universal_viewer import (
+    build_conversion_matrix,
+    compare_datasets,
     export_rows,
     get_supported_formats,
     paginate_and_filter,
@@ -200,7 +208,7 @@ class NetworkIntelligenceV3Service:
         auths = self.repo.list_authorizations()
         active_auths = [a for a in auths if a["state"] == "ACTIVE"]
         return {
-            "phase": "9.5",
+            "phase": "9.5.1",
             "schema_version": "network-v3.0",
             "safe_mode": True,
             "live_monitoring_default": "COLLECTION_DISABLED",
@@ -211,6 +219,25 @@ class NetworkIntelligenceV3Service:
             "export_formats": get_supported_formats(),
         }
 
+    def _raw_dataset_rows(self, ds: str) -> list[dict[str, Any]]:
+        if ds == "devices":
+            return self.repo.list_devices(limit=500)["items"]
+        if ds == "edges":
+            return self.repo.list_edges(limit=500)
+        if ds == "windows":
+            return self.repo.list_flow_windows(limit=500)
+        if ds == "dns":
+            return self.repo.list_table("net_dns_aggregates", "created_at", limit=500)
+        if ds == "anomalies":
+            return self.repo.list_table("net_anomalies", "created_at", limit=500)
+        if ds == "risks":
+            return self.repo.list_table("net_risk_assessments", "created_at", limit=500)
+        if ds == "sources":
+            return self.repo.list_sources()
+        if ds == "audit":
+            return self.repo.list_audit(limit=500)
+        raise ValueError(f"Unsupported viewer dataset: {ds}")
+
     def get_viewer_dataset(
         self,
         *,
@@ -220,48 +247,101 @@ class NetworkIntelligenceV3Service:
         sort_desc: bool = False,
         page: int = 1,
         page_size: int = 25,
+        filter_col: str = "",
+        filter_op: str = "contains",
+        filter_val: str = "",
+        selected_columns: list[str] | None = None,
     ) -> dict[str, Any]:
         ds = dataset.strip().lower()
-        if ds == "devices":
-            rows = self.repo.list_devices(limit=200)["items"]
-        elif ds == "edges":
-            rows = self.repo.list_edges(limit=200)
-        elif ds == "windows":
-            rows = self.repo.list_flow_windows(limit=200)
-        elif ds == "dns":
-            rows = self.repo.list_table("net_dns_aggregates", "created_at", limit=200)
-        elif ds == "anomalies":
-            rows = self.repo.list_table("net_anomalies", "created_at", limit=200)
-        elif ds == "risks":
-            rows = self.repo.list_table("net_risk_assessments", "created_at", limit=200)
-        elif ds == "sources":
-            rows = self.repo.list_sources()
-        elif ds == "audit":
-            rows = self.repo.list_audit(limit=200)
-        else:
-            raise ValueError(f"Unsupported viewer dataset: {dataset}")
-        res = paginate_and_filter(rows, search=search, sort_by=sort_by, sort_desc=sort_desc, page=page, page_size=page_size)
+        rows = self._raw_dataset_rows(ds)
+        res = paginate_and_filter(
+            rows,
+            search=search,
+            sort_by=sort_by,
+            sort_desc=sort_desc,
+            page=page,
+            page_size=page_size,
+            filter_col=filter_col,
+            filter_op=filter_op,
+            filter_val=filter_val,
+            selected_columns=selected_columns,
+        )
         res["dataset"] = ds
         return res
 
-    def export_viewer_dataset(self, *, dataset: str, fmt: str, operator: str, redact: bool = True) -> dict[str, Any]:
-        data = self.get_viewer_dataset(dataset=dataset, page=1, page_size=200)
+    def compare_viewer_datasets(self, dataset_a: str, dataset_b: str) -> dict[str, Any]:
+        a = self._raw_dataset_rows(dataset_a.strip().lower())
+        b = self._raw_dataset_rows(dataset_b.strip().lower())
+        res = compare_datasets(a, b)
+        res["dataset_a"] = dataset_a
+        res["dataset_b"] = dataset_b
+        return res
+
+    def export_viewer_dataset(
+        self,
+        *,
+        dataset: str,
+        fmt: str,
+        operator: str,
+        redact: bool = True,
+        search: str = "",
+        selected_columns: list[str] | None = None,
+        include_headers: bool = True,
+        delimiter: str | None = None,
+        encoding: str = "utf-8",
+    ) -> dict[str, Any]:
+        data = self.get_viewer_dataset(dataset=dataset, search=search, page=1, page_size=200, selected_columns=selected_columns)
         rows = data["rows"]
         ext = fmt.strip().lower()
-        ts = time.strftime("%Y%m%d_%H%M%S", time.gmtime())
-        fname = f"trinetra_neti_{dataset}_{ts}.{ext}"
-        out_path = self.export_dir / fname
-        res = export_rows(rows, fmt=ext, out_path=out_path, allowed_roots=[self.export_dir], redact=redact, title=f"TRINETRA Network Intelligence — {dataset}")
+        eid = generate_opaque_export_id()
+        out_path = self.export_dir / f"{eid}.{ext}"
+        res = export_rows(
+            rows,
+            fmt=ext,
+            out_path=out_path,
+            allowed_roots=[self.export_dir],
+            redact=redact,
+            title=f"TRINETRA Network Intelligence — {dataset}",
+            source_id=dataset,
+            filters_applied=f"search={search or 'none'}",
+            selected_columns=selected_columns or None,
+            include_headers=include_headers,
+            delimiter=delimiter,
+            encoding=encoding,
+            audit_ref=eid,
+        )
         if res.get("status") == "OK":
-            eid = "exp_" + res["output_sha256"][:12]
             self.repo.save_simple(
                 "net_export_history",
                 ("export_id", "format", "row_count", "size_bytes", "output_sha256", "operator", "redacted", "created_at"),
                 [(eid, ext, res["row_count"], res["size_bytes"], res["output_sha256"], operator, 1 if redact else 0, _now_iso())],
             )
-            self.repo.record_audit("NET_EXPORT", operator, f"Exported {res['row_count']} rows of {dataset} as {ext}", {"export_id": eid})
-            res["export_id"] = eid
+            self.repo.record_audit("NET_EXPORT", operator, f"Exported {res['row_count']} rows of {dataset} as {ext}", {"export_id": eid, "sha256": res["output_sha256"][:16]})
+            # Never leak arbitrary filesystem path to API clients; expose opaque export_id only!
+            public = {k: v for k, v in res.items() if k != "path"}
+            public["export_id"] = eid
+            public["download_url"] = f"/api/v3/network-intelligence/viewer/download/{eid}"
+            return public
         return res
+
+    def resolve_export_file(self, export_id: str) -> tuple[Path, str]:
+        if not is_valid_opaque_id(export_id):
+            raise ValueError("Invalid opaque export ID.")
+        matches = [h for h in self.repo.list_table("net_export_history", "created_at", limit=200) if h["export_id"] == export_id]
+        if not matches:
+            raise FileNotFoundError(f"Export ID not found: {export_id}")
+        fmt = matches[0]["format"]
+        target = self.export_dir / f"{export_id}.{fmt}"
+        ok, reason = validate_safe_export_path(target, [self.export_dir])
+        if not ok or not target.exists():
+            raise FileNotFoundError(f"Export file unavailable ({reason}).")
+        return target, fmt
+
+    def get_conversion_matrix(self) -> list[dict[str, str]]:
+        return build_conversion_matrix()
+
+    def get_feature_compatibility_matrix(self) -> list[dict[str, str]]:
+        return build_feature_compatibility_matrix()
 
     def get_privacy_policy(self) -> dict[str, Any]:
         return {
@@ -270,6 +350,9 @@ class NetworkIntelligenceV3Service:
             "active_scanning": "PROHIBITED",
             "formula_injection_protection": True,
             "html_xss_escaping": True,
+            "macro_files_rejected": True,
+            "junction_symlink_blocked": True,
+            "opaque_export_ids": True,
             "default_collection_state": "COLLECTION_DISABLED",
             "retention_days_default": 30,
         }

@@ -1,0 +1,99 @@
+{
+  "csv": {
+    "status": "OK",
+    "elapsed_ms": 4.25,
+    "exported_rows": 3,
+    "readback_rows": 3,
+    "row_count_match": true,
+    "size_bytes": 405,
+    "sha256": "fe3f421ef05ce956053f405eaea893a90eb426c2fe524f3c841c798294768f96",
+    "pdf_meta": null
+  },
+  "tsv": {
+    "status": "OK",
+    "elapsed_ms": 3.66,
+    "exported_rows": 3,
+    "readback_rows": 3,
+    "row_count_match": true,
+    "size_bytes": 405,
+    "sha256": "d9779da72aa273957cfe13afaf305c36da818abef0d990730333d88cc2821ddb",
+    "pdf_meta": null
+  },
+  "json": {
+    "status": "OK",
+    "elapsed_ms": 9.68,
+    "exported_rows": 3,
+    "readback_rows": 3,
+    "row_count_match": true,
+    "size_bytes": 896,
+    "sha256": "faea74cddbdad66e0340565dfc7055b6c0e2f8f693bf00240f245dc8ff300364",
+    "pdf_meta": null
+  },
+  "jsonl": {
+    "status": "OK",
+    "elapsed_ms": 5.59,
+    "exported_rows": 3,
+    "readback_rows": 3,
+    "row_count_match": true,
+    "size_bytes": 704,
+    "sha256": "57d699f22aef1b1dcd1cc3959e991226ccf2e0a2181ef3f702d3fdd8af9f1d80",
+    "pdf_meta": null
+  },
+  "xlsx": {
+    "status": "OK",
+    "elapsed_ms": 38.43,
+    "exported_rows": 3,
+    "readback_rows": 3,
+    "row_count_match": true,
+    "size_bytes": 5306,
+    "sha256": "03ca8ad18e0d5edd5718e183024479fd21953d8396ad65d14b3339076496e536",
+    "pdf_meta": null
+  },
+  "parquet": {
+    "status": "OK",
+    "elapsed_ms": 19.81,
+    "exported_rows": 3,
+    "readback_rows": 3,
+    "row_count_match": true,
+    "size_bytes": 3312,
+    "sha256": "e0afe351e2846e0063347c72bca8bf35ac6b39e17003e81e0c660a557e3c6197",
+    "pdf_meta": null
+  },
+  "txt": {
+    "status": "OK",
+    "elapsed_ms": 6.01,
+    "exported_rows": 3,
+    "readback_rows": null,
+    "row_count_match": null,
+    "size_bytes": 704,
+    "sha256": "57d699f22aef1b1dcd1cc3959e991226ccf2e0a2181ef3f702d3fdd8af9f1d80",
+    "pdf_meta": null
+  },
+  "html": {
+    "status": "OK",
+    "elapsed_ms": 25.82,
+    "exported_rows": 3,
+    "readback_rows": null,
+    "row_count_match": null,
+    "size_bytes": 1521,
+    "sha256": "476b9257ad51d8c73b38b23bc355077cfe2d44f8699f2fa110c68061d84d6f2b",
+    "pdf_meta": null
+  },
+  "pdf": {
+    "status": "OK",
+    "elapsed_ms": 84.61,
+    "exported_rows": 3,
+    "readback_rows": null,
+    "row_count_match": null,
+    "size_bytes": 27323,
+    "sha256": "01fb4fa20793f636ed8a7f5f075a52be31f96b439f97e5afb7ad0c31da1a8ec9",
+    "pdf_meta": {
+      "page_count": 1,
+      "signature_ok": true,
+      "font_used": "TrinetraUnicode",
+      "unicode_capable": true,
+      "landscape": true,
+      "conversion_class": "REPORT_ONLY"
+    }
+  }
+}
