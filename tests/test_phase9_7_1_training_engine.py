@@ -80,12 +80,17 @@ def test_checkpoint_fresh_process_reload_consistency(tmp_path: Path):
     assert rc["max_abs_diff"] < 1e-5
 
 
-def test_cooperative_cancel_and_interrupted_resume(tmp_path: Path):
+def test_cooperative_cancel_and_interrupted_resume(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    # Deterministic virtual memory stub (8 GB free) so unit test tests cancel/resume logic without lowering production defaults.
+    from types import SimpleNamespace
+    import shield_rca.v3.anomaly_intelligence.training_engine as te
+    monkeypatch.setattr(te.psutil, "virtual_memory", lambda: SimpleNamespace(total=16 * 1024**3, available=8 * 1024**3))
+
     X_tr, X_va = _synth_data(n_tr=48, n_va=16, dim=6)
     ev = threading.Event()
     ev.set()
     cancelled = train_neural_model(
-        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, device="cpu", min_ram_gb_cpu=0.25),
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, device="cpu"),
         X_tr, X_va, output_dir=tmp_path / "c", cancel_event=ev,
     )
     assert cancelled.status == "CANCELLED" and cancelled.epochs_completed == 0
@@ -95,16 +100,30 @@ def test_cooperative_cancel_and_interrupted_resume(tmp_path: Path):
         if info["epoch"] >= 2:
             stop_ev.set()
     part = train_neural_model(
-        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu", min_ram_gb_cpu=0.25),
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu"),
         X_tr, X_va, output_dir=tmp_path / "r", cancel_event=stop_ev, epoch_callback=_stop,
     )
     assert part.status == "CANCELLED" and part.epochs_completed == 2
     assert part.resume_state_path and Path(part.resume_state_path).exists()
     resumed = train_neural_model(
-        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu", min_ram_gb_cpu=0.25),
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu"),
         X_tr, X_va, output_dir=tmp_path / "r", resume_from=Path(part.resume_state_path),
     )
     assert resumed.status == "COMPLETED" and resumed.epochs_completed == 4
+
+
+def test_production_ram_gate_blocks_low_memory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from types import SimpleNamespace
+    import shield_rca.v3.anomaly_intelligence.training_engine as te
+    monkeypatch.setattr(te.psutil, "virtual_memory", lambda: SimpleNamespace(total=16 * 1024**3, available=int(0.8 * 1024**3)))
+    gate = check_training_gates("cpu")
+    assert gate["allowed"] is False and any("BLOCKED_LOW_RAM_CPU" in b for b in gate["blockers"])
+    X_tr, X_va = _synth_data(n_tr=32, n_va=16, dim=6)
+    res = train_neural_model(
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=2, device="cpu"),
+        X_tr, X_va, output_dir=tmp_path / "lowram",
+    )
+    assert res.status == "BLOCKED_RESOURCE" and res.epochs_completed == 0
 
 
 def test_training_api_jobs_and_cancel_auth_and_path_safety(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

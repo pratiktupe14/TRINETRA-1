@@ -1,0 +1,15 @@
+{
+  "status": "CUDA_GRAD_AND_RELEASE_PASS",
+  "classification": "SMOKE_CHECK_NOT_FULL_TRAINING",
+  "python": "3.12.10",
+  "torch": "2.14.0+cu126",
+  "cuda_runtime": "12.6",
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "initial_loss": 1.437931,
+  "final_loss": 1.353953,
+  "grad_norm": 0.717844,
+  "weight_delta_l2": 0.160117,
+  "peak_vram_mb": 16.265,
+  "vram_allocated_after_release_mb": 16.25,
+  "duration_ms": 3999.78
+}

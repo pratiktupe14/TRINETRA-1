@@ -1,0 +1,24 @@
+{
+  "hardware_profile": "i5-12450HX / 16GB RAM / RTX 3050 6GB",
+  "recommended_starting_config": {
+    "batch_size": 16,
+    "seq_len": 8,
+    "max_concurrent_jobs": 1,
+    "max_epochs": 20,
+    "early_stopping_patience": 4,
+    "num_workers": 0,
+    "precision": "fp32_or_verified_amp",
+    "atomic_checkpointing": true,
+    "cooperative_cancel": true,
+    "research_output_root": "D:\\TRINETRA\\research\\v3\\phase9_9",
+    "temp_root": "D:\\TRINETRA\\tmp\\research_temp"
+  },
+  "gates": {
+    "min_c_free_gb": 15.0,
+    "min_ram_free_gb": 4.0,
+    "recommended_c_free_gb": 25.0,
+    "recommended_ram_free_gb": 6.0,
+    "recommended_d_free_gb": 50.0
+  },
+  "full_training_activated": false
+}

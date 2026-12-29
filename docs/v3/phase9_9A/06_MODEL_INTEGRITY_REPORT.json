@@ -1,0 +1,9 @@
+{
+  "protected_artifacts_matched": "9/9",
+  "mismatches": 0,
+  "cyberheal_db_sha256": "8ad92e2b97727dd7867301d831c81823b65fee1e25691ac9d1a68e394c170d72",
+  "cyberheal_db_expected_match": true,
+  "cyberheal_db_incidents": 257,
+  "cyberheal_db_integrity": "ok",
+  "phase9_7_1_neural_checkpoints_matched": "18/18"
+}
