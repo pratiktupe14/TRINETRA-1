@@ -1,0 +1,2 @@
+# 13 — Governed 15-State Incident Lifecycle
+Strict state machine covering `NEW`, `TRIAGED`, `UNDER_INVESTIGATION`, `EVIDENCE_PENDING`, `REVIEW_REQUIRED`, `CONFIRMED_BY_REVIEW`, `RESPONSE_PROPOSED`, `AWAITING_APPROVAL`, `VERIFICATION_PENDING`, `RESOLVED`, `CLOSED`, `REOPENED`, `FALSE_POSITIVE`, `BENIGN_EXPECTED`, `DUPLICATE`. Operator identity + rationale required; simulated/predicted-only evidence blocked from `RESOLVED`.

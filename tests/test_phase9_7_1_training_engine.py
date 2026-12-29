@@ -85,7 +85,7 @@ def test_cooperative_cancel_and_interrupted_resume(tmp_path: Path):
     ev = threading.Event()
     ev.set()
     cancelled = train_neural_model(
-        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, device="cpu"),
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, device="cpu", min_ram_gb_cpu=0.25),
         X_tr, X_va, output_dir=tmp_path / "c", cancel_event=ev,
     )
     assert cancelled.status == "CANCELLED" and cancelled.epochs_completed == 0
@@ -95,13 +95,13 @@ def test_cooperative_cancel_and_interrupted_resume(tmp_path: Path):
         if info["epoch"] >= 2:
             stop_ev.set()
     part = train_neural_model(
-        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu"),
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu", min_ram_gb_cpu=0.25),
         X_tr, X_va, output_dir=tmp_path / "r", cancel_event=stop_ev, epoch_callback=_stop,
     )
     assert part.status == "CANCELLED" and part.epochs_completed == 2
     assert part.resume_state_path and Path(part.resume_state_path).exists()
     resumed = train_neural_model(
-        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu"),
+        TrainingConfig(arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3, max_epochs=4, patience=10, device="cpu", min_ram_gb_cpu=0.25),
         X_tr, X_va, output_dir=tmp_path / "r", resume_from=Path(part.resume_state_path),
     )
     assert resumed.status == "COMPLETED" and resumed.epochs_completed == 4

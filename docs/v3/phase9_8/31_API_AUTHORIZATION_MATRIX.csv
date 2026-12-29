@@ -1,0 +1,9 @@
+endpoint,method,auth,safety_check
+/api/v3/incident-intelligence/overview,GET,PUBLIC_READ,Read-only posture & counts
+/api/v3/incident-intelligence/evidence,GET,HTTP_401_OPERATOR,Protected sensitive read
+/api/v3/incident-intelligence/incidents/{id},GET,HTTP_401_OPERATOR,Safe ID regex + protected bundle
+/api/v3/incident-intelligence/incidents/{id}/transition,POST,HTTP_401_OPERATOR,Server-derived operator + rationale
+/api/v3/incident-intelligence/replay/ingest,POST,HTTP_401_OPERATOR,"Bounded max 500 events, idempotent"
+/api/v3/incident-intelligence/reflective-learning,POST,HTTP_401_OPERATOR,auto_retrain_enabled=False
+/api/v3/incident-intelligence/audit,GET,HTTP_401_OPERATOR,Protected audit history
+/api/v3/incident-intelligence/export/{fmt},GET,HTTP_401_OPERATOR,"Redacted default, JSON/JSONL/CSV/TSV/TXT/HTML/PDF"

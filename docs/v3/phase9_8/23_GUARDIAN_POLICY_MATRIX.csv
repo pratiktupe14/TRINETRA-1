@@ -1,0 +1,7 @@
+policy_flag,value,enforced_in
+SAFE_MODE,True,config.py
+GUARDIAN_REQUIRED,True,"incident_engine.py, domain_bridges.py"
+REMEDIATION_AUTHORIZED,False,"domain_bridges.py, service.py"
+HOST_EXECUTION_ENABLED,False,"config.py, domain_bridges.py"
+ACCOUNT_MUTATION_ENABLED,False,"config.py, domain_bridges.py"
+AUTO_RETRAIN_ENABLED,False,"config.py, routes.py"

@@ -1,0 +1,2 @@
+# 09 — Entity Resolution
+Enforces `EXACT_MATCH`, `APPROVED_MAPPING`, `AMBIGUOUS_SHARED_DEVICE`, `EXPIRED_MAPPING`, `CONFLICTING_EVIDENCE`, and `INCOMPATIBLE_NAMESPACE` (refuses cross-namespace merges).

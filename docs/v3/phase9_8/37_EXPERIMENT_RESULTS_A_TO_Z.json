@@ -1,0 +1,158 @@
+[
+  {
+    "code": "A",
+    "name": "Evidence source discovery",
+    "actual_result": "10/10 read-only bridges available",
+    "status": "PASS"
+  },
+  {
+    "code": "B",
+    "name": "Unified evidence normalization",
+    "actual_result": "10 normalized; relative/missing preserved",
+    "status": "PASS"
+  },
+  {
+    "code": "C",
+    "name": "Duplicate ingestion suppression",
+    "actual_result": "1st run suppressed=1, 2nd run suppressed=10",
+    "status": "PASS"
+  },
+  {
+    "code": "D",
+    "name": "Legitimate repeated observations",
+    "actual_result": "Same-second auth_1 & auth_2 both preserved",
+    "status": "PASS"
+  },
+  {
+    "code": "E",
+    "name": "Out-of-order event handling",
+    "actual_result": "Timeline sorted bkp_1 (t+5) before ep_1 (t+10); first=ev_17dd07671acc460d",
+    "status": "PASS"
+  },
+  {
+    "code": "F",
+    "name": "Temporal window correctness",
+    "actual_result": "12 bounded correlations emitted inside 5m",
+    "status": "PASS"
+  },
+  {
+    "code": "G",
+    "name": "Cross-source namespace isolation",
+    "actual_result": "compare_two_namespaces=INCOMPATIBLE_NAMESPACE",
+    "status": "PASS"
+  },
+  {
+    "code": "H",
+    "name": "Ambiguous identity association",
+    "actual_result": "shared=AMBIGUOUS_SHARED_DEVICE, cross_ns=INCOMPATIBLE_NAMESPACE",
+    "status": "PASS"
+  },
+  {
+    "code": "I",
+    "name": "Network & endpoint correlation",
+    "actual_result": "Indexed cross-domain bucket match verified",
+    "status": "PASS"
+  },
+  {
+    "code": "J",
+    "name": "Identity & network correlation",
+    "actual_result": "auth_1/auth_2 correlated with net_1 on host_beta",
+    "status": "PASS"
+  },
+  {
+    "code": "K",
+    "name": "Detection evidence correlation",
+    "actual_result": "det_1 (DERIVED) linked to net_1 without double-count",
+    "status": "PASS"
+  },
+  {
+    "code": "L",
+    "name": "AI research evidence isolation",
+    "actual_result": "ai_1 retained PREDICTED class (never promoted to OBSERVED)",
+    "status": "PASS"
+  },
+  {
+    "code": "M",
+    "name": "Independent incident separation",
+    "actual_result": "Distinct namespaces/entities kept separate",
+    "status": "PASS"
+  },
+  {
+    "code": "N",
+    "name": "Related incident grouping",
+    "actual_result": "F1=0.8000 (TP=6, FP=3, FN=0) on controlled fixture",
+    "status": "PASS"
+  },
+  {
+    "code": "O",
+    "name": "Controlled merge and split",
+    "actual_result": "merged_ev=6, split=(5,1)",
+    "status": "PASS"
+  },
+  {
+    "code": "P",
+    "name": "Evidence timeline reconstruction",
+    "actual_result": "9 entries with separate event_time/ingested_at",
+    "status": "PASS"
+  },
+  {
+    "code": "Q",
+    "name": "Root cause hypothesis validation",
+    "actual_result": "6 ranked hypotheses; causality_claimed=False",
+    "status": "PASS"
+  },
+  {
+    "code": "R",
+    "name": "Severity and impact assessment",
+    "actual_result": "severity=HIGH, calibrated_prob=False",
+    "status": "PASS"
+  },
+  {
+    "code": "S",
+    "name": "Missing and conflicting evidence",
+    "actual_result": "sys_1 HEALTHY flagged CONFLICTING_EVIDENCE",
+    "status": "PASS"
+  },
+  {
+    "code": "T",
+    "name": "CyberHeal investigation handoff",
+    "actual_result": "14 canonical roles engaged",
+    "status": "PASS"
+  },
+  {
+    "code": "U",
+    "name": "Guardian authorization refusal",
+    "actual_result": "plan.guardian_required=True, remediation=False",
+    "status": "PASS"
+  },
+  {
+    "code": "V",
+    "name": "Unauthorized evidence access",
+    "actual_result": "HTTP 401 enforced on /evidence, /incidents/{id}, /audit, /export/*",
+    "status": "PASS"
+  },
+  {
+    "code": "W",
+    "name": "Incident Digital Twin reconstruction",
+    "actual_result": "twin=itwin_52db7306a265b8, missing_domains=0",
+    "status": "PASS"
+  },
+  {
+    "code": "X",
+    "name": "Replay idempotency",
+    "actual_result": "2nd replay accepted_new=0, dups=10",
+    "status": "PASS"
+  },
+  {
+    "code": "Y",
+    "name": "Recovery & resource protection",
+    "actual_result": "100k events processed in 10639.52ms, zero GPU",
+    "status": "PASS"
+  },
+  {
+    "code": "Z",
+    "name": "Safety & production invariance",
+    "actual_result": "simulated_resolve_blocked=True, cyberheal.db RO only",
+    "status": "PASS"
+  }
+]

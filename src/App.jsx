@@ -230,6 +230,34 @@ const AiiShadowMonitorPage = lazy(() => import('./pages/anomaly_intelligence/Aii
 const AiiCyberHealAdvisoryPage = lazy(() => import('./pages/anomaly_intelligence/AiiCyberHealAdvisoryPage'));
 const AiiGovernanceSafetyPage = lazy(() => import('./pages/anomaly_intelligence/AiiGovernanceSafetyPage'));
 const AiiReportsAuditPage = lazy(() => import('./pages/anomaly_intelligence/AiiReportsAuditPage'));
+const InciCommandCentrePage = lazy(() => import('./pages/incident_intelligence/InciCommandCentrePage'));
+const InciSocOverviewPage = lazy(() => import('./pages/incident_intelligence/InciSocOverviewPage'));
+const InciEvidenceExplorerPage = lazy(() => import('./pages/incident_intelligence/InciEvidenceExplorerPage'));
+const InciSourceHealthPage = lazy(() => import('./pages/incident_intelligence/InciSourceHealthPage'));
+const InciAlertCorrelationPage = lazy(() => import('./pages/incident_intelligence/InciAlertCorrelationPage'));
+const InciIncidentQueuePage = lazy(() => import('./pages/incident_intelligence/InciIncidentQueuePage'));
+const InciInvestigationPage = lazy(() => import('./pages/incident_intelligence/InciInvestigationPage'));
+const InciDetailsEvidencePage = lazy(() => import('./pages/incident_intelligence/InciDetailsEvidencePage'));
+const InciTimelinePage = lazy(() => import('./pages/incident_intelligence/InciTimelinePage'));
+const InciRelGraphPage = lazy(() => import('./pages/incident_intelligence/InciRelGraphPage'));
+const InciAffectedAssetsPage = lazy(() => import('./pages/incident_intelligence/InciAffectedAssetsPage'));
+const InciIdentityImpactPage = lazy(() => import('./pages/incident_intelligence/InciIdentityImpactPage'));
+const InciNetworkImpactPage = lazy(() => import('./pages/incident_intelligence/InciNetworkImpactPage'));
+const InciEndpointImpactPage = lazy(() => import('./pages/incident_intelligence/InciEndpointImpactPage'));
+const InciRootCausePage = lazy(() => import('./pages/incident_intelligence/InciRootCausePage'));
+const InciRiskSeverityPage = lazy(() => import('./pages/incident_intelligence/InciRiskSeverityPage'));
+const InciEvidenceConfidencePage = lazy(() => import('./pages/incident_intelligence/InciEvidenceConfidencePage'));
+const InciCrossDomainPage = lazy(() => import('./pages/incident_intelligence/InciCrossDomainPage'));
+const InciAiInvestigationPage = lazy(() => import('./pages/incident_intelligence/InciAiInvestigationPage'));
+const InciCyberHealWorkflowPage = lazy(() => import('./pages/incident_intelligence/InciCyberHealWorkflowPage'));
+const InciGuardianReviewPage = lazy(() => import('./pages/incident_intelligence/InciGuardianReviewPage'));
+const InciResponsePlanningPage = lazy(() => import('./pages/incident_intelligence/InciResponsePlanningPage'));
+const InciHumanReviewPage = lazy(() => import('./pages/incident_intelligence/InciHumanReviewPage'));
+const InciDigitalTwinPage = lazy(() => import('./pages/incident_intelligence/InciDigitalTwinPage'));
+const InciReplayStudioPage = lazy(() => import('./pages/incident_intelligence/InciReplayStudioPage'));
+const InciVerificationPage = lazy(() => import('./pages/incident_intelligence/InciVerificationPage'));
+const InciReflectiveLearningPage = lazy(() => import('./pages/incident_intelligence/InciReflectiveLearningPage'));
+const InciReportsAuditPage = lazy(() => import('./pages/incident_intelligence/InciReportsAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -976,6 +1004,62 @@ export default function App() {
         return <AiiGovernanceSafetyPage refreshSignal={refreshSignal} />;
       case 'aii_reports_audit':
         return <AiiReportsAuditPage refreshSignal={refreshSignal} />;
+      case 'inci_command_centre':
+        return <InciCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'inci_soc_overview':
+        return <InciSocOverviewPage refreshSignal={refreshSignal} />;
+      case 'inci_evidence_explorer':
+        return <InciEvidenceExplorerPage refreshSignal={refreshSignal} />;
+      case 'inci_source_health':
+        return <InciSourceHealthPage refreshSignal={refreshSignal} />;
+      case 'inci_alert_correlation':
+        return <InciAlertCorrelationPage refreshSignal={refreshSignal} />;
+      case 'inci_incident_queue':
+        return <InciIncidentQueuePage refreshSignal={refreshSignal} />;
+      case 'inci_investigation':
+        return <InciInvestigationPage refreshSignal={refreshSignal} />;
+      case 'inci_details_evidence':
+        return <InciDetailsEvidencePage refreshSignal={refreshSignal} />;
+      case 'inci_timeline':
+        return <InciTimelinePage refreshSignal={refreshSignal} />;
+      case 'inci_rel_graph':
+        return <InciRelGraphPage refreshSignal={refreshSignal} />;
+      case 'inci_affected_assets':
+        return <InciAffectedAssetsPage refreshSignal={refreshSignal} />;
+      case 'inci_identity_impact':
+        return <InciIdentityImpactPage refreshSignal={refreshSignal} />;
+      case 'inci_network_impact':
+        return <InciNetworkImpactPage refreshSignal={refreshSignal} />;
+      case 'inci_endpoint_impact':
+        return <InciEndpointImpactPage refreshSignal={refreshSignal} />;
+      case 'inci_root_cause':
+        return <InciRootCausePage refreshSignal={refreshSignal} />;
+      case 'inci_risk_severity':
+        return <InciRiskSeverityPage refreshSignal={refreshSignal} />;
+      case 'inci_evidence_confidence':
+        return <InciEvidenceConfidencePage refreshSignal={refreshSignal} />;
+      case 'inci_cross_domain':
+        return <InciCrossDomainPage refreshSignal={refreshSignal} />;
+      case 'inci_ai_investigation':
+        return <InciAiInvestigationPage refreshSignal={refreshSignal} />;
+      case 'inci_cyberheal_workflow':
+        return <InciCyberHealWorkflowPage refreshSignal={refreshSignal} />;
+      case 'inci_guardian_review':
+        return <InciGuardianReviewPage refreshSignal={refreshSignal} />;
+      case 'inci_response_planning':
+        return <InciResponsePlanningPage refreshSignal={refreshSignal} />;
+      case 'inci_human_review':
+        return <InciHumanReviewPage refreshSignal={refreshSignal} />;
+      case 'inci_digital_twin':
+        return <InciDigitalTwinPage refreshSignal={refreshSignal} />;
+      case 'inci_replay_studio':
+        return <InciReplayStudioPage refreshSignal={refreshSignal} />;
+      case 'inci_verification':
+        return <InciVerificationPage refreshSignal={refreshSignal} />;
+      case 'inci_reflective_learning':
+        return <InciReflectiveLearningPage refreshSignal={refreshSignal} />;
+      case 'inci_reports_audit':
+        return <InciReportsAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

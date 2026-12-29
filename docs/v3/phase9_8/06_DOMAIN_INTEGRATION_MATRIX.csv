@@ -1,0 +1,11 @@
+domain,label,mode,status,record_or_table_hint,mutation_allowed
+VULNERABILITY,Phase 9.1 Vulnerability Intelligence,READ_ONLY,AVAILABLE_READ_ONLY,,False
+THREAT_INTEL,Phase 9.2 Threat Intel & Knowledge Graph,READ_ONLY,AVAILABLE_READ_ONLY,4,False
+DETECTION,Phase 9.3.1 Detection Engineering,READ_ONLY,AVAILABLE_READ_ONLY,11,False
+ENDPOINT,Phase 9.4 Endpoint Intelligence,READ_ONLY,AVAILABLE_READ_ONLY,16,False
+NETWORK,Phase 9.5.1 Network Intelligence,READ_ONLY,AVAILABLE_READ_ONLY,17,False
+IDENTITY,Phase 9.6 Identity Intelligence,READ_ONLY,AVAILABLE_READ_ONLY,20,False
+AI_ANOMALY,Phase 9.7.1 AI Anomaly Research,READ_ONLY,AVAILABLE_READ_ONLY,18,False
+CYBERHEAL_INCIDENT,Legacy Operational CyberHeal DB (RO),READ_ONLY,AVAILABLE_READ_ONLY,257,False
+SYSTEM_RECOVERY,Phase 7.5 System Recovery,READ_ONLY,AVAILABLE_READ_ONLY,,False
+BACKUP_RECOVERY,Phase 7.7 Backup & Recovery,READ_ONLY,AVAILABLE_READ_ONLY,,False

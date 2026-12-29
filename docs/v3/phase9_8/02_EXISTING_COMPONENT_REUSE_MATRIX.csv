@@ -1,0 +1,8 @@
+component,source_path,reuse_mode,modified
+CyberHeal 14 roles,src/shield_rca/agent_orchestrator.py,REFERENCED_CANONICAL,False
+Universal Export Formats,src/shield_rca/v3/network_intelligence/universal_viewer.py,IMPORTED,False
+Wilson CI,src/shield_rca/v3/network_intelligence/scientific_validation.py,IMPORTED,False
+Operator Token Auth,configs/api/security.py,IMPORTED,False
+Phase 9.7.1 AI DB,D:/TRINETRA/research/v3/phase9_7_1/trinetra_anomaly_v3.sqlite,READ_ONLY_BRIDGE,False
+Legacy cyberheal.db,artifacts/incidents/cyberheal.db,SQLITE_URI_MODE_RO,False
+IdiDataView UI,src/components/IdiDataView.jsx,REUSED_BY_27_PAGES,False

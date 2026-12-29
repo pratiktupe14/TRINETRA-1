@@ -1,0 +1,29 @@
+[
+  {
+    "n_observations": 1000,
+    "normalize_ms": 84.36,
+    "correlate_ms": 2.06,
+    "total_ms": 86.42,
+    "throughput_eps": 11571.2,
+    "correlations_emitted": 0,
+    "rss_mb": 361.46
+  },
+  {
+    "n_observations": 10000,
+    "normalize_ms": 844.0,
+    "correlate_ms": 16.96,
+    "total_ms": 860.96,
+    "throughput_eps": 11614.9,
+    "correlations_emitted": 0,
+    "rss_mb": 372.91
+  },
+  {
+    "n_observations": 100000,
+    "normalize_ms": 10384.4,
+    "correlate_ms": 255.12,
+    "total_ms": 10639.52,
+    "throughput_eps": 9398.9,
+    "correlations_emitted": 0,
+    "rss_mb": 489.47
+  }
+]

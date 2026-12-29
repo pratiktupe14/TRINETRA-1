@@ -1,0 +1,8 @@
+test_name,covers,status
+test_evidence_normalization_and_relative_time,"Contracts, relative TS, IP redaction",PASS
+test_dedup_preserves_distinct_same_second_events,Phase 9.6 bug fix & idempotency,PASS
+test_entity_resolution_namespace_and_shared_device,Namespace & shared device guards,PASS
+test_correlation_causal_cutoff_and_anti_double_counting,Causal replay & derived anti-double-count,PASS
+test_lifecycle_merge_split_rca_graph_twin_and_guardian,"15 states, merge/split, RCA, KG, Twin, 14 roles",PASS
+test_privacy_redaction_and_safe_id,Pseudonymization & injection guards,PASS
+test_incident_api_auth_replay_transition_and_exports,"HTTP 401, replay idempotency, 7 export formats",PASS
