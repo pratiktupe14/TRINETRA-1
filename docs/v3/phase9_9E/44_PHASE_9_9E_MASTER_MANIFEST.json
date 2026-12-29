@@ -1,0 +1,23 @@
+{
+  "phase": "9.9E",
+  "base_commit": "2783bbd727f0d56a5bc69407cb6644a5306182e9",
+  "deliverables_count": 45,
+  "diagrams_added": 15,
+  "diagrams_total": 160,
+  "frontend_pages_total": 267,
+  "untouched_holdouts": [
+    "CIC17_Thursday-WorkingHours-Morning-WebAttacks",
+    "CIC17_Friday-WorkingHours-Afternoon-DDos"
+  ],
+  "val_ensemble_weights": {
+    "B6_RidgeResidual": 0.2565,
+    "WM_N4_LSTM": 0.2498,
+    "WM_N6_TRANSFORMER": 0.2502,
+    "WM_N3_GRU_ATTN": 0.2435
+  },
+  "db_integrity": "ok",
+  "parquet_rows": 2983,
+  "pytest_summary": "749 passed, 0 failed, 0 skipped, 42 warnings in 180.61s",
+  "playwright_summary": "6/6 passed; ports_released=True; viewports=[{'viewport': '1920x1080', 'ok': True, 'horizontal_overflow': False}, {'viewport': '1366x768', 'ok': True, 'horizontal_overflow': False}, {'viewport': '1024x768', 'ok': True, 'horizontal_overflow': False}, {'viewport': '390x844', 'ok': True, 'horizontal_overflow': False}]",
+  "artifacts_matched": 9
+}

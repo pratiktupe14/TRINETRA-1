@@ -1,0 +1,89 @@
+{
+  "B6_RidgeResidual": [
+    {
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.7754,
+      "coverage_gap": -0.0246,
+      "interval_half_width": 0.875567,
+      "interval_full_width": 1.751134,
+      "n_cal": 835240,
+      "n_eval": 835240
+    },
+    {
+      "nominal_coverage": 0.9,
+      "empirical_coverage": 0.8734,
+      "coverage_gap": -0.0266,
+      "interval_half_width": 1.407469,
+      "interval_full_width": 2.814938,
+      "n_cal": 835240,
+      "n_eval": 835240
+    },
+    {
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.9407,
+      "coverage_gap": -0.0093,
+      "interval_half_width": 2.282167,
+      "interval_full_width": 4.564333,
+      "n_cal": 835240,
+      "n_eval": 835240
+    }
+  ],
+  "WM_N4_LSTM": [
+    {
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.8499,
+      "coverage_gap": 0.0499,
+      "interval_half_width": 0.741568,
+      "interval_full_width": 1.483135,
+      "n_cal": 835240,
+      "n_eval": 835240
+    },
+    {
+      "nominal_coverage": 0.9,
+      "empirical_coverage": 0.9225,
+      "coverage_gap": 0.0225,
+      "interval_half_width": 1.248687,
+      "interval_full_width": 2.497374,
+      "n_cal": 835240,
+      "n_eval": 835240
+    },
+    {
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.9658,
+      "coverage_gap": 0.0158,
+      "interval_half_width": 2.323263,
+      "interval_full_width": 4.646526,
+      "n_cal": 835240,
+      "n_eval": 835240
+    }
+  ],
+  "WM_N6_TRANSFORMER": [
+    {
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.8296,
+      "coverage_gap": 0.0296,
+      "interval_half_width": 0.784561,
+      "interval_full_width": 1.569123,
+      "n_cal": 835240,
+      "n_eval": 835240
+    },
+    {
+      "nominal_coverage": 0.9,
+      "empirical_coverage": 0.9151,
+      "coverage_gap": 0.0151,
+      "interval_half_width": 1.240348,
+      "interval_full_width": 2.480697,
+      "n_cal": 835240,
+      "n_eval": 835240
+    },
+    {
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.9621,
+      "coverage_gap": 0.0121,
+      "interval_half_width": 2.12641,
+      "interval_full_width": 4.25282,
+      "n_cal": 835240,
+      "n_eval": 835240
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "attribution": {
+    "total_abs_delta": 52.4943,
+    "top_features": [
+      {
+        "index": 219,
+        "feature": "bwd_pkt_len_min_last",
+        "current": 2.125,
+        "forecast": 1.3526,
+        "delta": -0.7724,
+        "share_pct": 1.47
+      },
+      {
+        "index": 227,
+        "feature": "flow_iat_min_last",
+        "current": 1.9829,
+        "forecast": 1.393,
+        "delta": -0.5899,
+        "share_pct": 1.12
+      },
+      {
+        "index": 21,
+        "feature": "bwd_pkt_len_max_std",
+        "current": -1.4795,
+        "forecast": -0.9055,
+        "delta": 0.574,
+        "share_pct": 1.09
+      },
+      {
+        "index": 179,
+        "feature": "fwd_urg_flags_max",
+        "current": 0.0,
+        "forecast": 0.5716,
+        "delta": 0.5716,
+        "share_pct": 1.09
+      },
+      {
+        "index": 96,
+        "feature": "pkt_len_max_std",
+        "current": -1.5481,
+        "forecast": -1.0025,
+        "delta": 0.5456,
+        "share_pct": 1.04
+      },
+      {
+        "index": 106,
+        "feature": "pkt_len_std_std",
+        "current": -1.8304,
+        "forecast": -1.2968,
+        "delta": 0.5336,
+        "share_pct": 1.02
+      },
+      {
+        "index": 260,
+        "feature": "pkt_len_skew_mean",
+        "current": 0.0,
+        "forecast": 0.5319,
+        "delta": 0.5319,
+        "share_pct": 1.01
+      },
+      {
+        "index": 64,
+        "feature": "flow_packets_per_s_trend",
+        "current": -0.152,
+        "forecast": 0.3738,
+        "delta": 0.5258,
+        "share_pct": 1.0
+      },
+      {
+        "index": 224,
+        "feature": "bwd_pkt_len_var_mean",
+        "current": -0.8307,
+        "forecast": -0.306,
+        "delta": 0.5247,
+        "share_pct": 1.0
+      },
+      {
+        "index": 269,
+        "feature": "endpoint_udp_ratio",
+        "current": 0.0,
+        "forecast": -0.5157,
+        "delta": -0.5157,
+        "share_pct": 0.98
+      }
+    ],
+    "group_contributions": [
+      {
+        "group": "CONTINUOUS_TRAFFIC",
+        "dims": 150,
+        "mean_abs_delta": 0.19131,
+        "share_pct": 54.67
+      },
+      {
+        "group": "TCP_FLAGS",
+        "dims": 48,
+        "mean_abs_delta": 0.10589,
+        "share_pct": 9.68
+      },
+      {
+        "group": "SHAPE_DISTRIBUTION",
+        "dims": 66,
+        "mean_abs_delta": 0.22283,
+        "share_pct": 28.02
+      },
+      {
+        "group": "ENDPOINT_DERIVED",
+        "dims": 6,
+        "mean_abs_delta": 0.32218,
+        "share_pct": 3.68
+      },
+      {
+        "group": "MACRO_INDICATORS",
+        "dims": 10,
+        "mean_abs_delta": 0.20749,
+        "share_pct": 3.95
+      }
+    ],
+    "causality_claimed": false,
+    "mitre_mapping_status": "SPECULATIVE_STATISTICAL_ONLY_NOT_CONFIRMED_ATTACK",
+    "human_summary": "Largest projected state shift in bwd_pkt_len_min_last (delta=-0.772, 1.47% share); statistical forecast only, not root-cause proof."
+  },
+  "seed_stability": {
+    "spearman_rho": 0.6208,
+    "p_value": 0.0,
+    "status": "COMPUTED"
+  }
+}

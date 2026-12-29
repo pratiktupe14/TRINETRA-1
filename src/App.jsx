@@ -270,6 +270,10 @@ const PwmRidgeResearchPage = lazy(() => import('./pages/predictive_world_model/P
 const PwmMultiHorizonPage = lazy(() => import('./pages/predictive_world_model/PwmMultiHorizonPage'));
 const PwmExternalGenPage = lazy(() => import('./pages/predictive_world_model/PwmExternalGenPage'));
 const PwmNeuralReadinessPage = lazy(() => import('./pages/predictive_world_model/PwmNeuralReadinessPage'));
+const PwmEarlyWarningPage = lazy(() => import('./pages/predictive_world_model/PwmEarlyWarningPage'));
+const PwmUncertaintyPage = lazy(() => import('./pages/predictive_world_model/PwmUncertaintyPage'));
+const PwmAttributionPage = lazy(() => import('./pages/predictive_world_model/PwmAttributionPage'));
+const PwmDigitalTwinPage = lazy(() => import('./pages/predictive_world_model/PwmDigitalTwinPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1096,6 +1100,14 @@ export default function App() {
         return <PwmExternalGenPage refreshSignal={refreshSignal} />;
       case 'pwm_neural_readiness':
         return <PwmNeuralReadinessPage refreshSignal={refreshSignal} />;
+      case 'pwm_early_warning':
+        return <PwmEarlyWarningPage refreshSignal={refreshSignal} />;
+      case 'pwm_uncertainty':
+        return <PwmUncertaintyPage refreshSignal={refreshSignal} />;
+      case 'pwm_attribution':
+        return <PwmAttributionPage refreshSignal={refreshSignal} />;
+      case 'pwm_digital_twin':
+        return <PwmDigitalTwinPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

@@ -1,0 +1,21 @@
+{
+  "latency_benchmarks": [
+    {
+      "n_records": 100,
+      "ridge_k1_ms": 0.985,
+      "throughput_rps": 101491.9
+    },
+    {
+      "n_records": 1000,
+      "ridge_k1_ms": 2.205,
+      "throughput_rps": 453411.9
+    },
+    {
+      "n_records": 10000,
+      "ridge_k1_ms": 14.147,
+      "throughput_rps": 706863.6
+    }
+  ],
+  "total_duration_ms": 7102.58,
+  "peak_rss_mb": 925.99
+}

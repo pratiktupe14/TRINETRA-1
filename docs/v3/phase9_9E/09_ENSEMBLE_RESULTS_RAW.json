@@ -1,0 +1,298 @@
+{
+  "weights": {
+    "B6_RidgeResidual": 0.2565,
+    "WM_N4_LSTM": 0.2498,
+    "WM_N6_TRANSFORMER": 0.2502,
+    "WM_N3_GRU_ATTN": 0.2435
+  },
+  "results": [
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 1,
+      "mae": 0.651546,
+      "persistence_mae": 0.705293,
+      "imp_vs_persist_pct": 7.62,
+      "mase": 0.913
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 10,
+      "mae": 0.84643,
+      "persistence_mae": 1.027034,
+      "imp_vs_persist_pct": 17.59,
+      "mase": 1.186
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.592346,
+      "persistence_mae": 0.600526,
+      "imp_vs_persist_pct": 1.36,
+      "mase": 0.83
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.80614,
+      "persistence_mae": 0.874026,
+      "imp_vs_persist_pct": 7.77,
+      "mase": 1.1296
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.517877,
+      "persistence_mae": 0.418281,
+      "imp_vs_persist_pct": -23.81,
+      "mase": 0.7257
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.803157,
+      "persistence_mae": 0.754103,
+      "imp_vs_persist_pct": -6.5,
+      "mase": 1.1254
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 1,
+      "mae": 0.724384,
+      "persistence_mae": 0.637022,
+      "imp_vs_persist_pct": -13.71,
+      "mase": 1.015
+    },
+    {
+      "ensemble": "Ensemble_EqualWeight",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 10,
+      "mae": 0.811848,
+      "persistence_mae": 0.67202,
+      "imp_vs_persist_pct": -20.81,
+      "mase": 1.1376
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 1,
+      "mae": 0.651466,
+      "persistence_mae": 0.705293,
+      "imp_vs_persist_pct": 7.63,
+      "mase": 0.9128
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 10,
+      "mae": 0.846018,
+      "persistence_mae": 1.027034,
+      "imp_vs_persist_pct": 17.63,
+      "mase": 1.1854
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.592591,
+      "persistence_mae": 0.600526,
+      "imp_vs_persist_pct": 1.32,
+      "mase": 0.8303
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.806284,
+      "persistence_mae": 0.874026,
+      "imp_vs_persist_pct": 7.75,
+      "mase": 1.1298
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.518887,
+      "persistence_mae": 0.418281,
+      "imp_vs_persist_pct": -24.05,
+      "mase": 0.7271
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.803975,
+      "persistence_mae": 0.754103,
+      "imp_vs_persist_pct": -6.61,
+      "mase": 1.1265
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 1,
+      "mae": 0.724311,
+      "persistence_mae": 0.637022,
+      "imp_vs_persist_pct": -13.7,
+      "mase": 1.0149
+    },
+    {
+      "ensemble": "Ensemble_ValWeighted",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 10,
+      "mae": 0.812284,
+      "persistence_mae": 0.67202,
+      "imp_vs_persist_pct": -20.87,
+      "mase": 1.1382
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 1,
+      "mae": 0.659239,
+      "persistence_mae": 0.705293,
+      "imp_vs_persist_pct": 6.53,
+      "mase": 0.9237
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 10,
+      "mae": 0.847793,
+      "persistence_mae": 1.027034,
+      "imp_vs_persist_pct": 17.45,
+      "mase": 1.1879
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.610933,
+      "persistence_mae": 0.600526,
+      "imp_vs_persist_pct": -1.73,
+      "mase": 0.856
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.820229,
+      "persistence_mae": 0.874026,
+      "imp_vs_persist_pct": 6.16,
+      "mase": 1.1493
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.563243,
+      "persistence_mae": 0.418281,
+      "imp_vs_persist_pct": -34.66,
+      "mase": 0.7892
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.843098,
+      "persistence_mae": 0.754103,
+      "imp_vs_persist_pct": -11.8,
+      "mase": 1.1814
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 1,
+      "mae": 0.736557,
+      "persistence_mae": 0.637022,
+      "imp_vs_persist_pct": -15.63,
+      "mase": 1.0321
+    },
+    {
+      "ensemble": "Ensemble_Ridge_LSTM",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 10,
+      "mae": 0.842635,
+      "persistence_mae": 0.67202,
+      "imp_vs_persist_pct": -25.39,
+      "mase": 1.1807
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 1,
+      "mae": 0.670718,
+      "persistence_mae": 0.705293,
+      "imp_vs_persist_pct": 4.9,
+      "mase": 0.9398
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "Wednesday_PREV_EVAL",
+      "horizon": 10,
+      "mae": 0.849502,
+      "persistence_mae": 1.027034,
+      "imp_vs_persist_pct": 17.29,
+      "mase": 1.1903
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.626231,
+      "persistence_mae": 0.600526,
+      "imp_vs_persist_pct": -4.28,
+      "mase": 0.8775
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "Thursday_WebAttacks_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.834906,
+      "persistence_mae": 0.874026,
+      "imp_vs_persist_pct": 4.48,
+      "mase": 1.1699
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 1,
+      "mae": 0.594624,
+      "persistence_mae": 0.418281,
+      "imp_vs_persist_pct": -42.16,
+      "mase": 0.8332
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "Friday_DDos_UNTOUCHED",
+      "horizon": 10,
+      "mae": 0.880974,
+      "persistence_mae": 0.754103,
+      "imp_vs_persist_pct": -16.82,
+      "mase": 1.2344
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 1,
+      "mae": 0.763029,
+      "persistence_mae": 0.637022,
+      "imp_vs_persist_pct": -19.78,
+      "mase": 1.0692
+    },
+    {
+      "ensemble": "Ensemble_Ridge_Transformer",
+      "dataset": "CSE18_EXTERNAL",
+      "horizon": 10,
+      "mae": 0.898507,
+      "persistence_mae": 0.67202,
+      "imp_vs_persist_pct": -33.7,
+      "mase": 1.259
+    }
+  ]
+}

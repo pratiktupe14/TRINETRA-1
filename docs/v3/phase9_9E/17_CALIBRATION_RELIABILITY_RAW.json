@@ -1,0 +1,43 @@
+{
+  "status": "CALIBRATION_EVALUATED",
+  "brier_score": 0.3369,
+  "ece": 0.4564,
+  "n_samples": 2983,
+  "bins": [
+    {
+      "bin_lo": 0.2,
+      "bin_hi": 0.3,
+      "count": 56,
+      "mean_pred": 0.277,
+      "empirical_rate": 0.9821
+    },
+    {
+      "bin_lo": 0.3,
+      "bin_hi": 0.4,
+      "count": 365,
+      "mean_pred": 0.3565,
+      "empirical_rate": 0.9014
+    },
+    {
+      "bin_lo": 0.4,
+      "bin_hi": 0.5,
+      "count": 499,
+      "mean_pred": 0.4584,
+      "empirical_rate": 0.7655
+    },
+    {
+      "bin_lo": 0.5,
+      "bin_hi": 0.6,
+      "count": 1277,
+      "mean_pred": 0.5552,
+      "empirical_rate": 0.1832
+    },
+    {
+      "bin_lo": 0.6,
+      "bin_hi": 0.7,
+      "count": 786,
+      "mean_pred": 0.632,
+      "empirical_rate": 0.0025
+    }
+  ]
+}

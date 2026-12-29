@@ -669,7 +669,11 @@ export const NAV_GROUPS = [
       { id: 'pwm_ridge_research', label: 'Ridge Forecasting Research', icon: Activity, description: 'Bounded multivariate Ridge direct & residual state-delta models' },
       { id: 'pwm_multi_horizon', label: 'Multi-Horizon Forecast Explorer', icon: Activity, description: 'K=1, 3, 5, 10 exact MASE & persistence-relative metrics' },
       { id: 'pwm_external_gen', label: 'External Generalization', icon: Activity, description: 'Top-15 error dimensions & cross-dataset attribution' },
-      { id: 'pwm_neural_readiness', label: 'Neural Training Readiness', icon: Activity, description: 'Phase 9.9D mathematical estimates ONLY (NO neural training run)' },
+      { id: 'pwm_neural_readiness', label: 'Neural World Model Lab', icon: Activity, description: 'Phase 9.9D CPU-trained neural architectures × 3 seeds' },
+      { id: 'pwm_early_warning', label: 'Early Warning Evaluation', icon: Activity, description: 'Phase 9.9E untouched holdouts, episodes & lead steps' },
+      { id: 'pwm_uncertainty', label: 'Uncertainty & Calibration', icon: Activity, description: 'Conformal 80/90/95% intervals, Brier/ECE, PSI & bootstrap CIs' },
+      { id: 'pwm_attribution', label: 'State-Delta Attribution', icon: Activity, description: '280-D feature-group decomposition & seed Spearman stability' },
+      { id: 'pwm_digital_twin', label: 'Predictive Digital Twin', icon: Activity, description: 'OBSERVED vs PREDICTED timelines & CyberHeal advisories' },
     ],
   },
 ];

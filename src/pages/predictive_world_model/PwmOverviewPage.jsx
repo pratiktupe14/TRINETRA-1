@@ -21,7 +21,7 @@ export default function PwmOverviewPage({ refreshSignal }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">Predictive World Model Research</h1>
-          <p className="text-xs text-slate-500">Phase {ov?.phase || '9.9B-9.9C'} • CPU-only baselines • SAFE_MODE=True • Phase 9.9D GPU training NOT started</p>
+          <p className="text-xs text-slate-500">Phase 9.9B–9.9E • CPU-trained models &amp; evaluation • SAFE_MODE=True • GPU BLOCKED_RESOURCE</p>
         </div>
         <span className="px-2.5 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-xs font-mono font-semibold">
           GPU Training: {ov?.gpu_training_activated ? 'ACTIVE' : 'DISABLED'}

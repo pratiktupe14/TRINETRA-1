@@ -1,0 +1,25 @@
+{
+  "twin_snapshot_id": "ptwin_b366b69b55574a",
+  "schema_version": "predictive-twin-v3.9e",
+  "session_id": "CIC17_Friday-WorkingHours-Afternoon-DDos",
+  "model_id": "WM_N4_LSTM",
+  "issuance_step": 57,
+  "target_step": 67,
+  "forecast_horizon_steps": 10,
+  "observed_timeline": {
+    "step": 57,
+    "risk_score": 0.72218,
+    "evidence_class": "OBSERVED"
+  },
+  "predicted_timeline": {
+    "step": 67,
+    "risk_score": 0.39749,
+    "risk_delta": -0.32469,
+    "evidence_class": "PREDICTED"
+  },
+  "uncertainty": 1.24869,
+  "model_disagreement": 0.18525,
+  "explanation": "Largest projected state shift in bwd_pkt_len_min_last (delta=-0.772, 1.47% share); statistical forecast only, not root-cause proof.",
+  "research_only": true,
+  "captured_at_utc": "2026-12-29T13:34:56Z"
+}

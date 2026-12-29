@@ -1,0 +1,23 @@
+{
+  "Mon_to_Wed": {
+    "n_active_cols_checked": 221,
+    "mean_psi": 0.0491,
+    "max_psi": 0.8474,
+    "cols_significant_shift_gte_025": 2,
+    "shift_status": "STABLE"
+  },
+  "Mon_to_Fri_DDos": {
+    "n_active_cols_checked": 221,
+    "mean_psi": 0.798,
+    "max_psi": 2.5103,
+    "cols_significant_shift_gte_025": 162,
+    "shift_status": "SIGNIFICANT_SHIFT"
+  },
+  "Mon_to_CSE18": {
+    "n_active_cols_checked": 221,
+    "mean_psi": 2.545,
+    "max_psi": 7.8257,
+    "cols_significant_shift_gte_025": 207,
+    "shift_status": "SIGNIFICANT_SHIFT"
+  }
+}
