@@ -269,7 +269,7 @@ class DetectionRepository:
                         json.dumps(r["tags"]), r["folder_bucket"], r["relative_path"],
                         r["license"], int(r["is_duplicate"]), int(r["is_deprecated"]),
                         int(r["has_sequence_logic"]), int(r["action_suppressed_count"]),
-                        r["compile_status"], r["raw_snippet"][:4000],
+                        r["compile_status"], r["raw_snippet"][:8000],
                         json.dumps(r["metadata_json"]),
                     )
                     for r in rules

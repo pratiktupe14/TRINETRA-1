@@ -1,0 +1,23 @@
+method,path,operator_auth,purpose
+GET,/api/v3/detection/overview,No (read-only),"KPIs, engine status, coverage summary"
+GET,/api/v3/detection/sources,No (read-only),"Source trust, hashes, license, quarantine"
+POST,/api/v3/detection/catalog/rebuild,Yes (401),Idempotent full catalog rebuild
+GET,/api/v3/detection/rules,No (read-only),Bounded searchable rule catalog
+GET,/api/v3/detection/rules/{rule_uid},No (read-only),Rule detail & raw snippet
+GET,/api/v3/detection/coverage,No (read-only),8-denominator KG ATT&CK audit
+GET,/api/v3/detection/replay/runs,No (read-only),Replay history & state histogram
+POST,/api/v3/detection/replay/run,Yes (401),Authorized offline fixture replay
+POST,/api/v3/detection/yara/fixture-test,Yes (401),In-memory synthetic YARA fixture scan
+GET,/api/v3/detection/alerts,No (read-only),Paginated alert queue & state counts
+GET,/api/v3/detection/alerts/{alert_id},No (read-only),Alert evidence & transition audit
+POST,/api/v3/detection/alerts/{alert_id}/transition,Yes (401),11-state lifecycle transition w/ rationale
+GET,/api/v3/detection/suppressions,No (read-only),List suppression rules
+POST,/api/v3/detection/suppressions,Yes (401),Create time-bounded suppression
+DELETE,/api/v3/detection/suppressions/{suppression_id},Yes (401),Revoke suppression
+GET,/api/v3/detection/custom-rules,No (read-only),List sandboxed custom drafts
+POST,/api/v3/detection/custom-rules/validate,Yes (401),Validate Sigma/YARA draft
+GET,/api/v3/detection/cyberheal/packets,No (read-only),List advisory packets
+POST,/api/v3/detection/cyberheal/bridge,Yes (401),Build Guardian-isolated packet
+GET,/api/v3/detection/event-adapters,No (read-only),15 event adapter compatibility matrix
+GET,/api/v3/detection/events/sample,Yes (401),Bounded redacted LogHub/LANL preview
+GET,/api/v3/detection/correlation/groups,No (read-only),Out-of-order time-window alert groups

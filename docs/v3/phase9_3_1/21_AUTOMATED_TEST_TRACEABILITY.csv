@@ -1,0 +1,11 @@
+test_file,test_name,covers
+tests/test_phase9_3_detection_engineering.py,test_sigma_pysigma_and_yara_validation,pySigma + YARA validation
+tests/test_phase9_3_detection_engineering.py,test_catalog_replay_dedup_alerts_coverage_and_bridge,"Catalog, replay, dedup, KG, bridge"
+tests/test_phase9_3_detection_engineering.py,test_detection_api_auth_and_isolation,HTTP 401 mutations
+tests/test_phase9_3_detection_engineering.py,test_real_dataset_sqlite_catalog_present,Real DB integrity
+tests/test_phase9_3_1_hardening.py,test_strict_boolean_sigma_fixes_false_positive_and_6_states,GUP.exe FP fix + 6 eval states
+tests/test_phase9_3_1_hardening.py,test_event_adapters_redaction_and_missing_fields,LogHub/LANL/JSON/CSV + redaction
+tests/test_phase9_3_1_hardening.py,test_indicator_expiry_and_out_of_order_correlation,Expired IOC + time-window correlation
+tests/test_phase9_3_1_hardening.py,test_full_10_state_alert_lifecycle_and_suppression_expiry,11-state lifecycle + suppression expiry
+tests/test_phase9_3_1_hardening.py,test_real_catalog_elastic_quarantine_and_coverage_reconciliation,Elastic quarantine + 8 REVOKED math
+tests/test_phase9_3_1_hardening.py,test_new_phase9_3_1_api_endpoints,New 9.3.1 routes + 401 /events/sample

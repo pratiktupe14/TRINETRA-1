@@ -1,0 +1,16 @@
+dataset,path,available,product,category,normalized_fields,missing_fields,timestamp_compatible,label_availability,rule_compatibility
+loghub_windows,03_system_intelligence/loghub_windows/Windows_2k.txt,True,windows,system_log,"Timestamp, Level, Component, Message","EventID, Image, CommandLine, ParentImage, User","No (CBS log, not Sysmon)",UNLABELED,Low (schema gap for process_creation rules)
+loghub_linux,03_system_intelligence/loghub_linux/Linux_2k.txt,True,linux,system,"Timestamp, Host, Service, ProcessId, Message","CommandLine, Image, ParentImage",Partial (syslog),UNLABELED,Medium (syslog keyword rules)
+loghub_openssh,03_system_intelligence/loghub_openssh/OpenSSH_2k.log.txt,True,linux,authentication,"Timestamp, Host, ProcessId, Message","CommandLine, ParentImage, SourceIp(some)",Partial (sshd),UNLABELED,Medium (SSH auth rules)
+loghub_apache,03_system_intelligence/loghub_apache/Apache_2k.txt,True,apache,webserver,"Timestamp, Level, Message","ClientIp, HttpMethod, Uri, StatusCode",Partial (error log),UNLABELED,Low-Medium
+loghub_openstack,03_system_intelligence/loghub_openstack/OpenStack_2k.log.txt,True,openstack,application,Message,"Timestamp_ISO, User, Action",Limited,UNLABELED,Low
+loghub_hdfs,03_system_intelligence/loghub_hdfs/HDFS_2k.log.txt,True,hdfs,application,Message,"Timestamp_ISO, BlockId_parsed",Limited,UNLABELED,Low
+loghub_hadoop,03_system_intelligence/loghub_hadoop/Hadoop_2k.log.txt,True,hadoop,application,Message,"Timestamp_ISO, JobId",Limited,UNLABELED,Low
+loghub_bgl,03_system_intelligence/loghub_bgl/BGL_2k.log.txt,True,bgl,application,Message,"Timestamp_ISO, Node",Limited,UNLABELED,Low
+lanl_auth,02_identity_security/lanl/authentication/auth.txt.gz,True,windows,authentication,"RelativeTime, SourceUser, DestUser, SourceComputer, DestComputer, AuthType, LogonType, Orientation, Status","EventID, CommandLine, AbsoluteTimestamp",Partial,SEPARATE_REDTEAM_FILE,Medium (bounded streaming only)
+lanl_proc,02_identity_security/lanl/processes/proc.txt.gz,True,windows,process_creation,"RelativeTime, User, Computer, ProcessName, StartEnd","CommandLine, ParentImage, Hashes, AbsoluteTimestamp",Partial (Image missing full path),UNLABELED,Low-Medium (INSUFFICIENT_FIELDS on CommandLine rules)
+lanl_dns,02_identity_security/lanl/dns/dns.txt.gz,True,network,dns_query,"RelativeTime, SourceComputer, ResolvedComputer","QueryName_FQDN, RecordType, AnswerIp",Limited,UNLABELED,Low
+lanl_flows,02_identity_security/lanl/network_flows/flows.txt.gz,True,network,network_connection,"RelativeTime, Duration, SourceComputer, SourcePort, DestComputer, DestPort, Protocol, PacketCount, ByteCount","Image, CommandLine, AbsoluteTimestamp",Partial,UNLABELED,Medium (flow metadata only)
+authorized_json,runtime_api_payload,True,multi,configurable,All caller-supplied fields (redacted),Caller-dependent,Yes,OPTIONAL_CALLER_LABEL,High (when required fields present)
+authorized_csv,runtime_api_payload,True,multi,configurable,All CSV columns (redacted),Caller-dependent,Yes,UNLABELED,Medium-High
+benign_synthetic,in_memory_fixture,True,windows/linux,process_creation,"Image, OriginalFileName, CommandLine, ParentImage, User",None for supported subset,Yes,INDEPENDENT_SYNTHETIC_LABEL,High (fixture validation only)

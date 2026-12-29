@@ -1,0 +1,202 @@
+{
+  "generated_utc": "2026-12-29T05:34:03Z",
+  "catalog_build": {
+    "sources_registered": 4,
+    "rules_indexed": 6124,
+    "attack_links_indexed": 7426,
+    "elapsed_ms": 13025.95,
+    "summary": {
+      "sigma_hq": {
+        "parsed_files": 3156,
+        "unique_ids": 3156,
+        "duplicate_ids": 0,
+        "parse_errors": 0,
+        "pysigma_ast_validated": 3156,
+        "pysigma_ast_warnings": 0,
+        "supported_boolean_rules": 2786,
+        "pysigma_version": "1.5.1"
+      },
+      "elastic_protection": {
+        "toml_total": 1341,
+        "toml_unique_ids": 1332,
+        "toml_duplicate_ids": 9,
+        "toml_parse_errors": 0,
+        "kill_process_actions_suppressed": 1984,
+        "yara_files": 1074,
+        "yara_rule_defs": 3154,
+        "yara_max_last_modified": "2026-12-14",
+        "quarantined": true,
+        "yara_sample_compile": {
+          "compiled_ok": 0,
+          "compiled_errors": 0,
+          "tested": 0
+        }
+      },
+      "yara_community": {
+        "non_index_files": 553,
+        "total_rule_defs": 12950,
+        "compiled_ok": 479,
+        "compiled_errors": 7,
+        "skipped_unsupported_module": 1,
+        "yara_python_version": "4.5.4"
+      }
+    }
+  },
+  "full_validation": {
+    "sigma_full": {
+      "elapsed_s": 64.07,
+      "stats": {
+        "total_yml": 3156,
+        "parsed_rules": 3156,
+        "pysigma_ast_ok": 3156,
+        "deprecated_rules": 174
+      },
+      "unique_ids": 3156,
+      "duplicate_ids": 0,
+      "by_folder": {
+        "rules": {
+          "total_yml": 2338,
+          "parsed_rules": 2338,
+          "pysigma_ast_ok": 2338
+        },
+        "rules-emerging-threats": {
+          "total_yml": 475,
+          "parsed_rules": 475,
+          "pysigma_ast_ok": 475
+        },
+        "rules-threat-hunting": {
+          "total_yml": 141,
+          "parsed_rules": 141,
+          "pysigma_ast_ok": 141
+        },
+        "rules-compliance": {
+          "total_yml": 3,
+          "parsed_rules": 3,
+          "pysigma_ast_ok": 3
+        },
+        "rules-placeholder": {
+          "total_yml": 25,
+          "parsed_rules": 25,
+          "pysigma_ast_ok": 25
+        },
+        "deprecated": {
+          "total_yml": 174,
+          "parsed_rules": 174,
+          "pysigma_ast_ok": 174,
+          "pipe_aggregation": 1
+        }
+      },
+      "condition_features": {
+        "quantifier_of": 1244,
+        "boolean_not": 612,
+        "pipe_aggregation": 1,
+        "timeframe": 1
+      },
+      "top_modifiers": {
+        "contains": 3533,
+        "endswith": 2717,
+        "all": 898,
+        "startswith": 521,
+        "re": 171,
+        "windash": 66,
+        "expand": 44,
+        "cidr": 41,
+        "i": 15,
+        "base64offset": 8,
+        "fieldref": 5,
+        "wide": 2,
+        "base64": 1
+      },
+      "top_required_fields": {
+        "Image": 2098,
+        "CommandLine": 1834,
+        "TargetFilename": 583,
+        "EventID": 441,
+        "OriginalFileName": 421,
+        "ParentImage": 351,
+        "ScriptBlockText": 309,
+        "ImageLoaded": 271,
+        "SourceImage": 184,
+        "cs-uri-query": 113,
+        "Provider_Name": 111,
+        "TargetImage": 100,
+        "TargetObject": 100,
+        "ParentCommandLine": 86,
+        "eventName": 79,
+        "cs-method": 78,
+        "type": 72,
+        "ImagePath": 68,
+        "eventSource": 67,
+        "GrantedAccess": 65
+      },
+      "ast_error_samples": []
+    },
+    "yara_community_full": {
+      "elapsed_s": 1.38,
+      "file_counts": {
+        "non_index_files": 553,
+        "compiled_ok_files": 479,
+        "index_files": 13,
+        "deprecated_files": 66,
+        "skipped_unsupported_module_files": 1,
+        "compiled_error_files": 7
+      },
+      "def_counts": {
+        "total_non_index_defs": 12950,
+        "compiled_ok_defs": 12809,
+        "deprecated_defs": 115,
+        "skipped_unsupported_module_defs": 1,
+        "compiled_error_defs": 25
+      },
+      "errors_by_category": {
+        "MISSING_DEPENDENCY_OR_IDENTIFIER": 7,
+        "UNSUPPORTED_MODULE_PREFILTER": 1
+      },
+      "error_samples": [
+        {
+          "file": "rules-master/malware/MALW_Httpsd_ELF.yar",
+          "defs": 3,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 73: undefined identifier \"is__elf\""
+        },
+        {
+          "file": "rules-master/malware/MALW_Mirai_Okiru_ELF.yar",
+          "defs": 1,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 21: undefined identifier \"is__elf\""
+        },
+        {
+          "file": "rules-master/malware/MALW_Mirai_Satori_ELF.yar",
+          "defs": 2,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 34: undefined identifier \"is__elf\""
+        },
+        {
+          "file": "rules-master/malware/MALW_Rebirth_Vulcan_ELF.yar",
+          "defs": 4,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 72: undefined identifier \"is__elf\""
+        },
+        {
+          "file": "rules-master/malware/MALW_TinyShell_Backdoor_gen.yar",
+          "defs": 9,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 126: undefined identifier \"is__elf\""
+        },
+        {
+          "file": "rules-master/malware/MALW_Torte_ELF.yar",
+          "defs": 2,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 31: undefined identifier \"is__elf\""
+        },
+        {
+          "file": "rules-master/malware/TOOLKIT_Mandibule.yar",
+          "defs": 4,
+          "category": "MISSING_DEPENDENCY_OR_IDENTIFIER",
+          "error": "line 65: undefined identifier \"is__elf\""
+        }
+      ]
+    },
+    "elastic_completed_official_zips_found": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "generated_utc": "2026-12-29T05:34:03Z",
+  "sigma_hq": {
+    "path": "07_detection_rules/sigma/sigma-master/sigma-master",
+    "status": "FULL_LOCAL_YAML_VERIFIED",
+    "parsed_ast_ok": 3156
+  },
+  "elastic_protection": {
+    "files_preserved_untouched": [
+      "Unconfirmed 692008.crdownload",
+      "Unconfirmed 715650.crdownload"
+    ],
+    "status": "QUARANTINED_UNCONFIRMED_SOURCE",
+    "runtime_compiled": 0
+  },
+  "yara_community": {
+    "path": "07_detection_rules/yara_community/rules-master.zip",
+    "status": "ARCHIVE_ZIP_CRC_OK",
+    "compiled_ok_files": 479
+  }
+}

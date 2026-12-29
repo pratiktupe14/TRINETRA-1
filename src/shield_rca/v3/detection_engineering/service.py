@@ -9,8 +9,10 @@ from typing import Any
 
 from shield_rca.v3.detection_engineering.alert_manager import create_suppression, transition_alert
 from shield_rca.v3.detection_engineering.catalog_builder import build_detection_catalog
+from shield_rca.v3.detection_engineering.correlation import correlate_alerts_by_window, match_offline_indicator
 from shield_rca.v3.detection_engineering.coverage_kg_bridge import compute_attack_coverage
 from shield_rca.v3.detection_engineering.cyberheal_bridge import build_detection_bridge_packet
+from shield_rca.v3.detection_engineering.event_adapters import get_adapter_compatibility_matrix, load_lanl_bounded_sample, load_loghub_sample
 from shield_rca.v3.detection_engineering.replay_engine import run_offline_replay
 from shield_rca.v3.detection_engineering.repository import DetectionRepository
 from shield_rca.v3.detection_engineering.sigma_engine import PYSIGMA_AVAILABLE, PYSIGMA_VERSION, validate_sigma_yaml
@@ -73,7 +75,7 @@ class DetectionEngineeringService:
             "db_path": str(self.db_path),
         }
 
-    def rebuild_catalog(self, *, max_sigma_ast: int = 300, max_yara_compile: int = 250) -> dict[str, Any]:
+    def rebuild_catalog(self, *, max_sigma_ast: int = 3500, max_yara_compile: int = 600) -> dict[str, Any]:
         if not self.dataset_root or not self.dataset_root.exists():
             raise FileNotFoundError("Dataset root is unavailable.")
         return build_detection_catalog(
@@ -156,3 +158,22 @@ class DetectionEngineeringService:
 
     def list_cyberheal_packets(self, limit: int = 50) -> dict[str, Any]:
         return {"items": self.repo.list_cyberheal_packets(limit=limit)}
+
+    def get_event_adapters(self) -> dict[str, Any]:
+        if not self.dataset_root:
+            return {"items": []}
+        return {"items": get_adapter_compatibility_matrix(self.dataset_root)}
+
+    def get_correlated_alert_groups(self, window_seconds: int = 300) -> dict[str, Any]:
+        alerts = self.repo.list_alerts(limit=200)["items"]
+        groups = correlate_alerts_by_window(alerts, window_seconds=window_seconds)
+        return {"window_seconds": window_seconds, "group_count": len(groups), "groups": groups}
+
+    def preview_normalized_events(self, source: str, max_lines: int = 20) -> dict[str, Any]:
+        if not self.dataset_root:
+            return {"source": source, "items": []}
+        if source.startswith("lanl_"):
+            evs = load_lanl_bounded_sample(self.dataset_root, source.replace("lanl_", ""), max_lines=min(max_lines, 50))
+        else:
+            evs = load_loghub_sample(self.dataset_root, source, max_lines=min(max_lines, 50))
+        return {"source": source, "count": len(evs), "items": [e.model_dump() for e in evs]}

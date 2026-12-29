@@ -14,7 +14,7 @@ from typing import Any
 from shield_rca.v3.detection_engineering.alert_manager import compute_alert_fingerprint, matches_suppression
 from shield_rca.v3.detection_engineering.models import AlertState, ReplayEvent
 from shield_rca.v3.detection_engineering.repository import DetectionRepository
-from shield_rca.v3.detection_engineering.sigma_engine import evaluate_sigma_rule_on_event
+from shield_rca.v3.detection_engineering.sigma_engine import evaluate_sigma_rule_detailed, evaluate_sigma_rule_on_event
 from shield_rca.v3.detection_engineering.yara_engine import run_synthetic_yara_scan
 
 
@@ -218,15 +218,20 @@ def run_offline_replay(
     matched_event_ids: set[str] = set()
     event_hits_detail: dict[str, list[str]] = {}
     rule_hit_counts: dict[str, int] = {}
+    status_counts: dict[str, int] = {"MATCH": 0, "NO_MATCH": 0, "INSUFFICIENT_FIELDS": 0, "UNSUPPORTED": 0, "ERROR": 0, "NOT_EVALUATED": 0}
 
     for ev in events:
         for rule in active_rules:
             if rule["logsource_product"] and rule["logsource_product"] != ev.product:
+                status_counts["NOT_EVALUATED"] += 1
                 continue
-            if not rule["raw_snippet"] or len(rule["raw_snippet"]) >= 3490:
-                # Skip truncated YAML snippets so evaluation stays strictly deterministic
+            if not rule["raw_snippet"] or len(rule["raw_snippet"]) >= 7990:
+                status_counts["UNSUPPORTED"] += 1
                 continue
-            if evaluate_sigma_rule_on_event(rule["raw_snippet"], ev.fields):
+            ev_res = evaluate_sigma_rule_detailed(rule["raw_snippet"], ev.fields)
+            st_code = ev_res["status"]
+            status_counts[st_code] = status_counts.get(st_code, 0) + 1
+            if st_code == "MATCH":
                 raw_matches += 1
                 matched_event_ids.add(ev.event_id)
                 event_hits_detail.setdefault(ev.event_id, []).append(rule["title"])
@@ -304,9 +309,12 @@ def run_offline_replay(
         "latency_ms": latency_ms,
         "details_json": {
             "event_hits": {k: v[:5] for k, v in event_hits_detail.items()},
+            "eval_status_counts": status_counts,
             "yara_scan": yara_res,
             "precision": round(tp / max(1, tp + fp_cnt), 4),
             "recall": round(tp / max(1, tp + fn), 4),
+            "specificity": round(tn / max(1, tn + fp_cnt), 4),
+            "balanced_accuracy": round(0.5 * ((tp / max(1, tp + fn)) + (tn / max(1, tn + fp_cnt))), 4),
             "safe_mode": True,
             "host_scan_performed": False,
         },

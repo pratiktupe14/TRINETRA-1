@@ -40,8 +40,8 @@ def build_detection_catalog(
     dataset_root: Path,
     repo: DetectionRepository,
     *,
-    max_sigma_ast: int = 300,
-    max_yara_compile: int = 250,
+    max_sigma_ast: int = 3500,
+    max_yara_compile: int = 600,
 ) -> dict[str, Any]:
     """Ingest all available detection rule sources into isolated SQLite DB."""
     t0 = time.perf_counter()
@@ -93,64 +93,69 @@ def build_detection_catalog(
         })
         summary["sigma_hq"] = st
 
-    # 2. Elastic Protection Artifacts (read-only from ZIP or .crdownload without renaming!)
+    # 2. Elastic Protection Artifacts (QUARANTINED when only .crdownload is available!)
     el_path = find_elastic_archive(dataset_root)
     if el_path:
         er = ingest_elastic_archive(el_path)
-        ey_comp = compile_elastic_yara_sample(el_path, max_compile_test=max_yara_compile)
-        for rec in er["yara_records"]:
-            st_flag = ey_comp["statuses"].get(rec["relative_path"])
-            if st_flag:
-                rec["compile_status"] = st_flag
+        is_cr = el_path.suffix.lower() == ".crdownload"
+        if is_cr:
+            # Section 05: DISABLE further runtime compilation from unconfirmed .crdownload sources
+            ey_comp = {"compiled_ok": 0, "compiled_errors": 0, "tested": 0, "statuses": {}}
+        else:
+            ey_comp = compile_elastic_yara_sample(el_path, max_compile_test=max_yara_compile)
+            for rec in er["yara_records"]:
+                st_flag = ey_comp["statuses"].get(rec["relative_path"])
+                if st_flag:
+                    rec["compile_status"] = st_flag
         all_rules.extend(er["toml_records"])
         all_rules.extend(er["yara_records"])
         all_links.extend(er["attack_links"])
         el_sha = _sha256_file(el_path)
         st = er["stats"]
-        is_cr = el_path.suffix.lower() == ".crdownload"
+        trust_st = "QUARANTINED_UNCONFIRMED_SOURCE" if is_cr else "ARCHIVE_ZIP_CRC_OK"
         sources.append({
             "source_id": "elastic_protection_toml",
-            "display_name": "Elastic Protection Behavior Rules (TOML/EQL)",
+            "display_name": "Elastic Protection Behavior Rules (TOML/EQL — Quarantined)",
             "rule_format": RuleFormat.ELASTIC_TOML_EQL.value,
             "source_path": el_path.relative_to(dataset_root).as_posix(),
             "license": "Elastic License 2.0",
             "commercial_use_status": "RESTRICTED",
-            "integrity_status": "CRC_OK_UNCONFIRMED_CRDOWNLOAD_FILENAME" if is_cr else "ARCHIVE_ZIP_CRC_OK",
+            "integrity_status": trust_st,
             "sha256_or_tree_hash": el_sha,
             "archive_size_bytes": el_path.stat().st_size,
             "rule_files_total": st["toml_total"],
             "unique_rule_count": st["toml_unique_ids"],
             "duplicate_count": st["toml_duplicate_ids"],
-            "compiled_count": st["toml_total"] - st["toml_parse_errors"],
-            "skipped_unsupported_count": st["toml_parse_errors"],
+            "compiled_count": 0 if is_cr else (st["toml_total"] - st["toml_parse_errors"]),
+            "skipped_unsupported_count": st["toml_total"] if is_cr else st["toml_parse_errors"],
             "engine_name": "python-tomllib",
             "engine_version": "stdlib-3.12",
-            "snapshot_info": "EQL behavior rules (9 cross-platform/macos duplicate pairs); read-only",
-            "safety_notes": f"{st['kill_process_actions_suppressed']} kill_process actions SUPPRESSED (SAFE_MODE=True); .lua/.ps1/.py never executed; .crdownload preserved.",
+            "snapshot_info": "QUARANTINED: unconfirmed .crdownload copy (metadata inventory only; 9 dup pairs)",
+            "safety_notes": f"UNCONFIRMED_DOWNLOAD quarantined from trusted rule set; {st['kill_process_actions_suppressed']} kill_process actions SUPPRESSED; .crdownload preserved.",
             "updated_at": now,
         })
         sources.append({
             "source_id": "elastic_protection_yara",
-            "display_name": "Elastic Protection YARA Signatures",
+            "display_name": "Elastic Protection YARA Signatures (Quarantined)",
             "rule_format": RuleFormat.ELASTIC_YARA.value,
             "source_path": el_path.relative_to(dataset_root).as_posix(),
             "license": "Elastic License 2.0",
             "commercial_use_status": "RESTRICTED",
-            "integrity_status": "CRC_OK_UNCONFIRMED_CRDOWNLOAD_FILENAME" if is_cr else "ARCHIVE_ZIP_CRC_OK",
+            "integrity_status": trust_st,
             "sha256_or_tree_hash": el_sha,
             "archive_size_bytes": el_path.stat().st_size,
             "rule_files_total": st["yara_files"],
             "unique_rule_count": st["yara_rule_defs"],
             "duplicate_count": 0,
             "compiled_count": ey_comp["compiled_ok"],
-            "skipped_unsupported_count": ey_comp["compiled_errors"],
+            "skipped_unsupported_count": st["yara_files"] if is_cr else ey_comp["compiled_errors"],
             "engine_name": "yara-python",
             "engine_version": YARA_VERSION,
-            "snapshot_info": f"Max last_modified={st['yara_max_last_modified']} ({ey_comp['tested']} sample-compiled)",
-            "safety_notes": "In-memory compile check only; ZERO host filesystem scanning.",
+            "snapshot_info": f"QUARANTINED: runtime compilation disabled on unconfirmed .crdownload (max lm={st['yara_max_last_modified']})" if is_cr else f"Max last_modified={st['yara_max_last_modified']} ({ey_comp['tested']} compiled)",
+            "safety_notes": "Runtime compilation DISABLED until official confirmed ZIP is verified; ZERO host scan.",
             "updated_at": now,
         })
-        summary["elastic_protection"] = {**st, "yara_sample_compile": {k: v for k, v in ey_comp.items() if k != "statuses"}}
+        summary["elastic_protection"] = {**st, "quarantined": is_cr, "yara_sample_compile": {k: v for k, v in ey_comp.items() if k != "statuses"}}
 
     # 3. YARA Community
     yc_path = find_yara_archive(dataset_root)

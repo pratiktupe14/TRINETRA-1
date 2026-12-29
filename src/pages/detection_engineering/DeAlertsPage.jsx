@@ -37,7 +37,7 @@ export default function DeAlertsPage({ refreshSignal }) {
         </div>
         <select value={stateFilter} onChange={(e) => setStateFilter(e.target.value)} className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
           <option value="">All States</option>
-          {['NEW', 'TRIAGED', 'INVESTIGATING', 'ESCALATED', 'RESOLVED', 'FALSE_POSITIVE', 'SUPPRESSED'].map((s) => (
+          {['NEW', 'TRIAGED', 'UNDER_REVIEW', 'ACKNOWLEDGED', 'CONFIRMED_BY_REVIEW', 'FALSE_POSITIVE', 'BENIGN_EXPECTED', 'DUPLICATE', 'SUPPRESSED', 'RESOLVED', 'CLOSED'].map((s) => (
             <option key={s} value={s}>{s} ({data.counts_by_state?.[s] ?? 0})</option>
           ))}
         </select>
@@ -56,9 +56,10 @@ export default function DeAlertsPage({ refreshSignal }) {
                 <td className="p-3 font-semibold">{a.severity}</td>
                 <td className="p-3"><span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono">{a.state}</span></td>
                 <td className="p-3">{a.hit_count}</td>
-                <td className="p-3 flex gap-1">
+                <td className="p-3 flex flex-wrap gap-1">
                   {a.state === 'NEW' && <button onClick={() => triage(a.alert_id, 'TRIAGED')} className="px-2 py-1 rounded bg-slate-900 text-white text-[10px]">Triage</button>}
-                  {(a.state === 'NEW' || a.state === 'TRIAGED') && <button onClick={() => triage(a.alert_id, 'ESCALATED')} className="px-2 py-1 rounded border border-amber-300 bg-amber-50 text-amber-800 text-[10px]">Escalate</button>}
+                  {(a.state === 'NEW' || a.state === 'TRIAGED') && <button onClick={() => triage(a.alert_id, 'UNDER_REVIEW')} className="px-2 py-1 rounded border border-amber-300 bg-amber-50 text-amber-800 text-[10px]">Review</button>}
+                  {(a.state === 'TRIAGED' || a.state === 'UNDER_REVIEW') && <button onClick={() => triage(a.alert_id, 'FALSE_POSITIVE')} className="px-2 py-1 rounded border border-slate-300 bg-white text-slate-700 text-[10px]">Mark FP</button>}
                 </td>
               </tr>
             ))}

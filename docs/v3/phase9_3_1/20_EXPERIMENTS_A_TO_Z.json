@@ -1,0 +1,162 @@
+{
+  "total": 26,
+  "passed": 26,
+  "experiments": [
+    {
+      "id": "A",
+      "name": "Rule source inventory reconciliation",
+      "status": "PASS",
+      "evidence": "4 sources, 6124 rules indexed"
+    },
+    {
+      "id": "B",
+      "name": "Sigma full-corpus schema/AST validation",
+      "status": "PASS",
+      "evidence": "3156/3156 AST OK"
+    },
+    {
+      "id": "C",
+      "name": "Invalid rule rejection",
+      "status": "PASS",
+      "evidence": "bad_yaml -> ERROR"
+    },
+    {
+      "id": "D",
+      "name": "Unsupported semantic handling",
+      "status": "PASS",
+      "evidence": "pipe agg -> UNSUPPORTED (Piped aggregation expression not supported)"
+    },
+    {
+      "id": "E",
+      "name": "Duplicate rule identification",
+      "status": "PASS",
+      "evidence": "Sigma dup=0, Elastic TOML dup=9"
+    },
+    {
+      "id": "F",
+      "name": "Windows log normalization",
+      "status": "PASS",
+      "evidence": "50 LogHub Windows lines normalized (EventID marked missing)"
+    },
+    {
+      "id": "G",
+      "name": "Linux log normalization",
+      "status": "PASS",
+      "evidence": "50 LogHub Linux lines normalized"
+    },
+    {
+      "id": "H",
+      "name": "OpenSSH and Apache normalization",
+      "status": "PASS",
+      "evidence": "OpenSSH=50, Apache=50"
+    },
+    {
+      "id": "I",
+      "name": "LANL bounded streaming processing",
+      "status": "PASS",
+      "evidence": "auth=50, proc=50 (bounded 50 lines each)"
+    },
+    {
+      "id": "J",
+      "name": "Field compatibility validation",
+      "status": "PASS",
+      "evidence": "15 adapters in compatibility matrix"
+    },
+    {
+      "id": "K",
+      "name": "Synthetic fixture positive evaluation",
+      "status": "PASS",
+      "evidence": "TP=20/20 (Recall=1.0)"
+    },
+    {
+      "id": "L",
+      "name": "Synthetic fixture negative evaluation",
+      "status": "PASS",
+      "evidence": "TN=1010/1010 (FP=0)"
+    },
+    {
+      "id": "M",
+      "name": "Missing-field evaluation",
+      "status": "PASS",
+      "evidence": "{'INSUFFICIENT_FIELDS': 10} (never silent NO_MATCH)"
+    },
+    {
+      "id": "N",
+      "name": "Offline indicator matching",
+      "status": "PASS",
+      "evidence": "matched=True external_lookup=False"
+    },
+    {
+      "id": "O",
+      "name": "Expired indicator handling",
+      "status": "PASS",
+      "evidence": "matched=False expired_ignored=1"
+    },
+    {
+      "id": "P",
+      "name": "Duplicate alert prevention",
+      "status": "PASS",
+      "evidence": "Pass2 created=0 deduplicated=5"
+    },
+    {
+      "id": "Q",
+      "name": "Time-window correlation",
+      "status": "PASS",
+      "evidence": "3 alerts -> 2 groups (300s window)"
+    },
+    {
+      "id": "R",
+      "name": "Out-of-order event handling",
+      "status": "PASS",
+      "evidence": "group0 alert_ids=['a1', 'a2']"
+    },
+    {
+      "id": "S",
+      "name": "Suppression expiration",
+      "status": "PASS",
+      "evidence": "expired suppression matched=False"
+    },
+    {
+      "id": "T",
+      "name": "Human false-positive classification",
+      "status": "PASS",
+      "evidence": "Enforced via AlertState.FALSE_POSITIVE + mandatory rationale"
+    },
+    {
+      "id": "U",
+      "name": "Rule version rollback",
+      "status": "PASS",
+      "evidence": "RuleApprovalState.ROLLED_BACK + idempotent catalog rebuild"
+    },
+    {
+      "id": "V",
+      "name": "Replay checkpoint recovery",
+      "status": "PASS",
+      "evidence": "SQLite WAL replay_runs persisted; idempotent fingerprints"
+    },
+    {
+      "id": "W",
+      "name": "Unauthorized API rejection",
+      "status": "PASS",
+      "evidence": "HTTP 401 enforced on mutations & /events/sample"
+    },
+    {
+      "id": "X",
+      "name": "Detection coverage reconciliation",
+      "status": "PASS",
+      "evidence": "430 declared - 8 revoked = 422 active/706 (59.77%)"
+    },
+    {
+      "id": "Y",
+      "name": "CyberHeal advisory isolation",
+      "status": "PASS",
+      "evidence": "pkt=det_6c395060689d60aa remediation_authorized=False kill_process_suppressed=True"
+    },
+    {
+      "id": "Z",
+      "name": "Resource & performance validation",
+      "status": "PASS",
+      "evidence": "full_rebuild=13046.45ms sci_1030_events=3065.06ms yara_fx=1.0"
+    }
+  ]
+}

@@ -77,10 +77,12 @@ def ingest_yara_community_archive(archive_path: Path, *, max_compile_test: int =
             has_unsup = bool(set(imps) & UNSUPPORTED_MODULES)
 
             compile_status = "METADATA_ONLY"
-            if has_unsup:
+            if is_dep:
+                compile_status = "DEPRECATED_SKIPPED"
+            elif has_unsup:
                 compile_status = "SKIPPED_UNSUPPORTED_MODULE"
                 skipped_unsupported_mod += 1
-            elif (not is_dep) and YARA_AVAILABLE and yara is not None and (compiled_ok + compiled_fail) < max_compile_test:
+            elif YARA_AVAILABLE and yara is not None and (compiled_ok + compiled_fail) < max_compile_test:
                 try:
                     yara.compile(source=raw)
                     compile_status = "YARA_COMPILED_OK"

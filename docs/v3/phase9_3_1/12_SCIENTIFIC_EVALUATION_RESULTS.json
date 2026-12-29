@@ -1,0 +1,54 @@
+{
+  "population": {
+    "varied_benign_events": 1000,
+    "filter_excluded_negative_events": 10,
+    "deterministic_positive_events": 20,
+    "missing_field_events_separate": 10,
+    "total_labeled_events": 1030,
+    "split_bucket": "HELD_OUT_TEST_FIXTURES",
+    "warning": "Synthetic fixture evaluation only \u2014 NOT production endpoint accuracy."
+  },
+  "event_level_metrics": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1010,
+    "precision": 1.0,
+    "precision_wilson_95ci": [
+      0.8389,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_wilson_95ci": [
+      0.8389,
+      1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson_95ci": [
+      0.9962,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "f1": 1.0,
+    "balanced_accuracy": 1.0,
+    "elapsed_ms": 3065.06
+  },
+  "evaluation_states_histogram": {
+    "NO_MATCH": 4100,
+    "MATCH": 20
+  },
+  "missing_field_check_states": {
+    "INSUFFICIENT_FIELDS": 10
+  },
+  "unsupported_rule_check": {
+    "status": "UNSUPPORTED",
+    "matched": false,
+    "reason": "Piped aggregation expression not supported"
+  },
+  "error_rule_check": {
+    "status": "ERROR",
+    "matched": false,
+    "reason": "YAML parse error: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 13:\n    :::invalid: [yaml\n                ^\nexpected ',' or ']', but got '<stream end>'\n  in \"<unicode string>\", line 1, column 18:\n    :::invalid: [yaml\n                     ^"
+  }
+}

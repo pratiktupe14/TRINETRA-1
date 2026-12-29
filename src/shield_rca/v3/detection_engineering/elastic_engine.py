@@ -48,6 +48,9 @@ def ingest_elastic_archive(archive_path: Path) -> dict[str, Any]:
     yara_rule_defs = 0
     max_lm = ""
 
+    is_unconfirmed = archive_path.suffix.lower() == ".crdownload"
+    comp_st_toml = "QUARANTINED_UNCONFIRMED_SOURCE" if is_unconfirmed else "TOMLLIB_PARSED"
+    comp_st_yara = "QUARANTINED_UNCONFIRMED_SOURCE" if is_unconfirmed else "PENDING_COMPILE"
     with zipfile.ZipFile(archive_path, "r") as zf:
         for info in zf.infolist():
             if info.is_dir():
@@ -112,12 +115,14 @@ def ingest_elastic_archive(archive_path: Path) -> dict[str, Any]:
                     "is_deprecated": False,
                     "has_sequence_logic": is_seq,
                     "action_suppressed_count": kill_cnt,
-                    "compile_status": "TOMLLIB_PARSED",
+                    "compile_status": comp_st_toml,
                     "raw_snippet": raw[:3500],
                     "metadata_json": {
                         "version": str(r.get("version") or ""),
                         "eql_event_categories": ev_cats,
                         "action_suppressed_safe_mode": kill_cnt > 0,
+                        "trusted_source": not is_unconfirmed,
+                        "trust_state": "QUARANTINED_UNCONFIRMED_SOURCE" if is_unconfirmed else "TRUSTED_VERIFIED",
                         "references_count": len(r.get("reference") or []),
                     },
                 })
@@ -164,11 +169,13 @@ def ingest_elastic_archive(archive_path: Path) -> dict[str, Any]:
                     "is_deprecated": False,
                     "has_sequence_logic": False,
                     "action_suppressed_count": 0,
-                    "compile_status": "PENDING_COMPILE",
+                    "compile_status": comp_st_yara,
                     "raw_snippet": raw[:3500],
                     "metadata_json": {
                         "rule_defs_in_file": len(defs),
                         "last_modified": m_lm.group(1) if m_lm else "",
+                        "trusted_source": not is_unconfirmed,
+                        "trust_state": "QUARANTINED_UNCONFIRMED_SOURCE" if is_unconfirmed else "TRUSTED_VERIFIED",
                     },
                 })
 

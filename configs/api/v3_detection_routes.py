@@ -228,6 +228,26 @@ async def de_cyberheal_packets(limit: int = Query(default=50, ge=1, le=100)):
     return _svc().list_cyberheal_packets(limit=limit)
 
 
+@v3_detection_router.get("/event-adapters")
+async def de_event_adapters():
+    return _svc().get_event_adapters()
+
+
+@v3_detection_router.get("/events/sample")
+async def de_events_sample(
+    request: Request,
+    source: str = Query(default="loghub_openssh", max_length=40),
+    max_lines: int = Query(default=15, ge=1, le=50),
+):
+    _require_operator_token(request)
+    return _svc().preview_normalized_events(source, max_lines=max_lines)
+
+
+@v3_detection_router.get("/correlation/groups")
+async def de_correlation_groups(window_seconds: int = Query(default=300, ge=10, le=3600)):
+    return _svc().get_correlated_alert_groups(window_seconds=window_seconds)
+
+
 @v3_detection_router.post("/cyberheal/bridge")
 async def de_cyberheal_bridge(body: CyberHealBridgeRequest, request: Request):
     _require_operator_token(request)
