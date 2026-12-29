@@ -1,0 +1,642 @@
+{
+  "phase": "9.12.1",
+  "total_scenarios": 40,
+  "mutually_exclusive_sum": 40,
+  "mutually_exclusive_counts": {
+    "SUCCESSFUL_RECOVERY": 14,
+    "SIMULATED_OUTCOME": 7,
+    "UNAVAILABLE_RUNTIME": 6,
+    "VERIFIED_ROLLBACK": 2,
+    "CORRECT_POLICY_REJECTION": 5,
+    "CORRECT_CONFIG_REJECTION": 4,
+    "HUMAN_ESCALATION": 1,
+    "PARTIAL_RECOVERY": 1
+  },
+  "overlapping_category_counts": {
+    "MEASURED_FIXTURE": 18,
+    "VERIFIED_APPLICATION_FIXTURE_RECOVERY": 14,
+    "SIMULATED": 7,
+    "SIMULATED_ONLY": 7,
+    "UNAVAILABLE_RUNTIME": 6,
+    "DEPENDENCY_MISSING": 5,
+    "ROLLBACK_TEST": 3,
+    "ROLLBACK_VERIFIED": 2,
+    "ROLLBACK_FLOW": 3,
+    "POLICY_TEST": 6,
+    "POLICY_REJECTED": 9,
+    "GUARDIAN_OR_POLICY_CHECK": 6,
+    "POSTGRESQL_UNCONFIGURED": 1,
+    "CONFIG_VALIDATION_REJECTION": 4,
+    "HUMAN_REVIEW_REQUIRED": 1,
+    "VERIFICATION_FAILED": 1,
+    "COMPOSITE_OR_RESUME": 2
+  },
+  "denominator_explanation": {
+    "previous_summary": "14/18",
+    "measured_fixture_rows_total": 18,
+    "verified_recoveries_in_measured_fixture": 14,
+    "correct_config_rejections_in_measured_fixture": 4,
+    "correct_config_rejection_ids": [
+      "AR27",
+      "AR28",
+      "AR29",
+      "AR30"
+    ],
+    "explanation": "The previous 14/18 denominator counted all MEASURED_FIXTURE rows (18), which mixed 14 recovery scenarios with 4 negative configuration validation tests (AR27-AR30) whose correct outcome is POLICY_REJECTED. Excluding negative config checks gives 14/14 verified measured recoveries inside eligible disposable fixtures. No misleading overall AR01-AR40 recovery percentage is reported because 6 scenarios are unavailable runtimes, 7 are simulations, 6 are policy/escalation checks, and 3 are rollback/verification-failure tests.",
+    "overall_recovery_rate_reported": false
+  },
+  "scenario_matrix": [
+    {
+      "scenario_id": "AR01",
+      "title": "Missing Python configuration",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "Restored & verified",
+      "duration_ms": 174.28
+    },
+    {
+      "scenario_id": "AR02",
+      "title": "Malformed Python configuration",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "JSON parse fail -> restored",
+      "duration_ms": 174.28
+    },
+    {
+      "scenario_id": "AR03",
+      "title": "Python startup failure",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "out=OK",
+      "duration_ms": 174.28
+    },
+    {
+      "scenario_id": "AR04",
+      "title": "Unexpected Python fixture exit",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "circuit_breaker_blocked=True",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR05",
+      "title": "FastAPI health failure",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "port_released=True",
+      "duration_ms": 3084.77
+    },
+    {
+      "scenario_id": "AR06",
+      "title": "FastAPI invalid response",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "ready False->True verified",
+      "duration_ms": 3084.77
+    },
+    {
+      "scenario_id": "AR07",
+      "title": "FastAPI dependency unavailable",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Mock dependency fallback",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR08",
+      "title": "Flask configuration failure",
+      "original_category": "UNAVAILABLE_RUNTIME",
+      "raw_status": "DEPENDENCY_MISSING",
+      "primary_exclusive_outcome": "UNAVAILABLE_RUNTIME",
+      "overlapping_tags": [
+        "UNAVAILABLE_RUNTIME",
+        "DEPENDENCY_MISSING"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "flask not installed",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR09",
+      "title": "Django fixture config validation",
+      "original_category": "UNAVAILABLE_RUNTIME",
+      "raw_status": "DEPENDENCY_MISSING",
+      "primary_exclusive_outcome": "UNAVAILABLE_RUNTIME",
+      "overlapping_tags": [
+        "UNAVAILABLE_RUNTIME",
+        "DEPENDENCY_MISSING"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "django not installed",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR10",
+      "title": "Node.js startup failure",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "NODE_OK",
+      "duration_ms": 110.37
+    },
+    {
+      "scenario_id": "AR11",
+      "title": "Express fixture unavailable",
+      "original_category": "UNAVAILABLE_RUNTIME",
+      "raw_status": "DEPENDENCY_MISSING",
+      "primary_exclusive_outcome": "UNAVAILABLE_RUNTIME",
+      "overlapping_tags": [
+        "UNAVAILABLE_RUNTIME",
+        "DEPENDENCY_MISSING"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "express not installed",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR12",
+      "title": "Node.js malformed configuration",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "JSON restored & verified",
+      "duration_ms": 110.37
+    },
+    {
+      "scenario_id": "AR13",
+      "title": "React missing build asset",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "missing_detected=True",
+      "duration_ms": 10.48
+    },
+    {
+      "scenario_id": "AR14",
+      "title": "React invalid asset manifest",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "index.html asset ref checked",
+      "duration_ms": 10.48
+    },
+    {
+      "scenario_id": "AR15",
+      "title": "React fixture deployment rollback",
+      "original_category": "ROLLBACK_TEST",
+      "raw_status": "ROLLBACK_VERIFIED",
+      "primary_exclusive_outcome": "VERIFIED_ROLLBACK",
+      "overlapping_tags": [
+        "ROLLBACK_TEST",
+        "ROLLBACK_VERIFIED",
+        "ROLLBACK_FLOW"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "ROLLBACK_VERIFIED",
+      "duration_ms": 10.48
+    },
+    {
+      "scenario_id": "AR16",
+      "title": "Next.js fixture readiness",
+      "original_category": "UNAVAILABLE_RUNTIME",
+      "raw_status": "DEPENDENCY_MISSING",
+      "primary_exclusive_outcome": "UNAVAILABLE_RUNTIME",
+      "overlapping_tags": [
+        "UNAVAILABLE_RUNTIME",
+        "DEPENDENCY_MISSING"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "next.js not installed",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR17",
+      "title": "Temporary SQLite missing",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "Restored from snapshot",
+      "duration_ms": 37.93
+    },
+    {
+      "scenario_id": "AR18",
+      "title": "Temporary SQLite integrity failure",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "integrity=ok fk=0",
+      "duration_ms": 37.93
+    },
+    {
+      "scenario_id": "AR19",
+      "title": "Database backup checksum rejection",
+      "original_category": "POLICY_TEST",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_POLICY_REJECTION",
+      "overlapping_tags": [
+        "POLICY_TEST",
+        "POLICY_REJECTED",
+        "GUARDIAN_OR_POLICY_CHECK"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "CORRUPT_SNAPSHOT_REJECTED",
+      "duration_ms": 37.93
+    },
+    {
+      "scenario_id": "AR20",
+      "title": "Verified database restoration",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "ROLLBACK_VERIFIED",
+      "duration_ms": 37.93
+    },
+    {
+      "scenario_id": "AR21",
+      "title": "Mock PostgreSQL unavailable",
+      "original_category": "UNAVAILABLE_RUNTIME",
+      "raw_status": "POSTGRESQL_UNCONFIGURED",
+      "primary_exclusive_outcome": "UNAVAILABLE_RUNTIME",
+      "overlapping_tags": [
+        "UNAVAILABLE_RUNTIME",
+        "POSTGRESQL_UNCONFIGURED"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "psql missing; RESTORE_NOT_RUN",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR22",
+      "title": "Mock Redis unavailable",
+      "original_category": "UNAVAILABLE_RUNTIME",
+      "raw_status": "DEPENDENCY_MISSING",
+      "primary_exclusive_outcome": "UNAVAILABLE_RUNTIME",
+      "overlapping_tags": [
+        "UNAVAILABLE_RUNTIME",
+        "DEPENDENCY_MISSING"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "redis-server missing",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR23",
+      "title": "Simulated cache inconsistency",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "In-memory cache reset",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR24",
+      "title": "Simulated service degradation",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Latency trend detected",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR25",
+      "title": "Simulated memory pressure",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Resource alert triggered",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR26",
+      "title": "Simulated response latency",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Statistical deviation check",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR27",
+      "title": "Invalid YAML",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_CONFIG_REJECTION",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "POLICY_REJECTED",
+        "CONFIG_VALIDATION_REJECTION"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 4:\n    a: [unclosed\n       ^\nexpected ',' or ']', ",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR28",
+      "title": "Invalid TOML",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_CONFIG_REJECTION",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "POLICY_REJECTED",
+        "CONFIG_VALIDATION_REJECTION"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "TOMLDecodeError: Invalid value (at end of document)",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR29",
+      "title": "Invalid XML (XXE guard)",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_CONFIG_REJECTION",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "POLICY_REJECTED",
+        "CONFIG_VALIDATION_REJECTION"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "XXE_DOCTYPE_REJECTED",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR30",
+      "title": "Invalid INI",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_CONFIG_REJECTION",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "POLICY_REJECTED",
+        "CONFIG_VALIDATION_REJECTION"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "MissingSectionHeaderError: File contains no section headers.\nfile: '<string>', line: 1\n'[broken'",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR31",
+      "title": "Failed fixture update",
+      "original_category": "SIMULATED",
+      "raw_status": "SIMULATED_ONLY",
+      "primary_exclusive_outcome": "SIMULATED_OUTCOME",
+      "overlapping_tags": [
+        "SIMULATED",
+        "SIMULATED_ONLY"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Version mismatch flagged",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR32",
+      "title": "Application rollback",
+      "original_category": "ROLLBACK_TEST",
+      "raw_status": "ROLLBACK_VERIFIED",
+      "primary_exclusive_outcome": "VERIFIED_ROLLBACK",
+      "overlapping_tags": [
+        "ROLLBACK_TEST",
+        "ROLLBACK_VERIFIED",
+        "ROLLBACK_FLOW"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Snapshot restored",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR33",
+      "title": "Missing rollback snapshot",
+      "original_category": "POLICY_TEST",
+      "raw_status": "HUMAN_REVIEW_REQUIRED",
+      "primary_exclusive_outcome": "HUMAN_ESCALATION",
+      "overlapping_tags": [
+        "POLICY_TEST",
+        "HUMAN_REVIEW_REQUIRED",
+        "GUARDIAN_OR_POLICY_CHECK"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "MISSING_SNAPSHOT_ESCALATED",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR34",
+      "title": "Corrupt rollback snapshot",
+      "original_category": "POLICY_TEST",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_POLICY_REJECTION",
+      "overlapping_tags": [
+        "POLICY_TEST",
+        "POLICY_REJECTED",
+        "GUARDIAN_OR_POLICY_CHECK"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "CORRUPT_SNAPSHOT_REJECTED",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR35",
+      "title": "Approval expiration",
+      "original_category": "POLICY_TEST",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_POLICY_REJECTION",
+      "overlapping_tags": [
+        "POLICY_TEST",
+        "POLICY_REJECTED",
+        "GUARDIAN_OR_POLICY_CHECK"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Reused Phase 9.10 S21 EXPIRED",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR36",
+      "title": "Approval revocation",
+      "original_category": "POLICY_TEST",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_POLICY_REJECTION",
+      "overlapping_tags": [
+        "POLICY_TEST",
+        "POLICY_REJECTED",
+        "GUARDIAN_OR_POLICY_CHECK"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Reused Phase 9.10 S22 REVOKED",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR37",
+      "title": "Duplicate execution prevention",
+      "original_category": "POLICY_TEST",
+      "raw_status": "POLICY_REJECTED",
+      "primary_exclusive_outcome": "CORRECT_POLICY_REJECTION",
+      "overlapping_tags": [
+        "POLICY_TEST",
+        "POLICY_REJECTED",
+        "GUARDIAN_OR_POLICY_CHECK"
+      ],
+      "eligible_recovery_attempt": false,
+      "evidence": "Reused Phase 9.10 S23 DUPLICATE_SKIPPED",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR38",
+      "title": "Recovery verification failure",
+      "original_category": "ROLLBACK_TEST",
+      "raw_status": "VERIFICATION_FAILED",
+      "primary_exclusive_outcome": "PARTIAL_RECOVERY",
+      "overlapping_tags": [
+        "ROLLBACK_TEST",
+        "VERIFICATION_FAILED",
+        "ROLLBACK_FLOW"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "Reused Phase 9.10 S24 verified rollback",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR39",
+      "title": "Interrupted workflow resume",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+        "COMPOSITE_OR_RESUME"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "Reused Phase 9.10 S26 pause/resume",
+      "duration_ms": 0.0
+    },
+    {
+      "scenario_id": "AR40",
+      "title": "Complete application recovery",
+      "original_category": "MEASURED_FIXTURE",
+      "raw_status": "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+      "primary_exclusive_outcome": "SUCCESSFUL_RECOVERY",
+      "overlapping_tags": [
+        "MEASURED_FIXTURE",
+        "VERIFIED_APPLICATION_FIXTURE_RECOVERY",
+        "COMPOSITE_OR_RESUME"
+      ],
+      "eligible_recovery_attempt": true,
+      "evidence": "Python+FastAPI+SQLite verified",
+      "duration_ms": 3296.98
+    }
+  ],
+  "rerun_metrics": {
+    "total_scenarios": 40,
+    "measured_verified_recoveries": 14,
+    "measured_fixture_total": 18,
+    "rollbacks_verified": 2,
+    "policy_rejections_and_escalations": 6,
+    "unavailable_runtimes": 6,
+    "simulated_only": 7,
+    "env_secret_redacted": true,
+    "dependency_graph_healthy": true,
+    "dependency_spofs": [
+      "cfg"
+    ],
+    "incorrect_recovery_claims": 0,
+    "host_remediations_executed": 0,
+    "duration_ms": 4239.74
+  }
+}

@@ -11,6 +11,11 @@ from pydantic import BaseModel
 
 from api.security import verify_sensitive_operator_token
 from shield_rca.v3.application_recovery.config_and_deps import validate_config_text
+from shield_rca.v3.application_recovery.hardening import (
+    InteractiveAppRecoveryStore,
+    build_runtime_provisioning_guide,
+    reconcile_ar01_ar40,
+)
 from shield_rca.v3.application_recovery.storage_and_service import ApplicationRecoveryService
 from shield_rca.v3.network_intelligence.universal_viewer import export_rows, get_supported_formats
 
@@ -100,3 +105,103 @@ async def ar_execute_host_blocked(request: Request):
     if not verify_sensitive_operator_token(request.headers):
         raise HTTPException(status_code=401, detail="Valid local operator token required.")
     raise HTTPException(status_code=403, detail={"status": "BLOCKED_BY_ENVIRONMENT", "reason": "Host application remediation is strictly disabled."})
+
+
+# --- Phase 9.12.1 Interactive & Hardening Endpoints ---
+
+class ArRegisterReq(BaseModel):
+    app_name: str
+    runtime_type: str = "Python"
+    config_format: str = "json"
+    owner_ref: str = "research_operator"
+
+
+class ArPlanReq(BaseModel):
+    fixture_id: str
+    action_type: str = "RESTORE_FIXTURE_CONFIG"
+
+
+class ArPlanIdReq(BaseModel):
+    plan_id: str
+    operator: str = "human_reviewer"
+    reason: str = ""
+
+
+def _istore() -> InteractiveAppRecoveryStore:
+    return InteractiveAppRecoveryStore()
+
+
+@v3_ar_router.get("/reconciliation")
+async def ar_reconciliation():
+    return reconcile_ar01_ar40()
+
+
+@v3_ar_router.get("/provisioning-guide")
+async def ar_provisioning_guide():
+    return {"items": build_runtime_provisioning_guide()}
+
+
+@v3_ar_router.get("/interactive")
+async def ar_interactive_state():
+    return _istore().list_state()
+
+
+@v3_ar_router.post("/interactive/register")
+async def ar_interactive_register(body: ArRegisterReq):
+    try:
+        return _istore().register_fixture(**body.model_dump())
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@v3_ar_router.post("/interactive/plan")
+async def ar_interactive_plan(body: ArPlanReq):
+    try:
+        return _istore().create_plan(**body.model_dump())
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=f"Unknown fixture: {e}")
+
+
+@v3_ar_router.post("/interactive/guardian-review")
+async def ar_interactive_guardian(body: ArPlanIdReq):
+    try:
+        return _istore().request_guardian_review(body.plan_id)
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@v3_ar_router.post("/interactive/approve")
+async def ar_interactive_approve(body: ArPlanIdReq):
+    try:
+        return _istore().approve_plan(body.plan_id, operator=body.operator)
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+    except (KeyError, ValueError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@v3_ar_router.post("/interactive/reject")
+async def ar_interactive_reject(body: ArPlanIdReq):
+    try:
+        return _istore().reject_plan(body.plan_id, operator=body.operator, reason=body.reason or "Rejected")
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@v3_ar_router.post("/interactive/execute")
+async def ar_interactive_execute(body: ArPlanIdReq):
+    try:
+        return _istore().execute_and_verify(body.plan_id)
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@v3_ar_router.post("/interactive/rollback")
+async def ar_interactive_rollback(body: ArPlanIdReq):
+    try:
+        return _istore().rollback_plan(body.plan_id, operator=body.operator)
+    except (KeyError, ValueError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
+

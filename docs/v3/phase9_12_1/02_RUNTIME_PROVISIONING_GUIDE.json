@@ -1,0 +1,67 @@
+[
+  {
+    "runtime": "Python",
+    "current_status": "AVAILABLE",
+    "future_isolated_provisioning": "Already installed in project .venv"
+  },
+  {
+    "runtime": "Node.js",
+    "current_status": "AVAILABLE",
+    "future_isolated_provisioning": "Already installed on host PATH"
+  },
+  {
+    "runtime": "FastAPI",
+    "current_status": "AVAILABLE",
+    "future_isolated_provisioning": "Already installed in project .venv"
+  },
+  {
+    "runtime": "Flask",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated venv: pip install flask (not installed in Phase 9.12.1)"
+  },
+  {
+    "runtime": "Django",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated venv: pip install django (not installed in Phase 9.12.1)"
+  },
+  {
+    "runtime": "Express.js",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated folder: npm install express"
+  },
+  {
+    "runtime": "Next.js",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated folder: npm install next react react-dom"
+  },
+  {
+    "runtime": "React",
+    "current_status": "AVAILABLE",
+    "future_isolated_provisioning": "Already installed in repository package.json"
+  },
+  {
+    "runtime": "SQLite",
+    "current_status": "AVAILABLE",
+    "future_isolated_provisioning": "Built into Python stdlib"
+  },
+  {
+    "runtime": "PostgreSQL",
+    "current_status": "POSTGRESQL_UNCONFIGURED",
+    "future_isolated_provisioning": "Future isolated lab container/instance (POSTGRESQL_UNCONFIGURED today)"
+  },
+  {
+    "runtime": "Redis",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated lab container (no privileged install in this phase)"
+  },
+  {
+    "runtime": "Docker",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated Docker Desktop / Engine setup"
+  },
+  {
+    "runtime": "Nginx",
+    "current_status": "DEPENDENCY_MISSING",
+    "future_isolated_provisioning": "Future isolated container or portable binary"
+  }
+]
