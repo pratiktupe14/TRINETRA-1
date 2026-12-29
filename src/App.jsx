@@ -280,6 +280,12 @@ const AcwmModelLeaderboardPage = lazy(() => import('./pages/action_world_model/A
 const AcwmCounterfactualPage = lazy(() => import('./pages/action_world_model/AcwmCounterfactualPage'));
 const AcwmDecisionTwinPage = lazy(() => import('./pages/action_world_model/AcwmDecisionTwinPage'));
 const AcwmExperimentsAuditPage = lazy(() => import('./pages/action_world_model/AcwmExperimentsAuditPage'));
+const ChoOverviewPage = lazy(() => import('./pages/cyberheal_orchestration/ChoOverviewPage'));
+const ChoAgentsPage = lazy(() => import('./pages/cyberheal_orchestration/ChoAgentsPage'));
+const ChoWorkflowsPage = lazy(() => import('./pages/cyberheal_orchestration/ChoWorkflowsPage'));
+const ChoMessagesPage = lazy(() => import('./pages/cyberheal_orchestration/ChoMessagesPage'));
+const ChoLearningPage = lazy(() => import('./pages/cyberheal_orchestration/ChoLearningPage'));
+const ChoExperimentsPage = lazy(() => import('./pages/cyberheal_orchestration/ChoExperimentsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1126,6 +1132,18 @@ export default function App() {
         return <AcwmDecisionTwinPage refreshSignal={refreshSignal} />;
       case 'acwm_experiments':
         return <AcwmExperimentsAuditPage refreshSignal={refreshSignal} />;
+      case 'cho_overview':
+        return <ChoOverviewPage refreshSignal={refreshSignal} />;
+      case 'cho_agents':
+        return <ChoAgentsPage refreshSignal={refreshSignal} />;
+      case 'cho_workflows':
+        return <ChoWorkflowsPage refreshSignal={refreshSignal} />;
+      case 'cho_messages':
+        return <ChoMessagesPage refreshSignal={refreshSignal} />;
+      case 'cho_learning':
+        return <ChoLearningPage refreshSignal={refreshSignal} />;
+      case 'cho_experiments':
+        return <ChoExperimentsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

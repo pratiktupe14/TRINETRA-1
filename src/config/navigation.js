@@ -688,6 +688,18 @@ export const NAV_GROUPS = [
       { id: 'acwm_experiments', label: 'Controlled Experiments A–Z', icon: Activity, description: 'Measured experiment evidence matrix' },
     ],
   },
+  {
+    id: 'cyberheal_orchestration',
+    label: 'CYBERHEAL ORCHESTRATION',
+    items: [
+      { id: 'cho_overview', label: 'Orchestration Command Centre', icon: Activity, description: 'Phase 9.10 KPIs, safety gates & DB status' },
+      { id: 'cho_agents', label: 'Canonical 14-Agent Registry', icon: Activity, description: 'Full capability matrix (zero duplicates)' },
+      { id: 'cho_workflows', label: 'Governed Workflows (S01–S30)', icon: Activity, description: '24-state transitions & verification results' },
+      { id: 'cho_messages', label: 'Agent Communication Bus', icon: Activity, description: 'Typed messages, dedup & loop guards' },
+      { id: 'cho_learning', label: 'Reflective Learning Records', icon: Activity, description: 'GT eligibility (auto-retrain disabled)' },
+      { id: 'cho_experiments', label: 'Orchestration Experiments A–Z', icon: Activity, description: 'Measured governance & recovery matrix' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

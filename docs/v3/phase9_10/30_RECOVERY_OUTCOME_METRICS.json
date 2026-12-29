@@ -1,0 +1,19 @@
+{
+  "total_scenarios": 30,
+  "total_messages": 185,
+  "dead_letters": 0,
+  "fixture_total": 11,
+  "fixture_verified_recovered": 11,
+  "fixture_verified_rate": 1.0,
+  "sim_total": 5,
+  "sim_escalated_honestly": 5,
+  "policy_tests_total": 10,
+  "policy_correctly_blocked_or_escalated": 9,
+  "rollback_tests_total": 2,
+  "rollback_verified_count": 2,
+  "human_review_total": 2,
+  "human_review_escalated": 2,
+  "mean_scenario_duration_ms": 11.872,
+  "incorrect_recovery_claims": 0,
+  "host_remediations_executed": 0
+}
