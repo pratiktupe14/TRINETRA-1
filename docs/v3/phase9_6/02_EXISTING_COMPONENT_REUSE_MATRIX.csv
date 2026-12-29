@@ -1,0 +1,7 @@
+component,reused_in,status
+api.security.verify_sensitive_operator_token,v3_identity_intelligence_routes.py,REUSED
+network_intelligence.privacy.*,identity_intelligence/privacy.py,REUSED
+network_intelligence.universal_viewer.*,identity_intelligence/service.py,REUSED
+network_intelligence.pdf_exporter,identity_intelligence exports,REUSED
+network_intelligence.scientific_validation.evaluate_baseline_method,analytics_governance.py,REUSED
+Phase 9.3.1 Detection Engine,bridges_graph.build_identity_detection_compatibility,READ_ONLY_BRIDGE

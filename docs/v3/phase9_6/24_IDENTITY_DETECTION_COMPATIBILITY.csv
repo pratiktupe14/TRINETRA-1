@@ -1,0 +1,7 @@
+rule_family,outcome,source
+Sigma OpenSSH Accepted/Failed,MATCH_SUPPORTED,loghub_openssh
+Sigma PAM Unix Failure,MATCH_SUPPORTED,loghub_linux
+Sigma Windows Security 4624/4625,INSUFFICIENT_FIELDS,loghub_windows (CBS)
+Sigma Kerberos/MFA Policy,NOT_EVALUATED,lanl_auth
+Elastic Quarantined Artifacts,UNSUPPORTED,elastic_quarantined
+YARA Binary Malware Rules,NOT_EVALUATED,identity_metadata

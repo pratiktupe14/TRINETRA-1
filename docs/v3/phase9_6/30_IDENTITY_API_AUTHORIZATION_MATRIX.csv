@@ -1,0 +1,7 @@
+method,path,class,unauth
+GET,/api/v3/identity-intelligence/overview,PUBLIC_NON_SENSITIVE,200
+GET,/api/v3/identity-intelligence/auth-events,SENSITIVE_READ,401
+POST,/api/v3/identity-intelligence/sources/refresh,AUTHORIZED_MUTATION,401
+POST,/api/v3/identity-intelligence/authorizations,AUTHORIZED_MUTATION,401
+POST,/api/v3/identity-intelligence/replay,AUTHORIZED_MUTATION,401
+POST,/api/v3/identity-intelligence/viewer/export,EXPORT,401

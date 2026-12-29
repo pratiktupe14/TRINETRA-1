@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250">
+<rect width="100%" height="100%" fill="#F8FAFC" rx="12"/>
+<rect x="1" y="1" width="918" height="248" fill="none" stroke="#CBD5E1" rx="12"/>
+<text x="28" y="36" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">89 — Governed Identity Inventory</text>
+<text x="28" y="56" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748B">TRINETRA v3.0 Phase 9.6 • Identity &amp; Authentication Intelligence</text>
+<rect x="28.0" y="82" width="201.0" height="122" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="128.5" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Observed</text>
+<text x="128.5" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">LANL/SSH/Linux</text>
+<line x1="231.0" y1="143" x2="247.0" y2="143" stroke="#64748B" stroke-width="2"/>
+<polygon points="247.0,143 241.0,138 241.0,148" fill="#64748B"/>
+<rect x="249.0" y="82" width="201.0" height="122" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+<text x="349.5" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Synthetic</text>
+<text x="349.5" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Health Fixture</text>
+<line x1="452.0" y1="143" x2="468.0" y2="143" stroke="#64748B" stroke-width="2"/>
+<polygon points="468.0,143 462.0,138 462.0,148" fill="#64748B"/>
+<rect x="470.0" y="82" width="201.0" height="122" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+<text x="570.5" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">No Auto-Promote</text>
+<text x="570.5" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">!= App Users</text>
+<line x1="673.0" y1="143" x2="689.0" y2="143" stroke="#64748B" stroke-width="2"/>
+<polygon points="689.0,143 683.0,138 683.0,148" fill="#64748B"/>
+<rect x="691.0" y="82" width="201.0" height="122" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+<text x="791.5" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">565 Persisted</text>
+<text x="791.5" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Scoped IDs</text>
+<text x="28" y="232" font-family="monospace" font-size="10" fill="#64748B">SAFE_MODE=True | COLLECTION_DISABLED | account_mutation_enabled=False</text>
+</svg>

@@ -176,6 +176,30 @@ const NetiCompatibilityPage = lazy(() => import('./pages/network_intelligence/Ne
 const NetiCyberHealPage = lazy(() => import('./pages/network_intelligence/NetiCyberHealPage'));
 const NetiUniversalViewerPage = lazy(() => import('./pages/network_intelligence/NetiUniversalViewerPage'));
 const NetiPrivacyAuditPage = lazy(() => import('./pages/network_intelligence/NetiPrivacyAuditPage'));
+const IdiCommandCentrePage = lazy(() => import('./pages/identity_intelligence/IdiCommandCentrePage'));
+const IdiSourceRegistryPage = lazy(() => import('./pages/identity_intelligence/IdiSourceRegistryPage'));
+const IdiInventoryPage = lazy(() => import('./pages/identity_intelligence/IdiInventoryPage'));
+const IdiProfileEvidencePage = lazy(() => import('./pages/identity_intelligence/IdiProfileEvidencePage'));
+const IdiAuthActivityPage = lazy(() => import('./pages/identity_intelligence/IdiAuthActivityPage'));
+const IdiAuthHistoryPage = lazy(() => import('./pages/identity_intelligence/IdiAuthHistoryPage'));
+const IdiSessionIntelPage = lazy(() => import('./pages/identity_intelligence/IdiSessionIntelPage'));
+const IdiUebaPage = lazy(() => import('./pages/identity_intelligence/IdiUebaPage'));
+const IdiAnomaliesPage = lazy(() => import('./pages/identity_intelligence/IdiAnomaliesPage'));
+const IdiAccountHealthPage = lazy(() => import('./pages/identity_intelligence/IdiAccountHealthPage'));
+const IdiPrivGovernancePage = lazy(() => import('./pages/identity_intelligence/IdiPrivGovernancePage'));
+const IdiAccessReviewPage = lazy(() => import('./pages/identity_intelligence/IdiAccessReviewPage'));
+const IdiMfaPosturePage = lazy(() => import('./pages/identity_intelligence/IdiMfaPosturePage'));
+const IdiRiskAssessmentPage = lazy(() => import('./pages/identity_intelligence/IdiRiskAssessmentPage'));
+const IdiRelationshipGraphPage = lazy(() => import('./pages/identity_intelligence/IdiRelationshipGraphPage'));
+const IdiTimelinePage = lazy(() => import('./pages/identity_intelligence/IdiTimelinePage'));
+const IdiEndpointCorrPage = lazy(() => import('./pages/identity_intelligence/IdiEndpointCorrPage'));
+const IdiNetworkCorrPage = lazy(() => import('./pages/identity_intelligence/IdiNetworkCorrPage'));
+const IdiDetectionCovPage = lazy(() => import('./pages/identity_intelligence/IdiDetectionCovPage'));
+const IdiDigitalTwinPage = lazy(() => import('./pages/identity_intelligence/IdiDigitalTwinPage'));
+const IdiReplayStudioPage = lazy(() => import('./pages/identity_intelligence/IdiReplayStudioPage'));
+const IdiCyberHealAdvisoryPage = lazy(() => import('./pages/identity_intelligence/IdiCyberHealAdvisoryPage'));
+const IdiPrivacyGovernancePage = lazy(() => import('./pages/identity_intelligence/IdiPrivacyGovernancePage'));
+const IdiAuditReportsPage = lazy(() => import('./pages/identity_intelligence/IdiAuditReportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -814,6 +838,54 @@ export default function App() {
         return <NetiUniversalViewerPage refreshSignal={refreshSignal} />;
       case 'neti_privacy_audit':
         return <NetiPrivacyAuditPage refreshSignal={refreshSignal} />;
+      case 'idi_command_centre':
+        return <IdiCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'idi_sources':
+        return <IdiSourceRegistryPage refreshSignal={refreshSignal} />;
+      case 'idi_inventory':
+        return <IdiInventoryPage refreshSignal={refreshSignal} />;
+      case 'idi_profile_evidence':
+        return <IdiProfileEvidencePage refreshSignal={refreshSignal} />;
+      case 'idi_auth_activity':
+        return <IdiAuthActivityPage refreshSignal={refreshSignal} />;
+      case 'idi_auth_history':
+        return <IdiAuthHistoryPage refreshSignal={refreshSignal} />;
+      case 'idi_sessions':
+        return <IdiSessionIntelPage refreshSignal={refreshSignal} />;
+      case 'idi_ueba':
+        return <IdiUebaPage refreshSignal={refreshSignal} />;
+      case 'idi_anomalies':
+        return <IdiAnomaliesPage refreshSignal={refreshSignal} />;
+      case 'idi_account_health':
+        return <IdiAccountHealthPage refreshSignal={refreshSignal} />;
+      case 'idi_priv_governance':
+        return <IdiPrivGovernancePage refreshSignal={refreshSignal} />;
+      case 'idi_access_review':
+        return <IdiAccessReviewPage refreshSignal={refreshSignal} />;
+      case 'idi_mfa_posture':
+        return <IdiMfaPosturePage refreshSignal={refreshSignal} />;
+      case 'idi_risks':
+        return <IdiRiskAssessmentPage refreshSignal={refreshSignal} />;
+      case 'idi_graph':
+        return <IdiRelationshipGraphPage refreshSignal={refreshSignal} />;
+      case 'idi_timeline':
+        return <IdiTimelinePage refreshSignal={refreshSignal} />;
+      case 'idi_endpoint_corr':
+        return <IdiEndpointCorrPage refreshSignal={refreshSignal} />;
+      case 'idi_network_corr':
+        return <IdiNetworkCorrPage refreshSignal={refreshSignal} />;
+      case 'idi_detection_cov':
+        return <IdiDetectionCovPage refreshSignal={refreshSignal} />;
+      case 'idi_digital_twin':
+        return <IdiDigitalTwinPage refreshSignal={refreshSignal} />;
+      case 'idi_replay_studio':
+        return <IdiReplayStudioPage refreshSignal={refreshSignal} />;
+      case 'idi_cyberheal':
+        return <IdiCyberHealAdvisoryPage refreshSignal={refreshSignal} />;
+      case 'idi_privacy_gov':
+        return <IdiPrivacyGovernancePage refreshSignal={refreshSignal} />;
+      case 'idi_audit_reports':
+        return <IdiAuditReportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

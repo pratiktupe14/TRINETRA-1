@@ -1,0 +1,2 @@
+test_file,covers,status
+tests/test_phase9_6_identity_intelligence.py,"Privacy, namespace isolation, AD cred-strip, auth TTL, health/SoD/MFA, Twin uniqueness, Windows CBS honesty, API HTTP 401",ACTIVE

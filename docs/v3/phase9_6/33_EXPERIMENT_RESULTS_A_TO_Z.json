@@ -1,0 +1,136 @@
+{
+  "passed": 26,
+  "total": 26,
+  "experiments": [
+    {
+      "id": "A",
+      "name": "Dataset source discovery (8 sources)",
+      "status": "PASS"
+    },
+    {
+      "id": "B",
+      "name": "LANL auth 100k streaming parse",
+      "status": "PASS"
+    },
+    {
+      "id": "C",
+      "name": "Missing-field honesty (geo/session/mfa)",
+      "status": "PASS"
+    },
+    {
+      "id": "D",
+      "name": "Identity pseudonymization",
+      "status": "PASS"
+    },
+    {
+      "id": "E",
+      "name": "Cross-dataset namespace isolation",
+      "status": "PASS"
+    },
+    {
+      "id": "F",
+      "name": "Duplicate event dedup tracking",
+      "status": "PASS"
+    },
+    {
+      "id": "G",
+      "name": "Out-of-order tracking",
+      "status": "PASS"
+    },
+    {
+      "id": "H",
+      "name": "Auth summary counts",
+      "status": "PASS"
+    },
+    {
+      "id": "I",
+      "name": "Honest SESSION_RECONSTRUCTION_UNSUPPORTED",
+      "status": "PASS"
+    },
+    {
+      "id": "J",
+      "name": "Historical baseline warm-up gating",
+      "status": "PASS"
+    },
+    {
+      "id": "K",
+      "name": "Controlled behavioural deviation",
+      "status": "PASS"
+    },
+    {
+      "id": "L",
+      "name": "Normal behavioural variation",
+      "status": "PASS"
+    },
+    {
+      "id": "M",
+      "name": "Account health synthetic fixture",
+      "status": "PASS"
+    },
+    {
+      "id": "N",
+      "name": "Privileged assignment & SoD review",
+      "status": "PASS"
+    },
+    {
+      "id": "O",
+      "name": "MFA posture evidence honesty",
+      "status": "PASS"
+    },
+    {
+      "id": "P",
+      "name": "Private identity relationship graph",
+      "status": "PASS"
+    },
+    {
+      "id": "Q",
+      "name": "Endpoint identity correlation honesty",
+      "status": "PASS"
+    },
+    {
+      "id": "R",
+      "name": "Network identity correlation (LANL ns)",
+      "status": "PASS"
+    },
+    {
+      "id": "S",
+      "name": "Detection engine compat (Windows CBS)",
+      "status": "PASS"
+    },
+    {
+      "id": "T",
+      "name": "Identity Digital Twin reconstruction",
+      "status": "PASS"
+    },
+    {
+      "id": "U",
+      "name": "Authorization lifecycle & TTL expiry",
+      "status": "PASS"
+    },
+    {
+      "id": "V",
+      "name": "Default COLLECTION_DISABLED refusal",
+      "status": "PASS"
+    },
+    {
+      "id": "W",
+      "name": "AD export credential stripping",
+      "status": "PASS"
+    },
+    {
+      "id": "X",
+      "name": "CyberHeal advisory isolation",
+      "status": "PASS"
+    },
+    {
+      "id": "Y",
+      "name": "Parquet + DuckDB + SQLite backup restore",
+      "status": "PASS"
+    },
+    {
+      "id": "Z",
+      "name": "Secret redaction & safe defaults",
+      "status": "PASS"
+    }
+  ]
+}
