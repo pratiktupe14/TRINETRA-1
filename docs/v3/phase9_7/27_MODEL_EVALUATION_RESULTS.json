@@ -1,0 +1,104 @@
+{
+  "baselines": {
+    "B0_Persistence": {
+      "n_test": 2996,
+      "threshold": 5.017855,
+      "alert_count": 144,
+      "alert_rate": 0.0481,
+      "score_mean": 2.035897,
+      "score_p95": 4.91895,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH"
+    },
+    "B1_MedianMAD": {
+      "n_test": 2996,
+      "threshold": 2.291433,
+      "alert_count": 144,
+      "alert_rate": 0.0481,
+      "score_mean": 0.951874,
+      "score_p95": 2.268917,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH"
+    },
+    "B2_EWMA": {
+      "n_test": 2996,
+      "threshold": 3.887146,
+      "alert_count": 150,
+      "alert_rate": 0.0501,
+      "score_mean": 1.698377,
+      "score_p95": 3.884955,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH"
+    },
+    "B3_Percentile95": {
+      "n_test": 2996,
+      "threshold": 0.085298,
+      "alert_count": 126,
+      "alert_rate": 0.0421,
+      "score_mean": 0.00955,
+      "score_p95": 0.076406,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH"
+    },
+    "B4_Seasonal12": {
+      "n_test": 2996,
+      "threshold": 4.374405,
+      "alert_count": 123,
+      "alert_rate": 0.0411,
+      "score_mean": 1.775202,
+      "score_p95": 4.255887,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH"
+    }
+  },
+  "classical_ml": {
+    "M1_IsolationForest": {
+      "n_test": 2996,
+      "threshold": 0.560858,
+      "alert_count": 148,
+      "alert_rate": 0.0494,
+      "score_mean": 0.44534,
+      "score_p95": 0.560624,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH",
+      "train_ms": 437.52,
+      "infer_ms": 79.94
+    },
+    "M2_LOF_Novelty": {
+      "n_test": 2996,
+      "threshold": 3.161674,
+      "alert_count": 169,
+      "alert_rate": 0.0564,
+      "score_mean": 148.516495,
+      "score_p95": 3.359204,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH",
+      "train_ms": 42.75,
+      "infer_ms": 91.28
+    },
+    "M3_OneClassSVM": {
+      "n_test": 2996,
+      "threshold": -0.000673,
+      "alert_count": 116,
+      "alert_rate": 0.0387,
+      "score_mean": -0.31635,
+      "score_p95": -0.0102,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH",
+      "train_ms": 22.71,
+      "infer_ms": 47.95
+    },
+    "M4_PCA_Reconstruction": {
+      "n_test": 2996,
+      "threshold": 0.045969,
+      "alert_count": 149,
+      "alert_rate": 0.0497,
+      "score_mean": 0.015151,
+      "score_p95": 0.044366,
+      "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH",
+      "train_ms": 9.17,
+      "infer_ms": 1.94
+    }
+  },
+  "ensemble": {
+    "n_test": 2996,
+    "threshold": 0.863259,
+    "alert_count": 123,
+    "alert_rate": 0.0411,
+    "score_mean": 0.0,
+    "score_p95": 0.813091,
+    "ground_truth_status": "INSUFFICIENT_GROUND_TRUTH"
+  }
+}

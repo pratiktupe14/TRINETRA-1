@@ -1,0 +1,5 @@
+method,path,unauth
+GET,/api/v3/anomaly-intelligence/overview,200
+GET,/api/v3/anomaly-intelligence/models,200
+GET,/api/v3/anomaly-intelligence/shadow-events,401
+POST,/api/v3/anomaly-intelligence/training/request,401

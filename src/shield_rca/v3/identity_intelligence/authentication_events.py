@@ -92,7 +92,9 @@ def stream_lanl_auth(dataset_root: Path, *, max_lines: int = 10_000, authorizati
             dst_d = pseudonymize_identity(raw_dst_comp, namespace=ns, prefix="dev") if raw_dst_comp and raw_dst_comp != "?" else None
             class_map.setdefault(ident, _classify_lanl_user(raw_src_user))
 
-            sig = hashlib.sha256(f"{rel_ts}|{ident}|{src_d}|{dst_d}|{auth_type}|{outcome}".encode()).hexdigest()
+            # Phase 9.7 Task 2 reconciliation: hash ALL 9 source columns so legitimate distinct
+            # same-second events (differing on dst_user, logon_type, or auth_orientation) are preserved!
+            sig = hashlib.sha256("|".join(parts[:9]).encode("utf-8", errors="replace")).hexdigest()
             if sig in seen:
                 dups += 1
                 continue

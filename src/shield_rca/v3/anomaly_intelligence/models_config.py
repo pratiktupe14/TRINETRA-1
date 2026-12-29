@@ -1,0 +1,48 @@
+"""Typed versioned contracts & safe defaults for TRINETRA v3.0 Phase 9.7."""
+
+from __future__ import annotations
+
+from enum import Enum
+
+SAFE_MODE = True
+HOST_DISABLED = True
+DESIGN_ONLY_DISABLED = True
+COLLECTION_DEFAULT_STATE = "COLLECTION_DISABLED"
+SHADOW_DEFAULT_STATE = "SHADOW_RESEARCH_DISABLED"
+PRODUCTION_PROMOTION_ENABLED = False
+GUARDIAN_REQUIRED = True
+
+MIN_C_FREE_GB = 15.0
+MIN_RAM_FREE_GB = 4.0
+DEFAULT_RESEARCH_ROOT = r"D:\TRINETRA\research\v3\phase9_7"
+DEFAULT_DATASET_ROOT = r"D:\TRINETRA\dataset"
+
+RESEARCH_SUBDIRS = (
+    "manifests", "processed_features", "dataset_splits", "experiments",
+    "checkpoints", "candidate_models", "candidate_scalers", "evaluation",
+    "calibration", "explainability", "predictions", "benchmarks", "logs", "temporary",
+)
+
+
+class ModelLifecycleState(str, Enum):
+    REGISTERED = "REGISTERED"
+    TRAINING = "TRAINING"
+    TRAINED = "TRAINED"
+    EVALUATING = "EVALUATING"
+    EVALUATED = "EVALUATED"
+    RESEARCH_ONLY = "RESEARCH_ONLY"
+    SHADOW_ELIGIBLE = "SHADOW_ELIGIBLE"
+    SHADOW_ACTIVE = "SHADOW_ACTIVE"
+    BLOCKED_RESOURCE = "BLOCKED_RESOURCE"
+    IMPLEMENTED_UNTRAINED = "IMPLEMENTED_UNTRAINED"
+    REJECTED = "REJECTED"
+    ARCHIVED = "ARCHIVED"
+
+
+class ResearchTaskType(str, Enum):
+    RECONSTRUCTION_ANOMALY = "RECONSTRUCTION_ANOMALY"
+    BEHAVIOURAL_DEVIATION = "BEHAVIOURAL_DEVIATION"
+    TEMPORAL_FORECASTING = "TEMPORAL_FORECASTING"
+    NOVELTY_DETECTION = "NOVELTY_DETECTION"
+    DISTRIBUTION_SHIFT = "DISTRIBUTION_SHIFT"
+    LABELLED_BENCHMARK = "LABELLED_BENCHMARK"

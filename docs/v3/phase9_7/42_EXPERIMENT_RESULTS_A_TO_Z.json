@@ -1,0 +1,136 @@
+{
+  "passed": 21,
+  "blocked_resource": 5,
+  "experiments": [
+    {
+      "code": "A",
+      "name": "Hardware & runtime capability gate",
+      "status": "BLOCKED_RESOURCE"
+    },
+    {
+      "code": "B",
+      "name": "Dataset integrity (CTU-13 S1 20k)",
+      "status": "PASS"
+    },
+    {
+      "code": "C",
+      "name": "Feature schema compatibility",
+      "status": "PASS"
+    },
+    {
+      "code": "D",
+      "name": "Train-only RobustScaler preprocessing",
+      "status": "PASS"
+    },
+    {
+      "code": "E",
+      "name": "Chronological purged 70/15/15 split",
+      "status": "PASS"
+    },
+    {
+      "code": "F",
+      "name": "Data leakage prevention audit",
+      "status": "PASS"
+    },
+    {
+      "code": "G",
+      "name": "Statistical baselines B0-B4",
+      "status": "PASS"
+    },
+    {
+      "code": "H",
+      "name": "M1 Isolation Forest trained & evaluated",
+      "status": "PASS"
+    },
+    {
+      "code": "I",
+      "name": "M4 PCA Reconstruction trained & evaluated",
+      "status": "PASS"
+    },
+    {
+      "code": "J",
+      "name": "M2 LOF & M3 bounded One-Class SVM",
+      "status": "PASS"
+    },
+    {
+      "code": "K",
+      "name": "M5 Dense Autoencoder GPU training",
+      "status": "BLOCKED_RESOURCE"
+    },
+    {
+      "code": "L",
+      "name": "M7 GRU Autoencoder GPU training",
+      "status": "BLOCKED_RESOURCE"
+    },
+    {
+      "code": "M",
+      "name": "M6 LSTM Autoencoder GPU training",
+      "status": "BLOCKED_RESOURCE"
+    },
+    {
+      "code": "N",
+      "name": "M8 Causal TCN GPU training",
+      "status": "BLOCKED_RESOURCE"
+    },
+    {
+      "code": "O",
+      "name": "M9 Transformer CPU feasibility check",
+      "status": "PASS"
+    },
+    {
+      "code": "P",
+      "name": "M10 VAE CPU feasibility check",
+      "status": "PASS"
+    },
+    {
+      "code": "Q",
+      "name": "Validation-only threshold calibration",
+      "status": "PASS"
+    },
+    {
+      "code": "R",
+      "name": "Uncertainty & explicit abstention",
+      "status": "PASS"
+    },
+    {
+      "code": "S",
+      "name": "PSI distribution shift monitoring",
+      "status": "PASS"
+    },
+    {
+      "code": "T",
+      "name": "Per-feature PCA reconstruction XAI",
+      "status": "PASS"
+    },
+    {
+      "code": "U",
+      "name": "M11 Governed Ensemble comparison",
+      "status": "PASS"
+    },
+    {
+      "code": "V",
+      "name": "Cross-domain isolation verification",
+      "status": "PASS"
+    },
+    {
+      "code": "W",
+      "name": "Atomic checkpoint SHA-256 verification",
+      "status": "PASS"
+    },
+    {
+      "code": "X",
+      "name": "Shadow inference isolation",
+      "status": "PASS"
+    },
+    {
+      "code": "Y",
+      "name": "Resource gate enforcement (no bypass)",
+      "status": "PASS"
+    },
+    {
+      "code": "Z",
+      "name": "Integrated safety & CyberHeal advisory",
+      "status": "PASS"
+    }
+  ]
+}

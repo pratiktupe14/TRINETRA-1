@@ -200,6 +200,36 @@ const IdiReplayStudioPage = lazy(() => import('./pages/identity_intelligence/Idi
 const IdiCyberHealAdvisoryPage = lazy(() => import('./pages/identity_intelligence/IdiCyberHealAdvisoryPage'));
 const IdiPrivacyGovernancePage = lazy(() => import('./pages/identity_intelligence/IdiPrivacyGovernancePage'));
 const IdiAuditReportsPage = lazy(() => import('./pages/identity_intelligence/IdiAuditReportsPage'));
+const AiiCommandCentrePage = lazy(() => import('./pages/anomaly_intelligence/AiiCommandCentrePage'));
+const AiiHardwarePage = lazy(() => import('./pages/anomaly_intelligence/AiiHardwarePage'));
+const AiiDatasetsPage = lazy(() => import('./pages/anomaly_intelligence/AiiDatasetsPage'));
+const AiiFeaturesPage = lazy(() => import('./pages/anomaly_intelligence/AiiFeaturesPage'));
+const AiiLeakageAuditPage = lazy(() => import('./pages/anomaly_intelligence/AiiLeakageAuditPage'));
+const AiiSplitsPage = lazy(() => import('./pages/anomaly_intelligence/AiiSplitsPage'));
+const AiiStatBaselinesPage = lazy(() => import('./pages/anomaly_intelligence/AiiStatBaselinesPage'));
+const AiiClassicalLabPage = lazy(() => import('./pages/anomaly_intelligence/AiiClassicalLabPage'));
+const AiiDeepLearningLabPage = lazy(() => import('./pages/anomaly_intelligence/AiiDeepLearningLabPage'));
+const AiiTemporalLabPage = lazy(() => import('./pages/anomaly_intelligence/AiiTemporalLabPage'));
+const AiiTrainingJobsPage = lazy(() => import('./pages/anomaly_intelligence/AiiTrainingJobsPage'));
+const AiiLossCurvesPage = lazy(() => import('./pages/anomaly_intelligence/AiiLossCurvesPage'));
+const AiiModelRegistryPage = lazy(() => import('./pages/anomaly_intelligence/AiiModelRegistryPage'));
+const AiiArchExplorerPage = lazy(() => import('./pages/anomaly_intelligence/AiiArchExplorerPage'));
+const AiiComparisonPage = lazy(() => import('./pages/anomaly_intelligence/AiiComparisonPage'));
+const AiiEvalDashboardPage = lazy(() => import('./pages/anomaly_intelligence/AiiEvalDashboardPage'));
+const AiiConfusionMatrixPage = lazy(() => import('./pages/anomaly_intelligence/AiiConfusionMatrixPage'));
+const AiiPrecisionRecallPage = lazy(() => import('./pages/anomaly_intelligence/AiiPrecisionRecallPage'));
+const AiiCalibrationPage = lazy(() => import('./pages/anomaly_intelligence/AiiCalibrationPage'));
+const AiiExplainabilityPage = lazy(() => import('./pages/anomaly_intelligence/AiiExplainabilityPage'));
+const AiiUncertaintyPage = lazy(() => import('./pages/anomaly_intelligence/AiiUncertaintyPage'));
+const AiiDriftMonitorPage = lazy(() => import('./pages/anomaly_intelligence/AiiDriftMonitorPage'));
+const AiiEnsemblePage = lazy(() => import('./pages/anomaly_intelligence/AiiEnsemblePage'));
+const AiiNetworkAnomalyPage = lazy(() => import('./pages/anomaly_intelligence/AiiNetworkAnomalyPage'));
+const AiiEndpointAnomalyPage = lazy(() => import('./pages/anomaly_intelligence/AiiEndpointAnomalyPage'));
+const AiiIdentityAnomalyPage = lazy(() => import('./pages/anomaly_intelligence/AiiIdentityAnomalyPage'));
+const AiiShadowMonitorPage = lazy(() => import('./pages/anomaly_intelligence/AiiShadowMonitorPage'));
+const AiiCyberHealAdvisoryPage = lazy(() => import('./pages/anomaly_intelligence/AiiCyberHealAdvisoryPage'));
+const AiiGovernanceSafetyPage = lazy(() => import('./pages/anomaly_intelligence/AiiGovernanceSafetyPage'));
+const AiiReportsAuditPage = lazy(() => import('./pages/anomaly_intelligence/AiiReportsAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -886,6 +916,66 @@ export default function App() {
         return <IdiPrivacyGovernancePage refreshSignal={refreshSignal} />;
       case 'idi_audit_reports':
         return <IdiAuditReportsPage refreshSignal={refreshSignal} />;
+      case 'aii_command_centre':
+        return <AiiCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'aii_hardware':
+        return <AiiHardwarePage refreshSignal={refreshSignal} />;
+      case 'aii_datasets':
+        return <AiiDatasetsPage refreshSignal={refreshSignal} />;
+      case 'aii_features':
+        return <AiiFeaturesPage refreshSignal={refreshSignal} />;
+      case 'aii_leakage':
+        return <AiiLeakageAuditPage refreshSignal={refreshSignal} />;
+      case 'aii_splits':
+        return <AiiSplitsPage refreshSignal={refreshSignal} />;
+      case 'aii_stat_baselines':
+        return <AiiStatBaselinesPage refreshSignal={refreshSignal} />;
+      case 'aii_classical_lab':
+        return <AiiClassicalLabPage refreshSignal={refreshSignal} />;
+      case 'aii_deep_lab':
+        return <AiiDeepLearningLabPage refreshSignal={refreshSignal} />;
+      case 'aii_temporal_lab':
+        return <AiiTemporalLabPage refreshSignal={refreshSignal} />;
+      case 'aii_training_jobs':
+        return <AiiTrainingJobsPage refreshSignal={refreshSignal} />;
+      case 'aii_loss_curves':
+        return <AiiLossCurvesPage refreshSignal={refreshSignal} />;
+      case 'aii_model_registry':
+        return <AiiModelRegistryPage refreshSignal={refreshSignal} />;
+      case 'aii_arch_explorer':
+        return <AiiArchExplorerPage refreshSignal={refreshSignal} />;
+      case 'aii_comparison':
+        return <AiiComparisonPage refreshSignal={refreshSignal} />;
+      case 'aii_eval_dashboard':
+        return <AiiEvalDashboardPage refreshSignal={refreshSignal} />;
+      case 'aii_confusion':
+        return <AiiConfusionMatrixPage refreshSignal={refreshSignal} />;
+      case 'aii_pr_analytics':
+        return <AiiPrecisionRecallPage refreshSignal={refreshSignal} />;
+      case 'aii_calibration':
+        return <AiiCalibrationPage refreshSignal={refreshSignal} />;
+      case 'aii_explainability':
+        return <AiiExplainabilityPage refreshSignal={refreshSignal} />;
+      case 'aii_uncertainty':
+        return <AiiUncertaintyPage refreshSignal={refreshSignal} />;
+      case 'aii_drift':
+        return <AiiDriftMonitorPage refreshSignal={refreshSignal} />;
+      case 'aii_ensemble':
+        return <AiiEnsemblePage refreshSignal={refreshSignal} />;
+      case 'aii_network_anom':
+        return <AiiNetworkAnomalyPage refreshSignal={refreshSignal} />;
+      case 'aii_endpoint_anom':
+        return <AiiEndpointAnomalyPage refreshSignal={refreshSignal} />;
+      case 'aii_identity_anom':
+        return <AiiIdentityAnomalyPage refreshSignal={refreshSignal} />;
+      case 'aii_shadow':
+        return <AiiShadowMonitorPage refreshSignal={refreshSignal} />;
+      case 'aii_cyberheal':
+        return <AiiCyberHealAdvisoryPage refreshSignal={refreshSignal} />;
+      case 'aii_governance':
+        return <AiiGovernanceSafetyPage refreshSignal={refreshSignal} />;
+      case 'aii_reports_audit':
+        return <AiiReportsAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

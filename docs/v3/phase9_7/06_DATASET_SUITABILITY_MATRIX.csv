@@ -1,0 +1,5 @@
+dataset,domain,suitability,note
+CTU-13 S1 (20k),NETWORK,EVALUATED_OFFLINE,0 BOTNET positives in first 20k slice -> INSUFFICIENT_GROUND_TRUTH
+LANL auth.txt.gz,IDENTITY,STREAMING_ONLY,"9-col dedup fixed (1,768 legit same-second repeats preserved)"
+CICIoT2023 / Edge-IIoTset,IOT,PREPROCESSED_SUBSET,Not complete raw PCAP datasets
+LogHub Windows_2k,ENDPOINT,NON_AUTH_SYSTEM_LOG,"CBS servicing log, not Security Event Log"

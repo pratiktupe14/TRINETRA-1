@@ -1,0 +1,5 @@
+model_id,train_ms,infer_ms,checkpoint_sha256
+M1_IsolationForest,437.52,79.94,411b4e6edcb4316c
+M2_LOF_Novelty,42.75,91.28,ab2e2a135f6f7360
+M3_OneClassSVM,22.71,47.95,50b1f3db89283265
+M4_PCA_Reconstruction,9.17,1.94,75da83d2a3d1226c

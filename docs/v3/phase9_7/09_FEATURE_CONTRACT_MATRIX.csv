@@ -1,0 +1,9 @@
+contract,dim,legacy_altered
+net_behaviour_v3,8,False
+net_temporal_v3,5,False
+iot_statistical_v3,0,False
+endpoint_health_v3,4,False
+app_reliability_v3,3,False
+auth_behaviour_v3,5,False
+identity_graph_v3,3,False
+cross_domain_agg_v3,4,False
