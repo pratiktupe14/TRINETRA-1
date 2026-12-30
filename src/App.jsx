@@ -340,6 +340,13 @@ const MlgLearningFedPage = lazy(() => import('./pages/model_governance/MlgLearni
 const MlgInterventionPage = lazy(() => import('./pages/model_governance/MlgInterventionPage'));
 const MlgPromotionPage = lazy(() => import('./pages/model_governance/MlgPromotionPage'));
 const MlgExperimentsAuditPage = lazy(() => import('./pages/model_governance/MlgExperimentsAuditPage'));
+const LabCommandCentrePage = lazy(() => import('./pages/validation_lab/LabCommandCentrePage'));
+const LabReadinessGuestsPage = lazy(() => import('./pages/validation_lab/LabReadinessGuestsPage'));
+const LabFixtureStudioPage = lazy(() => import('./pages/validation_lab/LabFixtureStudioPage'));
+const LabBenchmarksTwinPage = lazy(() => import('./pages/validation_lab/LabBenchmarksTwinPage'));
+const LabReconDatasetPage = lazy(() => import('./pages/validation_lab/LabReconDatasetPage'));
+const LabExperimentsPage = lazy(() => import('./pages/validation_lab/LabExperimentsPage'));
+const LabAuditExportsPage = lazy(() => import('./pages/validation_lab/LabAuditExportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1306,6 +1313,20 @@ export default function App() {
         return <MlgPromotionPage refreshSignal={refreshSignal} />;
       case 'mlg_experiments':
         return <MlgExperimentsAuditPage refreshSignal={refreshSignal} />;
+      case 'lab_overview':
+        return <LabCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'lab_readiness':
+        return <LabReadinessGuestsPage refreshSignal={refreshSignal} />;
+      case 'lab_fixtures':
+        return <LabFixtureStudioPage refreshSignal={refreshSignal} />;
+      case 'lab_benchmarks':
+        return <LabBenchmarksTwinPage refreshSignal={refreshSignal} />;
+      case 'lab_recon':
+        return <LabReconDatasetPage refreshSignal={refreshSignal} />;
+      case 'lab_experiments':
+        return <LabExperimentsPage refreshSignal={refreshSignal} />;
+      case 'lab_audit':
+        return <LabAuditExportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

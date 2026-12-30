@@ -802,6 +802,19 @@ export const NAV_GROUPS = [
       { id: 'mlg_experiments', label: 'ML01–ML80 & Audit', icon: Activity, description: '80 experiments & exports' },
     ],
   },
+  {
+    id: 'validation_lab',
+    label: 'ISOLATED VALIDATION AND RECOVERY LAB',
+    items: [
+      { id: 'lab_overview', label: 'Lab Command Centre', icon: Activity, description: 'Readiness, safety & reuse matrix' },
+      { id: 'lab_readiness', label: 'Hardware, Guests & Isolation', icon: Activity, description: 'Providers, Win/Ubuntu & snapshots' },
+      { id: 'lab_fixtures', label: 'Fixture Recovery Studio', icon: Activity, description: '16-step local fixture recovery' },
+      { id: 'lab_benchmarks', label: 'Recovery Benchmarks', icon: Activity, description: 'p50/p95 local fixture metrics' },
+      { id: 'lab_recon', label: 'P9.18.2 Recon & Dataset V2', icon: Activity, description: 'RV recon, 40-fig & dedup V2' },
+      { id: 'lab_experiments', label: 'LAB01–LAB80 Explorer', icon: Activity, description: 'Honest GUEST_UNAVAILABLE' },
+      { id: 'lab_audit', label: 'Lab Audit & Safety Blocks', icon: Activity, description: 'HTTP 403 host/guest & exports' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

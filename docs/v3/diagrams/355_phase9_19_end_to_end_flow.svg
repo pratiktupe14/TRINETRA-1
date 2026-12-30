@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280">
+  <rect width="880" height="280" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="28" y="24" width="824" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="48" y="52" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Phase 9.18.2 + 9.19 End-to-End Flow</text>
+  <text x="48" y="72" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Reconcile -> Readiness -> Fixture Verify -> Dataset V2 -> Audit</text>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#1E293B">
+    <rect x="36" y="116" width="184" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="128" y="152" text-anchor="middle" font-weight="700">READINESS / SCOPE</text>
+    <text x="128" y="174" text-anchor="middle" font-size="11" fill="#334155">Read-Only Verified</text>
+    <line x1="220" y1="158" x2="254" y2="158" stroke="#64748B" stroke-width="2"/>
+    <rect x="254" y="116" width="184" height="84" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="346" y="152" text-anchor="middle" font-weight="700">FIXTURE / SANDBOX</text>
+    <text x="346" y="174" text-anchor="middle" font-size="11" fill="#334155">Guests UNAVAILABLE</text>
+    <line x1="438" y1="158" x2="472" y2="158" stroke="#64748B" stroke-width="2"/>
+    <rect x="472" y="116" width="184" height="84" rx="10" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5"/>
+    <text x="564" y="152" text-anchor="middle" font-weight="700">GUARDIAN + VERIFY</text>
+    <text x="564" y="174" text-anchor="middle" font-size="11" fill="#334155">14 Canonical Roles</text>
+    <line x1="656" y1="158" x2="690" y2="158" stroke="#64748B" stroke-width="2"/>
+    <rect x="690" y="116" width="154" height="84" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="767" y="152" text-anchor="middle" font-weight="700">EVIDENCE STORE</text>
+    <text x="767" y="174" text-anchor="middle" font-size="11" fill="#334155">SQLite WAL + V2</text>
+  </g>
+  <text x="48" y="248" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">TRINETRA v3.0 · SAFE_MODE=True · HOST_DISABLED · GUEST_EXECUTION_ENABLED=False · RESEARCH_ONLY</text>
+</svg>
