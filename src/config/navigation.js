@@ -749,6 +749,19 @@ export const NAV_GROUPS = [
       { id: 'sci_audit', label: 'SCI Audit & Exports', icon: Activity, description: 'Markdown, diff, SBOM & 9 formats' },
     ],
   },
+  {
+    id: 'endpoint_protection',
+    label: 'ENDPOINT PROTECTION AND CONTAINMENT',
+    items: [
+      { id: 'epr_overview', label: 'Protection Command Centre', icon: Activity, description: 'Posture, heuristic risk & safety' },
+      { id: 'epr_providers', label: 'Providers & Firewall Posture', icon: Activity, description: 'Defender, YARA/Sigma, FW sim' },
+      { id: 'epr_quarantine', label: 'Containment & Quarantine', icon: Activity, description: 'Proposals, approval & fixture vault' },
+      { id: 'epr_twin', label: 'Digital Twin Isolation Sim', icon: Activity, description: '0 packets & mgmt path preserved' },
+      { id: 'epr_false_positive', label: 'False Positive Management', icon: Activity, description: '10-state review, no AV exclusions' },
+      { id: 'epr_experiments', label: 'EP01–EP50 Experiments', icon: Activity, description: 'Separated evidence-class results' },
+      { id: 'epr_audit', label: 'Protection Audit & Exports', icon: Activity, description: 'Redacted reports & 10 formats' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

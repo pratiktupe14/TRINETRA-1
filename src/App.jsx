@@ -311,6 +311,13 @@ const SciPatchStudioPage = lazy(() => import('./pages/source_code_intelligence/S
 const SciApprovalsLabPage = lazy(() => import('./pages/source_code_intelligence/SciApprovalsLabPage'));
 const SciExperimentsPage = lazy(() => import('./pages/source_code_intelligence/SciExperimentsPage'));
 const SciAuditExportsPage = lazy(() => import('./pages/source_code_intelligence/SciAuditExportsPage'));
+const EprCommandCentrePage = lazy(() => import('./pages/endpoint_protection/EprCommandCentrePage'));
+const EprProvidersPosturePage = lazy(() => import('./pages/endpoint_protection/EprProvidersPosturePage'));
+const EprContainmentQuarantinePage = lazy(() => import('./pages/endpoint_protection/EprContainmentQuarantinePage'));
+const EprDigitalTwinSimPage = lazy(() => import('./pages/endpoint_protection/EprDigitalTwinSimPage'));
+const EprFalsePositivePage = lazy(() => import('./pages/endpoint_protection/EprFalsePositivePage'));
+const EprExperimentsPage = lazy(() => import('./pages/endpoint_protection/EprExperimentsPage'));
+const EprAuditExportsPage = lazy(() => import('./pages/endpoint_protection/EprAuditExportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1219,6 +1226,20 @@ export default function App() {
         return <SciExperimentsPage refreshSignal={refreshSignal} />;
       case 'sci_audit':
         return <SciAuditExportsPage refreshSignal={refreshSignal} />;
+      case 'epr_overview':
+        return <EprCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'epr_providers':
+        return <EprProvidersPosturePage refreshSignal={refreshSignal} />;
+      case 'epr_quarantine':
+        return <EprContainmentQuarantinePage refreshSignal={refreshSignal} />;
+      case 'epr_twin':
+        return <EprDigitalTwinSimPage refreshSignal={refreshSignal} />;
+      case 'epr_false_positive':
+        return <EprFalsePositivePage refreshSignal={refreshSignal} />;
+      case 'epr_experiments':
+        return <EprExperimentsPage refreshSignal={refreshSignal} />;
+      case 'epr_audit':
+        return <EprAuditExportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }
