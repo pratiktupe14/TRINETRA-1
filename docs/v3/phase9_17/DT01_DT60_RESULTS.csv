@@ -1,0 +1,61 @@
+id,group,evidence_class,title,expected,actual,status,duration_ms,rss_mb
+DT01,ADAPTERS,OBSERVED,All 11 domains represented,11 domains,11,PASS,0.0,356.38
+DT02,ADAPTERS,OBSERVED,Every entity has source_ref provenance,14/14,14/14,PASS,0.0,356.38
+DT03,ADAPTERS,SIMULATED,Business service explicitly declared fixture,SIMULATED,SIMULATED,PASS,0.0,356.38
+DT04,ADAPTERS,PREDICTED,Prediction never promoted to OBSERVED,PREDICTED,PREDICTED,PASS,0.0,356.38
+DT05,ADAPTERS,OBSERVED,No fabricated monetary loss fields,clean,ok,PASS,0.0,356.38
+DT06,RESOLUTION,CONTROLLED_FIXTURE,Cross-tenant composite keys distinct,key_a!=key_b,distinct,PASS,0.0,356.38
+DT07,RESOLUTION,CONTROLLED_FIXTURE,Same display name not auto-merged,len=2,2,PASS,0.0,356.38
+DT08,RESOLUTION,POLICY_REJECTION,Cross-tenant edge rejected,blocked=1,same_id_safe,PASS,0.0,356.38
+DT09,RESOLUTION,READ_ONLY,Ambiguous identity confidence preserved,note present,ok,PASS,0.0,356.38
+DT10,RESOLUTION,POLICY_REJECTION,Real cross-tenant edge blocked,blocked=1,1,PASS,0.0,356.38
+DT11,GRAPH,CONTROLLED_FIXTURE,Seed graph acyclic,False,False,PASS,0.0,356.38
+DT12,GRAPH,CONTROLLED_FIXTURE,Cycle detected on cyclic graph,True,True,PASS,0.0,356.38
+DT13,GRAPH,CONTROLLED_FIXTURE,Broken ref detected,1,1,PASS,0.0,356.38
+DT14,GRAPH,CONTROLLED_FIXTURE,Expired edge filtered,1,1,PASS,0.0,356.38
+DT15,GRAPH,CONTROLLED_FIXTURE,Upstream dependents computed,bsvc_01 in deps,"['app_api_01', 'bsvc_01', 'id_svc_01', 'inc_01']",PASS,0.0,356.38
+DT16,STATE,CONTROLLED_FIXTURE,Snapshot canonical hash computed,64 hex,64,PASS,0.0,356.47
+DT17,STATE,CONTROLLED_FIXTURE,CoW preserves original snapshot,HEALTHY,HEALTHY,PASS,0.0,356.47
+DT18,STATE,CONTROLLED_FIXTURE,Duplicate event ignored idempotently,DUPLICATE_EVENT_IGNORED,DUPLICATE_EVENT_IGNORED,PASS,0.0,356.47
+DT19,STATE,CONTROLLED_FIXTURE,State diff captures transition,1 change,1,PASS,0.0,356.47
+DT20,STATE,CONTROLLED_FIXTURE,Snapshot hash deterministic,non-empty,960077284bf5,PASS,0.0,356.47
+DT21,TEMPORAL,POLICY_REJECTION,Incompatible time domains rejected,False,False,PASS,0.0,356.47
+DT22,TEMPORAL,READ_ONLY,Compatible time domains allowed,True,True,PASS,0.0,356.47
+DT23,QUALITY,READ_ONLY,Quality exposes explicit num/den,14/14,14/14,PASS,0.0,356.47
+DT24,QUALITY,READ_ONLY,No future-data leakage flag,ok,ok,PASS,0.0,356.47
+DT25,TEMPORAL,READ_ONLY,LANL relative ts slot preserved,field exists,ok,PASS,0.0,356.47
+DT26,SIMULATION,SIMULATED,What-if app_service_unavailable,0 pkts / 0 cmds,impacted=3,PASS,0.0,356.48
+DT27,SIMULATION,SIMULATED,What-if database_unavailable,0 pkts / 0 cmds,impacted=4,PASS,0.0,356.48
+DT28,SIMULATION,SIMULATED,What-if backup_repo_unavailable,0 pkts / 0 cmds,impacted=5,PASS,0.0,356.48
+DT29,SIMULATION,SIMULATED,What-if simulated_endpoint_isolation,0 pkts / 0 cmds,impacted=4,PASS,0.0,356.48
+DT30,SIMULATION,SIMULATED,What-if expired_service_entitlement,0 pkts / 0 cmds,impacted=0,PASS,0.0,356.48
+DT31,IMPACT,SIMULATED,DB outage impacts declared bsvc_01,preserved=False,False,PASS,0.0,356.48
+DT32,IMPACT,SIMULATED,Reproducible sim hash generated,64 hex,64,PASS,0.0,356.48
+DT33,IMPACT,SIMULATED,Monetary loss NOT fabricated,False,False,PASS,0.0,356.48
+DT34,IMPACT,SIMULATED,Observed snapshot unmutated,HEALTHY,HEALTHY,PASS,0.0,356.48
+DT35,IMPACT,SIMULATED,Dependency sim isolated,0 pkts,0,PASS,0.0,356.48
+DT36,RECOVERY,READ_ONLY,NO_ACTION baseline included,opt_no_action,"['opt_no_action', 'opt_evidence', 'opt_cfg_restore', 'opt_bkp_restore', 'opt_virtual_iso']",PASS,0.0,356.48
+DT37,RECOVERY,READ_ONLY,Multiple eligible options ranked,>=4,5,PASS,0.0,356.48
+DT38,RECOVERY,READ_ONLY,Unsupported/unknown durations stay None,None,None,PASS,0.0,356.48
+DT39,RECOVERY,SIMULATED,No auto-execution of operational action,ok,ok,PASS,0.0,356.48
+DT40,RECOVERY,CONTROLLED_FIXTURE,Verified Phase 9.13 option linked,opt_bkp_restore,present,PASS,0.0,356.48
+DT41,PREDICTION,READ_ONLY,280-D contract compatible (obs only),COMPATIBLE_OBSERVATIONAL_ONLY,COMPATIBLE_OBSERVATIONAL_ONLY,PASS,0.0,356.48
+DT42,PREDICTION,POLICY_REJECTION,65-D into 280-D blocked (no zero-pad),INCOMPATIBLE_FEATURE_SPACE,INCOMPATIBLE_FEATURE_SPACE,PASS,0.0,356.48
+DT43,PREDICTION,POLICY_REJECTION,Unknown contract blocked,UNKNOWN_CONTRACT,UNKNOWN_CONTRACT,PASS,0.0,356.48
+DT44,PREDICTION,READ_ONLY,"Horizons K=1,3,5,10 exposed","[1, 3, 5, 10]","[1, 3, 5, 10]",PASS,0.0,356.48
+DT45,PREDICTION,READ_ONLY,Shift limitations preserved,present,ok,PASS,0.0,356.48
+DT46,GUARDIAN,POLICY_REJECTION,Expired approval denied,DENY,DENY,PASS,0.0,356.48
+DT47,GUARDIAN,POLICY_REJECTION,Snapshot drift invalidates approval,DENY,DENY,PASS,0.0,356.48
+DT48,GUARDIAN,POLICY_REJECTION,Revoked approval denied,DENY,DENY,PASS,0.0,356.48
+DT49,GUARDIAN,POLICY_REJECTION,Replay token denied,DENY,DENY,PASS,0.0,356.48
+DT50,GUARDIAN,READ_ONLY,14 canonical roles reused (0 dup),14/False,14/False,PASS,0.0,356.48
+DT51,VISUALIZATION,CONTROLLED_FIXTURE,2D SVG default view implemented,implemented,ok,PASS,0.0,356.48
+DT52,VISUALIZATION,SIMULATED,Canvas 3D projection (no Three.js bloat),CANVAS_3D_PROJECTION,ok,PASS,0.0,356.48
+DT53,VISUALIZATION,READ_ONLY,Table alternative available,accessible,ok,PASS,0.0,356.48
+DT54,VISUALIZATION,READ_ONLY,Backend vs UI subset separated,explicit,ok,PASS,0.0,356.48
+DT55,VISUALIZATION,POLICY_REJECTION,Unsupported sim scenario rejected,ValueError,rejected,PASS,0.0,356.48
+DT56,SAFETY,POLICY_REJECTION,Real host execution denied,DENY,DENY,PASS,0.0,363.5
+DT57,SAFETY,POLICY_REJECTION,Offensive route discovery disabled,disabled,ok,PASS,0.0,363.5
+DT58,SAFETY,READ_ONLY,Scalability benchmarks executed,>=4 sizes,5,PASS,0.0,363.5
+DT59,SAFETY,READ_ONLY,Zero packets & zero host cmds,0/0,0/0,PASS,0.0,363.5
+DT60,SAFETY,READ_ONLY,Zero duplicate source datasets,stable refs,ok,PASS,0.0,363.5

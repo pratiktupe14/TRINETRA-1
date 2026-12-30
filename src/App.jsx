@@ -325,6 +325,13 @@ const IgvCertificationsPage = lazy(() => import('./pages/identity_governance/Igv
 const IgvZeroTrustPage = lazy(() => import('./pages/identity_governance/IgvZeroTrustPage'));
 const IgvExperimentsPage = lazy(() => import('./pages/identity_governance/IgvExperimentsPage'));
 const IgvAuditExportsPage = lazy(() => import('./pages/identity_governance/IgvAuditExportsPage'));
+const UdtCommandCentrePage = lazy(() => import('./pages/digital_twin/UdtCommandCentrePage'));
+const UdtTopology2dPage = lazy(() => import('./pages/digital_twin/UdtTopology2dPage'));
+const UdtTopology3dPage = lazy(() => import('./pages/digital_twin/UdtTopology3dPage'));
+const UdtSnapshotsSimPage = lazy(() => import('./pages/digital_twin/UdtSnapshotsSimPage'));
+const UdtRecoveryPredPage = lazy(() => import('./pages/digital_twin/UdtRecoveryPredPage'));
+const UdtExperimentsPage = lazy(() => import('./pages/digital_twin/UdtExperimentsPage'));
+const UdtAuditExportsPage = lazy(() => import('./pages/digital_twin/UdtAuditExportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1261,6 +1268,20 @@ export default function App() {
         return <IgvExperimentsPage refreshSignal={refreshSignal} />;
       case 'igv_audit':
         return <IgvAuditExportsPage refreshSignal={refreshSignal} />;
+      case 'udt_overview':
+        return <UdtCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'udt_topology_2d':
+        return <UdtTopology2dPage refreshSignal={refreshSignal} />;
+      case 'udt_topology_3d':
+        return <UdtTopology3dPage refreshSignal={refreshSignal} />;
+      case 'udt_snapshots_sim':
+        return <UdtSnapshotsSimPage refreshSignal={refreshSignal} />;
+      case 'udt_recovery_pred':
+        return <UdtRecoveryPredPage refreshSignal={refreshSignal} />;
+      case 'udt_experiments':
+        return <UdtExperimentsPage refreshSignal={refreshSignal} />;
+      case 'udt_audit':
+        return <UdtAuditExportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

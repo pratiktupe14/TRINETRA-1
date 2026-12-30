@@ -775,6 +775,19 @@ export const NAV_GROUPS = [
       { id: 'igv_audit', label: 'Identity Audit & Exports', icon: Activity, description: 'Redacted reports & 10 formats' },
     ],
   },
+  {
+    id: 'unified_digital_twin',
+    label: 'UNIFIED CYBERSECURITY DIGITAL TWIN',
+    items: [
+      { id: 'udt_overview', label: 'Digital Twin Command Centre', icon: Activity, description: '11 domains & quality num/den' },
+      { id: 'udt_topology_2d', label: 'Interactive 2D Topology', icon: Activity, description: 'Default SVG view + table alt' },
+      { id: 'udt_topology_3d', label: 'Interactive 3D Visualization', icon: Activity, description: 'Lazy Canvas 3D orbit projection' },
+      { id: 'udt_snapshots_sim', label: 'Snapshots & What-If Studio', icon: Activity, description: 'CoW snapshots & 0-pkt sims' },
+      { id: 'udt_recovery_pred', label: 'Recovery & Predictions', icon: Activity, description: 'NO_ACTION baseline & 280-D overlay' },
+      { id: 'udt_experiments', label: 'DT01–DT60 & Benchmarks', icon: Activity, description: '100–10k graph scalability' },
+      { id: 'udt_audit', label: 'Digital Twin Audit & Exports', icon: Activity, description: 'Redacted reports & 10 formats' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
