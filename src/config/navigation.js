@@ -736,6 +736,19 @@ export const NAV_GROUPS = [
       { id: 'bdr_audit', label: 'Audit & Redacted Exports', icon: Activity, description: 'Governance log & 9 export formats' },
     ],
   },
+  {
+    id: 'source_code_intelligence',
+    label: 'SOURCE CODE INTELLIGENCE AND REPAIR',
+    items: [
+      { id: 'sci_overview', label: 'Source Code Command Centre', icon: Activity, description: '6-language matrix & safety gates' },
+      { id: 'sci_projects_deps', label: 'Projects, Deps & SBOM', icon: Activity, description: 'Manifests, PURLs, CycloneDX/SPDX' },
+      { id: 'sci_advisories', label: 'Advisories & Repair Catalog', icon: Activity, description: 'KEV/EPSS/CWE & deterministic templates' },
+      { id: 'sci_patch_studio', label: 'Patch Comparison Studio', icon: Activity, description: 'Repair proposals & escaped diff' },
+      { id: 'sci_approvals', label: 'Approvals, Lab & Rollback', icon: Activity, description: 'Guardian gate & Phase 9.13 backup' },
+      { id: 'sci_experiments', label: 'SC01–SC40 Experiments', icon: Activity, description: 'Scientific eval & policy checks' },
+      { id: 'sci_audit', label: 'SCI Audit & Exports', icon: Activity, description: 'Markdown, diff, SBOM & 9 formats' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>

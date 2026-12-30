@@ -304,6 +304,13 @@ const BdrRetentionCapacityPage = lazy(() => import('./pages/backup_disaster_reco
 const BdrResilienceTwinPage = lazy(() => import('./pages/backup_disaster_recovery/BdrResilienceTwinPage'));
 const BdrExperimentsPage = lazy(() => import('./pages/backup_disaster_recovery/BdrExperimentsPage'));
 const BdrAuditExportsPage = lazy(() => import('./pages/backup_disaster_recovery/BdrAuditExportsPage'));
+const SciOverviewPage = lazy(() => import('./pages/source_code_intelligence/SciOverviewPage'));
+const SciProjectsDepsPage = lazy(() => import('./pages/source_code_intelligence/SciProjectsDepsPage'));
+const SciAdvisoriesCatalogPage = lazy(() => import('./pages/source_code_intelligence/SciAdvisoriesCatalogPage'));
+const SciPatchStudioPage = lazy(() => import('./pages/source_code_intelligence/SciPatchStudioPage'));
+const SciApprovalsLabPage = lazy(() => import('./pages/source_code_intelligence/SciApprovalsLabPage'));
+const SciExperimentsPage = lazy(() => import('./pages/source_code_intelligence/SciExperimentsPage'));
+const SciAuditExportsPage = lazy(() => import('./pages/source_code_intelligence/SciAuditExportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1198,6 +1205,20 @@ export default function App() {
         return <BdrExperimentsPage refreshSignal={refreshSignal} />;
       case 'bdr_audit':
         return <BdrAuditExportsPage refreshSignal={refreshSignal} />;
+      case 'sci_overview':
+        return <SciOverviewPage refreshSignal={refreshSignal} />;
+      case 'sci_projects_deps':
+        return <SciProjectsDepsPage refreshSignal={refreshSignal} />;
+      case 'sci_advisories':
+        return <SciAdvisoriesCatalogPage refreshSignal={refreshSignal} />;
+      case 'sci_patch_studio':
+        return <SciPatchStudioPage refreshSignal={refreshSignal} />;
+      case 'sci_approvals':
+        return <SciApprovalsLabPage refreshSignal={refreshSignal} />;
+      case 'sci_experiments':
+        return <SciExperimentsPage refreshSignal={refreshSignal} />;
+      case 'sci_audit':
+        return <SciAuditExportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

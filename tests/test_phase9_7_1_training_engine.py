@@ -46,7 +46,11 @@ def test_sequence_window_chronological_integrity():
     ("M9_TRANSFORMER", "causal_forecast"),
     ("M10_VAE", "vae_elbo"),
 ])
-def test_all_six_architectures_train_and_update_params(tmp_path: Path, arch: str, obj: str):
+def test_all_six_architectures_train_and_update_params(tmp_path: Path, arch: str, obj: str, monkeypatch: pytest.MonkeyPatch):
+    # Deterministic virtual memory stub (8 GB free) so unit test verifies training math without lowering production gates.
+    from types import SimpleNamespace
+    import shield_rca.v3.anomaly_intelligence.training_engine as te
+    monkeypatch.setattr(te.psutil, "virtual_memory", lambda: SimpleNamespace(total=16 * 1024**3, available=8 * 1024**3))
     X_tr, X_va = _synth_data(n_tr=64, n_va=24, dim=8)
     cfg = TrainingConfig(
         arch=arch, input_dim=8, hidden_dim=8, latent_dim=4, seq_len=5,
@@ -68,7 +72,10 @@ def test_all_six_architectures_train_and_update_params(tmp_path: Path, arch: str
         assert len(res.train_kl_history) == 3 and len(res.train_recon_history) == 3
 
 
-def test_checkpoint_fresh_process_reload_consistency(tmp_path: Path):
+def test_checkpoint_fresh_process_reload_consistency(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from types import SimpleNamespace
+    import shield_rca.v3.anomaly_intelligence.training_engine as te
+    monkeypatch.setattr(te.psutil, "virtual_memory", lambda: SimpleNamespace(total=16 * 1024**3, available=8 * 1024**3))
     X_tr, X_va = _synth_data(n_tr=48, n_va=16, dim=6)
     cfg = TrainingConfig(
         arch="M5_DENSE_AE", input_dim=6, hidden_dim=8, latent_dim=3,
