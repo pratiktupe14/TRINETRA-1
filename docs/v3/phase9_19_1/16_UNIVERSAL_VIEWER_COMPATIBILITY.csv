@@ -1,0 +1,11 @@
+format,status,bytes,note
+csv,PASS,132,
+tsv,PASS,132,
+json,PASS,289,
+jsonl,PASS,220,
+txt,PASS,220,
+html,PASS,867,
+xlsx,PASS,5024,
+parquet,PASS,1532,
+pdf,PASS,25195,
+protected_path_refusal,PASS,0,Unsafe export path rejected: REFUSED_OUTSIDE_ALLOWED_ROOTS

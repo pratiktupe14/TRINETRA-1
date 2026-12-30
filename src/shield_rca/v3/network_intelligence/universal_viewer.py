@@ -114,15 +114,26 @@ def _safe_json_val(val: Any) -> Any:
     return val
 
 
+_SENSITIVE_COL_NAMES = frozenset({
+    "password", "passwd", "secret", "client_secret", "token", "access_token",
+    "refresh_token", "api_key", "apikey", "cookie", "authorization", "private_key",
+})
+
+
 def _sanitize_row(row: dict[str, Any], *, redact: bool = True, neutralize: bool = False, selected_cols: list[str] | None = None) -> dict[str, Any]:
     keys = selected_cols if selected_cols else list(row.keys())
     out: dict[str, Any] = {}
     for k in keys:
         val = row.get(k)
-        if isinstance(val, float) and not math.isfinite(val):
+        k_low = str(k).strip().lower()
+        if redact and k_low in _SENSITIVE_COL_NAMES and val not in (None, "", "none", "N/A"):
+            val = "[REDACTED]"
+        elif isinstance(val, float) and not math.isfinite(val):
             val = None
         elif isinstance(val, (dict, list)):
             val = json.dumps(val, ensure_ascii=False)
+            if redact:
+                val = redact_str(val)
         elif isinstance(val, str) and redact:
             val = redact_str(val)
         if neutralize and isinstance(val, str):

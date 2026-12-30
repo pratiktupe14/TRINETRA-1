@@ -1,0 +1,688 @@
+method,path,tags,category,frontend_referenced,has_request_body
+GET,/,,READ_ONLY,True,False
+GET,/api/v1/action-world-model/actions,Action World Model v2.0,READ_ONLY,True,False
+POST,/api/v1/action-world-model/compare,Action World Model v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/action-world-model/evaluations,Action World Model v2.0,READ_ONLY,True,False
+GET,/api/v1/action-world-model/experience/schema,Action World Model v2.0,READ_ONLY,False,False
+GET,/api/v1/action-world-model/experiences,Action World Model v2.0,READ_ONLY,True,False
+POST,/api/v1/action-world-model/lab/run,Action World Model v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/action-world-model/overview,Action World Model v2.0,READ_ONLY,True,False
+GET,/api/v1/action-world-model/scenarios,Action World Model v2.0,READ_ONLY,True,False
+GET,/api/v1/action-world-model/twin/schema,Action World Model v2.0,READ_ONLY,False,False
+GET,/api/v1/action-world-model/twins,Action World Model v2.0,READ_ONLY,True,False
+GET,/api/v1/approvals/pending,Autonomous Incident Response & Human Approval,SENSITIVE_READ,True,False
+GET,/api/v1/approvals/{approval_id},Autonomous Incident Response & Human Approval,SENSITIVE_READ,True,False
+POST,/api/v1/approvals/{approval_id}/approve,Autonomous Incident Response & Human Approval,ISOLATED_MUTATION,True,True
+GET,/api/v1/approvals/{approval_id}/audit,Autonomous Incident Response & Human Approval,SENSITIVE_READ,True,False
+POST,/api/v1/approvals/{approval_id}/cancel,Autonomous Incident Response & Human Approval,ISOLATED_MUTATION,True,False
+POST,/api/v1/approvals/{approval_id}/execute,CyberHeal Phase 4.2 Operations,ISOLATED_MUTATION,True,True
+POST,/api/v1/approvals/{approval_id}/reject,Autonomous Incident Response & Human Approval,ISOLATED_MUTATION,True,True
+POST,/api/v1/approvals/{approval_id}/revoke,Autonomous Incident Response & Human Approval,ISOLATED_MUTATION,True,True
+GET,/api/v1/audit/verify,CyberHeal Phase 4.2 Operations,SENSITIVE_READ,True,False
+POST,/api/v1/auth/operator-verify,Core,ISOLATED_MUTATION,True,False
+GET,/api/v1/backup-recovery/audit,Backup & Recovery v2.0,SENSITIVE_READ,True,False
+GET,/api/v1/backup-recovery/backups,Backup & Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/backup-recovery/backups/run,Backup & Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/backup-recovery/overview,Backup & Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/backup-recovery/plans,Backup & Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/backup-recovery/providers,Backup & Recovery v2.0,READ_ONLY,False,False
+GET,/api/v1/backup-recovery/ransomware-assessments,Backup & Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/backup-recovery/ransomware/assess,Backup & Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/backup-recovery/recovery-points,Backup & Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/backup-recovery/restorations,Backup & Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/backup-recovery/restore/execute,Backup & Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/backup-recovery/scopes,Backup & Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/backup-recovery/scopes/register,Backup & Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/code-security/audit,Code Security v2.0,SENSITIVE_READ,True,False
+GET,/api/v1/code-security/dependencies,Code Security v2.0,READ_ONLY,True,False
+GET,/api/v1/code-security/findings,Code Security v2.0,READ_ONLY,True,False
+GET,/api/v1/code-security/findings/{finding_id},Code Security v2.0,READ_ONLY,True,False
+GET,/api/v1/code-security/overview,Code Security v2.0,READ_ONLY,True,False
+GET,/api/v1/code-security/patches,Code Security v2.0,READ_ONLY,True,False
+POST,/api/v1/code-security/patches/propose,Code Security v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/code-security/repairs,Code Security v2.0,READ_ONLY,True,False
+POST,/api/v1/code-security/repairs/validate-isolated,Code Security v2.0,ISOLATED_MUTATION,False,True
+POST,/api/v1/code-security/repairs/{patch_id}/rollback,Code Security v2.0,ISOLATED_MUTATION,True,True
+GET,/api/v1/code-security/repositories,Code Security v2.0,READ_ONLY,True,False
+POST,/api/v1/code-security/repositories/register,Code Security v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/code-security/rollbacks,Code Security v2.0,READ_ONLY,True,False
+GET,/api/v1/code-security/sboms,Code Security v2.0,READ_ONLY,True,False
+POST,/api/v1/code-security/scan,Code Security v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/code-security/scanners,Code Security v2.0,READ_ONLY,False,False
+GET,/api/v1/code-security/secrets,Code Security v2.0,SENSITIVE_READ,True,False
+GET,/api/v1/containment/audit,Endpoint Containment v2.0,SENSITIVE_READ,True,False
+GET,/api/v1/containment/endpoints,Endpoint Containment v2.0,READ_ONLY,True,False
+POST,/api/v1/containment/endpoints/enroll,Endpoint Containment v2.0,ISOLATED_MUTATION,False,True
+POST,/api/v1/containment/endpoints/{ep_id}/revoke,Endpoint Containment v2.0,ISOLATED_MUTATION,True,False
+GET,/api/v1/containment/lifecycle,Endpoint Containment v2.0,READ_ONLY,True,False
+GET,/api/v1/containment/overview,Endpoint Containment v2.0,READ_ONLY,True,False
+GET,/api/v1/containment/proposals,Endpoint Containment v2.0,READ_ONLY,True,False
+POST,/api/v1/containment/proposals,Endpoint Containment v2.0,ISOLATED_MUTATION,True,True
+GET,/api/v1/containment/providers,Endpoint Containment v2.0,READ_ONLY,False,False
+POST,/api/v1/containment/providers/discover,Endpoint Containment v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/containment/recovery-assessments,Endpoint Containment v2.0,READ_ONLY,True,False
+POST,/api/v1/containment/recovery/assess,Endpoint Containment v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/containment/reintegrations,Endpoint Containment v2.0,READ_ONLY,True,False
+POST,/api/v1/containment/simulate,Endpoint Containment v2.0,SIMULATION,False,True
+GET,/api/v1/containment/trust,Endpoint Containment v2.0,READ_ONLY,True,False
+POST,/api/v1/containment/trust/assess,Endpoint Containment v2.0,ISOLATED_MUTATION,False,True
+POST,/api/v1/correlation/analyze,threat_correlation,ISOLATED_MUTATION,True,True
+GET,/api/v1/correlation/assets,threat_correlation,READ_ONLY,False,False
+GET,/api/v1/correlation/cases,threat_correlation,READ_ONLY,True,False
+GET,/api/v1/correlation/cases/{case_id},threat_correlation,READ_ONLY,True,False
+POST,/api/v1/correlation/events,threat_correlation,ISOLATED_MUTATION,False,True
+GET,/api/v1/correlation/health,threat_correlation,READ_ONLY,True,False
+GET,/api/v1/correlation/iocs,threat_correlation,READ_ONLY,True,False
+GET,/api/v1/correlation/signals,threat_correlation,READ_ONLY,False,False
+GET,/api/v1/cyberheal-v2/audit,CyberHeal v2 Orchestration,SENSITIVE_READ,False,False
+GET,/api/v1/cyberheal-v2/capabilities,CyberHeal v2 Orchestration,READ_ONLY,True,False
+POST,/api/v1/cyberheal-v2/emergency-stop,CyberHeal v2 Orchestration,ISOLATED_MUTATION,False,True
+GET,/api/v1/cyberheal-v2/incident-schema,CyberHeal v2 Orchestration,READ_ONLY,False,False
+GET,/api/v1/cyberheal-v2/incidents,CyberHeal v2 Orchestration,READ_ONLY,True,False
+POST,/api/v1/cyberheal-v2/incidents,CyberHeal v2 Orchestration,ISOLATED_MUTATION,True,True
+GET,/api/v1/cyberheal-v2/learning,CyberHeal v2 Orchestration,READ_ONLY,True,False
+GET,/api/v1/cyberheal-v2/overview,CyberHeal v2 Orchestration,READ_ONLY,True,False
+GET,/api/v1/cyberheal-v2/plan-schema,CyberHeal v2 Orchestration,READ_ONLY,False,False
+GET,/api/v1/cyberheal-v2/scenarios,CyberHeal v2 Orchestration,READ_ONLY,True,False
+GET,/api/v1/cyberheal-v2/workflows,CyberHeal v2 Orchestration,READ_ONLY,True,False
+POST,/api/v1/cyberheal-v2/workflows/run,CyberHeal v2 Orchestration,ISOLATED_MUTATION,False,True
+GET,/api/v1/dashboard/agent-executions,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/dashboard/agents,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/analytics,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/approvals,TRINETRA Dashboard Aggregation,SENSITIVE_READ,True,False
+GET,/api/v1/dashboard/datasets,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/events,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/guardian,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/hosts,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/notifications,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+POST,/api/v1/dashboard/notifications/read-all,TRINETRA Dashboard Aggregation,ISOLATED_MUTATION,True,False
+POST,/api/v1/dashboard/notifications/{notif_id}/read,TRINETRA Dashboard Aggregation,ISOLATED_MUTATION,True,False
+GET,/api/v1/dashboard/overview,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/reports,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/reports/download,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/simulations,CyberHeal Phase 4.2 Operations,SIMULATION,True,False
+GET,/api/v1/dashboard/soc-overview,TRINETRA Dashboard Aggregation,READ_ONLY,False,False
+GET,/api/v1/dashboard/system-health,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/topology,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/traffic,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+GET,/api/v1/dashboard/world-model,TRINETRA Dashboard Aggregation,READ_ONLY,True,False
+POST,/api/v1/dashboard/world-model/probe,TRINETRA Dashboard Aggregation,ISOLATED_MUTATION,True,True
+GET,/api/v1/dashboard/world-model/shadow,TRINETRA Dashboard Aggregation,READ_ONLY,False,False
+GET,/api/v1/endpoint/anomalies,Endpoint Intelligence v2.0,READ_ONLY,True,False
+POST,/api/v1/endpoint/collect-once,Endpoint Intelligence v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/endpoint/connections,Endpoint Intelligence v2.0,READ_ONLY,False,False
+GET,/api/v1/endpoint/correlate,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/devices,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/events,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/fim/events,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/fim/roots,Endpoint Intelligence v2.0,READ_ONLY,True,False
+POST,/api/v1/endpoint/fim/roots,Endpoint Intelligence v2.0,ISOLATED_MUTATION,True,True
+POST,/api/v1/endpoint/fim/scan,Endpoint Intelligence v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/endpoint/overview,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/posture,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/processes,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/processes/tree,Endpoint Intelligence v2.0,READ_ONLY,False,False
+GET,/api/v1/endpoint/resources,Endpoint Intelligence v2.0,READ_ONLY,False,False
+GET,/api/v1/endpoint/services,Endpoint Intelligence v2.0,READ_ONLY,True,False
+GET,/api/v1/endpoint/software,Endpoint Intelligence v2.0,READ_ONLY,False,False
+POST,/api/v1/endpoint/start,Endpoint Intelligence v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/endpoint/status,Endpoint Intelligence v2.0,READ_ONLY,False,False
+POST,/api/v1/endpoint/stop,Endpoint Intelligence v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/firewall/audit,Firewall Management v2.0,SENSITIVE_READ,True,False
+GET,/api/v1/firewall/baselines,Firewall Management v2.0,READ_ONLY,False,False
+POST,/api/v1/firewall/baselines/capture,Firewall Management v2.0,ISOLATED_MUTATION,False,False
+POST,/api/v1/firewall/discover,Firewall Management v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/firewall/drift,Firewall Management v2.0,READ_ONLY,True,False
+GET,/api/v1/firewall/managed-rules,Firewall Management v2.0,READ_ONLY,True,False
+POST,/api/v1/firewall/managed-rules/simulate,Firewall Management v2.0,SIMULATION,False,True
+POST,/api/v1/firewall/managed-rules/{rule_id}/expire,Firewall Management v2.0,ISOLATED_MUTATION,True,False
+POST,/api/v1/firewall/managed-rules/{rule_id}/rollback,Firewall Management v2.0,ISOLATED_MUTATION,True,False
+GET,/api/v1/firewall/overview,Firewall Management v2.0,READ_ONLY,True,False
+GET,/api/v1/firewall/profiles,Firewall Management v2.0,READ_ONLY,False,False
+GET,/api/v1/firewall/recommendations,Firewall Management v2.0,READ_ONLY,True,False
+POST,/api/v1/firewall/recommendations/propose,Firewall Management v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/firewall/rollbacks,Firewall Management v2.0,READ_ONLY,True,False
+GET,/api/v1/firewall/rules,Firewall Management v2.0,READ_ONLY,True,False
+GET,/api/v1/firewall/verifications,Firewall Management v2.0,READ_ONLY,True,False
+GET,/api/v1/health,Core,READ_ONLY,False,False
+GET,/api/v1/incidents,Autonomous Incident Response & Human Approval,READ_ONLY,True,False
+POST,/api/v1/incidents,Autonomous Incident Response & Human Approval,ISOLATED_MUTATION,True,True
+POST,/api/v1/incidents/correlate,CyberHeal Phase 4.2 Operations,ISOLATED_MUTATION,False,True
+GET,/api/v1/incidents/filter,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id},Autonomous Incident Response & Human Approval,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/audit,Autonomous Incident Response & Human Approval,SENSITIVE_READ,True,False
+GET,/api/v1/incidents/{incident_id}/dossier,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/evidence,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/executions,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/guardian,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/proposals,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/report,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+POST,/api/v1/incidents/{incident_id}/rollback,CyberHeal Phase 4.2 Operations,ISOLATED_MUTATION,True,True
+GET,/api/v1/incidents/{incident_id}/verification,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/incidents/{incident_id}/workflow,Autonomous Incident Response & Human Approval,READ_ONLY,True,False
+GET,/api/v1/lab/status,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/malware/audit,Malware Protection v2.0,SENSITIVE_READ,False,False
+GET,/api/v1/malware/correlate/{detection_id},Malware Protection v2.0,READ_ONLY,False,False
+GET,/api/v1/malware/detections,Malware Protection v2.0,READ_ONLY,True,False
+POST,/api/v1/malware/detections/ingest,Malware Protection v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/malware/detections/{detection_id},Malware Protection v2.0,READ_ONLY,True,False
+GET,/api/v1/malware/incidents,Malware Protection v2.0,READ_ONLY,True,False
+GET,/api/v1/malware/overview,Malware Protection v2.0,READ_ONLY,True,False
+GET,/api/v1/malware/providers,Malware Protection v2.0,READ_ONLY,False,False
+POST,/api/v1/malware/providers/discover,Malware Protection v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/malware/quarantine,Malware Protection v2.0,READ_ONLY,True,False
+GET,/api/v1/malware/quarantine/{record_id},Malware Protection v2.0,READ_ONLY,True,False
+GET,/api/v1/malware/recovery,Malware Protection v2.0,READ_ONLY,False,False
+POST,/api/v1/malware/recovery/request,Malware Protection v2.0,ISOLATED_MUTATION,False,True
+POST,/api/v1/malware/responses/quarantine-sim,Malware Protection v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/malware/scans,Malware Protection v2.0,READ_ONLY,True,False
+POST,/api/v1/malware/scans/request,Malware Protection v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/malware/verifications,Malware Protection v2.0,READ_ONLY,True,False
+GET,/api/v1/monitor/flows,Live Network Monitoring & Streaming,READ_ONLY,False,False
+GET,/api/v1/monitor/health,Live Network Monitoring & Streaming,READ_ONLY,False,False
+GET,/api/v1/monitor/interfaces,Live Network Monitoring & Streaming,READ_ONLY,False,False
+POST,/api/v1/monitor/live/authorize,Live Network Monitoring & Streaming,ISOLATED_MUTATION,True,True
+GET,/api/v1/monitor/live/export,Live Network Monitoring & Streaming,EXPORT,True,False
+POST,/api/v1/monitor/live/revoke,Live Network Monitoring & Streaming,ISOLATED_MUTATION,True,True
+GET,/api/v1/monitor/live/shadow/predictions,Live Network Monitoring & Streaming,READ_ONLY,False,False
+GET,/api/v1/monitor/live/status,Live Network Monitoring & Streaming,READ_ONLY,True,False
+POST,/api/v1/monitor/pause,Live Network Monitoring & Streaming,ISOLATED_MUTATION,False,False
+GET,/api/v1/monitor/predictions,Live Network Monitoring & Streaming,READ_ONLY,False,False
+GET,/api/v1/monitor/readiness,Live Network Monitoring & Streaming,READ_ONLY,False,False
+POST,/api/v1/monitor/resume,Live Network Monitoring & Streaming,ISOLATED_MUTATION,False,False
+POST,/api/v1/monitor/start,Live Network Monitoring & Streaming,ISOLATED_MUTATION,True,True
+GET,/api/v1/monitor/status,Live Network Monitoring & Streaming,READ_ONLY,True,False
+POST,/api/v1/monitor/stop,Live Network Monitoring & Streaming,ISOLATED_MUTATION,False,False
+POST,/api/v1/netflow/analyze,CyberHeal Phase 4.2 Operations,ISOLATED_MUTATION,True,True
+GET,/api/v1/netflow/status,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+POST,/api/v1/predict/csv,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/explain,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/flow,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/forecast,Predictive Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v1/predict/model-info,Predictive Intelligence,READ_ONLY,False,False
+POST,/api/v1/predict/pcap,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/risk,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/stage,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/state,Predictive Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/predict/trigger,Predictive Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v1/research/ablations,Phase 4.3 Predictive Validation Research,READ_ONLY,True,False
+GET,/api/v1/research/baselines,Phase 4.3 Predictive Validation Research,READ_ONLY,False,False
+GET,/api/v1/research/claims,Phase 4.3 Predictive Validation Research,READ_ONLY,False,False
+GET,/api/v1/research/events,Phase 4.3 Predictive Validation Research,READ_ONLY,True,False
+GET,/api/v1/research/negative-controls,Phase 4.3 Predictive Validation Research,READ_ONLY,False,False
+GET,/api/v1/research/predictive-validation,Phase 4.3 Predictive Validation Research,READ_ONLY,True,False
+GET,/api/v1/research/warnings,Phase 4.3 Predictive Validation Research,READ_ONLY,True,False
+GET,/api/v1/rlm/intelligence,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+POST,/api/v1/rlm/recommendations/{recommendation_id}/decide,CyberHeal Phase 4.2 Operations,ISOLATED_MUTATION,True,True
+GET,/api/v1/rlm/records,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+POST,/api/v1/rlm/records/{record_id}/review,CyberHeal Phase 4.2 Operations,ISOLATED_MUTATION,True,True
+GET,/api/v1/rlm/similar,CyberHeal Phase 4.2 Operations,READ_ONLY,True,False
+GET,/api/v1/shadow/calibration,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/shadow/candidate-g-research,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+POST,/api/v1/shadow/clear-emergency,Phase 6.5 Shadow Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v1/shadow/comparisons,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/shadow/control-events,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+POST,/api/v1/shadow/disable,Phase 6.5 Shadow Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/shadow/emergency-shutdown,Phase 6.5 Shadow Intelligence,ISOLATED_MUTATION,True,True
+POST,/api/v1/shadow/enable,Phase 6.5 Shadow Intelligence,ISOLATED_MUTATION,False,True
+POST,/api/v1/shadow/evaluate,Phase 6.5 Shadow Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v1/shadow/export,Phase 6.5 Shadow Intelligence,EXPORT,True,False
+GET,/api/v1/shadow/health,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/shadow/offline-simulations,Phase 6.5 Shadow Intelligence,SIMULATION,True,False
+GET,/api/v1/shadow/predictions,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/shadow/registry,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+POST,/api/v1/shadow/replay-dataset,Phase 6.5 Shadow Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v1/shadow/sessions,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/shadow/status,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/shadow/trajectories,Phase 6.5 Shadow Intelligence,READ_ONLY,True,False
+GET,/api/v1/system-recovery/applications,System Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/system-recovery/applications/register,System Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/system-recovery/audit,System Recovery v2.0,SENSITIVE_READ,True,False
+POST,/api/v1/system-recovery/collect,System Recovery v2.0,ISOLATED_MUTATION,False,False
+GET,/api/v1/system-recovery/config-baselines,System Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/system-recovery/dependencies/check,System Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/system-recovery/diagnoses,System Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/system-recovery/executions,System Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/system-recovery/observations,System Recovery v2.0,READ_ONLY,False,False
+GET,/api/v1/system-recovery/os-adapters,System Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/system-recovery/overview,System Recovery v2.0,READ_ONLY,True,False
+GET,/api/v1/system-recovery/proposals,System Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/system-recovery/proposals,System Recovery v2.0,ISOLATED_MUTATION,True,True
+GET,/api/v1/system-recovery/providers,System Recovery v2.0,READ_ONLY,False,False
+POST,/api/v1/system-recovery/providers/discover,System Recovery v2.0,ISOLATED_MUTATION,False,False
+POST,/api/v1/system-recovery/rca,System Recovery v2.0,ISOLATED_MUTATION,False,True
+GET,/api/v1/system-recovery/service-findings,System Recovery v2.0,READ_ONLY,True,False
+POST,/api/v1/system-recovery/simulate,System Recovery v2.0,SIMULATION,False,True
+GET,/api/v3/action-world-model/actions,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/actions/{action_id},V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/advisory,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/counterfactuals,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/digital-twin,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+POST,/api/v3/action-world-model/execute,V3 Action-Conditioned World Model & Recovery,ISOLATED_MUTATION,False,False
+GET,/api/v3/action-world-model/experiments,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/export-formats,V3 Action-Conditioned World Model & Recovery,EXPORT,False,False
+GET,/api/v3/action-world-model/export/{fmt},V3 Action-Conditioned World Model & Recovery,EXPORT,False,False
+GET,/api/v3/action-world-model/leaderboard,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/overview,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/recommendations,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/action-world-model/scenarios,V3 Action-Conditioned World Model & Recovery,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/advisories,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/audit,V3 AI Anomaly Intelligence,SENSITIVE_READ,True,False
+GET,/api/v3/anomaly-intelligence/drift,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/experiments,V3 AI Anomaly Intelligence,READ_ONLY,False,False
+GET,/api/v3/anomaly-intelligence/export-formats,V3 AI Anomaly Intelligence,EXPORT,False,False
+GET,/api/v3/anomaly-intelligence/feature-contracts,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/hardware,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/models,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/neural-catalog,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/overview,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/shadow-events,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/splits,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/training/jobs,V3 AI Anomaly Intelligence,READ_ONLY,True,False
+GET,/api/v3/anomaly-intelligence/training/jobs/{job_id},V3 AI Anomaly Intelligence,READ_ONLY,True,False
+POST,/api/v3/anomaly-intelligence/training/jobs/{job_id}/cancel,V3 AI Anomaly Intelligence,ISOLATED_MUTATION,True,False
+POST,/api/v3/anomaly-intelligence/training/request,V3 AI Anomaly Intelligence,ISOLATED_MUTATION,False,False
+GET,/api/v3/application-recovery/applications,V3 Application & Service Self-Healing,READ_ONLY,True,False
+GET,/api/v3/application-recovery/dependencies,V3 Application & Service Self-Healing,READ_ONLY,True,False
+POST,/api/v3/application-recovery/execute-host,V3 Application & Service Self-Healing,HOST_BLOCKED,True,False
+GET,/api/v3/application-recovery/export-formats,V3 Application & Service Self-Healing,EXPORT,False,False
+GET,/api/v3/application-recovery/export/{fmt},V3 Application & Service Self-Healing,EXPORT,False,False
+GET,/api/v3/application-recovery/interactive,V3 Application & Service Self-Healing,READ_ONLY,True,False
+POST,/api/v3/application-recovery/interactive/approve,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+POST,/api/v3/application-recovery/interactive/execute,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+POST,/api/v3/application-recovery/interactive/guardian-review,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+POST,/api/v3/application-recovery/interactive/plan,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+POST,/api/v3/application-recovery/interactive/register,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+POST,/api/v3/application-recovery/interactive/reject,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+POST,/api/v3/application-recovery/interactive/rollback,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+GET,/api/v3/application-recovery/overview,V3 Application & Service Self-Healing,READ_ONLY,True,False
+GET,/api/v3/application-recovery/predictive-maintenance,V3 Application & Service Self-Healing,READ_ONLY,True,False
+GET,/api/v3/application-recovery/provisioning-guide,V3 Application & Service Self-Healing,READ_ONLY,False,False
+GET,/api/v3/application-recovery/reconciliation,V3 Application & Service Self-Healing,READ_ONLY,True,False
+GET,/api/v3/application-recovery/runtimes,V3 Application & Service Self-Healing,READ_ONLY,True,False
+GET,/api/v3/application-recovery/scenarios,V3 Application & Service Self-Healing,READ_ONLY,True,False
+POST,/api/v3/application-recovery/validate-config,V3 Application & Service Self-Healing,ISOLATED_MUTATION,True,True
+GET,/api/v3/backup-recovery/audit,V3 Backup & Disaster Recovery,SENSITIVE_READ,True,False
+GET,/api/v3/backup-recovery/backups,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+POST,/api/v3/backup-recovery/backups/create,V3 Backup & Disaster Recovery,ISOLATED_MUTATION,True,True
+GET,/api/v3/backup-recovery/benchmarks,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+GET,/api/v3/backup-recovery/capacity-forecast,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+GET,/api/v3/backup-recovery/digital-twin,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+POST,/api/v3/backup-recovery/execute-host,V3 Backup & Disaster Recovery,HOST_BLOCKED,False,False
+GET,/api/v3/backup-recovery/experiments,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+GET,/api/v3/backup-recovery/export-formats,V3 Backup & Disaster Recovery,EXPORT,True,False
+GET,/api/v3/backup-recovery/export/{fmt},V3 Backup & Disaster Recovery,EXPORT,True,False
+GET,/api/v3/backup-recovery/overview,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+GET,/api/v3/backup-recovery/readiness,V3 Backup & Disaster Recovery,READ_ONLY,False,False
+GET,/api/v3/backup-recovery/repositories,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+GET,/api/v3/backup-recovery/restore-requests,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+POST,/api/v3/backup-recovery/restore/request,V3 Backup & Disaster Recovery,ISOLATED_MUTATION,True,True
+POST,/api/v3/backup-recovery/restore/{action},V3 Backup & Disaster Recovery,ISOLATED_MUTATION,True,True
+GET,/api/v3/backup-recovery/retention-preview,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+GET,/api/v3/backup-recovery/sources,V3 Backup & Disaster Recovery,READ_ONLY,True,False
+POST,/api/v3/backup-recovery/sources/register,V3 Backup & Disaster Recovery,ISOLATED_MUTATION,True,True
+GET,/api/v3/cyberheal-orchestration/agents,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+POST,/api/v3/cyberheal-orchestration/execute-host,V3 CyberHeal Multi-Agent Orchestration,HOST_BLOCKED,False,False
+GET,/api/v3/cyberheal-orchestration/experiments,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+GET,/api/v3/cyberheal-orchestration/export-formats,V3 CyberHeal Multi-Agent Orchestration,EXPORT,False,False
+GET,/api/v3/cyberheal-orchestration/export/{fmt},V3 CyberHeal Multi-Agent Orchestration,EXPORT,False,False
+GET,/api/v3/cyberheal-orchestration/interactive,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+POST,/api/v3/cyberheal-orchestration/interactive/create,V3 CyberHeal Multi-Agent Orchestration,ISOLATED_MUTATION,False,True
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/approve,V3 CyberHeal Multi-Agent Orchestration,ISOLATED_MUTATION,True,True
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/execute-fixture,V3 CyberHeal Multi-Agent Orchestration,FIXTURE_EXECUTION,True,True
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/reject,V3 CyberHeal Multi-Agent Orchestration,ISOLATED_MUTATION,True,True
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/revoke,V3 CyberHeal Multi-Agent Orchestration,ISOLATED_MUTATION,True,True
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/rollback,V3 CyberHeal Multi-Agent Orchestration,ISOLATED_MUTATION,True,True
+GET,/api/v3/cyberheal-orchestration/learning,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+GET,/api/v3/cyberheal-orchestration/messages,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+GET,/api/v3/cyberheal-orchestration/overview,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+GET,/api/v3/cyberheal-orchestration/workflows,V3 CyberHeal Multi-Agent Orchestration,READ_ONLY,True,False
+GET,/api/v3/data-engineering/adapters,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/analytics/summary,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/artifacts,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/benchmarks/reconciliation,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/jobs,V3 Data Engineering,READ_ONLY,True,False
+POST,/api/v3/data-engineering/jobs/start,V3 Data Engineering,ISOLATED_MUTATION,False,True
+POST,/api/v3/data-engineering/jobs/{job_id}/cancel,V3 Data Engineering,ISOLATED_MUTATION,True,False
+POST,/api/v3/data-engineering/jobs/{job_id}/pause,V3 Data Engineering,ISOLATED_MUTATION,True,False
+POST,/api/v3/data-engineering/jobs/{job_id}/resume,V3 Data Engineering,ISOLATED_MUTATION,True,False
+GET,/api/v3/data-engineering/lineage,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/overview,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/provenance,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/quality,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/relationships,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/resources,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/schemas,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/semantic/overview,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/semantic/schemas,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/statistics,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/data-engineering/worker/jobs,V3 Data Engineering,READ_ONLY,True,False
+POST,/api/v3/data-engineering/worker/jobs,V3 Data Engineering,ISOLATED_MUTATION,True,True
+POST,/api/v3/data-engineering/worker/jobs/{job_id}/transition,V3 Data Engineering,ISOLATED_MUTATION,True,True
+GET,/api/v3/data-engineering/worker/status,V3 Data Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/alerts,V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/alerts/{alert_id},V3 Detection Engineering,READ_ONLY,True,False
+POST,/api/v3/detection/alerts/{alert_id}/transition,V3 Detection Engineering,ISOLATED_MUTATION,True,True
+POST,/api/v3/detection/catalog/rebuild,V3 Detection Engineering,ISOLATED_MUTATION,False,True
+GET,/api/v3/detection/correlation/groups,V3 Detection Engineering,READ_ONLY,False,False
+GET,/api/v3/detection/coverage,V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/custom-rules,V3 Detection Engineering,READ_ONLY,True,False
+POST,/api/v3/detection/custom-rules/validate,V3 Detection Engineering,ISOLATED_MUTATION,True,True
+POST,/api/v3/detection/cyberheal/bridge,V3 Detection Engineering,ISOLATED_MUTATION,False,True
+GET,/api/v3/detection/cyberheal/packets,V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/event-adapters,V3 Detection Engineering,READ_ONLY,False,False
+GET,/api/v3/detection/events/sample,V3 Detection Engineering,READ_ONLY,False,False
+GET,/api/v3/detection/overview,V3 Detection Engineering,READ_ONLY,True,False
+POST,/api/v3/detection/replay/run,V3 Detection Engineering,ISOLATED_MUTATION,True,True
+GET,/api/v3/detection/replay/runs,V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/rules,V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/rules/{rule_uid},V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/sources,V3 Detection Engineering,READ_ONLY,True,False
+GET,/api/v3/detection/suppressions,V3 Detection Engineering,READ_ONLY,True,False
+POST,/api/v3/detection/suppressions,V3 Detection Engineering,ISOLATED_MUTATION,True,True
+DELETE,/api/v3/detection/suppressions/{suppression_id},V3 Detection Engineering,ISOLATED_MUTATION,True,False
+POST,/api/v3/detection/yara/fixture-test,V3 Detection Engineering,FIXTURE_EXECUTION,True,False
+GET,/api/v3/digital-twin/audit,V3 Unified Cybersecurity Digital Twin,SENSITIVE_READ,True,False
+GET,/api/v3/digital-twin/benchmarks,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+POST,/api/v3/digital-twin/execute-host,V3 Unified Cybersecurity Digital Twin,HOST_BLOCKED,False,False
+GET,/api/v3/digital-twin/experiments,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+GET,/api/v3/digital-twin/export-formats,V3 Unified Cybersecurity Digital Twin,EXPORT,True,False
+GET,/api/v3/digital-twin/export/{fmt},V3 Unified Cybersecurity Digital Twin,EXPORT,True,False
+GET,/api/v3/digital-twin/overview,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+GET,/api/v3/digital-twin/prediction-overlay,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+GET,/api/v3/digital-twin/recovery-options,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+GET,/api/v3/digital-twin/scenarios,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+GET,/api/v3/digital-twin/simulations,V3 Unified Cybersecurity Digital Twin,SIMULATION,True,False
+POST,/api/v3/digital-twin/simulations/run,V3 Unified Cybersecurity Digital Twin,SIMULATION,True,True
+GET,/api/v3/digital-twin/snapshots,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+POST,/api/v3/digital-twin/snapshots/create,V3 Unified Cybersecurity Digital Twin,ISOLATED_MUTATION,True,False
+GET,/api/v3/digital-twin/topology,V3 Unified Cybersecurity Digital Twin,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/anomalies,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/applications,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/audit,V3 Endpoint Intelligence,SENSITIVE_READ,True,False
+GET,/api/v3/endpoint-intelligence/authorizations,V3 Endpoint Intelligence,READ_ONLY,True,False
+POST,/api/v3/endpoint-intelligence/authorizations,V3 Endpoint Intelligence,ISOLATED_MUTATION,True,True
+POST,/api/v3/endpoint-intelligence/authorizations/{authorization_id}/transition,V3 Endpoint Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/endpoint-intelligence/capabilities,V3 Endpoint Intelligence,READ_ONLY,True,False
+POST,/api/v3/endpoint-intelligence/collect/snapshot,V3 Endpoint Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v3/endpoint-intelligence/cyberheal-recommendations,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/detection-compatibility,V3 Endpoint Intelligence,READ_ONLY,False,False
+GET,/api/v3/endpoint-intelligence/events/linux,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/events/windows,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/file-integrity,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/inventory,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/knowledge-context,V3 Endpoint Intelligence,READ_ONLY,False,False
+GET,/api/v3/endpoint-intelligence/overview,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/posture,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/privacy,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/processes,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/resources,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/services,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/software,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/timeline,V3 Endpoint Intelligence,READ_ONLY,True,False
+GET,/api/v3/endpoint-intelligence/world-model-interface,V3 Endpoint Intelligence,READ_ONLY,False,False
+GET,/api/v3/endpoint-protection/antivirus-health,V3 Endpoint Protection & Governed Containment,READ_ONLY,False,False
+GET,/api/v3/endpoint-protection/audit,V3 Endpoint Protection & Governed Containment,SENSITIVE_READ,True,False
+POST,/api/v3/endpoint-protection/execute-host,V3 Endpoint Protection & Governed Containment,HOST_BLOCKED,False,False
+GET,/api/v3/endpoint-protection/experiments,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+GET,/api/v3/endpoint-protection/export-formats,V3 Endpoint Protection & Governed Containment,EXPORT,True,False
+GET,/api/v3/endpoint-protection/export/{fmt},V3 Endpoint Protection & Governed Containment,EXPORT,True,False
+GET,/api/v3/endpoint-protection/firewall-sim,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+GET,/api/v3/endpoint-protection/isolation-sim,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+GET,/api/v3/endpoint-protection/overview,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+GET,/api/v3/endpoint-protection/proposals,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+POST,/api/v3/endpoint-protection/proposals/create,V3 Endpoint Protection & Governed Containment,ISOLATED_MUTATION,True,True
+POST,/api/v3/endpoint-protection/proposals/{action},V3 Endpoint Protection & Governed Containment,ISOLATED_MUTATION,True,True
+GET,/api/v3/endpoint-protection/providers,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+GET,/api/v3/endpoint-protection/quarantine,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+GET,/api/v3/endpoint-protection/reviews,V3 Endpoint Protection & Governed Containment,READ_ONLY,True,False
+POST,/api/v3/endpoint-protection/reviews/transition,V3 Endpoint Protection & Governed Containment,ISOLATED_MUTATION,True,True
+GET,/api/v3/foundation/capabilities,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/config-summary,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/datasets,V3 Platform Foundation,READ_ONLY,True,False
+POST,/api/v3/foundation/datasets/refresh,V3 Platform Foundation,ISOLATED_MUTATION,True,False
+GET,/api/v3/foundation/datasets/summary,V3 Platform Foundation,READ_ONLY,True,False
+POST,/api/v3/foundation/datasets/verify,V3 Platform Foundation,ISOLATED_MUTATION,True,True
+GET,/api/v3/foundation/datasets/{dataset_id},V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/events,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/feature-flags,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/health,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/jobs,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/jobs/{job_id},V3 Platform Foundation,READ_ONLY,True,False
+POST,/api/v3/foundation/jobs/{job_id}/cancel,V3 Platform Foundation,ISOLATED_MUTATION,True,False
+GET,/api/v3/foundation/resource-profiles,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/resources,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/storage,V3 Platform Foundation,READ_ONLY,True,False
+GET,/api/v3/foundation/version,V3 Platform Foundation,READ_ONLY,False,False
+GET,/api/v3/identity-governance/audit,V3 Enterprise Identity Protection & Governance,SENSITIVE_READ,True,False
+GET,/api/v3/identity-governance/campaigns,V3 Enterprise Identity Protection & Governance,READ_ONLY,True,False
+POST,/api/v3/identity-governance/campaigns/create,V3 Enterprise Identity Protection & Governance,ISOLATED_MUTATION,True,True
+POST,/api/v3/identity-governance/campaigns/decide,V3 Enterprise Identity Protection & Governance,ISOLATED_MUTATION,True,True
+GET,/api/v3/identity-governance/digital-twin,V3 Enterprise Identity Protection & Governance,READ_ONLY,False,False
+GET,/api/v3/identity-governance/experiments,V3 Enterprise Identity Protection & Governance,READ_ONLY,True,False
+GET,/api/v3/identity-governance/export-formats,V3 Enterprise Identity Protection & Governance,EXPORT,True,False
+GET,/api/v3/identity-governance/export/{fmt},V3 Enterprise Identity Protection & Governance,EXPORT,True,False
+GET,/api/v3/identity-governance/identities,V3 Enterprise Identity Protection & Governance,READ_ONLY,True,False
+POST,/api/v3/identity-governance/import-synthetic,V3 Enterprise Identity Protection & Governance,ISOLATED_MUTATION,True,True
+POST,/api/v3/identity-governance/mutate-account,V3 Enterprise Identity Protection & Governance,ISOLATED_MUTATION,False,False
+GET,/api/v3/identity-governance/overview,V3 Enterprise Identity Protection & Governance,READ_ONLY,True,False
+GET,/api/v3/identity-governance/policy-evals,V3 Enterprise Identity Protection & Governance,READ_ONLY,True,False
+GET,/api/v3/identity-governance/providers,V3 Enterprise Identity Protection & Governance,READ_ONLY,True,False
+POST,/api/v3/identity-governance/zero-trust/evaluate,V3 Enterprise Identity Protection & Governance,ISOLATED_MUTATION,True,True
+GET,/api/v3/identity-intelligence/access-reviews,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/account-health,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/anomalies,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/audit,V3 Identity Intelligence,SENSITIVE_READ,True,False
+GET,/api/v3/identity-intelligence/auth-events,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/auth-windows,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/authorizations,V3 Identity Intelligence,READ_ONLY,True,False
+POST,/api/v3/identity-intelligence/authorizations,V3 Identity Intelligence,ISOLATED_MUTATION,True,True
+POST,/api/v3/identity-intelligence/authorizations/{authorization_id}/transition,V3 Identity Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/identity-intelligence/baselines,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/correlations,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/cyberheal-advisories,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/detection-compatibility,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/digital-twin,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/exports,V3 Identity Intelligence,EXPORT,True,False
+GET,/api/v3/identity-intelligence/graph,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/identities,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/overview,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/privacy,V3 Identity Intelligence,READ_ONLY,False,False
+POST,/api/v3/identity-intelligence/replay,V3 Identity Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/identity-intelligence/replays,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/risks,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/sessions,V3 Identity Intelligence,READ_ONLY,True,False
+GET,/api/v3/identity-intelligence/sources,V3 Identity Intelligence,READ_ONLY,True,False
+POST,/api/v3/identity-intelligence/sources/refresh,V3 Identity Intelligence,ISOLATED_MUTATION,False,False
+GET,/api/v3/identity-intelligence/viewer/data,V3 Identity Intelligence,READ_ONLY,False,False
+POST,/api/v3/identity-intelligence/viewer/export,V3 Identity Intelligence,EXPORT,False,True
+GET,/api/v3/incident-intelligence/audit,V3 Unified Incident Intelligence,SENSITIVE_READ,True,False
+GET,/api/v3/incident-intelligence/capabilities,V3 Unified Incident Intelligence,READ_ONLY,False,False
+GET,/api/v3/incident-intelligence/correlations,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/cyberheal-roles,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/dedup-log,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/digital-twin,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/entity-associations,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/evidence,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/export-formats,V3 Unified Incident Intelligence,EXPORT,False,False
+GET,/api/v3/incident-intelligence/export/{fmt},V3 Unified Incident Intelligence,EXPORT,False,False
+GET,/api/v3/incident-intelligence/hypotheses,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/incidents,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/incidents/{incident_id},V3 Unified Incident Intelligence,READ_ONLY,True,False
+POST,/api/v3/incident-intelligence/incidents/{incident_id}/transition,V3 Unified Incident Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/incident-intelligence/overview,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/reflective-learning,V3 Unified Incident Intelligence,READ_ONLY,True,False
+POST,/api/v3/incident-intelligence/reflective-learning,V3 Unified Incident Intelligence,ISOLATED_MUTATION,True,True
+POST,/api/v3/incident-intelligence/replay/ingest,V3 Unified Incident Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v3/incident-intelligence/replays,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/response-plans,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/incident-intelligence/sources,V3 Unified Incident Intelligence,READ_ONLY,True,False
+GET,/api/v3/knowledge-graph/entities,V3 Security Knowledge Graph,READ_ONLY,False,False
+GET,/api/v3/knowledge-graph/entity/{entity_id},V3 Security Knowledge Graph,READ_ONLY,False,False
+GET,/api/v3/knowledge-graph/neighborhood/{entity_id},V3 Security Knowledge Graph,READ_ONLY,True,False
+GET,/api/v3/knowledge-graph/overview,V3 Security Knowledge Graph,READ_ONLY,True,False
+POST,/api/v3/knowledge-graph/rebuild,V3 Security Knowledge Graph,ISOLATED_MUTATION,False,False
+GET,/api/v3/knowledge-graph/snapshots,V3 Security Knowledge Graph,READ_ONLY,True,False
+GET,/api/v3/knowledge-graph/validation,V3 Security Knowledge Graph,READ_ONLY,True,False
+GET,/api/v3/model-governance/audit,V3 AI Model Governance & Continuous Learning,SENSITIVE_READ,True,False
+GET,/api/v3/model-governance/datasets,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/download-binary/{model_id},V3 AI Model Governance & Continuous Learning,HOST_BLOCKED,False,False
+GET,/api/v3/model-governance/experiments,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/export-formats,V3 AI Model Governance & Continuous Learning,EXPORT,False,False
+GET,/api/v3/model-governance/export/{fmt},V3 AI Model Governance & Continuous Learning,EXPORT,True,False
+GET,/api/v3/model-governance/features,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/historical-p99,V3 AI Model Governance & Continuous Learning,READ_ONLY,False,False
+GET,/api/v3/model-governance/interventions,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/model-cards,V3 AI Model Governance & Continuous Learning,READ_ONLY,False,False
+GET,/api/v3/model-governance/models,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/overview,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/phase9-18-1,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/promotions,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+POST,/api/v3/model-governance/promotions/evaluate,V3 AI Model Governance & Continuous Learning,ISOLATED_MUTATION,True,True
+GET,/api/v3/model-governance/proposals,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+POST,/api/v3/model-governance/proposals/create,V3 AI Model Governance & Continuous Learning,ISOLATED_MUTATION,True,True
+GET,/api/v3/model-governance/reconciliation-p9171,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/resources,V3 AI Model Governance & Continuous Learning,READ_ONLY,False,False
+GET,/api/v3/model-governance/results,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+GET,/api/v3/model-governance/rollbacks,V3 AI Model Governance & Continuous Learning,READ_ONLY,True,False
+POST,/api/v3/model-governance/rollbacks/execute,V3 AI Model Governance & Continuous Learning,ISOLATED_MUTATION,True,True
+GET,/api/v3/model-governance/versions,V3 AI Model Governance & Continuous Learning,READ_ONLY,False,False
+GET,/api/v3/network-intelligence/anomalies,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/audit,V3 Network Intelligence,SENSITIVE_READ,True,False
+GET,/api/v3/network-intelligence/authorizations,V3 Network Intelligence,READ_ONLY,True,False
+POST,/api/v3/network-intelligence/authorizations,V3 Network Intelligence,ISOLATED_MUTATION,True,True
+POST,/api/v3/network-intelligence/authorizations/{authorization_id}/transition,V3 Network Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/network-intelligence/baselines,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/compatibility,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/compatibility/features,V3 Network Intelligence,READ_ONLY,False,False
+GET,/api/v3/network-intelligence/correlations,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/cyberheal-advisories,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/devices,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/digital-twin,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/dns,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/exports,V3 Network Intelligence,EXPORT,True,False
+GET,/api/v3/network-intelligence/health,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/overview,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/privacy,V3 Network Intelligence,READ_ONLY,True,False
+POST,/api/v3/network-intelligence/replay,V3 Network Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/network-intelligence/replays,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/risks,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/sources,V3 Network Intelligence,READ_ONLY,True,False
+POST,/api/v3/network-intelligence/sources/refresh,V3 Network Intelligence,ISOLATED_MUTATION,False,False
+GET,/api/v3/network-intelligence/topology,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/viewer/compare,V3 Network Intelligence,READ_ONLY,False,False
+GET,/api/v3/network-intelligence/viewer/data,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/viewer/download/{export_id},V3 Network Intelligence,READ_ONLY,False,False
+POST,/api/v3/network-intelligence/viewer/export,V3 Network Intelligence,EXPORT,True,True
+GET,/api/v3/network-intelligence/viewer/formats,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/network-intelligence/viewer/matrix,V3 Network Intelligence,READ_ONLY,False,False
+GET,/api/v3/network-intelligence/windows,V3 Network Intelligence,READ_ONLY,True,False
+GET,/api/v3/predictive-intelligence/compatibility,V3 Unified Predictive Intelligence,READ_ONLY,True,False
+GET,/api/v3/predictive-intelligence/decisions,V3 Unified Predictive Intelligence,READ_ONLY,True,False
+GET,/api/v3/predictive-intelligence/experiments,V3 Unified Predictive Intelligence,READ_ONLY,True,False
+GET,/api/v3/predictive-intelligence/export-formats,V3 Unified Predictive Intelligence,EXPORT,False,False
+GET,/api/v3/predictive-intelligence/export/{fmt},V3 Unified Predictive Intelligence,EXPORT,False,False
+GET,/api/v3/predictive-intelligence/models,V3 Unified Predictive Intelligence,READ_ONLY,True,False
+GET,/api/v3/predictive-intelligence/overview,V3 Unified Predictive Intelligence,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/datasets,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/export-formats,V3 Predictive World Model Research,EXPORT,False,False
+GET,/api/v3/predictive-world-model/external-generalization,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/feature-contract,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/feature-errors,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/feature-quality,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/horizon-metrics,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/leakage,V3 Predictive World Model Research,READ_ONLY,False,False
+GET,/api/v3/predictive-world-model/neural-readiness,V3 Predictive World Model Research,READ_ONLY,False,False
+GET,/api/v3/predictive-world-model/overview,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9d/runs,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9d/summary,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9e/advisories,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9e/attribution,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9e/digital-twin,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9e/early-warnings,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/phase9-9e/export/{fmt},V3 Predictive World Model Research,EXPORT,False,False
+GET,/api/v3/predictive-world-model/phase9-9e/summary,V3 Predictive World Model Research,READ_ONLY,False,False
+GET,/api/v3/predictive-world-model/phase9-9e/uncertainty,V3 Predictive World Model Research,READ_ONLY,True,False
+GET,/api/v3/predictive-world-model/splits,V3 Predictive World Model Research,READ_ONLY,False,False
+POST,/api/v3/predictive-world-model/training/lock,V3 Predictive World Model Research,ISOLATED_MUTATION,False,False
+GET,/api/v3/source-code-intelligence/advisories,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+GET,/api/v3/source-code-intelligence/audit,V3 Source Code Intelligence & Governed Repair,SENSITIVE_READ,True,False
+GET,/api/v3/source-code-intelligence/dependencies,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+POST,/api/v3/source-code-intelligence/execute-host,V3 Source Code Intelligence & Governed Repair,HOST_BLOCKED,False,False
+GET,/api/v3/source-code-intelligence/experiments,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+GET,/api/v3/source-code-intelligence/export-formats,V3 Source Code Intelligence & Governed Repair,EXPORT,True,False
+GET,/api/v3/source-code-intelligence/export/{fmt},V3 Source Code Intelligence & Governed Repair,EXPORT,True,False
+GET,/api/v3/source-code-intelligence/languages,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+GET,/api/v3/source-code-intelligence/overview,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+GET,/api/v3/source-code-intelligence/projects,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+POST,/api/v3/source-code-intelligence/projects/register,V3 Source Code Intelligence & Governed Repair,ISOLATED_MUTATION,True,True
+GET,/api/v3/source-code-intelligence/repair-catalog,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+GET,/api/v3/source-code-intelligence/repair-plans,V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+POST,/api/v3/source-code-intelligence/repair-plans/propose,V3 Source Code Intelligence & Governed Repair,ISOLATED_MUTATION,True,True
+POST,/api/v3/source-code-intelligence/repair-plans/{action},V3 Source Code Intelligence & Governed Repair,ISOLATED_MUTATION,True,True
+GET,/api/v3/source-code-intelligence/sbom/{project_id},V3 Source Code Intelligence & Governed Repair,READ_ONLY,True,False
+GET,/api/v3/storage/analytics/summary,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/backups,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/connections,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/health,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/integrity,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/legacy/summary,V3 Database & Storage,READ_ONLY,False,False
+GET,/api/v3/storage/migrations,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/providers,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/schema,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/storage/statistics,V3 Database & Storage,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/attack,V3 Threat Intelligence,READ_ONLY,True,False
+POST,/api/v3/threat-intelligence/bridge/preview,V3 Threat Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v3/threat-intelligence/capec,V3 Threat Intelligence,READ_ONLY,True,False
+POST,/api/v3/threat-intelligence/confidence/assess,V3 Threat Intelligence,ISOLATED_MUTATION,False,True
+GET,/api/v3/threat-intelligence/d3fend,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/defensive-coverage,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/indicators/lookup,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/malware-metadata,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/overview,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/sources,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/threat-intelligence/timeline,V3 Threat Intelligence,READ_ONLY,True,False
+GET,/api/v3/validation-lab/audit,V3 Isolated Validation & Recovery Lab,SENSITIVE_READ,True,False
+GET,/api/v3/validation-lab/benchmarks,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+POST,/api/v3/validation-lab/execute-guest,V3 Isolated Validation & Recovery Lab,HOST_BLOCKED,True,False
+POST,/api/v3/validation-lab/execute-host,V3 Isolated Validation & Recovery Lab,HOST_BLOCKED,True,False
+GET,/api/v3/validation-lab/experiments,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/export-formats,V3 Isolated Validation & Recovery Lab,EXPORT,False,False
+GET,/api/v3/validation-lab/export/{fmt},V3 Isolated Validation & Recovery Lab,EXPORT,True,False
+POST,/api/v3/validation-lab/fixtures/run,V3 Isolated Validation & Recovery Lab,FIXTURE_EXECUTION,True,True
+GET,/api/v3/validation-lab/guests,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/overview,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/providers,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/reconciliation-p9182,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/recoveries,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/reuse-matrix,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/validation-lab/snapshots,V3 Isolated Validation & Recovery Lab,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/advisories,V3 Vulnerability Intelligence,READ_ONLY,True,False
+POST,/api/v3/vulnerabilities/assess,V3 Vulnerability Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/vulnerabilities/assessments,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/bridge,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/cve/{cve_id},V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/cvss/summary,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/cwe,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/epss/summary,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/kev,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/overview,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/reviews,V3 Vulnerability Intelligence,READ_ONLY,True,False
+POST,/api/v3/vulnerabilities/reviews,V3 Vulnerability Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/vulnerabilities/sboms,V3 Vulnerability Intelligence,READ_ONLY,True,False
+POST,/api/v3/vulnerabilities/sboms/import,V3 Vulnerability Intelligence,ISOLATED_MUTATION,True,True
+GET,/api/v3/vulnerabilities/snapshot,V3 Vulnerability Intelligence,READ_ONLY,False,False
+POST,/api/v3/vulnerabilities/snapshots/refresh,V3 Vulnerability Intelligence,ISOLATED_MUTATION,False,False
+GET,/api/v3/vulnerabilities/sources/coverage,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/api/v3/vulnerabilities/vex,V3 Vulnerability Intelligence,READ_ONLY,True,False
+GET,/health,Core,READ_ONLY,True,False
+GET,/incidents,,READ_ONLY,True,False
+GET,/incidents/{incident_id},,READ_ONLY,False,False
+GET,/logs/{incident_id},,READ_ONLY,False,False
+POST,/run,,ISOLATED_MUTATION,True,False
+POST,/simulate/bruteforce,,SIMULATION,False,False
+POST,/simulate/edge-anomaly,,SIMULATION,False,False
+POST,/simulate/service-down,,SIMULATION,False,False
+GET,/trace/export/{incident_id},,EXPORT,False,False
+POST,/trace/replay,,ISOLATED_MUTATION,False,True
+POST,/webhook/security-event,,ISOLATED_MUTATION,False,True

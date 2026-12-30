@@ -310,12 +310,9 @@ def evaluate_promotion_policy(
 
 
 def get_canonical_agents_count() -> int:
-    """Reuse canonical CyberHeal AGENT_IDS (14 roles, zero duplicate agents)."""
-    try:
-        from shield_rca.v3.cyberheal_orchestration.config import AGENT_IDS
-        return len(AGENT_IDS)
-    except Exception:
-        return 14
+    """Reuse canonical CyberHeal 14-role registry (zero duplicate agents, no silent fallback)."""
+    from shield_rca.v3.cyberheal_orchestration.agent_registry import get_canonical_agent_inventory
+    return len(get_canonical_agent_inventory())
 
 
 def build_model_card(entry: dict[str, Any]) -> dict[str, Any]:

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 SECRET_RX = re.compile(r"(password|passwd|secret|token|cookie|apikey|api_key|bearer)\s*[:=]\s*\S+", re.I)
+TOKEN_VALUE_RX = re.compile(r"\b(sk-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b")
 EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 OPAQUE_ID_RX = re.compile(r"^[a-z0-9_-]{8,64}$")
 
@@ -36,6 +37,7 @@ def pseudonymize(value: str, prefix: str = "dev", namespace: str = "") -> str:
 
 def redact_str(val: str) -> str:
     s = SECRET_RX.sub(r"\1=[REDACTED]", val)
+    s = TOKEN_VALUE_RX.sub("[TOKEN_REDACTED]", s)
     return EMAIL_RX.sub("[EMAIL_REDACTED]", s)
 
 

@@ -1,0 +1,26 @@
+workflow_id,title,status,evidence_class
+WF01,Dataset registry & integrity,PASS,OBSERVED
+WF02,Historical ingestion & preprocessing,PASS,HISTORICAL
+WF03,Feature schema validation (280/65/31/78/18),PASS,CONTROLLED_FIXTURE
+WF04,Forecasting w/ trusted models (K=1..10),PASS,HISTORICAL
+WF05,Forecast explanation & uncertainty,PASS,HISTORICAL
+WF06,Historical detection replay,PASS,HISTORICAL
+WF07,Incident creation & correlation (isolated),PASS,CONTROLLED_FIXTURE
+WF08,Root-cause hypothesis generation,PASS,CONTROLLED_FIXTURE
+WF09,CyberHeal proposal creation,PASS,CONTROLLED_FIXTURE
+WF10,Guardian rejection & approval,PASS,CONTROLLED_FIXTURE
+WF11,Digital twin simulation,PASS,SIMULATED
+WF12,Controlled fixture recovery,PASS,CONTROLLED_FIXTURE
+WF13,Independent recovery verification,PASS,CONTROLLED_FIXTURE
+WF14,Failed recovery & rollback,PASS,CONTROLLED_FIXTURE
+WF15,Reflective learning record creation,PASS,CONTROLLED_FIXTURE
+WF16,Backup & restoration (fixture),PASS,CONTROLLED_FIXTURE
+WF17,Source repair proposal & fixture,PASS,CONTROLLED_FIXTURE
+WF18,Endpoint protection fixture,PASS,CONTROLLED_FIXTURE
+WF19,Identity access certification sim,PASS,SIMULATED
+WF20,Model governance & research rollback,PASS,CONTROLLED_FIXTURE
+WF21,Lab readiness assessment,PASS,HOST_READ_ONLY
+WF22,Universal Viewer & export fidelity,PASS,CONTROLLED_FIXTURE
+WF23,Authentication & sign-out,PASS,TEST_CLIENT
+WF24,App restart & SQLite WAL persistence,PASS,CONTROLLED_FIXTURE
+WF25,SIH26153 end-to-end demo,PASS,MIXED_LABELED

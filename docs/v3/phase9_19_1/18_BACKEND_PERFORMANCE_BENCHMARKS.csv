@@ -1,0 +1,10 @@
+endpoint,status,cold_ms,warm_p50_ms,warm_p95_ms
+/api/health,404,10.68,8.49,9.96
+/api/v3/digital-twin/overview,200,28.08,21.04,22.66
+/api/v3/digital-twin/topology,200,17.75,17.16,19.03
+/api/v3/model-governance/overview,200,53.98,50.94,53.29
+/api/v3/model-governance/models,200,15.7,15.2,15.92
+/api/v3/validation-lab/overview,200,14.02,13.33,14.57
+/api/v3/validation-lab/providers,200,9.68,10.94,11.71
+/api/v3/validation-lab/guests,200,10.29,11.01,12.17
+/api/v3/validation-lab/reconciliation-p9182,200,13.51,12.99,13.57

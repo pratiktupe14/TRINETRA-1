@@ -1,0 +1,5 @@
+scope,pages_tested,viewports,status,note
+phase9_17_udt,7,1920x1080|1366x768|1024x768|390x844,VERIFIED,api_failures=0; persisted=1/1
+phase9_18_mlg,8,1920x1080|1366x768|1024x768|390x844,VERIFIED,api_failures=0; persisted=1/1
+phase9_19_lab,7,1920x1080|1366x768|1024x768|390x844,VERIFIED,all 7 live; 2 transient poller aborts on run 2
+remaining_earlier_pages,318,prior_phase_verifications,NOT_RE_RUN_IN_9_19_1,Bounded RAM strategy; static AST audit verified 340/340 valid

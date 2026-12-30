@@ -1,0 +1,6 @@
+defect_id,priority,component,summary,fix,status
+DEF-01,P1,model_governance + validation_lab,Broken AGENT_IDS import masked by silent except: return 14,Replaced with real get_canonical_agent_inventory(),FIXED
+DEF-02,P2,src/utils/api.js,exportRowsToCsv lacked formula-injection neutralization,Added leading apostrophe for ^[=+\-@\t\r],FIXED
+DEF-03,P2,src/utils/api.js,apiFetch lacked default timeout & AbortSignal merge,Added 30s AbortController + external signal merge,FIXED
+DEF-04,P1,universal_viewer.py + privacy.py,Standalone secret column values (e.g. sk-...) leaked in CSV/TSV/JSON/HTML,Added TOKEN_VALUE_RX + _SENSITIVE_COL_NAMES redaction,FIXED
+DEF-05,P3,phase9_19 browser verification,2 transient aborts on global poller during rapid route switches,Documented; apiFetch timeout/abort hardened,DOCUMENTED

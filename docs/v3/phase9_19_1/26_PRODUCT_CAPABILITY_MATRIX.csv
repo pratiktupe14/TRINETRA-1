@@ -1,0 +1,11 @@
+capability,status,production_readiness
+Architecture & FastAPI (675 paths / 687 ops),IMPLEMENTED,RESEARCH_ONLY
+React Frontend (340 pages),IMPLEMENTED,RESEARCH_ONLY
+SQLite WAL Databases (20/20 integrity ok),FIXTURE_VALIDATED,RESEARCH_ONLY
+Authentication & CORS Boundary (9/9),FIXTURE_VALIDATED,RESEARCH_ONLY
+Universal Viewer (10/10 post DEF-04 fix),FIXTURE_VALIDATED,RESEARCH_ONLY
+AI World Models (68 registered),RESEARCH_VALIDATED,RESEARCH_ONLY
+CyberHeal 14 Canonical Roles,FIXTURE_VALIDATED,RESEARCH_ONLY
+Windows/Ubuntu Guest Lab Execution,BLOCKED_RESOURCE,GUEST_UNAVAILABLE
+PostgreSQL / Redis / pgvector / S3,UNCONFIGURED,UNCONFIGURED
+Physical-Host Remediation,BLOCKED_AUTHORIZATION,HOST_DISABLED

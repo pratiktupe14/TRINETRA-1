@@ -29,11 +29,9 @@ def is_path_protected(path: Path | str) -> bool:
 
 
 def get_canonical_roles_count() -> int:
-    try:
-        from shield_rca.v3.cyberheal_orchestration.config import AGENT_IDS
-        return len(AGENT_IDS)
-    except Exception:
-        return 14
+    """Reuse canonical CyberHeal 14-role registry (no silent fallback)."""
+    from shield_rca.v3.cyberheal_orchestration.agent_registry import get_canonical_agent_inventory
+    return len(get_canonical_agent_inventory())
 
 
 class GuardianLabBridge:

@@ -1,0 +1,5 @@
+metric,value,note
+react_pages_total,340,All lazy-loaded
+vite_build_modules,1944,Code-split production build
+index_js_gzip_kb,42.37,Primary shell chunk
+react_vendor_gzip_kb,43.22,Shared vendor chunk
