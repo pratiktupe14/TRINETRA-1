@@ -332,6 +332,14 @@ const UdtSnapshotsSimPage = lazy(() => import('./pages/digital_twin/UdtSnapshots
 const UdtRecoveryPredPage = lazy(() => import('./pages/digital_twin/UdtRecoveryPredPage'));
 const UdtExperimentsPage = lazy(() => import('./pages/digital_twin/UdtExperimentsPage'));
 const UdtAuditExportsPage = lazy(() => import('./pages/digital_twin/UdtAuditExportsPage'));
+const MlgCommandCentrePage = lazy(() => import('./pages/model_governance/MlgCommandCentrePage'));
+const MlgRegistryPage = lazy(() => import('./pages/model_governance/MlgRegistryPage'));
+const MlgDataFeaturesPage = lazy(() => import('./pages/model_governance/MlgDataFeaturesPage'));
+const MlgDriftEvalPage = lazy(() => import('./pages/model_governance/MlgDriftEvalPage'));
+const MlgLearningFedPage = lazy(() => import('./pages/model_governance/MlgLearningFedPage'));
+const MlgInterventionPage = lazy(() => import('./pages/model_governance/MlgInterventionPage'));
+const MlgPromotionPage = lazy(() => import('./pages/model_governance/MlgPromotionPage'));
+const MlgExperimentsAuditPage = lazy(() => import('./pages/model_governance/MlgExperimentsAuditPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1282,6 +1290,22 @@ export default function App() {
         return <UdtExperimentsPage refreshSignal={refreshSignal} />;
       case 'udt_audit':
         return <UdtAuditExportsPage refreshSignal={refreshSignal} />;
+      case 'mlg_overview':
+        return <MlgCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'mlg_registry':
+        return <MlgRegistryPage refreshSignal={refreshSignal} />;
+      case 'mlg_data_features':
+        return <MlgDataFeaturesPage refreshSignal={refreshSignal} />;
+      case 'mlg_drift_eval':
+        return <MlgDriftEvalPage refreshSignal={refreshSignal} />;
+      case 'mlg_learning_fed':
+        return <MlgLearningFedPage refreshSignal={refreshSignal} />;
+      case 'mlg_interventions':
+        return <MlgInterventionPage refreshSignal={refreshSignal} />;
+      case 'mlg_promotion':
+        return <MlgPromotionPage refreshSignal={refreshSignal} />;
+      case 'mlg_experiments':
+        return <MlgExperimentsAuditPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

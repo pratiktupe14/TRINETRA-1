@@ -51,9 +51,12 @@ class PersistenceBaseline:
 class LinearDynamicsBaseline:
     """Linear / Ridge dynamics baseline estimating Delta S = W [S_t, k, log(1 + dt)] + b."""
 
-    def __init__(self, alpha: float = 1.0) -> None:
+    def __init__(self, alpha: float = 1.0, solver: str = "svd") -> None:
         self.alpha = alpha
-        self.model = Ridge(alpha=alpha, fit_intercept=True)
+        self.solver = solver
+        # Use SVD in float64 to avoid Cholesky dual singular-matrix warnings on
+        # rank-deficient / high-condition unscaled 280-D feature matrices (Phase 9.17.1 audit).
+        self.model = Ridge(alpha=alpha, fit_intercept=True, solver=solver)
         self.is_fitted = False
 
     def fit(self, train_batch: FutureStatePairBatch) -> LinearDynamicsBaseline:
@@ -67,8 +70,8 @@ class LinearDynamicsBaseline:
             s_t,
             train_batch.horizon,
             train_batch.delta_times,
-        )
-        delta_targets = train_batch.target_states - s_t
+        ).astype(np.float64)
+        delta_targets = (train_batch.target_states - s_t).astype(np.float64)
         self.model.fit(X_in, delta_targets)
         self.is_fitted = True
         return self
@@ -83,7 +86,7 @@ class LinearDynamicsBaseline:
         if not self.is_fitted:
             raise RuntimeError("LinearDynamicsBaseline must be fit before calling predict()")
         s_t = current_states[:, -1, :] if current_states.ndim == 3 else current_states
-        X_in = self._build_features(s_t, horizon, delta_times)
+        X_in = self._build_features(s_t, horizon, delta_times).astype(np.float64)
         pred_deltas = self.model.predict(X_in).astype(np.float32)
         return s_t + pred_deltas
 

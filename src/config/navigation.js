@@ -788,6 +788,20 @@ export const NAV_GROUPS = [
       { id: 'udt_audit', label: 'Digital Twin Audit & Exports', icon: Activity, description: 'Redacted reports & 10 formats' },
     ],
   },
+  {
+    id: 'ml_governance',
+    label: 'AI MODEL GOVERNANCE AND CONTINUOUS LEARNING',
+    items: [
+      { id: 'mlg_overview', label: 'AI Model Command Centre', icon: Activity, description: '68 models, gates & P9.17.1 recon' },
+      { id: 'mlg_registry', label: 'Central Model Registry', icon: Activity, description: 'SHA-256 lineage & model cards' },
+      { id: 'mlg_data_features', label: 'Datasets & Feature Schemas', icon: Activity, description: '280/65/31/78/18 contracts' },
+      { id: 'mlg_drift_eval', label: 'Drift, Calibration & P9.9', icon: Activity, description: 'PSI/JS/KS, Platt & history' },
+      { id: 'mlg_learning_fed', label: 'Learning & Federated Sim', icon: Activity, description: 'Proposals, SGD & FedAvg' },
+      { id: 'mlg_interventions', label: 'Interventions & Reflective', icon: Activity, description: '08/09 audit & readiness' },
+      { id: 'mlg_promotion', label: 'Guardian Approval & Rollback', icon: Activity, description: 'Research-only promo & revert' },
+      { id: 'mlg_experiments', label: 'ML01–ML80 & Audit', icon: Activity, description: '80 experiments & exports' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
