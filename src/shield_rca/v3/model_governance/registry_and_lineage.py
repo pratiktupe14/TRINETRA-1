@@ -393,11 +393,12 @@ def validate_sbom_export(sbom_doc: dict[str, Any], standard: str = "cyclonedx") 
         sem_issues = [p.get("name", "?") for p in sbom_doc.get("packages", []) if not p.get("versionInfo")]
 
     try:
+        import importlib.metadata
         import jsonschema  # type: ignore
         jsonschema.validate(instance=sbom_doc, schema=schema_def)
         schema_ok = True
         schema_err = ""
-        validator_ver = getattr(jsonschema, "__version__", "unknown")
+        validator_ver = importlib.metadata.version("jsonschema")
     except Exception as exc:
         schema_ok = False
         schema_err = str(exc)

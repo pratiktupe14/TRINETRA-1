@@ -99,6 +99,20 @@ async def mlg_hist_p99():
     return _svc().get_historical_p99()
 
 
+@v3_mlg_router.get("/phase9-18-1")
+async def mlg_p918_1():
+    import json
+    from pathlib import Path
+    mp = Path(r"D:\TRINETRA\research\v3\phase9_18_1\manifests\phase9_18_1_results.json")
+    rp = Path(r"D:\TRINETRA\research\v3\phase9_18_1\evaluation\rv01_rv60_results.json")
+    fp = Path(r"D:\TRINETRA\research\v3\phase9_18_1\figures\figures_catalog.json")
+    return {
+        "manifest": json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {},
+        "rv_counts": (json.loads(rp.read_text(encoding="utf-8")).get("counts", {}) if rp.exists() else {}),
+        "figures": json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else [],
+    }
+
+
 @v3_mlg_router.get("/interventions")
 async def mlg_interventions():
     return _svc().get_intervention_audit()
