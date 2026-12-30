@@ -48,6 +48,7 @@ from api.v3_application_recovery_routes import v3_ar_router
 from api.v3_backup_recovery_routes import v3_bdr_router
 from api.v3_source_code_intel_routes import v3_sci_router
 from api.v3_endpoint_protection_routes import v3_epr_router
+from api.v3_identity_governance_routes import v3_igv_router
 from api.ingestion import ingestor
 
 @asynccontextmanager
@@ -162,6 +163,7 @@ app.include_router(v3_ar_router)
 app.include_router(v3_bdr_router)
 app.include_router(v3_sci_router)
 app.include_router(v3_epr_router)
+app.include_router(v3_igv_router)
 
 @app.get("/")
 async def root():

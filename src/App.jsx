@@ -318,6 +318,13 @@ const EprDigitalTwinSimPage = lazy(() => import('./pages/endpoint_protection/Epr
 const EprFalsePositivePage = lazy(() => import('./pages/endpoint_protection/EprFalsePositivePage'));
 const EprExperimentsPage = lazy(() => import('./pages/endpoint_protection/EprExperimentsPage'));
 const EprAuditExportsPage = lazy(() => import('./pages/endpoint_protection/EprAuditExportsPage'));
+const IgvCommandCentrePage = lazy(() => import('./pages/identity_governance/IgvCommandCentrePage'));
+const IgvProvidersImportPage = lazy(() => import('./pages/identity_governance/IgvProvidersImportPage'));
+const IgvLifecycleMfaPage = lazy(() => import('./pages/identity_governance/IgvLifecycleMfaPage'));
+const IgvCertificationsPage = lazy(() => import('./pages/identity_governance/IgvCertificationsPage'));
+const IgvZeroTrustPage = lazy(() => import('./pages/identity_governance/IgvZeroTrustPage'));
+const IgvExperimentsPage = lazy(() => import('./pages/identity_governance/IgvExperimentsPage'));
+const IgvAuditExportsPage = lazy(() => import('./pages/identity_governance/IgvAuditExportsPage'));
 
 export default function App() {
   const { settings } = useSettings();
@@ -1240,6 +1247,20 @@ export default function App() {
         return <EprExperimentsPage refreshSignal={refreshSignal} />;
       case 'epr_audit':
         return <EprAuditExportsPage refreshSignal={refreshSignal} />;
+      case 'igv_overview':
+        return <IgvCommandCentrePage refreshSignal={refreshSignal} />;
+      case 'igv_providers':
+        return <IgvProvidersImportPage refreshSignal={refreshSignal} />;
+      case 'igv_lifecycle':
+        return <IgvLifecycleMfaPage refreshSignal={refreshSignal} />;
+      case 'igv_certifications':
+        return <IgvCertificationsPage refreshSignal={refreshSignal} />;
+      case 'igv_zero_trust':
+        return <IgvZeroTrustPage refreshSignal={refreshSignal} />;
+      case 'igv_experiments':
+        return <IgvExperimentsPage refreshSignal={refreshSignal} />;
+      case 'igv_audit':
+        return <IgvAuditExportsPage refreshSignal={refreshSignal} />;
       default:
         return <SocOverviewPage onNavigate={handleNavigate} refreshSignal={refreshSignal} />;
     }

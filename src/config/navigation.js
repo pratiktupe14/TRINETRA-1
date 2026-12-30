@@ -762,6 +762,19 @@ export const NAV_GROUPS = [
       { id: 'epr_audit', label: 'Protection Audit & Exports', icon: Activity, description: 'Redacted reports & 10 formats' },
     ],
   },
+  {
+    id: 'identity_governance',
+    label: 'ENTERPRISE IDENTITY PROTECTION AND GOVERNANCE',
+    items: [
+      { id: 'igv_overview', label: 'Identity Command Centre', icon: Activity, description: '0 creds, 0 mutations & safety' },
+      { id: 'igv_providers', label: 'IDP Providers & Import', icon: Activity, description: 'Offline/synthetic imports only' },
+      { id: 'igv_lifecycle', label: 'Lifecycle & MFA Posture', icon: Activity, description: 'Pseudonyms & REGISTERED != ENFORCED' },
+      { id: 'igv_certifications', label: 'Access Certifications', icon: Activity, description: 'Campaigns & anti-self-approval' },
+      { id: 'igv_zero_trust', label: 'Zero Trust Simulator', icon: Activity, description: 'Deterministic fail-closed policy' },
+      { id: 'igv_experiments', label: 'IG01–IG60 Experiments', icon: Activity, description: 'Separated evidence-class results' },
+      { id: 'igv_audit', label: 'Identity Audit & Exports', icon: Activity, description: 'Redacted reports & 10 formats' },
+    ],
+  },
 ];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
