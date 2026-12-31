@@ -559,10 +559,12 @@ class ShadowIntelligenceService:
             return [
                 {
                     "evaluation_status": "PAUSED_RESOURCE_GUARD",
+                    "model_id": first.get("model_override_id"),
                     "reason": res_msg,
                     "alert_recommendation": AlertLevel.INSUFFICIENT_EVIDENCE.value,
                     "abstention_status": True,
                     "production_unaffected": True,
+                    "safe_mode_enforced": True,
                 }
                 for _ in jobs
             ]

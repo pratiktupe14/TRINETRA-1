@@ -438,7 +438,10 @@ def main() -> int:
                     print("LOW_RAM_CHECKPOINT_PAUSE", flush=True)
                     break
 
-            browser.close()
+            try:
+                browser.close()
+            except Exception:
+                pass
     finally:
         _kill_tree(api_proc)
         _kill_tree(ui_proc)

@@ -134,23 +134,88 @@ def _istore() -> InteractiveAppRecoveryStore:
 
 
 _AR_RECON_LOCK = threading.Lock()
-_AR_RECON_CACHE: dict[str, object] = {"ts": 0.0, "data": None}
+_AR_RECON_COMPUTE_LOCK = threading.Lock()
+_AR_RECON_CACHE: dict[str, object] = {
+    "ts": 0.0,
+    "computed_at_utc": None,
+    "data": None,
+    "generation": 0,
+}
 _AR_RECON_TTL_S = 120.0
+
+
+def invalidate_ar_reconciliation_cache(reason: str = "manual") -> dict[str, object]:
+    """Thread-safe invalidation for the read-only global AR01-AR40 reconciliation snapshot."""
+    with _AR_RECON_LOCK:
+        _AR_RECON_CACHE["ts"] = 0.0
+        _AR_RECON_CACHE["computed_at_utc"] = None
+        _AR_RECON_CACHE["data"] = None
+        _AR_RECON_CACHE["generation"] = int(_AR_RECON_CACHE["generation"]) + 1
+        gen = int(_AR_RECON_CACHE["generation"])
+    return {"invalidated": True, "reason": reason, "generation": gen}
 
 
 @v3_ar_router.get("/reconciliation")
 def ar_reconciliation():
-    # Run synchronously in AnyIO threadpool (never block the asyncio event loop!) with 120s cache
+    # Single-flight AnyIO threadpool cache (never blocks event loop; never caches errors; global read-only scope)
     now = time.monotonic()
     with _AR_RECON_LOCK:
         cached = _AR_RECON_CACHE["data"]
-        if cached is not None and (now - float(_AR_RECON_CACHE["ts"])) < _AR_RECON_TTL_S:
-            return cached
-    data = reconcile_ar01_ar40()
-    with _AR_RECON_LOCK:
-        _AR_RECON_CACHE["ts"] = time.monotonic()
-        _AR_RECON_CACHE["data"] = data
-    return data
+        ts = float(_AR_RECON_CACHE["ts"])
+        if cached is not None and (now - ts) < _AR_RECON_TTL_S:
+            return {
+                **cached,
+                "cache_meta": {
+                    "cached": True,
+                    "computed_at_utc": _AR_RECON_CACHE["computed_at_utc"],
+                    "age_s": round(now - ts, 3),
+                    "ttl_s": _AR_RECON_TTL_S,
+                    "generation": int(_AR_RECON_CACHE["generation"]),
+                    "scope": "GLOBAL_READ_ONLY_FIXTURE",
+                    "stale_policy": "NO_STALE_FALLBACK_ON_ERROR",
+                },
+            }
+
+    with _AR_RECON_COMPUTE_LOCK:
+        # Re-check after acquiring single-flight lock (prevents thundering herd)
+        now = time.monotonic()
+        with _AR_RECON_LOCK:
+            cached = _AR_RECON_CACHE["data"]
+            ts = float(_AR_RECON_CACHE["ts"])
+            if cached is not None and (now - ts) < _AR_RECON_TTL_S:
+                return {
+                    **cached,
+                    "cache_meta": {
+                        "cached": True,
+                        "computed_at_utc": _AR_RECON_CACHE["computed_at_utc"],
+                        "age_s": round(now - ts, 3),
+                        "ttl_s": _AR_RECON_TTL_S,
+                        "generation": int(_AR_RECON_CACHE["generation"]),
+                        "scope": "GLOBAL_READ_ONLY_FIXTURE",
+                        "stale_policy": "NO_STALE_FALLBACK_ON_ERROR",
+                    },
+                }
+        # Never cache exceptions — let errors propagate cleanly to the caller
+        data = reconcile_ar01_ar40()
+        computed_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        done_mono = time.monotonic()
+        with _AR_RECON_LOCK:
+            _AR_RECON_CACHE["ts"] = done_mono
+            _AR_RECON_CACHE["computed_at_utc"] = computed_utc
+            _AR_RECON_CACHE["data"] = data
+            gen = int(_AR_RECON_CACHE["generation"])
+        return {
+            **data,
+            "cache_meta": {
+                "cached": False,
+                "computed_at_utc": computed_utc,
+                "age_s": 0.0,
+                "ttl_s": _AR_RECON_TTL_S,
+                "generation": gen,
+                "scope": "GLOBAL_READ_ONLY_FIXTURE",
+                "stale_policy": "NO_STALE_FALLBACK_ON_ERROR",
+            },
+        }
 
 
 @v3_ar_router.get("/provisioning-guide")
@@ -166,7 +231,9 @@ async def ar_interactive_state():
 @v3_ar_router.post("/interactive/register")
 async def ar_interactive_register(body: ArRegisterReq):
     try:
-        return _istore().register_fixture(**body.model_dump())
+        res = _istore().register_fixture(**body.model_dump())
+        invalidate_ar_reconciliation_cache("interactive_register")
+        return res
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -208,7 +275,9 @@ async def ar_interactive_reject(body: ArPlanIdReq):
 @v3_ar_router.post("/interactive/execute")
 async def ar_interactive_execute(body: ArPlanIdReq):
     try:
-        return _istore().execute_and_verify(body.plan_id)
+        res = _istore().execute_and_verify(body.plan_id)
+        invalidate_ar_reconciliation_cache("interactive_execute")
+        return res
     except PermissionError as e:
         raise HTTPException(status_code=403, detail=str(e))
     except KeyError as e:
@@ -218,7 +287,9 @@ async def ar_interactive_execute(body: ArPlanIdReq):
 @v3_ar_router.post("/interactive/rollback")
 async def ar_interactive_rollback(body: ArPlanIdReq):
     try:
-        return _istore().rollback_plan(body.plan_id, operator=body.operator)
+        res = _istore().rollback_plan(body.plan_id, operator=body.operator)
+        invalidate_ar_reconciliation_cache("interactive_rollback")
+        return res
     except (KeyError, ValueError) as e:
         raise HTTPException(status_code=400, detail=str(e))
 

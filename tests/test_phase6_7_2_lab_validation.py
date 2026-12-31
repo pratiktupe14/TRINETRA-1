@@ -57,11 +57,19 @@ def test_execution_fence_timeout_discards_late_state_and_commits_nothing(
     late_mutations: list[str] = []
 
     import threading
+    started_evt = threading.Event()
+    release_evt = threading.Event()
     woke_evt = threading.Event()
+
+    class _PassAgent(BaseAgent):
+        def run(self, state: AgentState) -> AgentState:
+            return state
 
     class _HungCausorAgent(BaseAgent):
         def run(self, state: AgentState) -> AgentState:
-            time.sleep(0.40)
+            started_evt.set()
+            # Block deterministically until caller confirms fence has fired & escalated
+            release_evt.wait(timeout=5.0)
             late_mutations.append("WORKER_WOKE_AFTER_TIMEOUT")
             # Even if worker mutates its deep-copied state, caller must discard it
             state.status = "SHOULD_NEVER_COMMIT"
@@ -69,6 +77,10 @@ def test_execution_fence_timeout_discards_late_state_and_commits_nothing(
             woke_evt.set()
             return state
 
+    # Ensure step 1 (diagnosis) and step 2 (threat_intel) finish instantaneously so step 3 (HungCausor672)
+    # is deterministically the agent that triggers the execution fence timeout regardless of CPU load.
+    cmd.diagnosis = _PassAgent("FastDiagnosis672")
+    cmd.threat_intel = _PassAgent("FastThreatIntel672")
     cmd.causor = _HungCausorAgent("HungCausor672")
     s = AgentState(
         incident_id="INC-672-FENCE",
@@ -85,9 +97,11 @@ def test_execution_fence_timeout_discards_late_state_and_commits_nothing(
     assert out.escalated is True
     assert store.get_incident("INC-672-FENCE").status == IncidentStatus.ESCALATED
     assert s.status != "SHOULD_NEVER_COMMIT"
+    assert started_evt.is_set()
 
-    # Wait for hung worker thread to finish sleeping and confirm no late changes happened
-    assert woke_evt.wait(timeout=2.0)
+    # Release the hung worker AFTER escalation and confirm zero late DB/state mutations
+    release_evt.set()
+    assert woke_evt.wait(timeout=5.0)
     assert "WORKER_WOKE_AFTER_TIMEOUT" in late_mutations
     assert store.get_incident("INC-672-FENCE").status == IncidentStatus.ESCALATED
     assert store.get_incident("INC-672-FENCE").execution_results == []

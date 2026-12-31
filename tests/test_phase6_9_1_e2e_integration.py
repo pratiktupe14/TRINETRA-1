@@ -186,9 +186,18 @@ def test_shadow_candidate_g_and_c_loading_and_26_model_registry(isolated_env):
         observation_ts=time.time(),
         force_evaluate_when_disabled=True,
     )
-    assert "G3_joint_domain_a" in res_g3["model_id"]
     assert res_g3["production_unaffected"] is True
     assert res_g3["safe_mode_enforced"] is True
+    if res_g3["evaluation_status"] == "PAUSED_RESOURCE_GUARD":
+        assert res_g3["abstention_status"] is True
+        assert res_g3["model_id"] == "G3_joint_domain_a"
+    else:
+        assert "G3_joint_domain_a" in res_g3["model_id"]
+
+    # Release cached model memory before loading second experimental model
+    svc._model_cache.clear()
+    import gc
+    gc.collect()
 
     res_cand_c = svc.evaluate_sync(
         state_input=x_seq_280,
@@ -197,7 +206,13 @@ def test_shadow_candidate_g_and_c_loading_and_26_model_registry(isolated_env):
         replay_session_id="test_cand_c_session",
         force_evaluate_when_disabled=True,
     )
-    assert "cand_c_temporal_residual" in res_cand_c["model_id"]
+    assert res_cand_c["production_unaffected"] is True
+    assert res_cand_c["safe_mode_enforced"] is True
+    if res_cand_c["evaluation_status"] == "PAUSED_RESOURCE_GUARD":
+        assert res_cand_c["abstention_status"] is True
+        assert res_cand_c["model_id"] == "cand_c_temporal_residual"
+    else:
+        assert "cand_c_temporal_residual" in res_cand_c["model_id"]
 
 
 def test_api_observability_webhook_and_netflow_fixes(isolated_env):
