@@ -338,6 +338,44 @@ export function InfoTooltip({ text }) {
   );
 }
 
+const EVIDENCE_TONES = {
+  OBSERVED: 'blue',
+  DERIVED: 'indigo',
+  INFERRED: 'indigo',
+  PREDICTED: 'indigo',
+  SIMULATED: 'neutral',
+  CONTROLLED_FIXTURE: 'emerald',
+  HUMAN_REVIEWED: 'emerald',
+  VERIFIED_FIXTURE: 'emerald',
+  UNKNOWN: 'amber',
+  UNAVAILABLE: 'red',
+  RESEARCH_ONLY: 'amber',
+};
+
+export function EvidenceBadge({ evidence }) {
+  const e = String(evidence || 'UNKNOWN').toUpperCase();
+  return <Badge tone={EVIDENCE_TONES[e] || 'neutral'}>{e}</Badge>;
+}
+
+export function DataFreshnessIndicator({ source, updatedAt, className = '' }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-[11px] text-slate-500 font-mono ${className}`}>
+      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+      <span>{source || 'backend'}</span>
+      {updatedAt && <span className="text-slate-400">· {updatedAt}</span>}
+    </span>
+  );
+}
+
+export function ResourceWarning({ title = 'Resource Constraint', message }) {
+  if (!message) return null;
+  return (
+    <NoticeBanner tone="amber" title={title}>
+      {message}
+    </NoticeBanner>
+  );
+}
+
 export function Tabs({ tabs, activeTab, onChange }) {
   return (
     <div className="flex items-center gap-1 border-b border-slate-200 overflow-x-auto">

@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { NAV_GROUPS, findNavItem } from '../../config/navigation';
+import { UNIFIED_NAV_GROUPS } from '../../config/unifiedNavigation';
 import { useSettings } from '../../context/SettingsContext';
 import { useOperatorAuth } from '../../context/OperatorAuthContext';
 
@@ -34,6 +35,47 @@ export default function AppShell({
   const { verified: operatorAuthed, modalOpen: authModalOpen, setModalOpen: setAuthModalOpen, authError, checking, unlockSession, lockSession } = useOperatorAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [tokenInput, setTokenInput] = useState('');
+  const [navMode, setNavMode] = useState(() => {
+    try { return window.localStorage.getItem('trinetra_nav_mode') || 'unified'; } catch { return 'unified'; }
+  });
+  const [navSearch, setNavSearch] = useState('');
+  const [collapsedGroups, setCollapsedGroups] = useState({});
+  const [recentPages, setRecentPages] = useState(() => {
+    try { return JSON.parse(window.localStorage.getItem('trinetra_recent_pages') || '[]'); } catch { return []; }
+  });
+
+  React.useEffect(() => {
+    if (!activePage) return;
+    setRecentPages((prev) => {
+      const next = [activePage, ...prev.filter((p) => p !== activePage)].slice(0, 4);
+      try { window.localStorage.setItem('trinetra_recent_pages', JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, [activePage]);
+
+  const toggleNavMode = () => {
+    setNavMode((m) => {
+      const next = m === 'unified' ? 'legacy' : 'unified';
+      try { window.localStorage.setItem('trinetra_nav_mode', next); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
+  const toggleGroup = (gid) => {
+    setCollapsedGroups((prev) => ({ ...prev, [gid]: !prev[gid] }));
+  };
+
+  const activeGroups = navMode === 'unified' ? UNIFIED_NAV_GROUPS : NAV_GROUPS;
+  const filteredGroups = React.useMemo(() => {
+    const q = navSearch.trim().toLowerCase();
+    if (!q) return activeGroups;
+    return activeGroups
+      .map((g) => ({
+        ...g,
+        items: g.items.filter((it) => `${it.label} ${it.id} ${it.description || ''}`.toLowerCase().includes(q)),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [activeGroups, navSearch]);
 
   const collapsed = settings.sidebarCollapsed;
   const activeNav = findNavItem(activePage);
@@ -87,16 +129,66 @@ export default function AppShell({
         )}
       </div>
 
-      {/* Locked 5-Group Navigation */}
-      <nav aria-label="Main Navigation" className="flex-1 overflow-y-auto py-2 px-2.5 space-y-2.5">
-        {NAV_GROUPS.map((group) => (
+      {/* Unified 15-Domain / Reversible Legacy Navigation */}
+      {(!collapsed || isMobile) && (
+        <div className="px-2.5 pt-2 pb-1 space-y-1.5 border-b border-slate-100 shrink-0">
+          <div className="flex items-center gap-1">
+            <input
+              type="search"
+              aria-label="Filter navigation"
+              value={navSearch}
+              onChange={(e) => setNavSearch(e.target.value)}
+              placeholder="Filter workspaces…"
+              className="w-full text-[11px] px-2 py-1 rounded-md border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+            />
+            <button
+              type="button"
+              onClick={toggleNavMode}
+              title={navMode === 'unified' ? 'Switch to legacy navigation' : 'Switch to unified 15-domain navigation'}
+              className="shrink-0 text-[10px] font-mono px-1.5 py-1 rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+            >
+              {navMode === 'unified' ? '15D' : 'LEG'}
+            </button>
+          </div>
+          {recentPages.length > 1 && !navSearch && (
+            <div className="flex flex-wrap gap-1">
+              {recentPages.slice(1, 4).map((rp) => {
+                const ri = findNavItem(rp);
+                return (
+                  <button
+                    key={rp}
+                    type="button"
+                    onClick={() => { onNavigate(rp); if (isMobile) setMobileMenuOpen(false); }}
+                    className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-700 truncate max-w-[110px]"
+                    title={ri.label}
+                  >
+                    {ri.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+      <nav aria-label="Main Navigation" className="flex-1 overflow-y-auto py-2 px-2.5 space-y-1.5">
+        {filteredGroups.map((group) => {
+          const groupHasActive = group.items.some((it) => it.id === activePage);
+          const isGroupCollapsed = Boolean(collapsedGroups[group.id]) && !groupHasActive && !navSearch;
+          return (
           <div key={group.id}>
             {(!collapsed || isMobile) && (
-              <div className="px-2.5 mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                {group.label}
-              </div>
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.id)}
+                aria-expanded={!isGroupCollapsed}
+                className="w-full flex items-center justify-between px-2 py-1 text-[10px] font-semibold tracking-wider text-slate-500 hover:text-slate-800 uppercase rounded hover:bg-slate-50"
+              >
+                <span className="truncate">{group.label}</span>
+                <span className="text-slate-400 font-mono text-[10px]">{isGroupCollapsed ? '+' : group.items.length}</span>
+              </button>
             )}
-            <ul className="space-y-0.5">
+            {(!isGroupCollapsed || (collapsed && !isMobile)) && (
+            <ul className="space-y-0.5 mt-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const isActive = activePage === item.id;
@@ -147,8 +239,10 @@ export default function AppShell({
                 );
               })}
             </ul>
+            )}
           </div>
-        ))}
+          );
+        })}
       </nav>
 
       {/* Locked Sidebar Footer */}

@@ -57,12 +57,14 @@ def test_reportlab_pdf_export_unicode_and_landscape(tmp_path: Path):
 
 def test_conversion_matrix_and_report_only_honesty():
     mat = build_conversion_matrix()
-    assert len(mat) == 7 * 9
+    assert len(mat) == 7 * 11
     by_pair = {(r["input_format"], r["output_format"]): r["classification"] for r in mat}
     assert by_pair[("csv", "pdf")] == "REPORT_ONLY"
+    assert by_pair[("csv", "md")] == "REPORT_ONLY"
     assert by_pair[("json", "html")] == "REPORT_ONLY"
     assert by_pair[("parquet", "parquet")] == "LOSSLESS_CONVERSION"
     assert by_pair[("csv", "tsv")] == "SCHEMA_PRESERVING"
+    assert ("csv", "yaml") in by_pair
 
 
 def test_privacy_macro_opaque_id_and_namespace_isolation(tmp_path: Path):
@@ -126,7 +128,7 @@ def test_phase9_5_1_api_opaque_export_and_download_auth(tmp_path: Path, monkeypa
 
     client = TestClient(app)
     assert client.get("/api/v3/network-intelligence/viewer/matrix").status_code == 200
-    assert len(client.get("/api/v3/network-intelligence/viewer/matrix").json()["items"]) == 63
+    assert len(client.get("/api/v3/network-intelligence/viewer/matrix").json()["items"]) == 77
     assert client.get("/api/v3/network-intelligence/compatibility/features").status_code == 200
     assert client.get("/api/v3/network-intelligence/viewer/compare?dataset_a=devices&dataset_b=edges").status_code == 200
     assert client.get("/api/v3/network-intelligence/viewer/download/exp_0123456789abcdef").status_code == 401

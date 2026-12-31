@@ -367,15 +367,24 @@ export default function App() {
   const [paletteInitialQuery, setPaletteInitialQuery] = useState('');
   const [notifDrawerOpen, setNotifDrawerOpen] = useState(false);
 
+  const syncAbortRef = useRef(null);
+  const syncInFlightRef = useRef(false);
   const syncGlobalState = useCallback(async () => {
+    // DEF-05 fix: dedup overlapping polls, cancel cleanly on unmount, ignore expected AbortError
+    if (syncInFlightRef.current) return;
+    syncInFlightRef.current = true;
+    const ctrl = new AbortController();
+    syncAbortRef.current = ctrl;
     try {
+      const opts = { signal: ctrl.signal };
       const [monRes, appRes, notifRes, incRes, hostRes] = await Promise.all([
-        apiFetch('/api/v1/monitor/status'),
-        apiFetch('/api/v1/approvals/pending'),
-        apiFetch('/api/v1/dashboard/notifications'),
-        apiFetch('/api/v1/incidents?limit=30'),
-        apiFetch('/api/v1/dashboard/hosts?compact=true'),
+        apiFetch('/api/v1/monitor/status', opts),
+        apiFetch('/api/v1/approvals/pending', opts),
+        apiFetch('/api/v1/dashboard/notifications', opts),
+        apiFetch('/api/v1/incidents?limit=30', opts),
+        apiFetch('/api/v1/dashboard/hosts?compact=true', opts),
       ]);
+      if (ctrl.signal.aborted) return;
       setMonitorStatus(monRes);
       setPendingApprovalsCount(Array.isArray(appRes) ? appRes.length : 0);
       setNotifications(notifRes.notifications || []);
@@ -383,20 +392,27 @@ export default function App() {
       setIncidentsSummary(Array.isArray(incRes) ? incRes : []);
       setHostsSummary(hostRes?.hosts || []);
       setBackendOnline(true);
-    } catch {
+    } catch (err) {
+      if (err?.name === 'AbortError' || ctrl.signal.aborted) return;
       setBackendOnline(false);
+    } finally {
+      syncInFlightRef.current = false;
+      if (syncAbortRef.current === ctrl) syncAbortRef.current = null;
     }
   }, []);
 
   useEffect(() => {
     syncGlobalState();
     const pollSec = settings.autoRefreshSeconds || 5;
-    if (pollSec <= 0) return;
+    if (pollSec <= 0) return () => { syncAbortRef.current?.abort(); };
     const id = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       syncGlobalState();
     }, pollSec * 1000);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+      syncAbortRef.current?.abort();
+    };
   }, [syncGlobalState, settings.autoRefreshSeconds]);
 
   // Real-time WebSocket connectivity with debounced refresh, duplicate suppression & WS ticket auth

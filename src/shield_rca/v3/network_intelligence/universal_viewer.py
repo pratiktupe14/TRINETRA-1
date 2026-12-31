@@ -1,7 +1,8 @@
 """Hardened Universal Data Viewer, Converter & Safe Export Engine (Phase 9.5.1).
 
 Supports 7 input formats (CSV, TSV, JSON, JSONL, XLSX, Parquet, TXT/LOG) and
-9 output formats (CSV, TSV, JSON, JSONL, XLSX, Parquet, TXT, HTML, PDF).
+11 output formats (CSV, TSV, JSON, JSONL, XLSX, Parquet, TXT, HTML, PDF, MD, YAML),
+with ODS honestly reported as DEPENDENCY_MISSING when odfpy is absent.
 Includes honest input-output conversion capability matrix, advanced filtering,
 multi-column sorting, duplicate/missing stats, dataset comparison, and opaque
 export IDs with strict formula-injection, macro, symlink/junction & XSS protection.
@@ -43,8 +44,14 @@ try:
 except Exception:
     XLSX_OK = False
 
+try:
+    import yaml as _pyyaml
+    YAML_OK = True
+except Exception:
+    YAML_OK = False
+
 INPUT_FORMATS = ("csv", "tsv", "json", "jsonl", "xlsx", "parquet", "txt")
-OUTPUT_FORMATS = ("csv", "tsv", "json", "jsonl", "xlsx", "parquet", "txt", "html", "pdf")
+OUTPUT_FORMATS = ("csv", "tsv", "json", "jsonl", "xlsx", "parquet", "txt", "html", "pdf", "md", "yaml")
 
 
 def build_conversion_matrix() -> list[dict[str, str]]:
@@ -52,7 +59,7 @@ def build_conversion_matrix() -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     for src in INPUT_FORMATS:
         for dst in OUTPUT_FORMATS:
-            if dst in ("pdf", "html"):
+            if dst in ("pdf", "html", "md"):
                 cls = "REPORT_ONLY"
                 note = "Presentation report; NOT lossless structured-data interchange."
             elif dst == "txt":
@@ -95,6 +102,9 @@ def get_supported_formats() -> dict[str, Any]:
             "xlsx": "AVAILABLE" if XLSX_OK else "DEPENDENCY_MISSING",
             "html": "AVAILABLE",
             "txt": "AVAILABLE",
+            "md": "AVAILABLE",
+            "yaml": "AVAILABLE" if YAML_OK else "DEPENDENCY_MISSING",
+            "ods": "DEPENDENCY_MISSING",
             "pdf": "AVAILABLE" if REPORTLAB_OK else "DEPENDENCY_MISSING",
         },
         "pdf_note": "ReportLab PDF exporter active with Nirmala.ttc Unicode font & landscape support." if REPORTLAB_OK else "reportlab not installed.",
@@ -399,6 +409,24 @@ def export_rows(
         elif f in {"txt", "log"}:
             lines = [json.dumps(_sanitize_row(r, redact=redact, neutralize=False, selected_cols=cols), ensure_ascii=False) for r in rows]
             tmp_path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding=enc)
+        elif f in {"md", "markdown"}:
+            sanitized = [_sanitize_row(r, redact=redact, neutralize=False, selected_cols=cols) for r in rows]
+            def _md_cell(v: Any) -> str:
+                return str("" if v is None else v).replace("|", "\\|").replace("\n", " ")
+            md_lines = [
+                f"# {title}",
+                "",
+                "| " + " | ".join(_md_cell(c) for c in cols) + " |",
+                "| " + " | ".join("---" for _ in cols) + " |",
+            ]
+            for r in sanitized:
+                md_lines.append("| " + " | ".join(_md_cell(r.get(c)) for c in cols) + " |")
+            tmp_path.write_text("\n".join(md_lines) + "\n", encoding=enc)
+        elif f in {"yaml", "yml"}:
+            if not YAML_OK:
+                return {"status": "DEPENDENCY_MISSING", "format": "yaml"}
+            sanitized = [_sanitize_row(r, redact=redact, neutralize=False, selected_cols=cols) for r in rows]
+            tmp_path.write_text(_pyyaml.safe_dump(sanitized, sort_keys=False, allow_unicode=True), encoding=enc)
         else:
             raise ValueError(f"Unsupported export format: {fmt}")
 
