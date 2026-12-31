@@ -1,0 +1,12 @@
+# Phase 9.19.3 — Executive Summary
+
+- Starting commit (`develop-v3`): `14246050e2e8a053a43617d86ee98e47f05117c6`
+- **Full single-pass `pytest -q` (`task-23135`):** **`819 passed, 0 failed, 0 skipped, 0 warnings`** (`676.14s`, `PYTEST_EXIT=0`, `PRE_PYTEST_AVAIL_GB=1.142`, `POST_PYTEST_AVAIL_GB=2.017`) — **`FULL_REGRESSION_PASS = YES`**.
+- **Protected artifacts (post-pytest):** **`9 / 9` MATCH (`PA_OK=True`)**.
+- **Desktop technology selected:** Microsoft Edge **WebView2 `159.0.4402.78`** standalone `--app=` desktop wrapper (`src/shield_rca/v3/desktop/`) reusing existing React/Vite `dist/` + managed loopback FastAPI sidecar (Rust/Cargo/MSVC/NSIS/PyInstaller are NOT installed on this host, and `C:` has only `10.46 GB` free). Complete Tauri 2 (`packaging/tauri/tauri.conf.json`), PyInstaller onedir (`packaging/pyinstaller/trinetra_core.spec`), and per-user NSIS (`packaging/installer/trinetra_research_preview.nsi`) specs are authored and ready.
+- **Portability & migration:** Built [portable_paths.py](../../src/shield_rca/v3/core/portable_paths.py) supporting 5 runtime modes (`development`, `portable`, `installed`, `test`, `research`), `%LOCALAPPDATA%\TRINETRA\` with all 11 subdirectories, Unicode/Hindi/Marathi/spaces/long-path safety, traversal rejection, and optional non-destructive migration assistant (preview, confirm, backup, SHA-256 verify, rollback). Remediated **7 core v3 config files** (`model_governance`, `source_code_intelligence`, `validation_lab`, `application_recovery`, `cyberheal_orchestration`, `action_conditioned_world_model`, `identity_intelligence`).
+- **Desktop smoke test:** `SMOKE_OK` in **`245.2 ms`** (`msedge.exe` WebView2 detected, empty WAL DB created, zero fake incidents).
+- **Desktop unit/integration tests:** **`6 / 6` PASS** (`test_phase9_19_3_desktop.py`, `45.24s`).
+- **SBOM & License discovery:** `129` CycloneDX 1.5 components; **`6` copyleft/weak-copyleft packages flagged** (`scapy` `GPL-2.0-only`, `psycopg`/`psycopg-binary` `LGPL-3.0-only`, `pySigma` `LGPL-2.1-only`, `certifi`/`orjson` `MPL-2.0`). `scapy` & `psycopg` explicitly excluded from Core PyInstaller spec.
+- **Build & launcher:** `npm run build` PASS (`51.70s`, `44.70 kB` gzip JS); `START_TRINETRA.bat -CheckOnly` PASS (`CHECKONLY_RC=0`).
+- **Signing / Installer status:** `UNSIGNED_RESEARCH_PREVIEW`; `.exe` installer compilation requires installing PyInstaller + NSIS (`BLOCKED_PREREQUISITE`). Clean Windows guest VM testing is `GUEST_UNAVAILABLE`.

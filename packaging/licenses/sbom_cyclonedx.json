@@ -1,0 +1,2079 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T10:45:07Z",
+    "component": {
+      "type": "application",
+      "name": "TRINETRA Core",
+      "version": "3.0.0-research-preview"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "alembic",
+      "version": "1.20.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "licenses": [
+        {
+          "expression": "BSD License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cycler",
+      "version": "0.12.1",
+      "licenses": [
+        {
+          "expression": "Copyright (c) 2015, matplotlib project"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "deprecation",
+      "version": "2.1.0",
+      "licenses": [
+        {
+          "expression": "Apache 2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "diskcache",
+      "version": "5.6.4",
+      "licenses": [
+        {
+          "expression": "Apache 2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "diskcache-stubs",
+      "version": "5.6.3.6.20240818",
+      "licenses": [
+        {
+          "expression": "Apache License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "distro",
+      "version": "1.9.0",
+      "licenses": [
+        {
+          "expression": "Apache License, Version 2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "duckdb",
+      "version": "2.0.1",
+      "licenses": [
+        {
+          "expression": "MIT License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.165.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "greenlet",
+      "version": "3.5.6",
+      "licenses": [
+        {
+          "expression": "MIT AND PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h2",
+      "version": "4.4.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hpack",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.28.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hyperframe",
+      "version": "6.1.0",
+      "licenses": [
+        {
+          "expression": "The MIT License (MIT)"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.21",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "licenses": [
+        {
+          "expression": "BSD License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jq",
+      "version": "1.13.0",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonpatch",
+      "version": "1.48",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonpointer",
+      "version": "3.12",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "licenses": [
+        {
+          "expression": "========================="
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langchain-core",
+      "version": "1.9.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langchain-protocol",
+      "version": "0.0.22",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langgraph",
+      "version": "1.2.25",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langgraph-checkpoint",
+      "version": "4.3.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langgraph-prebuilt",
+      "version": "1.1.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langgraph-sdk",
+      "version": "0.4.14",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langsmith",
+      "version": "0.16.9",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "loguru",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "expression": "MIT License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Mako",
+      "version": "1.4.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "licenses": [
+        {
+          "expression": "MIT License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "licenses": [
+        {
+          "expression": "License agreement for matplotlib versions 1.3.0 and later"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "licenses": [
+        {
+          "expression": "MIT License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "expression": "BSD"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "multidict",
+      "version": "7.2.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "narwhals",
+      "version": "2.30.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.7",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.2",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "orjson",
+      "version": "3.13.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ormsgpack",
+      "version": "1.13.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.0.5",
+      "licenses": [
+        {
+          "expression": "BSD 3-Clause License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "25.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright",
+      "version": "1.65.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "polars",
+      "version": "2.2.0",
+      "licenses": [
+        {
+          "expression": "Copyright (c) 2025 Ritchie Vink"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "polars-runtime-32",
+      "version": "2.2.0",
+      "licenses": [
+        {
+          "expression": "MIT License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "postgrest",
+      "version": "2.34.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "propcache",
+      "version": "0.5.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg",
+      "version": "3.3.11",
+      "licenses": [
+        {
+          "expression": "LGPL-3.0-only"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg-binary",
+      "version": "3.3.11",
+      "licenses": [
+        {
+          "expression": "LGPL-3.0-only"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyarrow",
+      "version": "27.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pySigma",
+      "version": "1.5.1",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-only"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "realtime",
+      "version": "2.34.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "referencing",
+      "version": "0.37.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "reportlab",
+      "version": "5.2.0",
+      "licenses": [
+        {
+          "expression": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "expression": "Apache 2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rpds-py",
+      "version": "2026.12.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scapy",
+      "version": "2.8.0",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "1.9.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "1.18.1",
+      "licenses": [
+        {
+          "expression": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "licenses": [
+        {
+          "expression": "ISC License"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "SQLAlchemy",
+      "version": "2.1.10",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "storage3",
+      "version": "2.34.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "supabase",
+      "version": "2.34.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "supabase-auth",
+      "version": "2.34.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "supabase-functions",
+      "version": "2.34.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sympy",
+      "version": "1.14.0",
+      "licenses": [
+        {
+          "expression": "BSD"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tenacity",
+      "version": "9.2.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.14.0+cpu",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typer",
+      "version": "0.29.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "types-PyYAML",
+      "version": "6.0.12.20261226",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uuid_utils",
+      "version": "0.20.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "websockets",
+      "version": "15.0.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "win32_setctime",
+      "version": "1.2.1",
+      "licenses": [
+        {
+          "expression": "MIT license"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xxhash",
+      "version": "4.1.0",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yara-python",
+      "version": "4.5.4",
+      "licenses": [
+        {
+          "expression": "Apache 2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yarl",
+      "version": "1.25.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zstandard",
+      "version": "0.26.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "trinetra:excluded_from_core",
+          "value": "false"
+        }
+      ]
+    }
+  ]
+}

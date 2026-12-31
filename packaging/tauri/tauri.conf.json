@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TRINETRA Research Preview",
+  "version": "3.0.0-research-preview",
+  "identifier": "org.trinetra.research.desktop",
+  "build": {
+    "frontendDist": "../../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "TRINETRA — Predictive Autonomous Cyber Defence (Research Preview)",
+        "width": 1366,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["../assets/trinetra_icon.ico"],
+    "windows": {
+      "certificateThumbprint": null,
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

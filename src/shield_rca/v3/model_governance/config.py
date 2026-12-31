@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
+import os
 from pathlib import Path
 
 SCHEMA_VERSION = "mlg-v3.18"
@@ -23,16 +24,20 @@ MIN_C_FREE_GB_FOR_GPU_TRAINING = 15.0
 MIN_RAM_FREE_GB_FOR_GPU_TRAINING = 4.0
 MIN_RAM_FREE_GB_FOR_CPU_RESEARCH = 1.0
 
-# Paths
-REPO_ROOT = Path(r"D:\TRINETRA\TRINETRA-main")
-DATASET_ROOT = Path(r"D:\TRINETRA\dataset")
+# Portable paths (honor env overrides; fallback to repo-relative / %LOCALAPPDATA%\TRINETRA when D: absent)
+REPO_ROOT = Path(os.environ.get("TRINETRA_HOME") or Path(__file__).resolve().parents[4])
+_DEV_DS = Path(r"D:\TRINETRA\dataset")
+_DATA_FALLBACK = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "TRINETRA"
+DATASET_ROOT = Path(os.environ.get("TRINETRA_DATASET_ROOT") or (_DEV_DS if _DEV_DS.exists() else _DATA_FALLBACK / "datasets"))
 PROCESSED_ROOT = DATASET_ROOT / "12_processed"
 MLG_DB_PATH = PROCESSED_ROOT / "model_governance" / "trinetra_mlg_v3.sqlite"
 MLG_PARQUET_DIR = PROCESSED_ROOT / "model_governance" / "parquet"
-MLG_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_18")
+_DEV_RES = Path(r"D:\TRINETRA\research\v3")
+_RES_ROOT = Path(os.environ.get("TRINETRA_RESEARCH_ROOT") or (_DEV_RES if _DEV_RES.exists() else _DATA_FALLBACK / "research"))
+MLG_RESEARCH_ROOT = _RES_ROOT / "phase9_18"
 PROTECTED_MANIFEST_PATH = REPO_ROOT / "docs" / "TRINETRA_V2_LOCAL_ARTIFACT_MANIFEST.json"
 UPI_DB_PATH = PROCESSED_ROOT / "unified_predictive_intelligence" / "trinetra_upi_v3.sqlite"
-P99_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_9")
+P99_ROOT = _RES_ROOT / "phase9_9"
 P97_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_7")
 P971_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_7_1")
 

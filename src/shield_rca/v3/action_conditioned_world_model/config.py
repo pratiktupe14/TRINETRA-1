@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 from pathlib import Path
 
 SCHEMA_VERSION = "acwm-v3.9f"
@@ -17,11 +19,17 @@ HOST_EXECUTION_ENABLED = False
 ACCOUNT_MUTATION_ENABLED = False
 PRODUCTION_REMEDIATION = False
 
-DEFAULT_INTERVENTION_ROOT = Path(r"D:\TRINETRA\dataset\08_defensive_intervention")
-DEFAULT_OUTCOME_ROOT = Path(r"D:\TRINETRA\dataset\09_recovery_outcome")
-DEFAULT_PROCESSED_ROOT = Path(r"D:\TRINETRA\dataset\12_processed\action_conditioned_world_model")
-DEFAULT_FIXTURE_TEMP_ROOT = Path(r"D:\TRINETRA\tmp\acwm_fixtures")
-DEFAULT_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9F")
+_DEV_DS = Path(r"D:\TRINETRA\dataset")
+_DATA_FALLBACK = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "TRINETRA"
+_DS_ROOT = Path(os.environ.get("TRINETRA_DATASET_ROOT") or (_DEV_DS if _DEV_DS.exists() else _DATA_FALLBACK / "datasets"))
+_DEV_TMP = Path(r"D:\TRINETRA\tmp")
+_TMP_ROOT = Path(os.environ.get("TRINETRA_TEMP_ROOT") or (_DEV_TMP if _DEV_TMP.exists() else Path(tempfile.gettempdir()) / "trinetra"))
+_DEV_RES = Path(r"D:\TRINETRA\research\v3")
+DEFAULT_INTERVENTION_ROOT = _DS_ROOT / "08_defensive_intervention"
+DEFAULT_OUTCOME_ROOT = _DS_ROOT / "09_recovery_outcome"
+DEFAULT_PROCESSED_ROOT = _DS_ROOT / "12_processed" / "action_conditioned_world_model"
+DEFAULT_FIXTURE_TEMP_ROOT = _TMP_ROOT / "acwm_fixtures"
+DEFAULT_RESEARCH_ROOT = Path(os.environ.get("TRINETRA_RESEARCH_ROOT") or (_DEV_RES if _DEV_RES.exists() else _DATA_FALLBACK / "research")) / "phase9_9" / "phase9_9F"
 
 INTERVENTION_SUBDIRS = (
     "schemas", "synthetic", "controlled_fixtures", "paired_interventions",

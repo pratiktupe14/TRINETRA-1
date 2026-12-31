@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 from enum import Enum
+import os
 from pathlib import Path
 
 SCHEMA_VERSION = "sci-v3.14"
 
-DEFAULT_SCI_DATA_ROOT = Path(r"D:\TRINETRA\dataset\12_processed\source_code_intelligence")
+TRINETRA_REPO_ROOT = Path(os.environ.get("TRINETRA_HOME") or Path(__file__).resolve().parents[4])
+_DEV_DS = Path(r"D:\TRINETRA\dataset")
+_DATA_FALLBACK = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "TRINETRA"
+DATASET_ROOT = Path(os.environ.get("TRINETRA_DATASET_ROOT") or (_DEV_DS if _DEV_DS.exists() else _DATA_FALLBACK / "datasets"))
+DEFAULT_SCI_DATA_ROOT = DATASET_ROOT / "12_processed" / "source_code_intelligence"
 DEFAULT_SCI_DB_PATH = DEFAULT_SCI_DATA_ROOT / "trinetra_sci_v3.sqlite"
-SCI_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_14")
-DATASET_ROOT = Path(r"D:\TRINETRA\dataset")
-TRINETRA_REPO_ROOT = Path(r"D:\TRINETRA\TRINETRA-main")
+_DEV_RES = Path(r"D:\TRINETRA\research\v3")
+SCI_RESEARCH_ROOT = Path(os.environ.get("TRINETRA_RESEARCH_ROOT") or (_DEV_RES if _DEV_RES.exists() else _DATA_FALLBACK / "research")) / "phase9_14"
 
 # Immutable safety flags
 SAFE_MODE = True

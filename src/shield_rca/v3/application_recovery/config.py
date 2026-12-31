@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 from enum import Enum
 from pathlib import Path
 
@@ -18,9 +20,15 @@ HOST_EXECUTION_ENABLED = False
 ACCOUNT_MUTATION_ENABLED = False
 PRODUCTION_REMEDIATION = False
 
-DEFAULT_DB_PATH = Path(r"D:\TRINETRA\dataset\12_processed\application_recovery\trinetra_ar_v3.sqlite")
-DEFAULT_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_12")
-DEFAULT_FIXTURE_ROOT = Path(r"D:\TRINETRA\tmp\ar_fixtures")
+_DEV_DS = Path(r"D:\TRINETRA\dataset")
+_DATA_FALLBACK = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "TRINETRA"
+_DS_ROOT = Path(os.environ.get("TRINETRA_DATASET_ROOT") or (_DEV_DS if _DEV_DS.exists() else _DATA_FALLBACK / "datasets"))
+_DEV_TMP = Path(r"D:\TRINETRA\tmp")
+_TMP_ROOT = Path(os.environ.get("TRINETRA_TEMP_ROOT") or (_DEV_TMP if _DEV_TMP.exists() else Path(tempfile.gettempdir()) / "trinetra"))
+_DEV_RES = Path(r"D:\TRINETRA\research\v3")
+DEFAULT_DB_PATH = _DS_ROOT / "12_processed" / "application_recovery" / "trinetra_ar_v3.sqlite"
+DEFAULT_RESEARCH_ROOT = Path(os.environ.get("TRINETRA_RESEARCH_ROOT") or (_DEV_RES if _DEV_RES.exists() else _DATA_FALLBACK / "research")) / "phase9_12"
+DEFAULT_FIXTURE_ROOT = _TMP_ROOT / "ar_fixtures"
 
 
 class AppRegistrationStatus(str, Enum):
