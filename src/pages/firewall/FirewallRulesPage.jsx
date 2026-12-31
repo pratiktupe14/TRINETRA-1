@@ -4,21 +4,28 @@ import { apiFetch } from '../../utils/api';
 export default function FirewallRulesPage({ refreshSignal }) {
   const [items, setItems] = useState([]);
   const [search, setSearch] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
+        setError('');
         const res = await apiFetch(`/api/v1/firewall/rules?limit=100&search=${encodeURIComponent(search)}`);
-        setItems(res.items || []);
+        if (active) setItems(res.items || []);
+      } catch (e) {
+        if (active && e?.name !== 'AbortError') setError(e?.message || 'Failed to load firewall rules');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     })();
+    return () => { active = false; };
   }, [refreshSignal, search]);
 
   return (
     <div className="space-y-4">
+      {error && <div className="p-3 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700">{error}</div>}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">Firewall Rule Management</h1>

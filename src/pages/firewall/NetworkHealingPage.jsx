@@ -3,20 +3,27 @@ import { apiFetch } from '../../utils/api';
 
 export default function NetworkHealingPage({ refreshSignal }) {
   const [verifs, setVerifs] = useState([]);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
+        setError('');
         const res = await apiFetch('/api/v1/firewall/verifications?limit=100');
-        setVerifs(res.items || []);
+        if (active) setVerifs(res.items || []);
+      } catch (e) {
+        if (active && e?.name !== 'AbortError') setError(e?.message || 'Failed to load network healing records');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     })();
+    return () => { active = false; };
   }, [refreshSignal]);
 
   if (loading) return <div className="p-6 text-sm text-slate-500">Loading network healing workflows…</div>;
+  if (error) return <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700">{error}</div>;
   return (
     <div className="space-y-4">
       <div>

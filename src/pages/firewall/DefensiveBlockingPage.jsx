@@ -4,24 +4,33 @@ import { apiFetch } from '../../utils/api';
 export default function DefensiveBlockingPage({ refreshSignal }) {
   const [recs, setRecs] = useState([]);
   const [rules, setRules] = useState([]);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
+        setError('');
         const [r1, r2] = await Promise.all([
           apiFetch('/api/v1/firewall/recommendations?limit=100'),
           apiFetch('/api/v1/firewall/managed-rules?limit=100'),
         ]);
-        setRecs(r1.items || []);
-        setRules(r2.items || []);
+        if (active) {
+          setRecs(r1.items || []);
+          setRules(r2.items || []);
+        }
+      } catch (e) {
+        if (active && e?.name !== 'AbortError') setError(e?.message || 'Failed to load defensive blocking data');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     })();
+    return () => { active = false; };
   }, [refreshSignal]);
 
   if (loading) return <div className="p-6 text-sm text-slate-500">Loading defensive blocking centre…</div>;
+  if (error) return <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700">{error}</div>;
   return (
     <div className="space-y-4">
       <div>

@@ -10,11 +10,12 @@ import {
   Radio,
   Search,
   Shield,
+  Star,
   Unlock,
   X,
 } from 'lucide-react';
 import { NAV_GROUPS, findNavItem } from '../../config/navigation';
-import { UNIFIED_NAV_GROUPS } from '../../config/unifiedNavigation';
+import { UNIFIED_NAV_GROUPS, getUnifiedDomainForRoute } from '../../config/unifiedNavigation';
 import { useSettings } from '../../context/SettingsContext';
 import { useOperatorAuth } from '../../context/OperatorAuthContext';
 
@@ -43,6 +44,28 @@ export default function AppShell({
   const [recentPages, setRecentPages] = useState(() => {
     try { return JSON.parse(window.localStorage.getItem('trinetra_recent_pages') || '[]'); } catch { return []; }
   });
+  const [favoritePages, setFavoritePages] = useState(() => {
+    try { return JSON.parse(window.localStorage.getItem('trinetra_favorite_pages') || '[]'); } catch { return []; }
+  });
+
+  const toggleFavorite = (routeId) => {
+    setFavoritePages((prev) => {
+      const next = prev.includes(routeId)
+        ? prev.filter((p) => p !== routeId)
+        : [routeId, ...prev].slice(0, 8);
+      try { window.localStorage.setItem('trinetra_favorite_pages', JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
+  React.useEffect(() => {
+    if (!authModalOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setAuthModalOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [authModalOpen, setAuthModalOpen]);
 
   React.useEffect(() => {
     if (!activePage) return;
@@ -79,6 +102,8 @@ export default function AppShell({
 
   const collapsed = settings.sidebarCollapsed;
   const activeNav = findNavItem(activePage);
+  const activeUnifiedDomain = navMode === 'unified' ? getUnifiedDomainForRoute(activePage) : null;
+  const activeBreadcrumbGroup = activeUnifiedDomain ? activeUnifiedDomain.label : activeNav.groupLabel;
 
   const replayState = monitorStatus?.status || 'IDLE';
   const replayTone =
@@ -122,6 +147,7 @@ export default function AppShell({
             onClick={() => updateSetting('sidebarCollapsed', !collapsed)}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            data-testid="sidebar-collapse"
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 hidden lg:inline-flex"
           >
             {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
@@ -136,6 +162,7 @@ export default function AppShell({
             <input
               type="search"
               aria-label="Filter navigation"
+              data-testid="nav-search"
               value={navSearch}
               onChange={(e) => setNavSearch(e.target.value)}
               placeholder="Filter workspaces…"
@@ -143,6 +170,8 @@ export default function AppShell({
             />
             <button
               type="button"
+              data-testid="nav-mode-toggle"
+              aria-label={navMode === 'unified' ? 'Switch to legacy navigation' : 'Switch to unified 15-domain navigation'}
               onClick={toggleNavMode}
               title={navMode === 'unified' ? 'Switch to legacy navigation' : 'Switch to unified 15-domain navigation'}
               className="shrink-0 text-[10px] font-mono px-1.5 py-1 rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
@@ -150,6 +179,35 @@ export default function AppShell({
               {navMode === 'unified' ? '15D' : 'LEG'}
             </button>
           </div>
+          {favoritePages.length > 0 && !navSearch && (
+            <div className="space-y-0.5 pt-0.5">
+              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-1 flex items-center gap-1">
+                <Star size={10} className="text-amber-500 fill-amber-400" />
+                <span>Pinned</span>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {favoritePages.map((fp) => {
+                  const fi = findNavItem(fp);
+                  return (
+                    <button
+                      key={`fav-${fp}`}
+                      type="button"
+                      data-route-id={fp}
+                      onClick={() => { onNavigate(fp); if (isMobile) setMobileMenuOpen(false); }}
+                      className={`text-[10px] px-1.5 py-0.5 rounded truncate max-w-[115px] border ${
+                        activePage === fp
+                          ? 'bg-blue-50 border-blue-200 text-blue-700'
+                          : 'bg-amber-50/60 border-amber-200/70 text-slate-700 hover:bg-amber-50'
+                      }`}
+                      title={fi.label}
+                    >
+                      {fi.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           {recentPages.length > 1 && !navSearch && (
             <div className="flex flex-wrap gap-1">
               {recentPages.slice(1, 4).map((rp) => {
@@ -171,6 +229,18 @@ export default function AppShell({
         </div>
       )}
       <nav aria-label="Main Navigation" className="flex-1 overflow-y-auto py-2 px-2.5 space-y-1.5">
+        {filteredGroups.length === 0 && (
+          <div className="px-2 py-6 text-center text-[11px] text-slate-500 space-y-2">
+            <div>No matching workspaces</div>
+            <button
+              type="button"
+              onClick={() => setNavSearch('')}
+              className="text-blue-600 hover:underline font-medium"
+            >
+              Clear filter
+            </button>
+          </div>
+        )}
         {filteredGroups.map((group) => {
           const groupHasActive = group.items.some((it) => it.id === activePage);
           const isGroupCollapsed = Boolean(collapsedGroups[group.id]) && !groupHasActive && !navSearch;
@@ -199,16 +269,20 @@ export default function AppShell({
                     ? unreadNotificationsCount
                     : 0;
 
+                const isFav = favoritePages.includes(item.id);
+
                 return (
-                  <li key={item.id}>
+                  <li key={item.id} className="group/nav flex items-center gap-0.5">
                     <button
                       type="button"
+                      data-route-id={item.id}
+                      aria-current={isActive ? 'page' : undefined}
                       onClick={() => {
                         onNavigate(item.id);
                         if (isMobile) setMobileMenuOpen(false);
                       }}
                       title={collapsed && !isMobile ? item.label : undefined}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/25 ${
+                      className={`flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/25 ${
                         isActive
                           ? 'bg-blue-50 text-blue-700'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -235,6 +309,21 @@ export default function AppShell({
                         </span>
                       )}
                     </button>
+                    {(!collapsed || isMobile) && (
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(item.id)}
+                        aria-label={isFav ? `Unpin ${item.label}` : `Pin ${item.label}`}
+                        title={isFav ? 'Unpin' : 'Pin'}
+                        className={`p-1 rounded transition-opacity ${
+                          isFav
+                            ? 'opacity-100 text-amber-500'
+                            : 'opacity-0 group-hover/nav:opacity-100 focus:opacity-100 text-slate-300 hover:text-amber-500'
+                        }`}
+                      >
+                        <Star size={11} className={isFav ? 'fill-amber-400' : ''} />
+                      </button>
+                    )}
                   </li>
                 );
               })}
@@ -310,7 +399,7 @@ export default function AppShell({
               <span className="font-medium text-slate-400 hidden xl:inline">TRINETRA</span>
               <ChevronRight size={13} className="text-slate-300 hidden xl:inline shrink-0" />
               <span className="text-slate-500 hidden xl:inline truncate">
-                {activeNav.groupLabel}
+                {activeBreadcrumbGroup}
               </span>
               <ChevronRight size={13} className="text-slate-300 hidden xl:inline shrink-0" />
               <span className="font-semibold text-slate-900 truncate">{activeNav.label}</span>

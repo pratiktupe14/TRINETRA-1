@@ -5,26 +5,35 @@ export default function FirewallAuditPage({ refreshSignal }) {
   const [drift, setDrift] = useState([]);
   const [rollbacks, setRollbacks] = useState([]);
   const [audit, setAudit] = useState([]);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
+        setError('');
         const [d, r, a] = await Promise.all([
           apiFetch('/api/v1/firewall/drift?limit=100'),
           apiFetch('/api/v1/firewall/rollbacks?limit=100'),
           apiFetch('/api/v1/firewall/audit?limit=100'),
         ]);
-        setDrift(d.items || []);
-        setRollbacks(r.items || []);
-        setAudit(a.items || []);
+        if (active) {
+          setDrift(d.items || []);
+          setRollbacks(r.items || []);
+          setAudit(a.items || []);
+        }
+      } catch (e) {
+        if (active && e?.name !== 'AbortError') setError(e?.message || 'Failed to load firewall audit history');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     })();
+    return () => { active = false; };
   }, [refreshSignal]);
 
   if (loading) return <div className="p-6 text-sm text-slate-500">Loading firewall audit &amp; rollback history…</div>;
+  if (error) return <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700">{error}</div>;
   return (
     <div className="space-y-4">
       <div>

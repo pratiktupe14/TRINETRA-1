@@ -1,0 +1,341 @@
+route_id,label,legacy_group,nav_found,aria_current_ok,render_ok,body_chars,transition_ms
+soc_overview,SOC Overview,command_centre,True,True,True,3376,404.7
+network_monitoring,Network Monitoring,command_centre,True,True,True,1999,401.0
+network_topology,Network Topology,command_centre,True,True,True,2203,381.5
+traffic_replay,Traffic Replay Studio,command_centre,True,True,True,1409,361.3
+world_model,World Model,ai_intelligence,True,True,True,224,439.3
+threat_intelligence,Threat Intelligence,ai_intelligence,True,True,True,159,533.2
+host_intelligence,Host Intelligence,ai_intelligence,True,True,True,633,451.3
+endpoint_overview,Endpoint Overview,endpoint_defence,True,True,True,37,507.4
+device_inventory,Device Inventory,endpoint_defence,True,True,True,25,478.9
+process_monitoring,Process Monitoring,endpoint_defence,True,True,True,167,474.2
+service_health,Service Health,endpoint_defence,True,True,True,165,399.4
+file_integrity,File Integrity,endpoint_defence,True,True,True,30,414.5
+security_posture,Security Posture,endpoint_defence,True,True,True,25,425.1
+endpoint_events,Endpoint Events,endpoint_defence,True,True,True,32,406.2
+managed_endpoints,Managed Endpoints,endpoint_defence,True,True,True,26,528.5
+device_trust_containment,Device Trust Intel,endpoint_defence,True,True,True,33,434.6
+malware_overview,Malware Protection,malware_protection,True,True,True,35,552.2
+malware_investigation,Malware Investigation,malware_protection,True,True,True,31,460.3
+quarantine_centre,Quarantine Centre,malware_protection,True,True,True,26,449.6
+scan_history,Scan & History,malware_protection,True,True,True,35,609.5
+firewall_overview,Firewall Overview,self_healing_fw,True,True,True,26,439.1
+firewall_rules,Firewall Rules,self_healing_fw,True,True,True,179,446.3
+connection_intel,Connection Intelligence,self_healing_fw,True,True,True,32,418.8
+defensive_blocking,Defensive Blocking,self_healing_fw,True,True,True,34,422.8
+network_healing,Network Healing,self_healing_fw,True,True,True,34,387.1
+firewall_audit,Firewall Audit,self_healing_fw,True,True,True,42,415.9
+os_health_diagnostics,OS Health & Diagnostics,self_healing_fw,True,True,True,32,466.4
+application_recovery,Application Recovery,self_healing_fw,True,True,True,32,451.6
+service_recovery,Service Recovery,self_healing_fw,True,True,True,28,501.0
+system_integrity_config,System Integrity & Config,self_healing_fw,True,True,True,41,532.3
+system_healing_centre,System Healing Centre,self_healing_fw,True,True,True,30,409.7
+recovery_history_audit,Recovery History & Audit,self_healing_fw,True,True,True,33,427.1
+endpoint_isolation_centre,Endpoint Isolation Centre,self_healing_fw,True,True,True,34,552.0
+recovery_reintegration,Recovery & Reintegration,self_healing_fw,True,True,True,33,429.5
+containment_history_audit,Containment Audit,self_healing_fw,True,True,True,36,512.3
+backup_overview,Backup Overview,self_healing_fw,True,True,True,35,433.0
+backup_management,Backup Management,self_healing_fw,True,True,True,26,515.1
+ransomware_intelligence,Ransomware Intelligence,self_healing_fw,True,True,True,32,495.6
+recovery_point_explorer,Recovery Point Explorer,self_healing_fw,True,True,True,24,485.1
+automated_data_recovery,Automated Data Recovery,self_healing_fw,True,True,True,32,502.3
+disaster_recovery_audit,Disaster Recovery & Audit,self_healing_fw,True,True,True,34,505.5
+cyber_digital_twin,Cyber Digital Twin,predictive_self_healing,True,True,True,27,471.9
+action_world_model,Action World Model,predictive_self_healing,True,True,True,39,468.0
+defensive_action_simulator,Action Simulator,predictive_self_healing,True,True,True,35,630.4
+counterfactual_intelligence,Counterfactual Intel,predictive_self_healing,True,True,True,36,441.0
+predictive_recovery_planning,Predictive Recovery,predictive_self_healing,True,True,True,37,389.4
+world_model_research_lab,WM Research Lab,predictive_self_healing,True,True,True,33,385.5
+action_experience_explorer,Action Experience,predictive_self_healing,True,True,True,43,400.2
+autonomous_defence_command,Defence Command,autonomous_cyber_defence,True,True,True,172,405.1
+multi_agent_orchestration,Agent Orchestration,autonomous_cyber_defence,True,True,True,102,363.5
+cross_domain_incident_intel,Cross-Domain Intel,autonomous_cyber_defence,True,True,True,182,380.3
+unified_response_planning,Unified Planning,autonomous_cyber_defence,True,True,True,151,352.3
+predictive_action_assessment,Action Assessment,autonomous_cyber_defence,True,True,True,145,355.1
+autonomy_governance_centre,Autonomy Governance,autonomous_cyber_defence,True,True,True,362,350.3
+controlled_exec_verification,Exec & Verification,autonomous_cyber_defence,True,True,True,189,456.4
+reflective_learning_analytics,Learning Analytics,autonomous_cyber_defence,True,True,True,165,496.7
+code_security_overview,Code Security Overview,code_security,True,True,True,31,421.6
+repository_management,Repository Management,code_security,True,True,True,32,406.5
+vulnerability_explorer,Vulnerability Explorer,code_security,True,True,True,31,458.9
+dependency_security,Dependency Security,code_security,True,True,True,29,454.1
+secret_detection,Secret Detection,code_security,True,True,True,26,424.6
+ai_code_healing,AI Code Healing,code_security,True,True,True,29,469.8
+patch_review,Patch Review,code_security,True,True,True,24,426.6
+code_security_audit,Code Security Audit,code_security,True,True,True,28,467.6
+incident_management,Incident Management,cyberheal,True,True,True,1091,476.0
+agent_command_centre,AI Agent Command Centre,cyberheal,True,True,True,1279,653.8
+guardian_safety,Guardian & Safety,cyberheal,True,True,True,1945,477.5
+human_approvals,Human Approvals,cyberheal,True,True,True,1388,475.4
+response_verification,Response & Verification,cyberheal,True,True,True,1230,451.0
+analytics_research,Analytics & Research,analytics,True,True,True,330,432.1
+security_events,Security Event Explorer,analytics,True,True,True,377,421.5
+reports_audit,Reports & Audit,analytics,True,True,True,315,451.5
+notifications,Notifications,system,True,True,True,6198,506.7
+system_health,System Health,system,True,True,True,192,292.1
+settings,Settings,system,True,True,True,1013,238.1
+platform_overview,Platform Overview,platform_foundation,True,True,True,37,237.2
+dataset_registry,Dataset Registry,platform_foundation,True,True,True,539,224.8
+dataset_integrity,Dataset Integrity,platform_foundation,True,True,True,298,434.2
+resource_monitor,Resource Monitor,platform_foundation,True,True,True,359,437.9
+system_capabilities,System Capabilities,platform_foundation,True,True,True,276,525.9
+configuration_readiness,Config & Readiness,platform_foundation,True,True,True,293,511.3
+database_overview,Database Overview,platform_foundation,True,True,True,322,558.9
+database_schema_explorer,Schema Explorer,platform_foundation,True,True,True,188,516.1
+database_health_connections,DB Health & Pools,platform_foundation,True,True,True,192,434.9
+data_integrity_migration,Integrity & Migration,platform_foundation,True,True,True,372,443.0
+analytical_storage,Analytical Storage,platform_foundation,True,True,True,216,453.0
+database_backup_recovery,DB Backup & Recovery,platform_foundation,True,True,True,184,376.1
+de_overview,DE Overview,data_engineering,True,True,True,537,468.5
+de_processing_centre,Processing Centre,data_engineering,True,True,True,479,542.1
+de_schema_explorer,DE Schema Explorer,data_engineering,True,True,True,203,411.8
+de_quality_dashboard,Data Quality,data_engineering,True,True,True,191,419.2
+de_parquet_explorer,Parquet Explorer,data_engineering,True,True,True,199,495.5
+de_feature_workspace,Feature Workspace,data_engineering,True,True,True,586,404.1
+de_analytics_explorer,Analytics Explorer,data_engineering,True,True,True,263,536.7
+de_provenance_history,Provenance History,data_engineering,True,True,True,332,421.8
+de_worker_monitor,Worker Monitor,data_engineering,True,True,True,470,492.4
+de_semantic_knowledge,Knowledge Normalization,data_engineering,True,True,True,178,413.2
+de_relationship_explorer,Relationship Explorer,data_engineering,True,True,True,342,492.8
+de_lineage_integrity,Lineage & Integrity,data_engineering,True,True,True,390,426.0
+vi_overview,VI Overview,vulnerability_intelligence,True,True,True,378,473.8
+vi_knowledge_base,Knowledge Base,vulnerability_intelligence,True,True,True,268,533.5
+vi_cve_investigation,CVE Investigation,vulnerability_intelligence,True,True,True,115,434.8
+vi_cvss_intelligence,CVSS Intelligence,vulnerability_intelligence,True,True,True,186,425.3
+vi_epss_intelligence,EPSS Intelligence,vulnerability_intelligence,True,True,True,351,444.3
+vi_kev,CISA KEV,vulnerability_intelligence,True,True,True,172,455.2
+vi_dependency_intel,Dependency Intel,vulnerability_intelligence,True,True,True,195,461.3
+vi_sbom_inventory,SBOM & Inventory,vulnerability_intelligence,True,True,True,390,498.1
+vi_weakness_intel,Weakness (CWE),vulnerability_intelligence,True,True,True,138,478.1
+vi_applicability_vex,Applicability & VEX,vulnerability_intelligence,True,True,True,144,406.9
+vi_risk_prioritization,Risk Prioritization,vulnerability_intelligence,True,True,True,329,428.9
+vi_remediation_centre,Remediation Advisory,vulnerability_intelligence,True,True,True,458,494.4
+ti_overview,TI Overview,threat_intelligence_v3,True,True,True,427,417.6
+ti_knowledge_graph,Knowledge Graph,threat_intelligence_v3,True,True,True,237,456.1
+ti_mitre_attack,MITRE ATT&CK,threat_intelligence_v3,True,True,True,150,428.8
+ti_mitre_d3fend,MITRE D3FEND,threat_intelligence_v3,True,True,True,134,394.5
+ti_indicators,Indicators (Offline),threat_intelligence_v3,True,True,True,133,529.0
+ti_malware_meta,Malware Metadata,threat_intelligence_v3,True,True,True,165,538.3
+ti_weakness_patterns,Weakness & CAPEC,threat_intelligence_v3,True,True,True,153,544.6
+ti_evidence_correlation,Evidence Correlation,threat_intelligence_v3,True,True,True,217,441.7
+ti_defensive_coverage,Defensive Coverage,threat_intelligence_v3,True,True,True,167,466.2
+ti_timeline,TI Timeline,threat_intelligence_v3,True,True,True,135,663.1
+ti_sources_freshness,Sources & Freshness,threat_intelligence_v3,True,True,True,131,497.6
+ti_provenance_audit,KG Provenance Audit,threat_intelligence_v3,True,True,True,179,396.8
+det_overview,Detection Overview,detection_engineering_v3,True,True,True,447,478.8
+det_sources,Rule Sources,detection_engineering_v3,True,True,True,186,425.4
+det_rule_catalog,Rule Catalog,detection_engineering_v3,True,True,True,295,486.8
+det_rule_detail,Rule Inspector,detection_engineering_v3,True,True,True,106,448.2
+det_sigma_workbench,Sigma Workbench,detection_engineering_v3,True,True,True,221,446.7
+det_elastic_workbench,Elastic Workbench,detection_engineering_v3,True,True,True,277,481.0
+det_yara_workbench,YARA Workbench,detection_engineering_v3,True,True,True,225,378.7
+det_replay_studio,Replay Studio,detection_engineering_v3,True,True,True,270,499.6
+det_alerts,Detection Alerts,detection_engineering_v3,True,True,True,334,448.9
+det_alert_detail,Alert Evidence,detection_engineering_v3,True,True,True,127,395.8
+det_attack_coverage,ATT&CK Coverage,detection_engineering_v3,True,True,True,263,386.7
+det_coverage_gaps,Coverage Gaps,detection_engineering_v3,True,True,True,141,354.9
+det_tuning_suppressions,Tuning & Suppressions,detection_engineering_v3,True,True,True,201,445.3
+det_cyberheal_bridge,CyberHeal Bridge,detection_engineering_v3,True,True,True,203,423.7
+epi_command_centre,Endpoint Command Centre,endpoint_intelligence_v3,True,True,True,320,423.7
+epi_device_inventory,EP Device Inventory,endpoint_intelligence_v3,True,True,True,149,359.2
+epi_resource_monitor,Live Resource Monitor,endpoint_intelligence_v3,True,True,True,199,398.2
+epi_process_intel,EP Process Intelligence,endpoint_intelligence_v3,True,True,True,225,338.1
+epi_service_intel,Service Intelligence,endpoint_intelligence_v3,True,True,True,204,323.4
+epi_app_health,Application Health,endpoint_intelligence_v3,True,True,True,140,387.1
+epi_windows_events,Windows Event Intel,endpoint_intelligence_v3,True,True,True,318,355.3
+epi_linux_events,Linux Event Intel,endpoint_intelligence_v3,True,True,True,2392,340.8
+epi_file_integrity,File Integrity Centre,endpoint_intelligence_v3,True,True,True,268,301.9
+epi_software_inventory,Software & Updates,endpoint_intelligence_v3,True,True,True,4319,329.2
+epi_security_posture,EP Security Posture,endpoint_intelligence_v3,True,True,True,357,338.6
+epi_behaviour_anomaly,Behaviour & Anomaly,endpoint_intelligence_v3,True,True,True,379,355.6
+epi_timeline,EP Timeline,endpoint_intelligence_v3,True,True,True,1530,276.9
+epi_telemetry_governance,Telemetry Governance,endpoint_intelligence_v3,True,True,True,1047,303.2
+neti_command_centre,Network Command Centre,network_intelligence_v3,True,True,True,341,277.5
+neti_sources,Net Source Registry,network_intelligence_v3,True,True,True,1494,278.8
+neti_authorizations,Net Authorizations,network_intelligence_v3,True,True,True,730,377.6
+neti_flow_windows,Flow Windows,network_intelligence_v3,True,True,True,1159,500.7
+neti_devices,Passive Device Inventory,network_intelligence_v3,True,True,True,4891,440.8
+neti_topology,Private Topology,network_intelligence_v3,True,True,True,174,445.8
+neti_dns,DNS Intelligence,network_intelligence_v3,True,True,True,909,472.4
+neti_health,Network Health,network_intelligence_v3,True,True,True,640,423.1
+neti_baselines,Causal Baselines,network_intelligence_v3,True,True,True,164,457.9
+neti_anomalies,Explainable Anomalies,network_intelligence_v3,True,True,True,269,430.4
+neti_risks,Risk Assessments,network_intelligence_v3,True,True,True,604,390.8
+neti_correlations,Cross-Domain Correlation,network_intelligence_v3,True,True,True,4279,355.2
+neti_digital_twin,Network Digital Twin,network_intelligence_v3,True,True,True,983,432.3
+neti_replays,Net Replay Studio,network_intelligence_v3,True,True,True,343,361.9
+neti_compatibility,Subsystem Compat,network_intelligence_v3,True,True,True,779,277.1
+neti_cyberheal,Net CyberHeal Bridge,network_intelligence_v3,True,True,True,405,306.5
+neti_viewer,Universal Data Viewer,network_intelligence_v3,True,True,True,462,302.9
+neti_privacy_audit,Net Privacy & Audit,network_intelligence_v3,True,True,True,183,308.5
+idi_command_centre,Identity Command Centre,identity_intelligence_v3,True,True,True,374,298.1
+idi_sources,ID Source Registry,identity_intelligence_v3,True,True,True,261,425.9
+idi_inventory,Identity Inventory,identity_intelligence_v3,True,True,True,5818,291.1
+idi_profile_evidence,ID Profile & Evidence,identity_intelligence_v3,True,True,True,6949,328.7
+idi_auth_activity,Auth Activity,identity_intelligence_v3,True,True,True,376,327.5
+idi_auth_history,Auth History Explorer,identity_intelligence_v3,True,True,True,8950,466.4
+idi_sessions,Session Intelligence,identity_intelligence_v3,True,True,True,666,414.0
+idi_ueba,UEBA Baselines,identity_intelligence_v3,True,True,True,442,508.2
+idi_anomalies,ID Anomalies,identity_intelligence_v3,True,True,True,318,417.3
+idi_account_health,Account Health Centre,identity_intelligence_v3,True,True,True,426,427.2
+idi_priv_governance,Privileged Governance,identity_intelligence_v3,True,True,True,637,464.0
+idi_access_review,Access Review,identity_intelligence_v3,True,True,True,558,438.8
+idi_mfa_posture,MFA Posture,identity_intelligence_v3,True,True,True,798,382.5
+idi_risks,Identity Risk,identity_intelligence_v3,True,True,True,961,425.0
+idi_graph,Identity Graph,identity_intelligence_v3,True,True,True,6414,495.3
+idi_timeline,ID Timeline,identity_intelligence_v3,True,True,True,2248,457.0
+idi_endpoint_corr,ID-Endpoint Corr,identity_intelligence_v3,True,True,True,7025,416.9
+idi_network_corr,ID-Network Corr,identity_intelligence_v3,True,True,True,5427,446.3
+idi_detection_cov,ID Detection Coverage,identity_intelligence_v3,True,True,True,873,433.2
+idi_digital_twin,Identity Digital Twin,identity_intelligence_v3,True,True,True,3766,411.5
+idi_replay_studio,Auth Replay Studio,identity_intelligence_v3,True,True,True,369,384.9
+idi_cyberheal,ID CyberHeal Advisory,identity_intelligence_v3,True,True,True,541,478.0
+idi_privacy_gov,ID Privacy & Gov,identity_intelligence_v3,True,True,True,668,478.0
+idi_audit_reports,ID Audit & Reports,identity_intelligence_v3,True,True,True,235,409.7
+aii_command_centre,AI Command Centre,anomaly_intelligence_v3,True,True,True,296,439.0
+aii_hardware,AI Hardware Monitor,anomaly_intelligence_v3,True,True,True,356,364.1
+aii_datasets,AI Research Datasets,anomaly_intelligence_v3,True,True,True,224,437.1
+aii_features,Feature Studio,anomaly_intelligence_v3,True,True,True,1090,450.9
+aii_leakage,Leakage Audit,anomaly_intelligence_v3,True,True,True,627,463.0
+aii_splits,Train/Val/Test Splits,anomaly_intelligence_v3,True,True,True,339,404.9
+aii_stat_baselines,Statistical Baselines,anomaly_intelligence_v3,True,True,True,229,542.5
+aii_classical_lab,Classical ML Lab,anomaly_intelligence_v3,True,True,True,242,388.3
+aii_deep_lab,Deep Learning Lab,anomaly_intelligence_v3,True,True,True,308,443.2
+aii_temporal_lab,Temporal Model Lab,anomaly_intelligence_v3,True,True,True,425,508.0
+aii_training_jobs,AI Training Jobs,anomaly_intelligence_v3,True,True,True,1352,412.8
+aii_loss_curves,Loss Curves & History,anomaly_intelligence_v3,True,True,True,195,372.9
+aii_model_registry,AI Model Registry,anomaly_intelligence_v3,True,True,True,233,440.5
+aii_arch_explorer,Architecture Explorer,anomaly_intelligence_v3,True,True,True,1807,406.6
+aii_comparison,Model Comparison,anomaly_intelligence_v3,True,True,True,12201,419.5
+aii_eval_dashboard,Eval Dashboard,anomaly_intelligence_v3,True,True,True,217,465.6
+aii_confusion,Confusion Matrix,anomaly_intelligence_v3,True,True,True,220,453.6
+aii_pr_analytics,Precision & Recall,anomaly_intelligence_v3,True,True,True,211,480.1
+aii_calibration,Threshold Calibration,anomaly_intelligence_v3,True,True,True,227,460.1
+aii_explainability,Explainable AI,anomaly_intelligence_v3,True,True,True,856,508.9
+aii_uncertainty,Uncertainty & OOD,anomaly_intelligence_v3,True,True,True,420,438.8
+aii_drift,Data & Model Drift,anomaly_intelligence_v3,True,True,True,597,400.4
+aii_ensemble,Ensemble Centre,anomaly_intelligence_v3,True,True,True,12643,389.2
+aii_network_anom,Network Anomaly AI,anomaly_intelligence_v3,True,True,True,12816,434.1
+aii_endpoint_anom,Endpoint Anomaly AI,anomaly_intelligence_v3,True,True,True,934,407.6
+aii_identity_anom,Identity Anomaly AI,anomaly_intelligence_v3,True,True,True,1052,439.5
+aii_shadow,Shadow Inference,anomaly_intelligence_v3,True,True,True,2018,344.8
+aii_cyberheal,AI CyberHeal Advisory,anomaly_intelligence_v3,True,True,True,267,424.3
+aii_governance,Model Governance,anomaly_intelligence_v3,True,True,True,2993,406.7
+aii_reports_audit,AI Reports & Audit,anomaly_intelligence_v3,True,True,True,358,328.5
+inci_command_centre,Incident Command Centre,unified_incident_intelligence,True,True,True,474,344.9
+inci_soc_overview,Security Operations Overview,unified_incident_intelligence,True,True,True,949,375.3
+inci_evidence_explorer,Unified Evidence Explorer,unified_incident_intelligence,True,True,True,605,321.1
+inci_source_health,Evidence Source Health,unified_incident_intelligence,True,True,True,767,285.4
+inci_alert_correlation,Alert Correlation Centre,unified_incident_intelligence,True,True,True,677,433.0
+inci_incident_queue,Incident Queue,unified_incident_intelligence,True,True,True,249,396.9
+inci_investigation,Incident Investigation Workspace,unified_incident_intelligence,True,True,True,242,403.5
+inci_details_evidence,Incident Details & Evidence,unified_incident_intelligence,True,True,True,253,393.2
+inci_timeline,Incident Timeline,unified_incident_intelligence,True,True,True,221,446.7
+inci_rel_graph,Incident Relationship Graph,unified_incident_intelligence,True,True,True,1060,408.4
+inci_affected_assets,Affected Asset Intelligence,unified_incident_intelligence,True,True,True,203,454.1
+inci_identity_impact,Identity Impact Analysis,unified_incident_intelligence,True,True,True,207,417.5
+inci_network_impact,Network Impact Analysis,unified_incident_intelligence,True,True,True,755,416.3
+inci_endpoint_impact,Endpoint Impact Analysis,unified_incident_intelligence,True,True,True,201,491.1
+inci_root_cause,Root Cause Intelligence,unified_incident_intelligence,True,True,True,652,405.7
+inci_risk_severity,Risk & Severity Analysis,unified_incident_intelligence,True,True,True,229,507.2
+inci_evidence_confidence,Evidence Confidence Centre,unified_incident_intelligence,True,True,True,1944,433.5
+inci_cross_domain,Cross-Domain Correlation Explorer,unified_incident_intelligence,True,True,True,841,461.9
+inci_ai_investigation,AI-Assisted Investigation,unified_incident_intelligence,True,True,True,682,460.7
+inci_cyberheal_workflow,CyberHeal Investigation Workflow,unified_incident_intelligence,True,True,True,209,438.2
+inci_guardian_review,Guardian Review Centre,unified_incident_intelligence,True,True,True,221,454.5
+inci_response_planning,Response Planning Workspace,unified_incident_intelligence,True,True,True,223,465.8
+inci_human_review,Human Analyst Review,unified_incident_intelligence,True,True,True,222,380.1
+inci_digital_twin,Incident Digital Twin,unified_incident_intelligence,True,True,True,229,456.5
+inci_replay_studio,Incident Replay Studio,unified_incident_intelligence,True,True,True,247,417.4
+inci_verification,Verification Planning,unified_incident_intelligence,True,True,True,215,571.0
+inci_reflective_learning,Reflective Learning Insights,unified_incident_intelligence,True,True,True,229,404.4
+inci_reports_audit,Incident Reports & Audit,unified_incident_intelligence,True,True,True,347,415.7
+pwm_overview,Predictive Research Overview,predictive_world_model,True,True,True,307,419.8
+pwm_state_explorer,Network State Explorer,predictive_world_model,True,True,True,295,404.9
+pwm_feature_inspector,280-D Feature Inspector,predictive_world_model,True,True,True,16882,518.2
+pwm_dataset_quality,Dataset Quality Explorer,predictive_world_model,True,True,True,300,538.9
+pwm_sequence_studio,Temporal Sequence Studio,predictive_world_model,True,True,True,307,416.2
+pwm_splits,Training & Evaluation Splits,predictive_world_model,True,True,True,329,410.1
+pwm_leakage_audit,Data Leakage Audit,predictive_world_model,True,True,True,432,418.9
+pwm_stat_baselines,Statistical Baseline Comparison,predictive_world_model,True,True,True,508,507.7
+pwm_ridge_research,Ridge Forecasting Research,predictive_world_model,True,True,True,1312,384.5
+pwm_multi_horizon,Multi-Horizon Forecast Explorer,predictive_world_model,True,True,True,1361,470.0
+pwm_external_gen,External Generalization,predictive_world_model,True,True,True,743,487.9
+pwm_neural_readiness,Neural World Model Lab,predictive_world_model,True,True,True,412,488.2
+pwm_early_warning,Early Warning Evaluation,predictive_world_model,True,True,True,585,439.5
+pwm_uncertainty,Uncertainty & Calibration,predictive_world_model,True,True,True,1479,380.1
+pwm_attribution,State-Delta Attribution,predictive_world_model,True,True,True,1086,528.3
+pwm_digital_twin,Predictive Digital Twin,predictive_world_model,True,True,True,416,545.2
+acwm_overview,Action World Model Overview,action_world_model,True,True,True,474,465.9
+acwm_registries,Action & Scenario Registries,action_world_model,True,True,True,3505,491.4
+acwm_leaderboard,Action Model Leaderboard,action_world_model,True,True,True,2268,466.8
+acwm_counterfactuals,Counterfactual Explorer,action_world_model,True,True,True,3343,426.5
+acwm_decision_twin,Decision Support & Twin,action_world_model,True,True,True,430,452.9
+acwm_experiments,Controlled Experiments A–Z,action_world_model,True,True,True,181,480.2
+cho_overview,Orchestration Command Centre,cyberheal_orchestration,True,True,True,510,445.5
+cho_agents,Canonical 14-Agent Registry,cyberheal_orchestration,True,True,True,1739,427.6
+cho_workflows,Governed Workflows (S01–S30),cyberheal_orchestration,True,True,True,568,521.0
+cho_messages,Agent Communication Bus,cyberheal_orchestration,True,True,True,6801,425.2
+cho_learning,Reflective Learning Records,cyberheal_orchestration,True,True,True,2008,513.1
+cho_experiments,Orchestration Experiments A–Z,cyberheal_orchestration,True,True,True,1802,432.6
+upi_overview,Unified Intelligence Overview,predictive_intelligence_centre,True,True,True,297,379.1
+upi_models,Central Model Registry (57),predictive_intelligence_centre,True,True,True,6259,467.2
+upi_decisions,Unified Decision Support,predictive_intelligence_centre,True,True,True,1331,415.3
+upi_experiments,Unified Experiments A–Z,predictive_intelligence_centre,True,True,True,1884,473.9
+ar_overview,Application Command Centre,application_self_healing,True,True,True,500,410.5
+ar_apps_runtimes,App Registry & Runtimes,application_self_healing,True,True,True,243,480.1
+ar_scenarios,Recovery Scenarios (AR01–AR40),application_self_healing,True,True,True,409,410.6
+ar_deps_predictive,Dependencies & Maintenance,application_self_healing,True,True,True,363,471.9
+ar_config_validator,Config Integrity Validator,application_self_healing,True,True,True,168,435.1
+ar_safety,App Recovery Governance,application_self_healing,True,True,True,604,412.3
+bdr_overview,Backup Command Centre,backup_disaster_recovery,True,True,True,674,391.4
+bdr_sources_repos,Sources & Repositories,backup_disaster_recovery,True,True,True,426,379.3
+bdr_backup_ops,Create Backup & History,backup_disaster_recovery,True,True,True,336,422.8
+bdr_restore,Guardian Restore & Rollback,backup_disaster_recovery,True,True,True,238,387.4
+bdr_retention,Retention & Capacity,backup_disaster_recovery,True,True,True,579,363.1
+bdr_twin,Resilience & Digital Twin,backup_disaster_recovery,True,True,True,274,331.5
+bdr_experiments,BR01–BR40 Experiments,backup_disaster_recovery,True,True,True,328,349.6
+bdr_audit,Audit & Redacted Exports,backup_disaster_recovery,True,True,True,188,399.9
+sci_overview,Source Code Command Centre,source_code_intelligence,True,True,True,447,423.9
+sci_projects_deps,"Projects, Deps & SBOM",source_code_intelligence,True,True,True,246,347.0
+sci_advisories,Advisories & Repair Catalog,source_code_intelligence,True,True,True,333,346.1
+sci_patch_studio,Patch Comparison Studio,source_code_intelligence,True,True,True,306,398.0
+sci_approvals,"Approvals, Lab & Rollback",source_code_intelligence,True,True,True,241,362.5
+sci_experiments,SC01–SC40 Experiments,source_code_intelligence,True,True,True,267,342.7
+sci_audit,SCI Audit & Exports,source_code_intelligence,True,True,True,172,350.4
+epr_overview,Protection Command Centre,endpoint_protection,True,True,True,602,329.7
+epr_providers,Providers & Firewall Posture,endpoint_protection,True,True,True,219,300.1
+epr_quarantine,Containment & Quarantine,endpoint_protection,True,True,True,243,271.2
+epr_twin,Digital Twin Isolation Sim,endpoint_protection,True,True,True,137,281.5
+epr_false_positive,False Positive Management,endpoint_protection,True,True,True,306,294.3
+epr_experiments,EP01–EP50 Experiments,endpoint_protection,True,True,True,291,294.6
+epr_audit,Protection Audit & Exports,endpoint_protection,True,True,True,166,327.8
+igv_overview,Identity Command Centre,identity_governance,True,True,True,435,382.6
+igv_providers,IDP Providers & Import,identity_governance,True,True,True,198,418.7
+igv_lifecycle,Lifecycle & MFA Posture,identity_governance,True,True,True,235,406.4
+igv_certifications,Access Certifications,identity_governance,True,True,True,189,411.0
+igv_zero_trust,Zero Trust Simulator,identity_governance,True,True,True,305,421.7
+igv_experiments,IG01–IG60 Experiments,identity_governance,True,True,True,294,503.6
+igv_audit,Identity Audit & Exports,identity_governance,True,True,True,165,502.2
+udt_overview,Digital Twin Command Centre,unified_digital_twin,True,True,True,473,426.1
+udt_topology_2d,Interactive 2D Topology,unified_digital_twin,True,True,True,403,437.8
+udt_topology_3d,Interactive 3D Visualization,unified_digital_twin,True,True,True,191,634.8
+udt_snapshots_sim,Snapshots & What-If Studio,unified_digital_twin,True,True,True,339,480.0
+udt_recovery_pred,Recovery & Predictions,unified_digital_twin,True,True,True,230,456.5
+udt_experiments,DT01–DT60 & Benchmarks,unified_digital_twin,True,True,True,239,504.5
+udt_audit,Digital Twin Audit & Exports,unified_digital_twin,True,True,True,166,487.0
+mlg_overview,AI Model Command Centre,ml_governance,True,True,True,389,459.1
+mlg_registry,Central Model Registry,ml_governance,True,True,True,278,542.2
+mlg_data_features,Datasets & Feature Schemas,ml_governance,True,True,True,310,443.0
+mlg_drift_eval,"Drift, Calibration & P9.9",ml_governance,True,True,True,498,484.4
+mlg_learning_fed,Learning & Federated Sim,ml_governance,True,True,True,526,466.7
+mlg_interventions,Interventions & Reflective,ml_governance,True,True,True,229,411.4
+mlg_promotion,Guardian Approval & Rollback,ml_governance,True,True,True,307,479.2
+mlg_experiments,ML01–ML80 & Audit,ml_governance,True,True,True,211,499.2
+lab_overview,Lab Command Centre,validation_lab,True,True,True,426,501.3
+lab_readiness,"Hardware, Guests & Isolation",validation_lab,True,True,True,315,478.9
+lab_fixtures,Fixture Recovery Studio,validation_lab,True,True,True,288,476.9
+lab_benchmarks,Recovery Benchmarks,validation_lab,True,True,True,212,455.7
+lab_recon,P9.18.2 Recon & Dataset V2,validation_lab,True,True,True,510,498.5
+lab_experiments,LAB01–LAB80 Explorer,validation_lab,True,True,True,170,471.2
+lab_audit,Lab Audit & Safety Blocks,validation_lab,True,True,True,176,454.9

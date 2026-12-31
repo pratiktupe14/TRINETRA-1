@@ -1,0 +1,341 @@
+route_id,label,buttons,links,inputs,selects,checkboxes,radios,tabs,tables,svgs,disabled_buttons
+soc_overview,SOC Overview,29,0,0,0,0,0,0,1,34,1
+network_monitoring,Network Monitoring,14,0,6,2,4,0,0,0,24,6
+network_topology,Network Topology,85,0,3,0,2,0,0,0,9,0
+traffic_replay,Traffic Replay Studio,8,0,4,2,0,0,0,0,15,3
+world_model,World Model,5,0,1,0,0,0,0,0,3,1
+threat_intelligence,Threat Intelligence,1,0,0,0,0,0,0,0,1,0
+host_intelligence,Host Intelligence,2,0,0,1,0,0,0,0,5,1
+endpoint_overview,Endpoint Overview,0,0,0,0,0,0,0,0,0,0
+device_inventory,Device Inventory,0,0,0,0,0,0,0,0,0,0
+process_monitoring,Process Monitoring,0,0,1,0,0,0,0,1,0,0
+service_health,Service Health,0,0,1,0,0,0,0,1,0,0
+file_integrity,File Integrity,0,0,0,0,0,0,0,0,0,0
+security_posture,Security Posture,0,0,0,0,0,0,0,0,0,0
+endpoint_events,Endpoint Events,0,0,0,0,0,0,0,0,0,0
+managed_endpoints,Managed Endpoints,0,0,0,0,0,0,0,0,0,0
+device_trust_containment,Device Trust Intel,0,0,0,0,0,0,0,0,0,0
+malware_overview,Malware Protection,0,0,0,0,0,0,0,0,0,0
+malware_investigation,Malware Investigation,0,0,0,0,0,0,0,0,0,0
+quarantine_centre,Quarantine Centre,0,0,0,0,0,0,0,0,0,0
+scan_history,Scan & History,0,0,0,0,0,0,0,0,0,0
+firewall_overview,Firewall Overview,0,0,0,0,0,0,0,0,0,0
+firewall_rules,Firewall Rules,0,0,1,0,0,0,0,1,0,0
+connection_intel,Connection Intelligence,0,0,0,0,0,0,0,0,0,0
+defensive_blocking,Defensive Blocking,0,0,0,0,0,0,0,0,0,0
+network_healing,Network Healing,0,0,0,0,0,0,0,0,0,0
+firewall_audit,Firewall Audit,0,0,0,0,0,0,0,0,0,0
+os_health_diagnostics,OS Health & Diagnostics,0,0,0,0,0,0,0,0,0,0
+application_recovery,Application Recovery,0,0,0,0,0,0,0,0,0,0
+service_recovery,Service Recovery,0,0,0,0,0,0,0,0,0,0
+system_integrity_config,System Integrity & Config,0,0,0,0,0,0,0,0,0,0
+system_healing_centre,System Healing Centre,0,0,0,0,0,0,0,0,0,0
+recovery_history_audit,Recovery History & Audit,0,0,0,0,0,0,0,0,0,0
+endpoint_isolation_centre,Endpoint Isolation Centre,0,0,0,0,0,0,0,0,0,0
+recovery_reintegration,Recovery & Reintegration,0,0,0,0,0,0,0,0,0,0
+containment_history_audit,Containment Audit,0,0,0,0,0,0,0,0,0,0
+backup_overview,Backup Overview,0,0,0,0,0,0,0,0,0,0
+backup_management,Backup Management,0,0,0,0,0,0,0,0,0,0
+ransomware_intelligence,Ransomware Intelligence,0,0,0,0,0,0,0,0,0,0
+recovery_point_explorer,Recovery Point Explorer,0,0,0,0,0,0,0,0,0,0
+automated_data_recovery,Automated Data Recovery,0,0,0,0,0,0,0,0,0,0
+disaster_recovery_audit,Disaster Recovery & Audit,0,0,0,0,0,0,0,0,0,0
+cyber_digital_twin,Cyber Digital Twin,0,0,0,0,0,0,0,0,0,0
+action_world_model,Action World Model,0,0,0,0,0,0,0,0,0,0
+defensive_action_simulator,Action Simulator,0,0,0,0,0,0,0,0,0,0
+counterfactual_intelligence,Counterfactual Intel,0,0,0,0,0,0,0,0,0,0
+predictive_recovery_planning,Predictive Recovery,0,0,0,0,0,0,0,0,0,0
+world_model_research_lab,WM Research Lab,0,0,0,0,0,0,0,0,0,0
+action_experience_explorer,Action Experience,0,0,0,0,0,0,0,0,0,0
+autonomous_defence_command,Defence Command,0,0,0,0,0,0,0,0,0,0
+multi_agent_orchestration,Agent Orchestration,0,0,0,0,0,0,0,0,0,0
+cross_domain_incident_intel,Cross-Domain Intel,0,0,0,0,0,0,0,0,0,0
+unified_response_planning,Unified Planning,0,0,0,0,0,0,0,1,0,0
+predictive_action_assessment,Action Assessment,0,0,0,0,0,0,0,1,0,0
+autonomy_governance_centre,Autonomy Governance,0,0,0,0,0,0,0,0,0,0
+controlled_exec_verification,Exec & Verification,0,0,0,0,0,0,0,1,0,0
+reflective_learning_analytics,Learning Analytics,0,0,0,0,0,0,0,0,0,0
+code_security_overview,Code Security Overview,0,0,0,0,0,0,0,0,0,0
+repository_management,Repository Management,0,0,0,0,0,0,0,0,0,0
+vulnerability_explorer,Vulnerability Explorer,0,0,0,0,0,0,0,0,0,0
+dependency_security,Dependency Security,0,0,0,0,0,0,0,0,0,0
+secret_detection,Secret Detection,0,0,0,0,0,0,0,0,0,0
+ai_code_healing,AI Code Healing,0,0,0,0,0,0,0,0,0,0
+patch_review,Patch Review,0,0,0,0,0,0,0,0,0,0
+code_security_audit,Code Security Audit,0,0,0,0,0,0,0,0,0,0
+incident_management,Incident Management,1,0,2,2,0,0,0,0,7,0
+agent_command_centre,AI Agent Command Centre,1,0,0,0,0,0,0,0,9,0
+guardian_safety,Guardian & Safety,2,0,2,0,0,0,0,0,16,0
+human_approvals,Human Approvals,2,0,1,0,0,0,0,0,12,0
+response_verification,Response & Verification,1,0,1,0,0,0,0,0,9,0
+analytics_research,Analytics & Research,2,0,0,0,0,0,0,0,3,1
+security_events,Security Event Explorer,3,0,1,2,0,0,0,0,4,2
+reports_audit,Reports & Audit,2,0,0,0,0,0,0,0,2,0
+notifications,Notifications,67,0,1,0,1,0,0,0,33,0
+system_health,System Health,1,0,0,0,0,0,0,0,1,0
+settings,Settings,3,0,5,1,5,0,0,0,6,0
+platform_overview,Platform Overview,0,0,0,0,0,0,0,0,0,0
+dataset_registry,Dataset Registry,3,0,1,2,0,0,0,1,0,2
+dataset_integrity,Dataset Integrity,2,0,0,0,0,0,0,0,0,0
+resource_monitor,Resource Monitor,1,0,0,0,0,0,0,1,0,0
+system_capabilities,System Capabilities,0,0,0,1,0,0,0,1,0,0
+configuration_readiness,Config & Readiness,0,0,0,0,0,0,0,3,0,0
+database_overview,Database Overview,0,0,0,0,0,0,0,1,0,0
+database_schema_explorer,Schema Explorer,0,0,0,0,0,0,0,1,0,0
+database_health_connections,DB Health & Pools,1,0,0,0,0,0,0,0,0,0
+data_integrity_migration,Integrity & Migration,0,0,0,0,0,0,0,0,0,0
+analytical_storage,Analytical Storage,0,0,0,0,0,0,0,1,0,0
+database_backup_recovery,DB Backup & Recovery,0,0,0,0,0,0,0,0,0,0
+de_overview,DE Overview,0,0,0,0,0,0,0,1,0,0
+de_processing_centre,Processing Centre,0,0,0,1,0,0,0,2,0,0
+de_schema_explorer,DE Schema Explorer,0,0,0,0,0,0,0,0,0,0
+de_quality_dashboard,Data Quality,0,0,0,0,0,0,0,1,0,0
+de_parquet_explorer,Parquet Explorer,0,0,0,0,0,0,0,1,0,0
+de_feature_workspace,Feature Workspace,0,0,0,0,0,0,0,0,0,0
+de_analytics_explorer,Analytics Explorer,0,0,0,2,0,0,0,2,0,0
+de_provenance_history,Provenance History,0,0,0,0,0,0,0,2,0,0
+de_worker_monitor,Worker Monitor,0,0,0,0,0,0,0,1,0,0
+de_semantic_knowledge,Knowledge Normalization,0,0,0,0,0,0,0,0,0,0
+de_relationship_explorer,Relationship Explorer,0,0,1,2,0,0,0,1,0,0
+de_lineage_integrity,Lineage & Integrity,0,0,0,0,0,0,0,2,0,0
+vi_overview,VI Overview,0,0,0,0,0,0,0,1,0,0
+vi_knowledge_base,Knowledge Base,0,0,1,1,0,0,0,1,0,0
+vi_cve_investigation,CVE Investigation,1,0,1,0,0,0,0,0,0,0
+vi_cvss_intelligence,CVSS Intelligence,0,0,0,0,0,0,0,2,0,0
+vi_epss_intelligence,EPSS Intelligence,0,0,0,0,0,0,0,1,0,0
+vi_kev,CISA KEV,0,0,1,0,0,0,0,1,0,0
+vi_dependency_intel,Dependency Intel,0,0,1,1,0,0,0,1,0,0
+vi_sbom_inventory,SBOM & Inventory,0,0,0,0,0,0,0,2,0,0
+vi_weakness_intel,Weakness (CWE),0,0,1,0,0,0,0,1,0,0
+vi_applicability_vex,Applicability & VEX,0,0,1,0,0,0,0,1,0,0
+vi_risk_prioritization,Risk Prioritization,0,0,0,1,0,0,0,1,0,0
+vi_remediation_centre,Remediation Advisory,0,0,0,0,0,0,0,2,0,0
+ti_overview,TI Overview,0,0,0,0,0,0,0,0,0,0
+ti_knowledge_graph,Knowledge Graph,2,0,1,1,0,0,0,0,1,0
+ti_mitre_attack,MITRE ATT&CK,0,0,1,1,0,0,0,1,0,0
+ti_mitre_d3fend,MITRE D3FEND,0,0,1,0,0,0,0,1,0,0
+ti_indicators,Indicators (Offline),1,0,1,0,0,0,0,0,0,0
+ti_malware_meta,Malware Metadata,0,0,1,0,0,0,0,1,0,0
+ti_weakness_patterns,Weakness & CAPEC,0,0,1,0,0,0,0,1,0,0
+ti_evidence_correlation,Evidence Correlation,0,0,0,0,0,0,0,2,0,0
+ti_defensive_coverage,Defensive Coverage,0,0,0,0,0,0,0,1,0,0
+ti_timeline,TI Timeline,0,0,0,0,0,0,0,1,0,0
+ti_sources_freshness,Sources & Freshness,0,0,0,0,0,0,0,1,0,0
+ti_provenance_audit,KG Provenance Audit,0,0,0,0,0,0,0,1,0,0
+det_overview,Detection Overview,0,0,0,0,0,0,0,0,0,0
+det_sources,Rule Sources,0,0,0,0,0,0,0,1,0,0
+det_rule_catalog,Rule Catalog,0,0,1,2,0,0,0,1,0,0
+det_rule_detail,Rule Inspector,1,0,1,0,0,0,0,0,0,0
+det_sigma_workbench,Sigma Workbench,1,0,0,0,0,0,0,0,0,0
+det_elastic_workbench,Elastic Workbench,0,0,0,0,0,0,0,1,0,0
+det_yara_workbench,YARA Workbench,1,0,0,0,0,0,0,0,0,0
+det_replay_studio,Replay Studio,2,0,0,0,0,0,0,1,0,0
+det_alerts,Detection Alerts,0,0,0,1,0,0,0,1,0,0
+det_alert_detail,Alert Evidence,1,0,1,0,0,0,0,0,0,0
+det_attack_coverage,ATT&CK Coverage,0,0,0,0,0,0,0,1,0,0
+det_coverage_gaps,Coverage Gaps,0,0,0,0,0,0,0,1,0,0
+det_tuning_suppressions,Tuning & Suppressions,1,0,3,0,0,0,0,1,0,0
+det_cyberheal_bridge,CyberHeal Bridge,0,0,0,0,0,0,0,0,0,0
+epi_command_centre,Endpoint Command Centre,0,0,0,0,0,0,0,0,0,0
+epi_device_inventory,EP Device Inventory,0,0,0,0,0,0,0,0,0,0
+epi_resource_monitor,Live Resource Monitor,0,0,0,0,0,0,0,1,0,0
+epi_process_intel,EP Process Intelligence,0,0,0,0,0,0,0,1,0,0
+epi_service_intel,Service Intelligence,0,0,0,0,0,0,0,1,0,0
+epi_app_health,Application Health,0,0,0,0,0,0,0,0,0,0
+epi_windows_events,Windows Event Intel,0,0,0,1,0,0,0,0,0,0
+epi_linux_events,Linux Event Intel,0,0,0,1,0,0,0,1,0,0
+epi_file_integrity,File Integrity Centre,0,0,0,0,0,0,0,0,0,0
+epi_software_inventory,Software & Updates,0,0,1,0,0,0,0,1,0,0
+epi_security_posture,EP Security Posture,0,0,0,0,0,0,0,0,0,0
+epi_behaviour_anomaly,Behaviour & Anomaly,0,0,0,0,0,0,0,1,0,0
+epi_timeline,EP Timeline,0,0,0,0,0,0,0,0,0,0
+epi_telemetry_governance,Telemetry Governance,0,0,0,0,0,0,0,0,0,0
+neti_command_centre,Network Command Centre,0,0,0,0,0,0,0,0,0,0
+neti_sources,Net Source Registry,0,0,0,0,0,0,0,1,0,0
+neti_authorizations,Net Authorizations,0,0,0,0,0,0,0,1,0,0
+neti_flow_windows,Flow Windows,0,0,0,1,0,0,0,1,0,0
+neti_devices,Passive Device Inventory,0,0,1,0,0,0,0,1,0,0
+neti_topology,Private Topology,0,0,0,0,0,0,0,1,1,0
+neti_dns,DNS Intelligence,0,0,0,0,0,0,0,1,0,0
+neti_health,Network Health,0,0,0,0,0,0,0,0,0,0
+neti_baselines,Causal Baselines,0,0,0,0,0,0,0,1,0,0
+neti_anomalies,Explainable Anomalies,0,0,0,0,0,0,0,0,0,0
+neti_risks,Risk Assessments,0,0,0,0,0,0,0,1,0,0
+neti_correlations,Cross-Domain Correlation,0,0,0,0,0,0,0,1,0,0
+neti_digital_twin,Network Digital Twin,0,0,0,0,0,0,0,0,0,0
+neti_replays,Net Replay Studio,0,0,0,0,0,0,0,1,0,0
+neti_compatibility,Subsystem Compat,0,0,0,0,0,0,0,0,0,0
+neti_cyberheal,Net CyberHeal Bridge,0,0,0,0,0,0,0,0,0,0
+neti_viewer,Universal Data Viewer,12,0,13,3,11,0,0,1,0,1
+neti_privacy_audit,Net Privacy & Audit,0,0,0,0,0,0,0,1,0,0
+idi_command_centre,Identity Command Centre,0,0,0,0,0,0,0,0,0,0
+idi_sources,ID Source Registry,0,0,1,0,0,0,0,1,0,0
+idi_inventory,Identity Inventory,0,0,1,0,0,0,0,1,0,0
+idi_profile_evidence,ID Profile & Evidence,0,0,1,0,0,0,0,1,0,0
+idi_auth_activity,Auth Activity,0,0,1,0,0,0,0,1,0,0
+idi_auth_history,Auth History Explorer,0,0,1,0,0,0,0,1,0,0
+idi_sessions,Session Intelligence,0,0,1,0,0,0,0,1,0,0
+idi_ueba,UEBA Baselines,0,0,1,0,0,0,0,1,0,0
+idi_anomalies,ID Anomalies,0,0,1,0,0,0,0,1,0,0
+idi_account_health,Account Health Centre,0,0,1,0,0,0,0,1,0,0
+idi_priv_governance,Privileged Governance,0,0,1,0,0,0,0,1,0,0
+idi_access_review,Access Review,0,0,1,0,0,0,0,1,0,0
+idi_mfa_posture,MFA Posture,0,0,1,0,0,0,0,1,0,0
+idi_risks,Identity Risk,0,0,1,0,0,0,0,1,0,0
+idi_graph,Identity Graph,0,0,1,0,0,0,0,1,0,0
+idi_timeline,ID Timeline,0,0,1,0,0,0,0,1,0,0
+idi_endpoint_corr,ID-Endpoint Corr,0,0,1,0,0,0,0,1,0,0
+idi_network_corr,ID-Network Corr,0,0,1,0,0,0,0,1,0,0
+idi_detection_cov,ID Detection Coverage,0,0,1,0,0,0,0,1,0,0
+idi_digital_twin,Identity Digital Twin,0,0,1,0,0,0,0,1,0,0
+idi_replay_studio,Auth Replay Studio,0,0,1,0,0,0,0,1,0,0
+idi_cyberheal,ID CyberHeal Advisory,0,0,1,0,0,0,0,1,0,0
+idi_privacy_gov,ID Privacy & Gov,0,0,1,0,0,0,0,1,0,0
+idi_audit_reports,ID Audit & Reports,0,0,1,0,0,0,0,1,0,0
+aii_command_centre,AI Command Centre,0,0,0,0,0,0,0,0,0,0
+aii_hardware,AI Hardware Monitor,0,0,0,0,0,0,0,0,0,0
+aii_datasets,AI Research Datasets,0,0,1,0,0,0,0,1,0,0
+aii_features,Feature Studio,0,0,1,0,0,0,0,1,0,0
+aii_leakage,Leakage Audit,0,0,1,0,0,0,0,1,0,0
+aii_splits,Train/Val/Test Splits,0,0,1,0,0,0,0,1,0,0
+aii_stat_baselines,Statistical Baselines,0,0,1,0,0,0,0,1,0,0
+aii_classical_lab,Classical ML Lab,0,0,1,0,0,0,0,1,0,0
+aii_deep_lab,Deep Learning Lab,0,0,0,0,0,0,0,1,0,0
+aii_temporal_lab,Temporal Model Lab,0,0,1,0,0,0,0,1,0,0
+aii_training_jobs,AI Training Jobs,0,0,1,0,0,0,0,1,0,0
+aii_loss_curves,Loss Curves & History,0,0,0,0,0,0,0,0,0,0
+aii_model_registry,AI Model Registry,0,0,1,0,0,0,0,1,0,0
+aii_arch_explorer,Architecture Explorer,0,0,1,0,0,0,0,1,0,0
+aii_comparison,Model Comparison,0,0,1,0,0,0,0,1,0,0
+aii_eval_dashboard,Eval Dashboard,0,0,1,0,0,0,0,1,0,0
+aii_confusion,Confusion Matrix,0,0,1,0,0,0,0,1,0,0
+aii_pr_analytics,Precision & Recall,0,0,1,0,0,0,0,1,0,0
+aii_calibration,Threshold Calibration,0,0,1,0,0,0,0,1,0,0
+aii_explainability,Explainable AI,0,0,1,0,0,0,0,1,0,0
+aii_uncertainty,Uncertainty & OOD,0,0,1,0,0,0,0,1,0,0
+aii_drift,Data & Model Drift,0,0,1,0,0,0,0,1,0,0
+aii_ensemble,Ensemble Centre,0,0,1,0,0,0,0,1,0,0
+aii_network_anom,Network Anomaly AI,0,0,1,0,0,0,0,1,0,0
+aii_endpoint_anom,Endpoint Anomaly AI,0,0,1,0,0,0,0,1,0,0
+aii_identity_anom,Identity Anomaly AI,0,0,1,0,0,0,0,1,0,0
+aii_shadow,Shadow Inference,0,0,1,0,0,0,0,1,0,0
+aii_cyberheal,AI CyberHeal Advisory,0,0,1,0,0,0,0,1,0,0
+aii_governance,Model Governance,0,0,1,0,0,0,0,1,0,0
+aii_reports_audit,AI Reports & Audit,0,0,1,0,0,0,0,1,0,0
+inci_command_centre,Incident Command Centre,0,0,0,0,0,0,0,0,0,0
+inci_soc_overview,Security Operations Overview,0,0,1,0,0,0,0,1,0,0
+inci_evidence_explorer,Unified Evidence Explorer,0,0,1,0,0,0,0,1,0,0
+inci_source_health,Evidence Source Health,0,0,1,0,0,0,0,1,0,0
+inci_alert_correlation,Alert Correlation Centre,0,0,1,0,0,0,0,1,0,0
+inci_incident_queue,Incident Queue,0,0,1,0,0,0,0,1,0,0
+inci_investigation,Incident Investigation Workspace,0,0,1,0,0,0,0,1,0,0
+inci_details_evidence,Incident Details & Evidence,0,0,1,0,0,0,0,1,0,0
+inci_timeline,Incident Timeline,0,0,1,0,0,0,0,1,0,0
+inci_rel_graph,Incident Relationship Graph,0,0,1,0,0,0,0,1,0,0
+inci_affected_assets,Affected Asset Intelligence,0,0,1,0,0,0,0,1,0,0
+inci_identity_impact,Identity Impact Analysis,0,0,1,0,0,0,0,1,0,0
+inci_network_impact,Network Impact Analysis,0,0,1,0,0,0,0,1,0,0
+inci_endpoint_impact,Endpoint Impact Analysis,0,0,1,0,0,0,0,1,0,0
+inci_root_cause,Root Cause Intelligence,0,0,1,0,0,0,0,1,0,0
+inci_risk_severity,Risk & Severity Analysis,0,0,1,0,0,0,0,1,0,0
+inci_evidence_confidence,Evidence Confidence Centre,0,0,1,0,0,0,0,1,0,0
+inci_cross_domain,Cross-Domain Correlation Explorer,0,0,1,0,0,0,0,1,0,0
+inci_ai_investigation,AI-Assisted Investigation,0,0,1,0,0,0,0,1,0,0
+inci_cyberheal_workflow,CyberHeal Investigation Workflow,0,0,1,0,0,0,0,1,0,0
+inci_guardian_review,Guardian Review Centre,0,0,1,0,0,0,0,1,0,0
+inci_response_planning,Response Planning Workspace,0,0,1,0,0,0,0,1,0,0
+inci_human_review,Human Analyst Review,0,0,1,0,0,0,0,1,0,0
+inci_digital_twin,Incident Digital Twin,0,0,1,0,0,0,0,1,0,0
+inci_replay_studio,Incident Replay Studio,0,0,1,0,0,0,0,1,0,0
+inci_verification,Verification Planning,0,0,1,0,0,0,0,1,0,0
+inci_reflective_learning,Reflective Learning Insights,0,0,1,0,0,0,0,1,0,0
+inci_reports_audit,Incident Reports & Audit,0,0,1,0,0,0,0,1,0,0
+pwm_overview,Predictive Research Overview,0,0,0,0,0,0,0,0,0,0
+pwm_state_explorer,Network State Explorer,0,0,1,0,0,0,0,1,0,0
+pwm_feature_inspector,280-D Feature Inspector,0,0,1,0,0,0,0,1,0,0
+pwm_dataset_quality,Dataset Quality Explorer,0,0,1,0,0,0,0,1,0,0
+pwm_sequence_studio,Temporal Sequence Studio,0,0,1,0,0,0,0,1,0,0
+pwm_splits,Training & Evaluation Splits,0,0,1,0,0,0,0,1,0,0
+pwm_leakage_audit,Data Leakage Audit,0,0,1,0,0,0,0,1,0,0
+pwm_stat_baselines,Statistical Baseline Comparison,0,0,1,0,0,0,0,1,0,0
+pwm_ridge_research,Ridge Forecasting Research,0,0,1,0,0,0,0,1,0,0
+pwm_multi_horizon,Multi-Horizon Forecast Explorer,0,0,1,0,0,0,0,1,0,0
+pwm_external_gen,External Generalization,0,0,1,0,0,0,0,1,0,0
+pwm_neural_readiness,Neural World Model Lab,0,0,0,0,0,0,0,1,0,0
+pwm_early_warning,Early Warning Evaluation,0,0,0,1,0,0,0,1,0,0
+pwm_uncertainty,Uncertainty & Calibration,0,0,0,0,0,0,0,3,0,0
+pwm_attribution,State-Delta Attribution,0,0,0,0,0,0,0,2,0,0
+pwm_digital_twin,Predictive Digital Twin,0,0,0,0,0,0,0,0,0,0
+acwm_overview,Action World Model Overview,0,0,0,0,0,0,0,0,0,0
+acwm_registries,Action & Scenario Registries,0,0,0,0,0,0,0,2,0,0
+acwm_leaderboard,Action Model Leaderboard,0,0,0,0,0,0,0,2,0,0
+acwm_counterfactuals,Counterfactual Explorer,0,0,0,1,0,0,0,1,0,0
+acwm_decision_twin,Decision Support & Twin,0,0,0,0,0,0,0,1,0,0
+acwm_experiments,Controlled Experiments A–Z,0,0,0,0,0,0,0,1,0,0
+cho_overview,Orchestration Command Centre,0,0,0,0,0,0,0,0,0,0
+cho_agents,Canonical 14-Agent Registry,0,0,0,0,0,0,0,1,0,0
+cho_workflows,Governed Workflows (S01–S30),1,0,1,3,0,0,0,1,0,0
+cho_messages,Agent Communication Bus,0,0,0,0,0,0,0,1,0,0
+cho_learning,Reflective Learning Records,0,0,0,0,0,0,0,1,0,0
+cho_experiments,Orchestration Experiments A–Z,0,0,0,0,0,0,0,1,0,0
+upi_overview,Unified Intelligence Overview,0,0,0,0,0,0,0,0,0,0
+upi_models,Central Model Registry (57),0,0,0,1,0,0,0,1,0,0
+upi_decisions,Unified Decision Support,0,0,0,0,0,0,0,0,0,0
+upi_experiments,Unified Experiments A–Z,0,0,0,0,0,0,0,1,0,0
+ar_overview,Application Command Centre,0,0,0,0,0,0,0,0,0,0
+ar_apps_runtimes,App Registry & Runtimes,0,0,0,0,0,0,0,2,0,0
+ar_scenarios,Recovery Scenarios (AR01–AR40),1,0,1,2,0,0,0,1,0,0
+ar_deps_predictive,Dependencies & Maintenance,0,0,0,0,0,0,0,0,0,0
+ar_config_validator,Config Integrity Validator,1,0,1,1,0,0,0,0,0,0
+ar_safety,App Recovery Governance,0,0,0,0,0,0,0,1,0,0
+bdr_overview,Backup Command Centre,0,0,0,0,0,0,0,0,0,0
+bdr_sources_repos,Sources & Repositories,1,0,1,1,0,0,0,2,0,0
+bdr_backup_ops,Create Backup & History,2,0,1,2,1,0,0,1,0,0
+bdr_restore,Guardian Restore & Rollback,0,0,0,0,0,0,0,0,0,0
+bdr_retention,Retention & Capacity,0,0,0,0,0,0,0,1,0,0
+bdr_twin,Resilience & Digital Twin,0,0,0,0,0,0,0,0,0,0
+bdr_experiments,BR01–BR40 Experiments,0,0,0,1,0,0,0,1,0,0
+bdr_audit,Audit & Redacted Exports,0,0,0,0,0,0,0,1,0,0
+sci_overview,Source Code Command Centre,0,0,0,0,0,0,0,1,0,0
+sci_projects_deps,"Projects, Deps & SBOM",1,0,1,1,0,0,0,1,0,0
+sci_advisories,Advisories & Repair Catalog,0,0,0,0,0,0,0,2,0,0
+sci_patch_studio,Patch Comparison Studio,1,0,0,2,0,0,0,0,0,0
+sci_approvals,"Approvals, Lab & Rollback",0,0,0,0,0,0,0,0,0,0
+sci_experiments,SC01–SC40 Experiments,0,0,0,1,0,0,0,1,0,0
+sci_audit,SCI Audit & Exports,0,0,0,0,0,0,0,1,0,0
+epr_overview,Protection Command Centre,0,0,0,0,0,0,0,0,0,0
+epr_providers,Providers & Firewall Posture,0,0,0,0,0,0,0,1,0,0
+epr_quarantine,Containment & Quarantine,1,0,1,0,0,0,0,1,0,0
+epr_twin,Digital Twin Isolation Sim,0,0,0,0,0,0,0,0,0,0
+epr_false_positive,False Positive Management,1,0,2,1,0,0,0,1,0,0
+epr_experiments,EP01–EP50 Experiments,0,0,0,1,0,0,0,1,0,0
+epr_audit,Protection Audit & Exports,0,0,0,0,0,0,0,1,0,0
+igv_overview,Identity Command Centre,0,0,0,0,0,0,0,0,0,0
+igv_providers,IDP Providers & Import,1,0,1,0,0,0,0,1,0,0
+igv_lifecycle,Lifecycle & MFA Posture,0,0,0,0,0,0,0,0,0,0
+igv_certifications,Access Certifications,1,0,0,1,0,0,0,1,0,0
+igv_zero_trust,Zero Trust Simulator,1,0,0,3,0,0,0,1,0,0
+igv_experiments,IG01–IG60 Experiments,0,0,0,1,0,0,0,1,0,0
+igv_audit,Identity Audit & Exports,0,0,0,0,0,0,0,1,0,0
+udt_overview,Digital Twin Command Centre,0,0,0,0,0,0,0,0,0,0
+udt_topology_2d,Interactive 2D Topology,6,0,1,1,0,0,0,0,1,0
+udt_topology_3d,Interactive 3D Visualization,3,0,0,0,0,0,0,0,0,0
+udt_snapshots_sim,Snapshots & What-If Studio,2,0,0,2,0,0,0,2,0,0
+udt_recovery_pred,Recovery & Predictions,0,0,0,0,0,0,0,1,0,0
+udt_experiments,DT01–DT60 & Benchmarks,0,0,0,1,0,0,0,1,0,0
+udt_audit,Digital Twin Audit & Exports,0,0,0,0,0,0,0,1,0,0
+mlg_overview,AI Model Command Centre,1,0,0,0,0,0,0,0,0,0
+mlg_registry,Central Model Registry,0,0,1,1,0,0,0,1,0,0
+mlg_data_features,Datasets & Feature Schemas,0,0,0,0,0,0,0,2,0,0
+mlg_drift_eval,"Drift, Calibration & P9.9",0,0,0,0,0,0,0,3,0,0
+mlg_learning_fed,Learning & Federated Sim,1,0,0,0,0,0,0,1,0,0
+mlg_interventions,Interventions & Reflective,0,0,0,0,0,0,0,2,0,0
+mlg_promotion,Guardian Approval & Rollback,3,0,0,0,0,0,0,2,0,0
+mlg_experiments,ML01–ML80 & Audit,0,0,0,1,0,0,0,1,0,0
+lab_overview,Lab Command Centre,1,0,0,0,0,0,0,1,0,0
+lab_readiness,"Hardware, Guests & Isolation",0,0,0,0,0,0,0,2,0,0
+lab_fixtures,Fixture Recovery Studio,1,0,0,1,0,0,0,1,0,0
+lab_benchmarks,Recovery Benchmarks,0,0,0,0,0,0,0,1,0,0
+lab_recon,P9.18.2 Recon & Dataset V2,0,0,0,0,0,0,0,2,0,0
+lab_experiments,LAB01–LAB80 Explorer,0,0,0,1,0,0,0,1,0,0
+lab_audit,Lab Audit & Safety Blocks,2,0,0,0,0,0,0,0,0,0

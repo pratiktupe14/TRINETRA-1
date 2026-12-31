@@ -3,19 +3,27 @@ import { apiFetch } from '../../utils/api';
 
 export default function ConnectionIntelligencePage({ refreshSignal }) {
   const [data, setData] = useState(null);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
-        setData(await apiFetch('/api/v1/endpoint/correlate'));
+        setError('');
+        const res = await apiFetch('/api/v1/endpoint/correlate');
+        if (active) setData(res);
+      } catch (e) {
+        if (active && e?.name !== 'AbortError') setError(e?.message || 'Failed to load connection intelligence');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     })();
+    return () => { active = false; };
   }, [refreshSignal]);
 
   if (loading) return <div className="p-6 text-sm text-slate-500">Loading connection intelligence…</div>;
+  if (error) return <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700">{error}</div>;
   const links = data?.observed_process_connection_links || [];
   return (
     <div className="space-y-4">

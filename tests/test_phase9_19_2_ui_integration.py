@@ -29,8 +29,21 @@ def test_phase9_19_2_unified_nav_preserves_all_legacy_routes() -> None:
     assert "UNIFIED_NAV_GROUPS" in unav
     shell = (ROOT / "src" / "components" / "layout" / "AppShell.jsx").read_text(encoding="utf-8")
     assert "trinetra_nav_mode" in shell
+    assert "trinetra_favorite_pages" in shell
+    assert "data-route-id" in shell
+    assert "aria-current" in shell
     assert "Filter workspaces" in shell
     assert "toggleGroup" in shell
+    assert "No matching workspaces" in shell
+    cmd = (ROOT / "src" / "components" / "layout" / "CommandPalette.jsx").read_text(encoding="utf-8")
+    assert "18 Modules Locked" not in cmd
+    assert "15 Domains" in cmd
+    assert "action_world_model" in unav
+    assert "itemFilter" in unav
+    prim = (ROOT / "src" / "components" / "ui" / "Primitives.jsx").read_text(encoding="utf-8")
+    assert 'role="tablist"' in prim
+    assert 'role="tab"' in prim
+    assert "aria-selected" in prim
 
 
 def test_phase9_19_2_def05_polling_lifecycle_abort_and_dedup() -> None:

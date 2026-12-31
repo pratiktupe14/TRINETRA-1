@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import threading
+import time
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -131,9 +133,24 @@ def _istore() -> InteractiveAppRecoveryStore:
     return InteractiveAppRecoveryStore()
 
 
+_AR_RECON_LOCK = threading.Lock()
+_AR_RECON_CACHE: dict[str, object] = {"ts": 0.0, "data": None}
+_AR_RECON_TTL_S = 120.0
+
+
 @v3_ar_router.get("/reconciliation")
-async def ar_reconciliation():
-    return reconcile_ar01_ar40()
+def ar_reconciliation():
+    # Run synchronously in AnyIO threadpool (never block the asyncio event loop!) with 120s cache
+    now = time.monotonic()
+    with _AR_RECON_LOCK:
+        cached = _AR_RECON_CACHE["data"]
+        if cached is not None and (now - float(_AR_RECON_CACHE["ts"])) < _AR_RECON_TTL_S:
+            return cached
+    data = reconcile_ar01_ar40()
+    with _AR_RECON_LOCK:
+        _AR_RECON_CACHE["ts"] = time.monotonic()
+        _AR_RECON_CACHE["data"] = data
+    return data
 
 
 @v3_ar_router.get("/provisioning-guide")

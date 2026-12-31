@@ -303,7 +303,7 @@ export function ConfirmDialog({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={title}>
       <div className="fixed inset-0 bg-slate-900/30" onClick={onClose} />
       <div className="relative z-10 w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-elevated p-5">
         <h3 className="text-base font-semibold text-slate-900">{title}</h3>
@@ -378,13 +378,15 @@ export function ResourceWarning({ title = 'Resource Constraint', message }) {
 
 export function Tabs({ tabs, activeTab, onChange }) {
   return (
-    <div className="flex items-center gap-1 border-b border-slate-200 overflow-x-auto">
+    <div className="flex items-center gap-1 border-b border-slate-200 overflow-x-auto" role="tablist">
       {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
         return (
           <button
             key={tab.id}
             type="button"
+            role="tab"
+            aria-selected={isActive}
             onClick={() => onChange(tab.id)}
             className={`px-3.5 py-2 text-xs font-medium whitespace-nowrap border-b-2 transition-colors duration-150 focus:outline-none ${
               isActive

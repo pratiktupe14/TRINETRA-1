@@ -314,7 +314,7 @@ export function DonutBreakdown({ segments = [] }) {
   const circ = 2 * Math.PI * r;
 
   return (
-    <div className="flex flex-col sm:flex-row items-center gap-5">
+    <div className="flex flex-col items-center gap-4">
       <svg width="112" height="112" viewBox="0 0 112 112" className="shrink-0">
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="#f1f5f9" strokeWidth="14" />
         {segments.map((seg, i) => {
@@ -344,17 +344,17 @@ export function DonutBreakdown({ segments = [] }) {
         </text>
       </svg>
 
-      <div className="flex-1 w-full space-y-1.5">
+      <div className="w-full space-y-1.5">
         {segments.map((seg, i) => (
-          <div key={seg.label || i} className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 text-slate-700">
+          <div key={seg.label || i} className="flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-slate-700 min-w-0">
               <span
                 className="w-2.5 h-2.5 rounded-sm shrink-0"
                 style={{ backgroundColor: seg.color || PALETTE[i % PALETTE.length] }}
               />
-              <span>{seg.label}</span>
+              <span className="truncate">{seg.label}</span>
             </div>
-            <span className="font-medium text-slate-900 tabular-nums">
+            <span className="font-medium text-slate-900 tabular-nums whitespace-nowrap shrink-0">
               {seg.value} ({((Number(seg.value || 0) / total) * 100).toFixed(0)}%)
             </span>
           </div>

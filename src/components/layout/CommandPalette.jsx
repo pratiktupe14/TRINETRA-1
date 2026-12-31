@@ -27,11 +27,13 @@ export default function CommandPalette({
     const moduleHits = ALL_NAV_ITEMS.filter(
       (item) =>
         !q ||
+        item.id.toLowerCase().includes(q) ||
         item.label.toLowerCase().includes(q) ||
         item.groupLabel.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q)
     ).map((item) => ({
       id: `nav-${item.id}`,
+      routeId: item.id,
       kind: 'Module',
       label: item.label,
       subtitle: `${item.groupLabel} — ${item.description}`,
@@ -140,6 +142,7 @@ export default function CommandPalette({
                 <button
                   key={item.id}
                   type="button"
+                  data-route-id={item.routeId || undefined}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => {
                     item.action();
@@ -178,7 +181,7 @@ export default function CommandPalette({
 
         <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
           <span>Use ↑ ↓ arrows to select, Enter to navigate</span>
-          <span>18 Modules Locked</span>
+          <span>{ALL_NAV_ITEMS.length} Routes · 15 Domains</span>
         </div>
       </div>
     </div>
