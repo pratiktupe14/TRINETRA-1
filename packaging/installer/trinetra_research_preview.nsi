@@ -13,7 +13,7 @@
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TRINETRA_v3_Research_Preview"
 
 Name "${APP_NAME} ${APP_VERSION}"
-OutFile "D:\TRINETRA\releases\v3\phase9_19_3\TRINETRA-3.0.0-research-preview-x64-Setup.exe"
+OutFile "D:\TRINETRA\releases\v3\phase9_19_3_1\TRINETRA-3.0.0-research-preview-x64-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\TRINETRA"
 InstallDirRegKey HKCU "${UNINSTALL_KEY}" "InstallLocation"
 RequestExecutionLevel user
@@ -36,10 +36,10 @@ Unicode true
 Section "TRINETRA Core (Research Preview)" SecCore
   SectionIn RO
   SetOutPath "$INSTDIR"
-  File /r "D:\TRINETRA\releases\v3\phase9_19_3\dist\TRINETRA-Core\*.*"
+  File /r "D:\TRINETRA\releases\v3\phase9_19_3_1\dist\TRINETRA-Core\*.*"
 
   CreateDirectory "$SMPROGRAMS\${APP_NAME}"
-  CreateShortcut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\assets\trinetra_icon.ico"
+  CreateShortcut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\_internal\assets\trinetra_icon.ico"
   CreateShortcut "$SMPROGRAMS\${APP_NAME}\Uninstall ${APP_NAME}.lnk" "$INSTDIR\Uninstall.exe"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -53,7 +53,7 @@ Section "TRINETRA Core (Research Preview)" SecCore
 SectionEnd
 
 Section /o "Desktop Shortcut" SecDesktop
-  CreateShortcut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\assets\trinetra_icon.ico"
+  CreateShortcut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\_internal\assets\trinetra_icon.ico"
 SectionEnd
 
 Section "Uninstall"

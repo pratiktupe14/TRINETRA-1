@@ -215,8 +215,10 @@ def get_research_comparisons() -> dict[str, Any]:
 
 @router.get("/calibration", summary="Probability calibration comparison (Brier, ECE, NLL, Reliability Bins)")
 def get_research_calibration() -> dict[str, Any]:
+    import os
     fusion_eval = _read_json(REPO_ROOT / "TRINETRA_MULTI_MODEL_FUSION_EVALUATION.json") or {}
-    audit = _read_json(Path("D:/TRINETRA/phase6_4_cache/audit_results.json")) or {}
+    cache64 = Path(os.environ.get("TRINETRA_PHASE6_4_CACHE", "D:/TRINETRA/phase6_4_cache"))
+    audit = _read_json(cache64 / "audit_results.json") or {}
     return {
         "calibration_comparison": fusion_eval.get("calibration_comparison", {}),
         "causal_aci_session_reset": audit.get("aci_session_reset_audit"),
@@ -249,7 +251,9 @@ def get_candidate_g_research() -> dict[str, Any]:
 
 @router.get("/offline-simulations", summary="Verified isolated offline CyberHeal decision simulations")
 def get_offline_simulations() -> dict[str, Any]:
-    sim = _read_json(Path("D:/TRINETRA/phase6_4_cache/offline_sim_results.json"))
+    import os
+    cache64 = Path(os.environ.get("TRINETRA_PHASE6_4_CACHE", "D:/TRINETRA/phase6_4_cache"))
+    sim = _read_json(cache64 / "offline_sim_results.json")
     if sim is None:
         return {"simulation_only": True, "safe_mode_enforced": True, "scenarios": [], "note": "No offline simulation cache found."}
     return {**sim, "simulation_only": True}
@@ -355,8 +359,9 @@ def replay_recorded_dataset(request: Request, body: ShadowDatasetReplayRequest) 
             detail="Enable shadow mode first before starting recorded research replay.",
         )
 
-    prep62 = Path("D:/TRINETRA/phase6_2_materialized/prepared")
-    prep63 = Path("D:/TRINETRA/phase6_3_prepared")
+    import os
+    prep62 = Path(os.environ.get("TRINETRA_PHASE6_2_PREPARED", "D:/TRINETRA/phase6_2_materialized/prepared"))
+    prep63 = Path(os.environ.get("TRINETRA_PHASE6_3_PREPARED", "D:/TRINETRA/phase6_3_prepared"))
     ds_map = {
         "cse18_known_test": ("cse18", prep62 / "d2_cse18/z_states.npy", prep62 / "d2_cse18/masks.npy", prep63 / "d2_cse18/known_test_anc_dev.npy", prep63 / "d2_cse18/timestamps.npy"),
         "cse18_unseen_test": ("cse18", prep62 / "d2_cse18/z_states.npy", prep62 / "d2_cse18/masks.npy", prep63 / "d2_cse18/unseen_test_anc_dev.npy", prep63 / "d2_cse18/timestamps.npy"),

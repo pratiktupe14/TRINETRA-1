@@ -100,9 +100,10 @@ class ManagedBackend:
 
     def _build_env(self) -> dict[str, str]:
         env = os.environ.copy()
-        src_dir = str(self.paths.app_root / "src")
-        cfg_dir = str(self.paths.app_root / "configs")
-        env["PYTHONPATH"] = f"{src_dir}{os.pathsep}{cfg_dir}"
+        if not getattr(sys, "frozen", False):
+            src_dir = str(self.paths.app_root / "src")
+            cfg_dir = str(self.paths.app_root / "configs")
+            env["PYTHONPATH"] = f"{src_dir}{os.pathsep}{cfg_dir}"
         env["TRINETRA_SAFE_MODE"] = "true"
         env["TRINETRA_MODE"] = self.paths.mode
         env["TRINETRA_HOME"] = str(self.paths.app_root)
@@ -122,6 +123,10 @@ class ManagedBackend:
         assert self.port is not None
         if self.command_override is not None:
             return [tok.replace("{PORT}", str(self.port)) for tok in self.command_override]
+        # Frozen PyInstaller mode: invoke explicit --run-backend mode (prevents recursive GUI launch
+        # and eliminates any dependency on a developer/system Python interpreter!)
+        if getattr(sys, "frozen", False):
+            return [sys.executable, "--run-backend", "--port", str(self.port)]
         return [
             self.python_executable,
             "-m",
