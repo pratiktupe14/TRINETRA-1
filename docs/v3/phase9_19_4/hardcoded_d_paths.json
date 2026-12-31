@@ -1,0 +1,571 @@
+{
+  "total_references": 113,
+  "unique_files": 54,
+  "items": [
+    {
+      "file": "configs/api/shadow_routes.py",
+      "line": 220,
+      "snippet": "cache64 = Path(os.environ.get(\"TRINETRA_PHASE6_4_CACHE\", \"D:/TRINETRA/phase6_4_cache\"))"
+    },
+    {
+      "file": "configs/api/shadow_routes.py",
+      "line": 255,
+      "snippet": "cache64 = Path(os.environ.get(\"TRINETRA_PHASE6_4_CACHE\", \"D:/TRINETRA/phase6_4_cache\"))"
+    },
+    {
+      "file": "configs/api/shadow_routes.py",
+      "line": 363,
+      "snippet": "prep62 = Path(os.environ.get(\"TRINETRA_PHASE6_2_PREPARED\", \"D:/TRINETRA/phase6_2_materialized/prepared\"))"
+    },
+    {
+      "file": "configs/api/shadow_routes.py",
+      "line": 364,
+      "snippet": "prep63 = Path(os.environ.get(\"TRINETRA_PHASE6_3_PREPARED\", \"D:/TRINETRA/phase6_3_prepared\"))"
+    },
+    {
+      "file": "configs/api/v3_action_world_model_routes.py",
+      "line": 104,
+      "snippet": "export_root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9F\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_application_recovery_routes.py",
+      "line": 92,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_12\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_backup_recovery_routes.py",
+      "line": 174,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_13\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_cyberheal_orchestration_routes.py",
+      "line": 80,
+      "snippet": "export_root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_10\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_data_engineering_routes.py",
+      "line": 56,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_detection_routes.py",
+      "line": 36,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_digital_twin_routes.py",
+      "line": 116,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_17\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_endpoint_intelligence_routes.py",
+      "line": 40,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_endpoint_protection_routes.py",
+      "line": 141,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_15\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_identity_governance_routes.py",
+      "line": 145,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_16\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_identity_intelligence_routes.py",
+      "line": 39,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_knowledge_graph_routes.py",
+      "line": 37,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_model_governance_routes.py",
+      "line": 106,
+      "snippet": "mp = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_18_1\\manifests\\phase9_18_1_results.json\")"
+    },
+    {
+      "file": "configs/api/v3_model_governance_routes.py",
+      "line": 107,
+      "snippet": "rp = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_18_1\\evaluation\\rv01_rv60_results.json\")"
+    },
+    {
+      "file": "configs/api/v3_model_governance_routes.py",
+      "line": 108,
+      "snippet": "fp = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_18_1\\figures\\figures_catalog.json\")"
+    },
+    {
+      "file": "configs/api/v3_model_governance_routes.py",
+      "line": 209,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_18\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_network_intelligence_routes.py",
+      "line": 40,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_predictive_intelligence_routes.py",
+      "line": 65,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9G\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_predictive_world_model_routes.py",
+      "line": 88,
+      "snippet": "p = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9D\\manifests\\phase9_9d_results.json\")"
+    },
+    {
+      "file": "configs/api/v3_predictive_world_model_routes.py",
+      "line": 109,
+      "snippet": "p = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9D\\manifests\\phase9_9d_results.json\")"
+    },
+    {
+      "file": "configs/api/v3_predictive_world_model_routes.py",
+      "line": 134,
+      "snippet": "p = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9E\\manifests\\phase9_9e_results.json\")"
+    },
+    {
+      "file": "configs/api/v3_predictive_world_model_routes.py",
+      "line": 272,
+      "snippet": "export_root = Path(exp_ov) if exp_ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9E\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_source_code_intel_routes.py",
+      "line": 154,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_14\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_threat_intelligence_routes.py",
+      "line": 39,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "configs/api/v3_validation_lab_routes.py",
+      "line": 126,
+      "snippet": "root = Path(ov) if ov else Path(r\"D:\\TRINETRA\\research\\v3\\phase9_19\\exports\")"
+    },
+    {
+      "file": "configs/api/v3_vulnerability_routes.py",
+      "line": 44,
+      "snippet": "default = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/config_paths.py",
+      "line": 14,
+      "snippet": "_DEFAULT_EXTERNAL_DATA_DIR = Path(r\"D:\\TRINETRA\\file\")"
+    },
+    {
+      "file": "src/shield_rca/cyberheal/lab_environment.py",
+      "line": 112,
+      "snippet": "root = Path(base_dir) if base_dir else Path(r\"D:\\TRINETRA\\tmp\")"
+    },
+    {
+      "file": "src/shield_rca/forecasting_research/resource_preflight.py",
+      "line": 33,
+      "snippet": "def redirect_caches_to_d(cache_root: Path | str = Path(r\"D:\\TRINETRA\")) -> dict[str, str]:"
+    },
+    {
+      "file": "src/shield_rca/forecasting_research/resource_preflight.py",
+      "line": 112,
+      "snippet": "cache_root: Path | str = Path(r\"D:\\TRINETRA\"),"
+    },
+    {
+      "file": "src/shield_rca/v2/protected_guard.py",
+      "line": 47,
+      "snippet": "\"Configure an isolated temporary path (e.g. under D:\\\\TRINETRA\\\\tmp\\\\).\""
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/config.py",
+      "line": 22,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/config.py",
+      "line": 25,
+      "snippet": "_DEV_TMP = Path(r\"D:\\TRINETRA\\tmp\")"
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/config.py",
+      "line": 27,
+      "snippet": "_DEV_RES = Path(r\"D:\\TRINETRA\\research\\v3\")"
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/dataset_builder.py",
+      "line": 4,
+      "snippet": "- D:\\\\TRINETRA\\\\dataset\\\\08_defensive_intervention\\\\"
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/dataset_builder.py",
+      "line": 5,
+      "snippet": "- D:\\\\TRINETRA\\\\dataset\\\\09_recovery_outcome\\\\"
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/fixture_lab.py",
+      "line": 3,
+      "snippet": "Strictly isolated inside approved temporary directory (D:\\\\TRINETRA\\\\tmp\\\\acwm_fixtures by default)."
+    },
+    {
+      "file": "src/shield_rca/v3/action_conditioned_world_model/models_and_eval.py",
+      "line": 282,
+      "snippet": "\"import sys, torch; sys.path.insert(0, r'd:\\\\TRINETRA\\\\TRINETRA-main\\\\src');\""
+    },
+    {
+      "file": "src/shield_rca/v3/anomaly_intelligence/models_config.py",
+      "line": 17,
+      "snippet": "DEFAULT_RESEARCH_ROOT = r\"D:\\TRINETRA\\research\\v3\\phase9_7\""
+    },
+    {
+      "file": "src/shield_rca/v3/anomaly_intelligence/models_config.py",
+      "line": 18,
+      "snippet": "DEFAULT_DATASET_ROOT = r\"D:\\TRINETRA\\dataset\""
+    },
+    {
+      "file": "src/shield_rca/v3/anomaly_intelligence/service.py",
+      "line": 27,
+      "snippet": "p971 = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_7_1\")"
+    },
+    {
+      "file": "src/shield_rca/v3/application_recovery/config.py",
+      "line": 23,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/application_recovery/config.py",
+      "line": 26,
+      "snippet": "_DEV_TMP = Path(r\"D:\\TRINETRA\\tmp\")"
+    },
+    {
+      "file": "src/shield_rca/v3/application_recovery/config.py",
+      "line": 28,
+      "snippet": "_DEV_RES = Path(r\"D:\\TRINETRA\\research\\v3\")"
+    },
+    {
+      "file": "src/shield_rca/v3/backup_disaster_recovery/config.py",
+      "line": 11,
+      "snippet": "DEFAULT_BDR_DATA_ROOT = Path(r\"D:\\TRINETRA\\dataset\\12_processed\\backup_disaster_recovery\")"
+    },
+    {
+      "file": "src/shield_rca/v3/backup_disaster_recovery/config.py",
+      "line": 14,
+      "snippet": "BACKUP_RESEARCH_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_13\")"
+    },
+    {
+      "file": "src/shield_rca/v3/cyberheal_orchestration/config.py",
+      "line": 23,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/cyberheal_orchestration/config.py",
+      "line": 26,
+      "snippet": "_DEV_TMP = Path(r\"D:\\TRINETRA\\tmp\")"
+    },
+    {
+      "file": "src/shield_rca/v3/cyberheal_orchestration/config.py",
+      "line": 28,
+      "snippet": "_DEV_RES = Path(r\"D:\\TRINETRA\\research\\v3\")"
+    },
+    {
+      "file": "src/shield_rca/v3/detection_engineering/repository.py",
+      "line": 3,
+      "snippet": "Stored under D:\\\\TRINETRA\\\\dataset\\\\12_processed\\\\detection_engineering\\\\trinetra_detection_v3.sqlite"
+    },
+    {
+      "file": "src/shield_rca/v3/digital_twin/config.py",
+      "line": 10,
+      "snippet": "DEFAULT_UDT_DATA_ROOT = Path(r\"D:\\TRINETRA\\dataset\\12_processed\\digital_twin\")"
+    },
+    {
+      "file": "src/shield_rca/v3/digital_twin/config.py",
+      "line": 12,
+      "snippet": "UDT_RESEARCH_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_17\")"
+    },
+    {
+      "file": "src/shield_rca/v3/endpoint_intelligence/recovery_contracts.py",
+      "line": 116,
+      "snippet": "root = Path(research_root) if research_root else Path(r\"D:\\TRINETRA\\dataset\\12_processed\\backup_disaster_recovery\")"
+    },
+    {
+      "file": "src/shield_rca/v3/endpoint_protection/config.py",
+      "line": 10,
+      "snippet": "DEFAULT_EPR_DATA_ROOT = Path(r\"D:\\TRINETRA\\dataset\\12_processed\\endpoint_protection\")"
+    },
+    {
+      "file": "src/shield_rca/v3/endpoint_protection/config.py",
+      "line": 13,
+      "snippet": "EPR_RESEARCH_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_15\")"
+    },
+    {
+      "file": "src/shield_rca/v3/identity_governance/config.py",
+      "line": 10,
+      "snippet": "DEFAULT_IGV_DATA_ROOT = Path(r\"D:\\TRINETRA\\dataset\\12_processed\\identity_governance\")"
+    },
+    {
+      "file": "src/shield_rca/v3/identity_governance/config.py",
+      "line": 12,
+      "snippet": "IGV_RESEARCH_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_16\")"
+    },
+    {
+      "file": "src/shield_rca/v3/identity_intelligence/config.py",
+      "line": 17,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/identity_intelligence/config.py",
+      "line": 21,
+      "snippet": "_DEV_TMP = Path(r\"D:\\TRINETRA\\tmp\")"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/config.py",
+      "line": 8,
+      "snippet": "DEFAULT_DB_PATH = r\"D:\\TRINETRA\\dataset\\12_processed\\incident_intelligence\\trinetra_incident_v3.sqlite\""
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/config.py",
+      "line": 9,
+      "snippet": "DEFAULT_EXPORT_DIR = r\"D:\\TRINETRA\\dataset\\12_processed\\incident_intelligence\\exports\""
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 28,
+      "snippet": "(\"VULNERABILITY\", \"Phase 9.1 Vulnerability Intelligence\", r\"D:\\TRINETRA\\dataset\\12_processed\\parquet\\vulnerability_intelligence\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 29,
+      "snippet": "(\"THREAT_INTEL\", \"Phase 9.2 Threat Intel & Knowledge Graph\", r\"D:\\TRINETRA\\dataset\\12_processed\\knowledge_graph\\trinetra_kg_v3.sqlite\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 30,
+      "snippet": "(\"DETECTION\", \"Phase 9.3.1 Detection Engineering\", r\"D:\\TRINETRA\\dataset\\12_processed\\detection_engineering\\trinetra_detection_v3.sqlite\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 31,
+      "snippet": "(\"ENDPOINT\", \"Phase 9.4 Endpoint Intelligence\", r\"D:\\TRINETRA\\dataset\\12_processed\\endpoint_intelligence\\trinetra_endpoint_v3.sqlite\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 32,
+      "snippet": "(\"NETWORK\", \"Phase 9.5.1 Network Intelligence\", r\"D:\\TRINETRA\\dataset\\12_processed\\network_intelligence\\trinetra_network_v3.sqlite\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 33,
+      "snippet": "(\"IDENTITY\", \"Phase 9.6 Identity Intelligence\", r\"D:\\TRINETRA\\dataset\\12_processed\\identity_intelligence\\trinetra_identity_v3.sqlite\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 34,
+      "snippet": "(\"AI_ANOMALY\", \"Phase 9.7.1 AI Anomaly Research\", r\"D:\\TRINETRA\\research\\v3\\phase9_7_1\\trinetra_anomaly_v3.sqlite\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 35,
+      "snippet": "(\"CYBERHEAL_INCIDENT\", \"Legacy Operational CyberHeal DB (RO)\", r\"D:\\TRINETRA\\TRINETRA-main\\artifacts\\incidents\\cyberheal.db\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 36,
+      "snippet": "(\"SYSTEM_RECOVERY\", \"Phase 7.5 System Recovery\", r\"D:\\TRINETRA\\TRINETRA-main\\src\\shield_rca\\v2\\system_recovery\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/incident_intelligence/domain_bridges.py",
+      "line": 37,
+      "snippet": "(\"BACKUP_RECOVERY\", \"Phase 7.7 Backup & Recovery\", r\"D:\\TRINETRA\\TRINETRA-main\\src\\shield_rca\\v2\\backup_recovery\"),"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/config.py",
+      "line": 29,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/config.py",
+      "line": 35,
+      "snippet": "_DEV_RES = Path(r\"D:\\TRINETRA\\research\\v3\")"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/config.py",
+      "line": 41,
+      "snippet": "P97_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_7\")"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/config.py",
+      "line": 42,
+      "snippet": "P971_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_7_1\")"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/experiments_ml01_ml80.py",
+      "line": 77,
+      "snippet": "miss = verify_artifact_safety(Path(r\"D:\\TRINETRA\\nonexistent_model.pt\"))"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/experiments_ml01_ml80.py",
+      "line": 87,
+      "snippet": "bad_ext = verify_artifact_safety(Path(r\"D:\\TRINETRA\\evil.exe\"))"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/experiments_ml01_ml80.py",
+      "line": 88,
+      "snippet": "bad_hash = verify_artifact_safety(Path(r\"D:\\TRINETRA\\TRINETRA-main\\artifacts\\world_model\\best_model.pt\"), expected_sha256=\"0\" * 64)"
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/registry_and_lineage.py",
+      "line": 427,
+      "snippet": "provenance=\"D:/TRINETRA/phase6_2_materialized\","
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/registry_and_lineage.py",
+      "line": 433,
+      "snippet": "provenance=\"D:/TRINETRA/phase6_2_materialized\","
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/registry_and_lineage.py",
+      "line": 439,
+      "snippet": "provenance=\"D:/TRINETRA/phase6_2_materialized\","
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/registry_and_lineage.py",
+      "line": 445,
+      "snippet": "provenance=\"D:/TRINETRA/dataset/08_defensive_intervention\","
+    },
+    {
+      "file": "src/shield_rca/v3/model_governance/registry_and_lineage.py",
+      "line": 451,
+      "snippet": "provenance=\"D:/TRINETRA/dataset/09_recovery_outcome\","
+    },
+    {
+      "file": "src/shield_rca/v3/network_intelligence/service.py",
+      "line": 70,
+      "snippet": "self.db_path = Path(\"D:/TRINETRA/dataset/12_processed/network_intelligence/trinetra_network_v3.sqlite\")"
+    },
+    {
+      "file": "src/shield_rca/v3/predictive_world_model/config.py",
+      "line": 6,
+      "snippet": "DEFAULT_MATERIALIZED_ROOT = r\"D:\\TRINETRA\\phase6_2_materialized\""
+    },
+    {
+      "file": "src/shield_rca/v3/predictive_world_model/config.py",
+      "line": 7,
+      "snippet": "DEFAULT_RESEARCH_ROOT = r\"D:\\TRINETRA\\research\\v3\\phase9_9\""
+    },
+    {
+      "file": "src/shield_rca/v3/predictive_world_model/storage_99e.py",
+      "line": 11,
+      "snippet": "DEFAULT_99E_DB = r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9E\\trinetra_predictive_99e.sqlite\""
+    },
+    {
+      "file": "src/shield_rca/v3/source_code_intelligence/config.py",
+      "line": 12,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/source_code_intelligence/config.py",
+      "line": 17,
+      "snippet": "_DEV_RES = Path(r\"D:\\TRINETRA\\research\\v3\")"
+    },
+    {
+      "file": "src/shield_rca/v3/unified_predictive_intelligence/config.py",
+      "line": 22,
+      "snippet": "DEFAULT_DB_PATH = Path(r\"D:\\TRINETRA\\dataset\\12_processed\\unified_predictive_intelligence\\trinetra_upi_v3.sqlite\")"
+    },
+    {
+      "file": "src/shield_rca/v3/unified_predictive_intelligence/config.py",
+      "line": 23,
+      "snippet": "DEFAULT_RESEARCH_ROOT = Path(r\"D:\\TRINETRA\\research\\v3\\phase9_9\\phase9_9G\")"
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 24,
+      "snippet": "_DEV_DS = Path(r\"D:\\TRINETRA\\dataset\")"
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 29,
+      "snippet": "_DEV_RES = Path(r\"D:\\TRINETRA\\research\\v3\")"
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 44,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\01_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 45,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\02_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 46,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\03_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 47,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\04_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 48,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\05_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 49,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\06_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 50,
+      "snippet": "\"d:\\\\trinetra\\\\dataset\\\\07_\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 51,
+      "snippet": "\"d:\\\\trinetra\\\\trinetra-main\\\\artifacts\\\\world_model\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/config.py",
+      "line": 52,
+      "snippet": "\"d:\\\\trinetra\\\\trinetra-main\\\\artifacts\\\\incidents\\\\cyberheal.db\","
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/experiments_lab01_lab80.py",
+      "line": 70,
+      "snippet": "(\"Protected world_model dir denied\", r\"D:\\TRINETRA\\TRINETRA-main\\artifacts\\world_model\\best_model.pt\", True),"
+    },
+    {
+      "file": "src/shield_rca/v3/validation_lab/experiments_lab01_lab80.py",
+      "line": 71,
+      "snippet": "(\"Protected cyberheal.db denied\", r\"D:\\TRINETRA\\TRINETRA-main\\artifacts\\incidents\\cyberheal.db\", True),"
+    },
+    {
+      "file": "src/shield_rca/world_model/candidate_d_trainer.py",
+      "line": 73,
+      "snippet": "isolated_checkpoint_dir: str = r\"D:\\TRINETRA\\tmp\\candidate_d_isolated_ckpts\""
+    },
+    {
+      "file": "src/shield_rca/world_model/candidate_d_trainer.py",
+      "line": 446,
+      "snippet": "scratch_root: Path | str = Path(r\"D:\\TRINETRA\\tmp\\phase6_1_6_bench\"),"
+    },
+    {
+      "file": "src/shield_rca/world_model/research_registry.py",
+      "line": 446,
+      "snippet": "\"ckpt\": \"D:/TRINETRA/phase6_4_cache/fusion_cache.npz\","
+    },
+    {
+      "file": "src/shield_rca/world_model/research_registry.py",
+      "line": 547,
+      "snippet": "\"scaler\": \"D:/TRINETRA/phase6_3_prepared/d4_ctu13/preprocessor_v2.json\","
+    },
+    {
+      "file": "src/shield_rca/world_model/research_registry.py",
+      "line": 607,
+      "snippet": "\"scaler\": \"D:/TRINETRA/phase6_3_prepared/d4_ctu13/preprocessor_v2.json\","
+    }
+  ]
+}

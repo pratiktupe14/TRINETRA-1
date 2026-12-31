@@ -16,7 +16,6 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-import polars as pl
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
@@ -467,6 +466,8 @@ async def de_relationships(
 
     if not rel_p.exists():
         return {"source": source, "entities_total": 0, "relationships_total": 0, "items": [], "status": "NOT_PROCESSED"}
+
+    import polars as pl
 
     ent_total = int(pl.scan_parquet(ent_p).select(pl.len()).collect().item()) if ent_p.exists() else 0
     lf = pl.scan_parquet(rel_p)

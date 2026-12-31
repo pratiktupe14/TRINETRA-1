@@ -1,0 +1,148 @@
+{
+  "production_world_model": {
+    "model_id": "world_model_best_model",
+    "architecture": "StateResidualDynamicsModel",
+    "feature_contract": "network_state_280d",
+    "input_shape": [
+      1,
+      280
+    ],
+    "output_shape": [
+      1,
+      280
+    ],
+    "finite": true,
+    "output_l2_norm": 15.5344,
+    "load_ms": 28.92,
+    "min_infer_ms": 0.7,
+    "median_infer_ms": 1.1,
+    "p95_infer_ms": 21.596,
+    "max_infer_ms": 29.512,
+    "rss_before_mb": 356.2,
+    "rss_after_load_mb": 359.1,
+    "rss_after_inf_mb": 361.2,
+    "device": "cpu",
+    "status": "INFERENCE_VERIFIED",
+    "promotion_status": "PRODUCTION_PROTECTED_READ_ONLY"
+  },
+  "p99d_arch_samples": [
+    {
+      "model_id": "wm_n1_residual_mlp_s101_huber_70bc6c",
+      "arch": "wm_n1_residual_mlp",
+      "top_keys": [
+        "schema_version",
+        "arch",
+        "input_dim",
+        "hidden_dim",
+        "horizons",
+        "context_len",
+        "residual",
+        "loss_type",
+        "seed",
+        "best_epoch",
+        "best_val_loss",
+        "model_state_dict"
+      ],
+      "has_state_dict": true
+    },
+    {
+      "model_id": "wm_n2_gru_s101_huber_11e827",
+      "arch": "wm_n2_gru",
+      "top_keys": [
+        "schema_version",
+        "arch",
+        "input_dim",
+        "hidden_dim",
+        "horizons",
+        "context_len",
+        "residual",
+        "loss_type",
+        "seed",
+        "best_epoch",
+        "best_val_loss",
+        "model_state_dict"
+      ],
+      "has_state_dict": true
+    },
+    {
+      "model_id": "wm_n3_gru_attention_s101_huber_b4775d",
+      "arch": "wm_n3_gru_attention",
+      "top_keys": [
+        "schema_version",
+        "arch",
+        "input_dim",
+        "hidden_dim",
+        "horizons",
+        "context_len",
+        "residual",
+        "loss_type",
+        "seed",
+        "best_epoch",
+        "best_val_loss",
+        "model_state_dict"
+      ],
+      "has_state_dict": true
+    },
+    {
+      "model_id": "wm_n4_lstm_s101_huber_ff73de",
+      "arch": "wm_n4_lstm",
+      "top_keys": [
+        "schema_version",
+        "arch",
+        "input_dim",
+        "hidden_dim",
+        "horizons",
+        "context_len",
+        "residual",
+        "loss_type",
+        "seed",
+        "best_epoch",
+        "best_val_loss",
+        "model_state_dict"
+      ],
+      "has_state_dict": true
+    },
+    {
+      "model_id": "wm_n5_causal_tcn_s101_huber_a8413f",
+      "arch": "wm_n5_causal_tcn",
+      "top_keys": [
+        "schema_version",
+        "arch",
+        "input_dim",
+        "hidden_dim",
+        "horizons",
+        "context_len",
+        "residual",
+        "loss_type",
+        "seed",
+        "best_epoch",
+        "best_val_loss",
+        "model_state_dict"
+      ],
+      "has_state_dict": true
+    },
+    {
+      "model_id": "wm_n6_compact_transformer_s101_huber_25e6d3",
+      "arch": "wm_n6_compact_transformer",
+      "top_keys": [
+        "schema_version",
+        "arch",
+        "input_dim",
+        "hidden_dim",
+        "horizons",
+        "context_len",
+        "residual",
+        "loss_type",
+        "seed",
+        "best_epoch",
+        "best_val_loss",
+        "model_state_dict"
+      ],
+      "has_state_dict": true
+    }
+  ],
+  "all_63_pt_weights_only_load_ok": true,
+  "pt_ok": 63,
+  "pt_fail": 0,
+  "joblib_count": 5
+}

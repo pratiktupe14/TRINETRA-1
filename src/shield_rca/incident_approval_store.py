@@ -29,7 +29,8 @@ from .cyberheal_db import CyberHealDatabase, compute_dedup_key
 logger = logging.getLogger(__name__)
 
 ARTIFACTS_DIR = Path("artifacts/incidents")
-ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+# Note: directory creation is deferred until IncidentApprovalStore.__init__ so
+# importing this module never creates artifacts/ inside read-only install dirs.
 
 
 class ApprovalStatus(str, Enum):

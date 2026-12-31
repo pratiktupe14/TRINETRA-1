@@ -109,6 +109,18 @@ class ManagedBackend:
         env["TRINETRA_HOME"] = str(self.paths.app_root)
         env["TRINETRA_DATA_ROOT"] = str(self.paths.data_root)
         env["TRINETRA_LOCAL_AUTH_TOKEN"] = self._session_token
+        # Isolate ALL backend SQLite / JSON / state / token paths inside writable per-user data_root
+        # (never inside PyInstaller _internal/ or installation directory!).
+        db_dir = self.paths.subdir("databases")
+        cfg_dir_user = self.paths.subdir("config")
+        tmp_dir = self.paths.subdir("temp")
+        env["TRINETRA_DB_PATH"] = str(db_dir / "cyberheal_desktop.db")
+        env["TRINETRA_LEGACY_DB_PATH"] = str(db_dir / "cyberheal_desktop.db")
+        env["TRINETRA_INCIDENT_STORE_JSON"] = str(db_dir / "incident_store.json")
+        env["TRINETRA_SHADOW_DB_PATH"] = str(db_dir / "shadow_telemetry.db")
+        env["TRINETRA_RLM_PATH"] = str(db_dir / "learning_records.jsonl")
+        env["TRINETRA_PIPELINE_STATE_PATH"] = str(tmp_dir / "pipeline_state.json")
+        env["TRINETRA_OPERATOR_TOKEN_PATH"] = str(cfg_dir_user / ".trinetra_operator_token")
         if self.paths.dataset_root:
             env["TRINETRA_DATASET_ROOT"] = str(self.paths.dataset_root)
         if self.paths.model_root:

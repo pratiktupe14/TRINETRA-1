@@ -79,6 +79,7 @@ hiddenimports = [
     "shield_rca.v3.desktop.first_run",
     "shield_rca.v3.desktop.single_instance",
     "shield_rca.v3.desktop.universal_viewer_bridge",
+    "shield_rca.v3.desktop.offline_ai_pack",
     "shield_rca.v3.network_intelligence.universal_viewer",
     "reportlab.graphics",
     "openpyxl",

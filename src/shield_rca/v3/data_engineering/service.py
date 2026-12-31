@@ -7,8 +7,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-import duckdb
-
 from shield_rca.v3.data_engineering.adapters import DATASET_ADAPTERS
 from shield_rca.v3.data_engineering.schemas import list_schemas
 
@@ -31,6 +29,8 @@ def scan_processed_parquet(processed_root: Path) -> list[dict[str, Any]]:
 
 def query_parquet_summary_duckdb(parquet_path: Path, *, memory_limit: str = "256MB", threads: int = 2) -> dict[str, Any]:
     """Bounded read-only DuckDB analytical summary over an approved Parquet file (NO arbitrary SQL)."""
+    import duckdb
+
     t0 = time.perf_counter_ns()
     con = duckdb.connect(":memory:")
     try:

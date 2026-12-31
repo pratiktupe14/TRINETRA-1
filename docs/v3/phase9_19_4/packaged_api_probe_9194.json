@@ -1,0 +1,146 @@
+{
+  "boot_ms": 11656.0,
+  "openapi_paths": 680,
+  "openapi_ops": 692,
+  "domain_probes": [
+    {
+      "domain": "01 Command Centre",
+      "endpoint": "/health",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "02 Security Operations",
+      "endpoint": "/api/v1/dashboard/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "03 Threat Intelligence",
+      "endpoint": "/api/v3/threat-intelligence/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "04 Vulnerability Management",
+      "endpoint": "/api/v3/vulnerabilities/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "05 Endpoint Security",
+      "endpoint": "/api/v3/endpoint-intelligence/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "06 Network Security",
+      "endpoint": "/api/v3/network-intelligence/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "07 Identity Security",
+      "endpoint": "/api/v3/identity-intelligence/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "08 Detection Engineering",
+      "endpoint": "/api/v3/detection/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "09 AI Intelligence",
+      "endpoint": "/api/v3/anomaly-intelligence/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "10 CyberHeal",
+      "endpoint": "/api/v3/cyberheal-orchestration/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "11 Digital Twin",
+      "endpoint": "/api/v3/digital-twin/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "12 Research & ML (AI Pack)",
+      "endpoint": "/api/v3/model-governance/ai-pack/status",
+      "http_status": 200,
+      "ok": true,
+      "detail": "MODEL_PACK_UNAVAILABLE"
+    },
+    {
+      "domain": "13 Data Management",
+      "endpoint": "/api/v3/data-engineering/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "14 Validation Lab",
+      "endpoint": "/api/v3/validation-lab/overview",
+      "http_status": 200,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "domain": "15 Administration (UV formats)",
+      "endpoint": "/api/v3/network-intelligence/viewer/formats",
+      "http_status": 200,
+      "ok": true,
+      "detail": "in=0 out=0"
+    }
+  ],
+  "auth_401_enforced": true,
+  "token_leaked_in_health": false,
+  "universal_viewer_formats": {
+    "view_and_parse": [
+      "csv",
+      "tsv",
+      "json",
+      "jsonl",
+      "xlsx",
+      "parquet",
+      "txt",
+      "log"
+    ],
+    "export": {
+      "csv": "AVAILABLE",
+      "json": "AVAILABLE",
+      "jsonl": "AVAILABLE",
+      "tsv": "AVAILABLE",
+      "parquet": "AVAILABLE",
+      "xlsx": "AVAILABLE",
+      "html": "AVAILABLE",
+      "txt": "AVAILABLE",
+      "md": "AVAILABLE",
+      "yaml": "AVAILABLE",
+      "ods": "DEPENDENCY_MISSING",
+      "pdf": "AVAILABLE"
+    },
+    "pdf_note": "ReportLab PDF exporter active with Nirmala.ttc Unicode font & landscape support.",
+    "formula_injection_protection": true,
+    "html_xss_escaping": true,
+    "macro_files_rejected": true,
+    "junction_symlink_blocked": true,
+    "max_upload_bytes": 26214400
+  }
+}

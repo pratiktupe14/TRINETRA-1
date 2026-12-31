@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import polars as pl
-
 
 def assess_parquet_quality(parquet_path: Path) -> dict[str, Any]:
     """Compute row/col counts, null stats, and duplicate count lazily using Polars."""
+    import polars as pl
+
     lf = pl.scan_parquet(parquet_path)
     df = lf.collect()
     n_rows = df.height
@@ -29,6 +29,8 @@ def assess_parquet_quality(parquet_path: Path) -> dict[str, Any]:
 
 
 def prepare_lazy_summary(parquet_path: Path, group_col: str) -> list[dict[str, Any]]:
+    import polars as pl
+
     lf = pl.scan_parquet(parquet_path)
     res = lf.group_by(group_col).len().sort("len", descending=True).limit(20).collect()
     return res.to_dicts()

@@ -1,0 +1,80 @@
+[
+  {
+    "scenario": "missing_app_config",
+    "classification": "CONTROLLED_FIXTURE",
+    "identified": true,
+    "identify_ms": 0.165,
+    "advisory_ms": 0.001,
+    "approve_ms": 0.0,
+    "recover_ms": 0.454,
+    "verify_ms": 2.749,
+    "rollback_ms": 0.0,
+    "outcome": "RECOVERED_VERIFIED",
+    "evidence_complete": true
+  },
+  {
+    "scenario": "invalid_json_config",
+    "classification": "CONTROLLED_FIXTURE",
+    "identified": true,
+    "identify_ms": 4.323,
+    "advisory_ms": 0.0,
+    "approve_ms": 0.0,
+    "recover_ms": 1.333,
+    "verify_ms": 2.064,
+    "rollback_ms": 0.0,
+    "outcome": "RECOVERED_VERIFIED",
+    "evidence_complete": true
+  },
+  {
+    "scenario": "missing_fixture_file",
+    "classification": "CONTROLLED_FIXTURE",
+    "identified": true,
+    "identify_ms": 0.142,
+    "advisory_ms": 0.001,
+    "approve_ms": 0.0,
+    "recover_ms": 0.738,
+    "verify_ms": 5.628,
+    "rollback_ms": 0.0,
+    "outcome": "RECOVERED_VERIFIED",
+    "evidence_complete": true
+  },
+  {
+    "scenario": "corrupted_sqlite_backup_restore",
+    "classification": "CONTROLLED_FIXTURE",
+    "identified": true,
+    "identify_ms": 2.99,
+    "advisory_ms": 0.001,
+    "approve_ms": 0.0,
+    "recover_ms": 0.727,
+    "verify_ms": 3.324,
+    "rollback_ms": 0.0,
+    "outcome": "RECOVERED_VERIFIED",
+    "evidence_complete": true
+  },
+  {
+    "scenario": "corrupted_config_copy",
+    "classification": "CONTROLLED_FIXTURE",
+    "identified": true,
+    "identify_ms": 14.049,
+    "advisory_ms": 0.001,
+    "approve_ms": 0.0,
+    "recover_ms": 0.756,
+    "verify_ms": 11.22,
+    "rollback_ms": 0.0,
+    "outcome": "RECOVERED_VERIFIED",
+    "evidence_complete": true
+  },
+  {
+    "scenario": "rollback_after_failed_verification",
+    "classification": "CONTROLLED_FIXTURE",
+    "identified": true,
+    "identify_ms": 0.001,
+    "advisory_ms": 0.001,
+    "approve_ms": 0.0,
+    "recover_ms": 0.371,
+    "verify_ms": 14.063,
+    "rollback_ms": 13.201,
+    "outcome": "ROLLED_BACK_VERIFIED",
+    "evidence_complete": true
+  }
+]

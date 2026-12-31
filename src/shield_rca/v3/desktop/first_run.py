@@ -54,6 +54,13 @@ def discover_runtime_capabilities(paths: PortablePaths) -> dict[str, Any]:
         if default_wm.exists():
             mdl_status = "AVAILABLE_LOCAL_DEV"
 
+    ai_pack_status = "MODEL_PACK_UNAVAILABLE"
+    try:
+        from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+        ai_pack_status = OfflineAIPackManager(paths).get_status().get("status", "MODEL_PACK_UNAVAILABLE")
+    except Exception:
+        ai_pack_status = "MODEL_PACK_UNAVAILABLE"
+
     return {
         "edition": "RESEARCH_PREVIEW",
         "safe_mode": True,
@@ -61,6 +68,7 @@ def discover_runtime_capabilities(paths: PortablePaths) -> dict[str, Any]:
         "gpu_status": "OPTIONAL_DISABLED_CPU_MODE",
         "dataset_status": ds_status,
         "model_status": mdl_status,
+        "ai_pack_status": ai_pack_status,
         "modules": mods,
         "data_root_free_mb": paths.disk_free_mb("data_root"),
     }

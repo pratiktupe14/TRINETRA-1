@@ -1,0 +1,180 @@
+{
+  "version": {
+    "args": [
+      "--version-json"
+    ],
+    "rc": 0,
+    "wall_ms": 58330.6,
+    "stdout": "{\n  \"name\": \"TRINETRA\",\n  \"version\": \"3.0.0-research-preview\",\n  \"frozen\": true,\n  \"desktop_architecture\": \"EDGE_APP_MODE\",\n  \"signing_status\": \"UNSIGNED_RESEARCH_PREVIEW\"\n}",
+    "stderr": ""
+  },
+  "about": {
+    "rc": 0,
+    "wall_ms": 19460.0,
+    "parsed": {
+      "name": "TRINETRA",
+      "version": "3.0.0-research-preview",
+      "edition": "Research Preview (UNSIGNED_RESEARCH_PREVIEW)",
+      "frozen": true,
+      "bundle_root": "D:\\TRINETRA\\releases\\v3\\phase9_19_4\\dist\\TRINETRA-Core\\_internal",
+      "safe_mode": true,
+      "host_remediation": "HOST_DISABLED",
+      "desktop_architecture": "EDGE_APP_MODE",
+      "desktop_shell": "Microsoft Edge App Mode (msedge.exe --app=)",
+      "embedded_webview2_active": false,
+      "tauri_native_shell_status": "SCAFFOLD_ONLY_RUST_MISSING",
+      "paths": {
+        "mode": "development",
+        "app_root": "D:\\TRINETRA\\releases\\v3\\phase9_19_4\\dist\\TRINETRA-Core\\_internal",
+        "data_root": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test",
+        "dataset_root": null,
+        "model_root": null,
+        "has_d_drive_dependency": false,
+        "subdirs": {
+          "config": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\config",
+          "databases": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\databases",
+          "models": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\models",
+          "datasets": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\datasets",
+          "processed": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\processed",
+          "logs": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\logs",
+          "reports": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\reports",
+          "exports": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\exports",
+          "backups": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\backups",
+          "cache": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\cache",
+          "temp": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test\\temp"
+        },
+        "data_root_free_mb": 101052.47
+      },
+      "capabilities": {
+        "edition": "RESEARCH_PREVIEW",
+        "safe_mode": true,
+        "host_remediation": "HOST_DISABLED",
+        "gpu_status": "OPTIONAL_DISABLED_CPU_MODE",
+        "dataset_status": "UNCONFIGURED",
+        "model_status": "MODEL_UNAVAILABLE",
+        "ai_pack_status": "MODEL_PACK_UNAVAILABLE",
+        "modules": {
+          "duckdb": "AVAILABLE",
+          "polars": "AVAILABLE",
+          "pyarrow": "AVAILABLE",
+          "openpyxl": "AVAILABLE",
+          "reportlab": "AVAILABLE",
+          "yaml": "AVAILABLE",
+          "sigma": "AVAILABLE",
+          "yara": "AVAILABLE",
+          "torch": "AVAILABLE",
+          "sklearn": "AVAILABLE"
+        },
+        "data_root_free_mb": 101052.47
+      }
+    }
+  },
+  "smoke": {
+    "rc": 0,
+    "wall_ms": 19880.4,
+    "parsed": {
+      "status": "SMOKE_OK",
+      "version": "3.0.0-research-preview",
+      "frozen": true,
+      "desktop_architecture": "EDGE_APP_MODE",
+      "mode": "installed",
+      "bundle_root": "D:\\TRINETRA\\releases\\v3\\phase9_19_4\\dist\\TRINETRA-Core\\_internal",
+      "data_root": "D:\\TRINETRA\\tmp\\p9194_exe_data \u0938\u0941\u0930\u0915\u094d\u0937\u093e test",
+      "ui_url": "http://127.0.0.1:49483/",
+      "edge_webview_host": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "db_initialized": true,
+      "config_initialized": true,
+      "elapsed_ms": 178.5
+    }
+  },
+  "backend_runs": [
+    {
+      "label": "cold_1",
+      "rc": 0,
+      "wall_ms": 36668.0,
+      "stderr": "",
+      "result": {
+        "status": "SMOKE_WITH_BACKEND_OK",
+        "version": "3.0.0-research-preview",
+        "frozen": true,
+        "desktop_architecture": "EDGE_APP_MODE",
+        "backend_startup_ms": 15292.6,
+        "backend_port": 49486,
+        "health_ok": true,
+        "health_status": "ok",
+        "ui_ok": true,
+        "desktop_config_ok": true,
+        "token_exposed_in_diagnostics": false,
+        "elapsed_ms": 15409.5,
+        "startup_profile": {
+          "frozen": true,
+          "port": 49486,
+          "import_uvicorn_ms": 278.5,
+          "import_api_main_ms": 6745.7,
+          "heavy_modules_loaded_at_boot": {
+            "torch": true,
+            "sklearn": true,
+            "pandas": true,
+            "duckdb": true,
+            "polars": true,
+            "pyarrow": true,
+            "scipy": true
+          },
+          "route_count": 50,
+          "worker_pre_serve_ms": 7024.8
+        }
+      }
+    },
+    {
+      "label": "warm_2",
+      "rc": 1,
+      "wall_ms": 51326.0,
+      "stderr": "Traceback (most recent call last):\n  File \"desktop_app.py\", line 318, in <module>\n  File \"desktop_app.py\", line 249, in main\n  File \"shield_rca\\v3\\desktop\\backend_manager.py\", line 193, in start\nRuntimeError: Backend exited prematurely with code 1",
+      "result": {}
+    },
+    {
+      "label": "warm_3",
+      "rc": 0,
+      "wall_ms": 56110.3,
+      "stderr": "",
+      "result": {
+        "status": "SMOKE_WITH_BACKEND_OK",
+        "version": "3.0.0-research-preview",
+        "frozen": true,
+        "desktop_architecture": "EDGE_APP_MODE",
+        "backend_startup_ms": 31928.4,
+        "backend_port": 65155,
+        "health_ok": true,
+        "health_status": "ok",
+        "ui_ok": true,
+        "desktop_config_ok": true,
+        "token_exposed_in_diagnostics": false,
+        "elapsed_ms": 32417.4,
+        "startup_profile": {
+          "frozen": true,
+          "port": 65155,
+          "import_uvicorn_ms": 424.2,
+          "import_api_main_ms": 15585.4,
+          "heavy_modules_loaded_at_boot": {
+            "torch": true,
+            "sklearn": true,
+            "pandas": true,
+            "duckdb": true,
+            "polars": true,
+            "pyarrow": true,
+            "scipy": true
+          },
+          "route_count": 50,
+          "worker_pre_serve_ms": 16011.1
+        }
+      }
+    }
+  ],
+  "internal_artifacts_created": true,
+  "data_root_db_files": [
+    "databases\\blockchain.json",
+    "databases\\cyberheal_desktop.db",
+    "databases\\shadow_telemetry.db",
+    "databases\\trinetra_desktop_state.sqlite"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "exe_path": "D:\\TRINETRA\\releases\\v3\\phase9_19_4\\dist\\TRINETRA-Core\\TRINETRA.exe",
+  "exe_size_bytes": 71538582,
+  "exe_size_mb": 68.22,
+  "exe_sha256": "ef69833fac2f15eae732ece59b74c9842e4c52146a6a6242b215bc4bbc3ec5a9",
+  "total_files": 5377,
+  "total_bytes": 1404204109,
+  "total_mb": 1339.15,
+  "forbidden_hits_count": 0,
+  "forbidden_hits": [],
+  "required_checks": {
+    "dist/index.html": true,
+    "assets/trinetra_icon.ico": true,
+    "licenses/THIRD_PARTY_NOTICES.md": true,
+    "licenses/sbom_cyclonedx.json": true,
+    "version.json": true,
+    "google_fonts_removed_from_packaged_html": true
+  },
+  "package_flags": {
+    "certifi_included": true,
+    "orjson_included": true,
+    "sigma_or_pysigma_included": false,
+    "yaml_included": true,
+    "reportlab_included": false,
+    "openpyxl_included": false,
+    "pyarrow_included": true,
+    "scapy_excluded": true,
+    "psycopg_excluded": true,
+    "psycopg2_excluded": true
+  },
+  "top_10_internal_dirs_mb": [
+    [
+      "torch",
+      365.14
+    ],
+    [
+      "_polars_runtime_32",
+      155.88
+    ],
+    [
+      "pyarrow",
+      84.74
+    ],
+    [
+      "scipy",
+      51.17
+    ],
+    [
+      "numpy.libs",
+      20.09
+    ],
+    [
+      "scipy.libs",
+      19.32
+    ],
+    [
+      "matplotlib",
+      13.72
+    ],
+    [
+      "PIL",
+      12.89
+    ],
+    [
+      "sklearn",
+      12.51
+    ],
+    [
+      "pandas",
+      12.49
+    ]
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "formats_meta": {
+    "view_and_parse": [
+      "csv",
+      "tsv",
+      "json",
+      "jsonl",
+      "xlsx",
+      "parquet",
+      "txt",
+      "log"
+    ],
+    "export": {
+      "csv": "AVAILABLE",
+      "json": "AVAILABLE",
+      "jsonl": "AVAILABLE",
+      "tsv": "AVAILABLE",
+      "parquet": "AVAILABLE",
+      "xlsx": "AVAILABLE",
+      "html": "AVAILABLE",
+      "txt": "AVAILABLE",
+      "md": "AVAILABLE",
+      "yaml": "AVAILABLE",
+      "ods": "DEPENDENCY_MISSING",
+      "pdf": "AVAILABLE"
+    },
+    "pdf_note": "ReportLab PDF exporter active with Nirmala.ttc Unicode font & landscape support.",
+    "formula_injection_protection": true,
+    "html_xss_escaping": true,
+    "macro_files_rejected": true,
+    "junction_symlink_blocked": true,
+    "max_upload_bytes": 26214400
+  },
+  "results": [
+    {
+      "format": "csv",
+      "status": "OK",
+      "size_bytes": 217,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "tsv",
+      "status": "OK",
+      "size_bytes": 217,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "json",
+      "status": "OK",
+      "size_bytes": 370,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "jsonl",
+      "status": "OK",
+      "size_bytes": 301,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "xlsx",
+      "status": "OK",
+      "size_bytes": 5081,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "parquet",
+      "status": "OK",
+      "size_bytes": 1816,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "txt",
+      "status": "OK",
+      "size_bytes": 301,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "html",
+      "status": "OK",
+      "size_bytes": 976,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "pdf",
+      "status": "OK",
+      "size_bytes": 26322,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "md",
+      "status": "OK",
+      "size_bytes": 311,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    },
+    {
+      "format": "yaml",
+      "status": "OK",
+      "size_bytes": 289,
+      "sha256": "",
+      "unicode_hindi_marathi_ok": true,
+      "redacted_ok": true,
+      "formula_safe": true,
+      "leading_zero_ok": true
+    }
+  ]
+}

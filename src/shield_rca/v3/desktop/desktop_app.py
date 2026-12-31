@@ -119,14 +119,32 @@ def build_about_payload() -> dict[str, Any]:
 
 def _run_backend_worker(port: int) -> int:
     """Explicit backend worker entrypoint (runs inside frozen TRINETRA.exe without recursive GUI!)."""
+    t_worker = time.perf_counter()
+    prof_path = os.environ.get("TRINETRA_STARTUP_PROFILE_PATH", "").strip()
+    stages: dict[str, Any] = {"frozen": bool(getattr(sys, "frozen", False)), "port": int(port)}
     bundle_root = get_bundle_root()
     if not getattr(sys, "frozen", False):
         for sub in ("src", "configs"):
             p = str(bundle_root / sub)
             if p not in sys.path:
                 sys.path.insert(0, p)
+    t0 = time.perf_counter()
     import uvicorn
+    stages["import_uvicorn_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+    t0 = time.perf_counter()
     from api.main import app as fastapi_app
+    stages["import_api_main_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+    stages["heavy_modules_loaded_at_boot"] = {
+        m: (m in sys.modules) for m in ("torch", "sklearn", "pandas", "duckdb", "polars", "pyarrow", "scipy")
+    }
+    stages["route_count"] = len(getattr(fastapi_app, "routes", []))
+    stages["worker_pre_serve_ms"] = round((time.perf_counter() - t_worker) * 1000, 1)
+    if prof_path:
+        try:
+            Path(prof_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(prof_path).write_text(json.dumps(stages, indent=2), encoding="utf-8")
+        except Exception:
+            pass
 
     uvicorn.run(fastapi_app, host="127.0.0.1", port=int(port), log_level="warning")
     return 0
@@ -137,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode", default="installed", choices=["development", "portable", "installed", "test", "research"])
     ap.add_argument("--smoke-test", action="store_true", help="Run initialization/shutdown check without opening GUI")
     ap.add_argument("--smoke-with-backend", action="store_true", help="Also boot managed backend sidecar, check /health, stop cleanly")
+    ap.add_argument("--profile-startup", action="store_true", help="Include detailed backend startup timing breakdown in smoke output")
     ap.add_argument("--about-json", action="store_true", help="Print About & Diagnostics JSON and exit")
     ap.add_argument("--version-json", action="store_true", help="Print version/architecture JSON and exit")
     ap.add_argument("--run-backend", action="store_true", help="Internal worker: run loopback FastAPI server")
@@ -216,6 +235,11 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(result, indent=2))
             return 0
 
+        prof_file = paths.subdir("temp") / "startup_profile.json"
+        if args.profile_startup:
+            os.environ["TRINETRA_STARTUP_PROFILE_PATH"] = str(prof_file)
+            if prof_file.exists():
+                prof_file.unlink()
         backend = ManagedBackend(
             paths=paths,
             allowed_origin=f"http://127.0.0.1:{ui_port}",
@@ -252,6 +276,11 @@ def main(argv: list[str] | None = None) -> int:
                 "token_exposed_in_diagnostics": be_diag["token_exposed_in_diagnostics"],
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
             }
+            if args.profile_startup and prof_file.exists():
+                try:
+                    result["startup_profile"] = json.loads(prof_file.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
             print(json.dumps(result, indent=2))
             return 0 if result["status"] == "SMOKE_WITH_BACKEND_OK" else 1
 

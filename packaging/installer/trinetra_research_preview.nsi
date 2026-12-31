@@ -12,8 +12,12 @@
 !define APP_EXE "TRINETRA.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TRINETRA_v3_Research_Preview"
 
+!ifndef STAGE_DIR
+  !define STAGE_DIR "D:\TRINETRA\releases\v3\phase9_19_4"
+!endif
+
 Name "${APP_NAME} ${APP_VERSION}"
-OutFile "D:\TRINETRA\releases\v3\phase9_19_3_1\TRINETRA-3.0.0-research-preview-x64-Setup.exe"
+OutFile "${STAGE_DIR}\TRINETRA-3.0.0-research-preview-x64-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\TRINETRA"
 InstallDirRegKey HKCU "${UNINSTALL_KEY}" "InstallLocation"
 RequestExecutionLevel user
@@ -36,7 +40,7 @@ Unicode true
 Section "TRINETRA Core (Research Preview)" SecCore
   SectionIn RO
   SetOutPath "$INSTDIR"
-  File /r "D:\TRINETRA\releases\v3\phase9_19_3_1\dist\TRINETRA-Core\*.*"
+  File /r "${STAGE_DIR}\dist\TRINETRA-Core\*.*"
 
   CreateDirectory "$SMPROGRAMS\${APP_NAME}"
   CreateShortcut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\_internal\assets\trinetra_icon.ico"

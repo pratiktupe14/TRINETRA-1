@@ -222,3 +222,50 @@ async def mlg_export(fmt: str, request: Request):
     if res.get("status") != "OK":
         raise HTTPException(status_code=500, detail=res)
     return FileResponse(path=str(out_path), filename=out_path.name)
+
+
+# --- Phase 9.19.4: Optional Offline AI Model Pack Management ---
+
+class AIPackPathReq(BaseModel):
+    pack_dir: str
+
+
+@v3_mlg_router.get("/ai-pack/status")
+def mlg_ai_pack_status():
+    from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+    return OfflineAIPackManager().get_status()
+
+
+@v3_mlg_router.post("/ai-pack/validate")
+def mlg_ai_pack_validate(body: AIPackPathReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+    return OfflineAIPackManager().validate_pack(body.pack_dir)
+
+
+@v3_mlg_router.post("/ai-pack/register")
+def mlg_ai_pack_register(body: AIPackPathReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+    res = OfflineAIPackManager().register_pack(body.pack_dir)
+    if res.get("status") != "REGISTERED":
+        raise HTTPException(status_code=400, detail=res)
+    return res
+
+
+@v3_mlg_router.post("/ai-pack/rollback")
+def mlg_ai_pack_rollback(request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+    return OfflineAIPackManager().rollback_registration()
+
+
+@v3_mlg_router.delete("/ai-pack")
+def mlg_ai_pack_unregister(request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+    return OfflineAIPackManager().unregister_pack(remove_files=False)
