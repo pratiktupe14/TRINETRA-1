@@ -347,3 +347,50 @@ def rollback_migration(
             shutil.copy2(bp, tp)
             restored += 1
     return {"status": "ROLLED_BACK", "restored": restored, "removed": removed}
+
+
+def get_default_dataset_root(dev_fallback: str | Path = r"D:\TRINETRA\dataset") -> Path:
+    """Resolve optional dataset root without requiring a developer D: drive.
+
+    Precedence:
+    1. `TRINETRA_DATASET_ROOT` environment variable
+    2. Developer path ONLY when not in `installed`/`portable` mode and the path exists
+    3. Writable per-user `<data_root>/datasets`
+    """
+    env = os.environ.get("TRINETRA_DATASET_ROOT", "").strip()
+    if env:
+        return Path(env).expanduser()
+    mode = os.environ.get("TRINETRA_MODE", "development").strip().lower()
+    if mode not in ("installed", "portable"):
+        cand = Path(dev_fallback)
+        if cand.exists():
+            return cand
+    return resolve_default_user_data_root(mode=mode if mode in VALID_RUNTIME_MODES else "installed") / "datasets"
+
+
+def get_default_export_root(subdir: str = "", *, dev_fallback: str | Path | None = None) -> Path:
+    """Resolve writable export root inside the per-user data directory (or explicit env override)."""
+    env = os.environ.get("TRINETRA_EXPORT_ROOT", "").strip()
+    if env:
+        base = Path(env).expanduser()
+    else:
+        mode = os.environ.get("TRINETRA_MODE", "installed").strip().lower()
+        if mode not in VALID_RUNTIME_MODES:
+            mode = "installed"
+        base = resolve_default_user_data_root(mode=mode) / "exports"
+    return (base / subdir) if subdir else base
+
+
+def get_default_research_root(subdir: str = "", *, dev_fallback: str | Path = r"D:\TRINETRA\research\v3") -> Path:
+    """Resolve optional research artifacts root without requiring a developer D: drive."""
+    env = os.environ.get("TRINETRA_RESEARCH_ROOT", "").strip()
+    if env:
+        base = Path(env).expanduser()
+    else:
+        mode = os.environ.get("TRINETRA_MODE", "development").strip().lower()
+        cand = Path(dev_fallback)
+        if mode not in ("installed", "portable") and cand.exists():
+            base = cand
+        else:
+            base = resolve_default_user_data_root(mode=mode if mode in VALID_RUNTIME_MODES else "installed") / "research"
+    return (base / subdir) if subdir else base

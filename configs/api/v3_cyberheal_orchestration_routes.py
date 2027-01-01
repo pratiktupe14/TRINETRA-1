@@ -77,7 +77,7 @@ async def cho_export(fmt: str, request: Request):
         for w in _svc().get_workflows()
     ]
     ov = os.getenv("TRINETRA_CHO_EXPORT_DIR", "").strip()
-    export_root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_10\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; export_root = Path(ov) if ov else get_default_export_root("phase9_10")
     export_root.mkdir(parents=True, exist_ok=True)
     out_path = export_root / f"cyberheal_orchestration_s01_s30.{f}"
     res = export_rows(

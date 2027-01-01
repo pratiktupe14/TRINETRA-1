@@ -7,9 +7,10 @@ from pathlib import Path
 
 SCHEMA_VERSION = "igv-v3.16"
 
-DEFAULT_IGV_DATA_ROOT = Path(r"D:\TRINETRA\dataset\12_processed\identity_governance")
+from shield_rca.v3.core.portable_paths import get_default_dataset_root, get_default_research_root
+DEFAULT_IGV_DATA_ROOT = get_default_dataset_root() / "12_processed" / "identity_governance"
 DEFAULT_IGV_DB_PATH = DEFAULT_IGV_DATA_ROOT / "trinetra_igv_v3.sqlite"
-IGV_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_16")
+IGV_RESEARCH_ROOT = get_default_research_root("phase9_16")
 
 # Immutable safety flags
 SAFE_MODE = True

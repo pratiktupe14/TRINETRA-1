@@ -33,7 +33,7 @@ def _dataset_root() -> Path | None:
     if env:
         p = Path(env)
         return p if p.exists() else None
-    default = Path(r"D:\TRINETRA\dataset")
+    from shield_rca.v3.core.portable_paths import get_default_dataset_root; default = get_default_dataset_root()
     return default if default.exists() else None
 
 

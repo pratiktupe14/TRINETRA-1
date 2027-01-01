@@ -1,0 +1,4 @@
+# Phase 9.19.8 — 15 Database Logical Integrity & `UP10`/`UP12` Root Cause
+
+- **Resolved mystery from Phase 9.19.7:** In Phase 9.19.7, `UP04` verified raw DB SHA match immediately after upgrade; `UP08` then ran `--smoke-test`, initializing SQLite schema/WAL metadata (`EXPECTED_SCHEMA_INITIALIZATION`), changing the raw file SHA before `UP10`/`UP12` re-compared against the pre-smoke hash.
+- **Phase 9.19.8 dual-measurement proof (`16_UPGRADE_ROLLBACK_RESULTS.csv`):** **`8/8` PASS** — `UP04` raw **AND** logical MATCH (`rows=3, ic=ok`); `UP05` smoke test classified `EXPECTED_SCHEMA_INITIALIZATION` with **100% logical row-hash preservation**; `UP06` rollback `raw_eq_post_smoke=True` AND logical MATCH; `UP07` uninstall preserves DB & settings; `UP08` reinstall + smoke logical MATCH (`rows=3, ic=ok`).

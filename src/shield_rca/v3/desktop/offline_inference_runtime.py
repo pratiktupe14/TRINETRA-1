@@ -159,12 +159,26 @@ class OfflineInferenceRuntime:
             t0 = time.perf_counter()
             if arch_key in ("RIDGE_SAFE_JSON", "PCA_SAFE_JSON"):
                 payload = json.loads(model_path.read_text(encoding="utf-8"))
+                art_dim = int(payload["input_dim"])
+                man_dim = int(entry.get("input_dim", art_dim))
+                if art_dim != man_dim:
+                    raise ValueError(
+                        f"MODEL_INCOMPATIBLE: manifest input_dim={man_dim} mismatches artifact input_dim={art_dim} for '{model_id}'."
+                    )
+                art_fc = str(payload.get("feature_contract") or "").strip()
+                man_fc = str(entry.get("feature_contract") or "").strip()
+                if art_fc and man_fc and art_fc != man_fc:
+                    raise ValueError(
+                        f"MODEL_INCOMPATIBLE: manifest feature_contract={man_fc!r} mismatches artifact feature_contract={art_fc!r} for '{model_id}'."
+                    )
                 model_obj = {"kind": arch_key, "data": payload}
                 meta = {
                     "model_id": model_id,
                     "architecture": arch_key,
-                    "input_dim": int(payload["input_dim"]),
-                    "output_dim": int(payload.get("output_dim", payload["input_dim"])),
+                    "input_dim": art_dim,
+                    "output_dim": int(payload.get("output_dim", art_dim)),
+                    "feature_contract": man_fc or art_fc,
+                    "feature_names": payload.get("feature_names"),
                     "seq_len": 1,
                     "load_ms": round((time.perf_counter() - t0) * 1000, 2),
                     "device": "cpu",

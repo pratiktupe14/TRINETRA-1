@@ -8,10 +8,11 @@ from pathlib import Path
 SCHEMA_VERSION = "bdr-v3.13"
 
 # All disposable research storage strictly on D: (never operational cyberheal.db)
-DEFAULT_BDR_DATA_ROOT = Path(r"D:\TRINETRA\dataset\12_processed\backup_disaster_recovery")
+from shield_rca.v3.core.portable_paths import get_default_dataset_root, get_default_research_root
+DEFAULT_BDR_DATA_ROOT = get_default_dataset_root() / "12_processed" / "backup_disaster_recovery"
 DEFAULT_BDR_DB_PATH = DEFAULT_BDR_DATA_ROOT / "trinetra_bdr_v3.sqlite"
 DEFAULT_BDR_REPO_ROOT = DEFAULT_BDR_DATA_ROOT / "repositories"
-BACKUP_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_13")
+BACKUP_RESEARCH_ROOT = get_default_research_root("phase9_13")
 
 # Safety constants (immutable for Phase 9.13)
 SAFE_MODE = True

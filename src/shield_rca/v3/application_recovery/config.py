@@ -20,14 +20,19 @@ HOST_EXECUTION_ENABLED = False
 ACCOUNT_MUTATION_ENABLED = False
 PRODUCTION_REMEDIATION = False
 
-_DEV_DS = Path(r"D:\TRINETRA\dataset")
-_DATA_FALLBACK = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "TRINETRA"
-_DS_ROOT = Path(os.environ.get("TRINETRA_DATASET_ROOT") or (_DEV_DS if _DEV_DS.exists() else _DATA_FALLBACK / "datasets"))
-_DEV_TMP = Path(r"D:\TRINETRA\tmp")
-_TMP_ROOT = Path(os.environ.get("TRINETRA_TEMP_ROOT") or (_DEV_TMP if _DEV_TMP.exists() else Path(tempfile.gettempdir()) / "trinetra"))
-_DEV_RES = Path(r"D:\TRINETRA\research\v3")
-DEFAULT_DB_PATH = _DS_ROOT / "12_processed" / "application_recovery" / "trinetra_ar_v3.sqlite"
-DEFAULT_RESEARCH_ROOT = Path(os.environ.get("TRINETRA_RESEARCH_ROOT") or (_DEV_RES if _DEV_RES.exists() else _DATA_FALLBACK / "research")) / "phase9_12"
+from shield_rca.v3.core.portable_paths import (
+    get_default_dataset_root,
+    get_default_research_root,
+    resolve_default_user_data_root,
+)
+
+_MODE = os.environ.get("TRINETRA_MODE", "development").strip().lower()
+_USER_ROOT = resolve_default_user_data_root(mode=_MODE if _MODE in {"development", "portable", "installed", "test", "research"} else "installed")
+_DS_ROOT = get_default_dataset_root()
+_TMP_ROOT = Path(os.environ.get("TRINETRA_TEMP_ROOT") or (_USER_ROOT / "temp" if _MODE in {"installed", "portable"} else Path(tempfile.gettempdir()) / "trinetra"))
+_AR_DB_OVERRIDE = os.environ.get("TRINETRA_AR_DB_PATH", "").strip()
+DEFAULT_DB_PATH = Path(_AR_DB_OVERRIDE) if _AR_DB_OVERRIDE else (_USER_ROOT / "databases" / "application_recovery.db" if _MODE in {"installed", "portable"} else _DS_ROOT / "12_processed" / "application_recovery" / "trinetra_ar_v3.sqlite")
+DEFAULT_RESEARCH_ROOT = get_default_research_root("phase9_12")
 DEFAULT_FIXTURE_ROOT = _TMP_ROOT / "ar_fixtures"
 
 

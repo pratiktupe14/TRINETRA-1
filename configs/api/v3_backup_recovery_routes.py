@@ -171,7 +171,7 @@ async def bdr_export(fmt: str, request: Request, dataset: str = "experiments"):
     else:
         rows = svc.db.list_experiments()
     ov = os.getenv("TRINETRA_BDR_EXPORT_DIR", "").strip()
-    root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_13\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; root = Path(ov) if ov else get_default_export_root("phase9_13")
     root.mkdir(parents=True, exist_ok=True)
     out_path = root / f"bdr_{dataset}.{f}"
     res = export_rows(

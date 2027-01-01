@@ -85,7 +85,7 @@ async def pwm_neural_readiness():
 @v3_pwm_router.get("/phase9-9d/summary")
 async def pwm_99d_summary():
     import json
-    p = Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9D\manifests\phase9_9d_results.json")
+    from shield_rca.v3.core.portable_paths import get_default_research_root; p = get_default_research_root("phase9_9/phase9_9D/manifests/phase9_9d_results.json")
     if not p.exists():
         return {"status": "NOT_RUN", "gpu_used": False, "runs": []}
     d = json.loads(p.read_text(encoding="utf-8"))
@@ -106,7 +106,7 @@ async def pwm_99d_summary():
 @v3_pwm_router.get("/phase9-9d/runs")
 async def pwm_99d_runs():
     import json
-    p = Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9D\manifests\phase9_9d_results.json")
+    from shield_rca.v3.core.portable_paths import get_default_research_root; p = get_default_research_root("phase9_9/phase9_9D/manifests/phase9_9d_results.json")
     if not p.exists():
         return {"items": []}
     d = json.loads(p.read_text(encoding="utf-8"))
@@ -131,7 +131,7 @@ async def pwm_export_formats():
 
 def _load_99e_manifest() -> dict:
     ov = os.getenv("TRINETRA_PWM_99E_MANIFEST", "").strip()
-    p = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9E\manifests\phase9_9e_results.json")
+    from shield_rca.v3.core.portable_paths import get_default_research_root; p = Path(ov) if ov else get_default_research_root("phase9_9/phase9_9E/manifests/phase9_9e_results.json")
     if not p.exists():
         return {"status": "NOT_RUN", "phase": "9.9E"}
     return json.loads(p.read_text(encoding="utf-8"))
@@ -269,7 +269,7 @@ async def pwm_99e_export(fmt: str, request: Request):
             "remediation_authorized": False,
         })
     exp_ov = os.getenv("TRINETRA_PWM_99E_EXPORT_DIR", "").strip()
-    export_root = Path(exp_ov) if exp_ov else Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9E\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; export_root = Path(exp_ov) if exp_ov else get_default_export_root("phase9_9/phase9_9E")
     export_root.mkdir(parents=True, exist_ok=True)
     out_path = export_root / f"phase9_9e_early_warnings.{f}"
     res = export_rows(

@@ -7,10 +7,11 @@ from pathlib import Path
 
 SCHEMA_VERSION = "epr-v3.15"
 
-DEFAULT_EPR_DATA_ROOT = Path(r"D:\TRINETRA\dataset\12_processed\endpoint_protection")
+from shield_rca.v3.core.portable_paths import get_default_dataset_root, get_default_research_root
+DEFAULT_EPR_DATA_ROOT = get_default_dataset_root() / "12_processed" / "endpoint_protection"
 DEFAULT_EPR_DB_PATH = DEFAULT_EPR_DATA_ROOT / "trinetra_epr_v3.sqlite"
 DEFAULT_QUARANTINE_ROOT = DEFAULT_EPR_DATA_ROOT / "quarantine_fixtures"
-EPR_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_15")
+EPR_RESEARCH_ROOT = get_default_research_root("phase9_15")
 
 # Immutable safety invariants
 SAFE_MODE = True

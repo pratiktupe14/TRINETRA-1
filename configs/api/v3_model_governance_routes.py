@@ -103,9 +103,9 @@ async def mlg_hist_p99():
 async def mlg_p918_1():
     import json
     from pathlib import Path
-    mp = Path(r"D:\TRINETRA\research\v3\phase9_18_1\manifests\phase9_18_1_results.json")
-    rp = Path(r"D:\TRINETRA\research\v3\phase9_18_1\evaluation\rv01_rv60_results.json")
-    fp = Path(r"D:\TRINETRA\research\v3\phase9_18_1\figures\figures_catalog.json")
+    from shield_rca.v3.core.portable_paths import get_default_research_root; mp = get_default_research_root("phase9_18_1/manifests/phase9_18_1_results.json")
+    from shield_rca.v3.core.portable_paths import get_default_research_root; rp = get_default_research_root("phase9_18_1/evaluation/rv01_rv60_results.json")
+    from shield_rca.v3.core.portable_paths import get_default_research_root; fp = get_default_research_root("phase9_18_1/figures/figures_catalog.json")
     return {
         "manifest": json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {},
         "rv_counts": (json.loads(rp.read_text(encoding="utf-8")).get("counts", {}) if rp.exists() else {}),
@@ -206,7 +206,7 @@ async def mlg_export(fmt: str, request: Request):
     if f not in _ALLOWED_FMTS:
         raise HTTPException(status_code=400, detail=f"Unsupported export format: {fmt}")
     ov = os.getenv("TRINETRA_MLG_EXPORT_DIR", "").strip()
-    root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_18\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; root = Path(ov) if ov else get_default_export_root("phase9_18")
     root.mkdir(parents=True, exist_ok=True)
     out_path = root / f"mlg_ml01_ml80.{f}"
     res = export_rows(

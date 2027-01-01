@@ -89,7 +89,11 @@ async def ar_export(fmt: str, request: Request):
     if f not in _ALLOWED_FMTS:
         raise HTTPException(status_code=400, detail=f"Unsupported export format: {fmt}")
     ov = os.getenv("TRINETRA_AR_EXPORT_DIR", "").strip()
-    root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_12\exports")
+    if ov:
+        root = Path(ov)
+    else:
+        from shield_rca.v3.core.portable_paths import get_portable_paths
+        root = get_portable_paths().subdir("exports") / "application_recovery"
     root.mkdir(parents=True, exist_ok=True)
     out_path = root / f"application_recovery_ar01_ar40.{f}"
     res = export_rows(
@@ -195,8 +199,19 @@ def ar_reconciliation():
                         "stale_policy": "NO_STALE_FALLBACK_ON_ERROR",
                     },
                 }
-        # Never cache exceptions — let errors propagate cleanly to the caller
-        data = reconcile_ar01_ar40()
+        # Never cache exceptions — return structured offline/environment-safe availability error (DEF-9197-02)
+        try:
+            data = reconcile_ar01_ar40()
+        except Exception:
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "status": "UNAVAILABLE",
+                    "error_code": "RECOVERY_FIXTURE_UNAVAILABLE",
+                    "message": "Application recovery reconciliation fixtures are unavailable in this runtime environment.",
+                    "safe_mode": True,
+                },
+            )
         computed_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         done_mono = time.monotonic()
         with _AR_RECON_LOCK:

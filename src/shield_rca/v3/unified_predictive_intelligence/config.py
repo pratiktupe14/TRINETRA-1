@@ -19,8 +19,9 @@ HOST_EXECUTION_ENABLED = False
 ACCOUNT_MUTATION_ENABLED = False
 PRODUCTION_REMEDIATION = False
 
-DEFAULT_DB_PATH = Path(r"D:\TRINETRA\dataset\12_processed\unified_predictive_intelligence\trinetra_upi_v3.sqlite")
-DEFAULT_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9G")
+from shield_rca.v3.core.portable_paths import get_default_dataset_root, get_default_research_root
+DEFAULT_DB_PATH = get_default_dataset_root() / "12_processed" / "unified_predictive_intelligence" / "trinetra_upi_v3.sqlite"
+DEFAULT_RESEARCH_ROOT = get_default_research_root("phase9_9/phase9_9G")
 
 
 class ModelLifecycle(str, Enum):

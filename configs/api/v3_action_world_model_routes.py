@@ -101,7 +101,7 @@ async def acwm_export(fmt: str, request: Request):
         raise HTTPException(status_code=400, detail=f"Unsupported export format: {fmt}")
     rows = _svc().get_counterfactuals()
     ov = os.getenv("TRINETRA_ACWM_EXPORT_DIR", "").strip()
-    export_root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9F\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; export_root = Path(ov) if ov else get_default_export_root("phase9_9/phase9_9F")
     export_root.mkdir(parents=True, exist_ok=True)
     out_path = export_root / f"acwm_counterfactuals.{f}"
     res = export_rows(

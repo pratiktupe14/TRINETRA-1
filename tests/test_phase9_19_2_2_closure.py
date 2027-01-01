@@ -60,11 +60,15 @@ def test_def06_ar_reconciliation_cache_single_flight_invalidation_and_error(monk
     assert expired["cache_meta"]["cached"] is False
     assert expired["marker"] == 3
 
-    # 5. Failed refresh is NOT cached and never returns stale snapshot
+    # 5. Failed refresh is NOT cached, never returns stale snapshot, and surfaces sanitized HTTP 503 (DEF-9197-02)
+    from fastapi import HTTPException
+
     ar_routes.invalidate_ar_reconciliation_cache("test_err")
     fail_flag["on"] = True
-    with pytest.raises(RuntimeError, match="simulated refresh error"):
+    with pytest.raises(HTTPException) as exc_info:
         ar_routes.ar_reconciliation()
+    assert exc_info.value.status_code == 503
+    assert exc_info.value.detail["error_code"] == "RECOVERY_FIXTURE_UNAVAILABLE"
     assert ar_routes._AR_RECON_CACHE["data"] is None
     fail_flag["on"] = False
     recovered = ar_routes.ar_reconciliation()

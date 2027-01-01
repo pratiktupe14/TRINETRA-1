@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 SCHEMA_VERSION = "predictive-wm-v3.0"
-DEFAULT_MATERIALIZED_ROOT = r"D:\TRINETRA\phase6_2_materialized"
-DEFAULT_RESEARCH_ROOT = r"D:\TRINETRA\research\v3\phase9_9"
+from shield_rca.v3.core.portable_paths import get_default_research_root
+DEFAULT_MATERIALIZED_ROOT = str(get_default_research_root("phase6_2_materialized"))
+DEFAULT_RESEARCH_ROOT = str(get_default_research_root("phase9_9"))
 
 SAFE_MODE = True
 HOST_DISABLED = True

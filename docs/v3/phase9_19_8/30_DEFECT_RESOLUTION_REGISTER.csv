@@ -1,0 +1,6 @@
+defect_id,severity,status,evidence
+DEF-9197-01,HIGH,RESOLVED_AND_PACKAGED_VERIFIED,p97_M4_PCA_Reconstruction fixed to 8-D net_behaviour_v3; max_diff=6.106e-16 vs sklearn; 10/10 PACKAGED_VERIFIED
+DEF-9197-02,MEDIUM,RESOLVED_AND_PACKAGED_VERIFIED,"Frozen run_python_fixture_test runs in-process; AR reconciliation HTTP 200 (2,931.5 ms) in fresh 9.19.8 exe"
+DEF-9197-04,LOW,RESOLVED_AND_VERIFIED,Upgrade test compares RAW byte SHA and LOGICAL SQLite row hash separately (8/8 PASS)
+DEV_PATHS,MEDIUM,IMPROVED_PARTIAL,"configs/ 29->0, src/ 84->66 (optional dev fallbacks & blocklist remain)"
+RESTART_15S,LOW,OPEN_ABOVE_TARGET,"40/40 PASS, median 16548.2 ms (> 15,000 ms target); proven NOT a regression vs 9.19.5"

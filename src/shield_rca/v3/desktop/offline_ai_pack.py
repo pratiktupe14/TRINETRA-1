@@ -61,6 +61,7 @@ VALID_FEATURE_CONTRACTS: dict[str, int] = {
     "flow_features_78d": 78,
     "packet_features_18d": 18,
     "legacy_feature_31d": 31,
+    "net_behaviour_v3": 8,
 }
 
 

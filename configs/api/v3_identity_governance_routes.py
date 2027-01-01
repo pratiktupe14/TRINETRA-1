@@ -142,7 +142,7 @@ async def igv_export(fmt: str, request: Request):
     if f not in _ALLOWED_FMTS:
         raise HTTPException(status_code=400, detail=f"Unsupported export format: {fmt}")
     ov = os.getenv("TRINETRA_IGV_EXPORT_DIR", "").strip()
-    root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_16\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; root = Path(ov) if ov else get_default_export_root("phase9_16")
     root.mkdir(parents=True, exist_ok=True)
     out_path = root / f"igv_ig01_ig60.{f}"
     res = export_rows(

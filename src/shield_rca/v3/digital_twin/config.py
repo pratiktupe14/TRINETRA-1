@@ -7,9 +7,10 @@ from pathlib import Path
 
 SCHEMA_VERSION = "udt-v3.17"
 
-DEFAULT_UDT_DATA_ROOT = Path(r"D:\TRINETRA\dataset\12_processed\digital_twin")
+from shield_rca.v3.core.portable_paths import get_default_dataset_root, get_default_research_root
+DEFAULT_UDT_DATA_ROOT = get_default_dataset_root() / "12_processed" / "digital_twin"
 DEFAULT_UDT_DB_PATH = DEFAULT_UDT_DATA_ROOT / "trinetra_udt_v3.sqlite"
-UDT_RESEARCH_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_17")
+UDT_RESEARCH_ROOT = get_default_research_root("phase9_17")
 
 # Immutable safety invariants
 SAFE_MODE = True

@@ -1,0 +1,2 @@
+minute,status,note
+0,BLOCKED_RESOURCE_NOT_RUN,Continuous 60-minute endurance run not executed this pass on RAM-constrained host.

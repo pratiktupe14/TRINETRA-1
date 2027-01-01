@@ -5,8 +5,9 @@ from __future__ import annotations
 from enum import Enum
 
 SCHEMA_VERSION = "incident-intelligence-v3.0"
-DEFAULT_DB_PATH = r"D:\TRINETRA\dataset\12_processed\incident_intelligence\trinetra_incident_v3.sqlite"
-DEFAULT_EXPORT_DIR = r"D:\TRINETRA\dataset\12_processed\incident_intelligence\exports"
+from shield_rca.v3.core.portable_paths import get_default_dataset_root, get_default_export_root
+DEFAULT_DB_PATH = str(get_default_dataset_root() / "12_processed" / "incident_intelligence" / "trinetra_incident_v3.sqlite")
+DEFAULT_EXPORT_DIR = str(get_default_export_root("incident_intelligence"))
 
 # Non-negotiable safety posture
 SAFE_MODE = True

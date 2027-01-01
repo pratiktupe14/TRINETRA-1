@@ -134,6 +134,9 @@ class ManagedBackend:
         env["TRINETRA_BACKUP_DB_PATH"] = str(db_dir / "backup_recovery.db")
         env["TRINETRA_CONTAINMENT_DB_PATH"] = str(db_dir / "containment.db")
         env["TRINETRA_CYBERHEAL_V2_DB_PATH"] = str(db_dir / "cyberheal_v2.db")
+        env["TRINETRA_AR_DB_PATH"] = str(db_dir / "application_recovery.db")
+        env["TRINETRA_EXPORT_ROOT"] = str(self.paths.subdir("exports"))
+        env["TRINETRA_TEMP_ROOT"] = str(tmp_dir)
         if self.paths.dataset_root:
             env["TRINETRA_DATASET_ROOT"] = str(self.paths.dataset_root)
         if self.paths.model_root:
@@ -178,7 +181,7 @@ class ManagedBackend:
                     if 200 <= resp.status < 300:
                         return True
             except Exception:
-                time.sleep(0.25)
+                time.sleep(0.1 if (time.monotonic() - t0) < 5.0 else 0.25)
         self.last_error = f"Backend readiness timed out after {limit:.1f}s"
         return False
 

@@ -1,0 +1,176 @@
+{
+  "release_manifest": {
+    "phase": "9.19.8",
+    "version": "3.0.0-research-preview",
+    "built_utc": "2027-01-01T13:38:52Z",
+    "source_base_commit": "baa8eb23c6128d0fa37c44c251d5c42ec908c259",
+    "fixes_included": [
+      "DEF-9197-01 (PCA 8-D net_behaviour_v3 contract)",
+      "DEF-9197-02 (frozen python fixture + sanitized 503)",
+      "DEV_PATH_CLEANUP (configs/api=0, v3 config.py centralized)",
+      "BACKEND_POLL_TUNING",
+      "AR_EXPORT_TEMP_ISOLATION"
+    ],
+    "build_timings_s": {
+      "pyinstaller": 712.17,
+      "portable_zip": 417.65,
+      "nsis": 823.06
+    },
+    "dist_files": 5360,
+    "forbidden_hits": 1,
+    "signing_status": "UNSIGNED_RESEARCH_PREVIEW",
+    "artifacts": [
+      {
+        "path": "dist/TRINETRA-Core/TRINETRA.exe",
+        "sha256": "b7a8f05f95a5b674ee6b039d773369b3214c48df1381e04f72ea4e4cafa69012",
+        "size_bytes": 71575627
+      },
+      {
+        "path": "TRINETRA-3.0.0-research-preview-x64-Setup.exe",
+        "sha256": "b30a16db91e0d23caa481480e0fd14db4ca7bb895948097a9be6f555d4e42968",
+        "size_bytes": 250015342
+      },
+      {
+        "path": "TRINETRA-3.0.0-research-preview-x64-Portable.zip",
+        "sha256": "ad877bff2f81875cf66ed096106312cfb6bf7918c77a08173c298c67bc3766f6",
+        "size_bytes": 377971433
+      },
+      {
+        "path": "TRINETRA-AI-Pack-3.0.0-research-preview.zip",
+        "sha256": "c79fa3f0813c7d338fc518961f0a82661316bf289fe51c3aba75c624e3a169c8",
+        "size_bytes": 2839164
+      },
+      {
+        "path": "AI_PACK_MANIFEST.json",
+        "sha256": "dc0ab2dc0b4e133581d54c6403762be8b33b65d864233b579166af11bf69e1d2",
+        "size_bytes": 8635
+      },
+      {
+        "path": "MODEL_COMPATIBILITY.csv",
+        "sha256": "978d2822543a8380802fdfa526ae26407a2cbf35423d2ee22c81147a6bdc55a0",
+        "size_bytes": 18356
+      },
+      {
+        "path": "sbom_cyclonedx.json",
+        "sha256": "ad6e3f654543b375bb446cc1db09dd215cb8923448f9e19a6bc1fa88b47d2011",
+        "size_bytes": 41725
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "8858e8cefa20ba46c22fbb2cb60a89c36a1ffc3a6105797bc744502fa5cf21d9",
+        "size_bytes": 1027
+      }
+    ]
+  },
+  "master_verification": {
+    "exe_sha256": "b7a8f05f95a5b674ee6b039d773369b3214c48df1381e04f72ea4e4cafa69012",
+    "utc": "2027-01-01T13:39:33Z",
+    "backend_boot_ms": 12406.0,
+    "ar_reconciliation": {
+      "http": 200,
+      "ms": 2931.5,
+      "snippet": "{\"phase\":\"9.12.1\",\"total_scenarios\":40,\"mutually_exclusive_sum\":40,\"mutually_exclusive_counts\":{\"SUCCESSFUL_RECOVERY\":12,\"SIMULATED_OUTCOME\":7,\"UNAVAILABLE_RUNTIME\":6,\"PARTIAL_RECOVERY\":3,\"VERIFIED_ROLLBACK\":2,\"CORRECT_POLICY_REJECTION\":5,\""
+    },
+    "offline_incidents": {
+      "http": 503,
+      "ms": 3.4
+    },
+    "packaged_ai_ok": "10/10",
+    "semantic_verified": "10/10",
+    "concurrent_stress_ok": "12/12",
+    "isolated_dbs": [
+      "action_world_model.db",
+      "application_recovery.db",
+      "backup_recovery.db",
+      "code_security.db",
+      "containment.db",
+      "cyberheal_desktop.db",
+      "cyberheal_v2.db",
+      "endpoint_telemetry.db",
+      "firewall_telemetry.db",
+      "malware_telemetry.db",
+      "shadow_telemetry.db",
+      "system_recovery.db"
+    ],
+    "internal_artifact_files": 0,
+    "reliability_40": {
+      "cold_version": {
+        "pass": 5,
+        "total": 5,
+        "min_ms": 10180.8,
+        "median_ms": 13600.0,
+        "p95_ms": 16939.0,
+        "max_ms": 16939.0
+      },
+      "warm_smoke": {
+        "pass": 20,
+        "total": 20,
+        "min_ms": 12989.5,
+        "median_ms": 18818.8,
+        "p95_ms": 21611.2,
+        "max_ms": 22120.0
+      },
+      "open_close": {
+        "pass": 10,
+        "total": 10,
+        "min_ms": 9707.3,
+        "median_ms": 10346.8,
+        "p95_ms": 14412.5,
+        "max_ms": 14412.5
+      },
+      "backend_restart": {
+        "pass": 5,
+        "total": 5,
+        "min_ms": 14990.9,
+        "median_ms": 16548.2,
+        "p95_ms": 27564.7,
+        "max_ms": 27564.7
+      }
+    },
+    "launcher_20": {
+      "cold_5": {
+        "pass": 5,
+        "total": 5,
+        "min_ms": 2043.2,
+        "median_ms": 2332.6,
+        "p95_ms": 3875.2,
+        "max_ms": 3875.2
+      },
+      "warm_10": {
+        "pass": 10,
+        "total": 10,
+        "min_ms": 2070.2,
+        "median_ms": 2335.8,
+        "p95_ms": 2513.8,
+        "max_ms": 2513.8
+      },
+      "constrained_5": {
+        "pass": 5,
+        "total": 5,
+        "min_ms": 2194.1,
+        "median_ms": 2357.5,
+        "p95_ms": 2680.3,
+        "max_ms": 2680.3
+      }
+    },
+    "portable": {
+      "bad_crc": null,
+      "entries": 5360,
+      "zip_sha256": "ad877bff2f81875cf66ed096106312cfb6bf7918c77a08173c298c67bc3766f6",
+      "zip_bytes": 377971433,
+      "ver_rc": 0,
+      "smoke_rc": 0
+    },
+    "upgrade_pass": "8/8",
+    "orphans_after": 0
+  },
+  "protected_ok": "9/9",
+  "prior_9195": "8/8",
+  "prior_9197": "8/8",
+  "pytest": {
+    "passed": 837,
+    "failed": 1,
+    "skipped": 0,
+    "warnings": 0
+  }
+}

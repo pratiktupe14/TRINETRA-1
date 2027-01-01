@@ -62,7 +62,7 @@ async def upi_export(fmt: str, request: Request):
     if f not in _ALLOWED_FMTS:
         raise HTTPException(status_code=400, detail=f"Unsupported export format: {fmt}")
     ov = os.getenv("TRINETRA_UPI_EXPORT_DIR", "").strip()
-    root = Path(ov) if ov else Path(r"D:\TRINETRA\research\v3\phase9_9\phase9_9G\exports")
+    from shield_rca.v3.core.portable_paths import get_default_export_root; root = Path(ov) if ov else get_default_export_root("phase9_9/phase9_9G")
     root.mkdir(parents=True, exist_ok=True)
     out_path = root / f"unified_model_registry.{f}"
     res = export_rows(

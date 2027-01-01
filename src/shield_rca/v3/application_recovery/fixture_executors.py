@@ -73,7 +73,16 @@ def _free_port() -> int:
 
 
 def run_python_fixture_test(temp_root: Path | None = None) -> dict[str, Any]:
-    """Real Python subprocess fixture: config corruption -> atomic restore -> verified output -> cleanup."""
+    """Real Python fixture: config corruption -> atomic restore -> verified output -> cleanup.
+
+    In frozen desktop builds (`sys.frozen == True`), `sys.executable` points to `TRINETRA.exe`
+    rather than a Python interpreter, so spawning `[sys.executable, app.py]` fails with CLI
+    parse error (DEF-9197-02). Execute in-process with captured stdout when frozen.
+    """
+    import contextlib
+    import io
+    import runpy
+
     root = Path(temp_root) if temp_root else DEFAULT_FIXTURE_ROOT
     d = root / f"py_fix_{time.time_ns()}"
     assert_isolated_fixture_dir(d, root)
@@ -88,9 +97,27 @@ def run_python_fixture_test(temp_root: Path | None = None) -> dict[str, Any]:
         assert not validate_config_text("json", cfg.read_text(encoding="utf-8"))["valid"]
         restore_config_atomic(cfg, bkp.read_bytes())
         app_py = d / "app.py"
-        app_py.write_text("import json, pathlib; c=json.loads(pathlib.Path(r'" + str(cfg) + "').read_text()); print('OK' if c.get('mode')=='healthy' else 'FAIL')", encoding="utf-8")
-        out = subprocess.check_output([sys.executable, str(app_py)], text=True, timeout=15).strip()
-        return {"ok": out == "OK", "output": out, "duration_ms": round((time.perf_counter() - t0) * 1000, 2), "cleaned": False}
+        app_py.write_text(
+            "import json, pathlib; c=json.loads(pathlib.Path(r'" + str(cfg) + "').read_text(encoding='utf-8')); "
+            "print('OK' if c.get('mode')=='healthy' else 'FAIL')",
+            encoding="utf-8",
+        )
+        if getattr(sys, "frozen", False):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                runpy.run_path(str(app_py), run_name="__main__")
+            out = buf.getvalue().strip()
+            exec_mode = "FROZEN_IN_PROCESS_FIXTURE"
+        else:
+            out = subprocess.check_output([sys.executable, str(app_py)], text=True, timeout=15).strip()
+            exec_mode = "SUBPROCESS_PYTHON_FIXTURE"
+        return {
+            "ok": out == "OK",
+            "output": out,
+            "execution_mode": exec_mode,
+            "duration_ms": round((time.perf_counter() - t0) * 1000, 2),
+            "cleaned": False,
+        }
     finally:
         shutil.rmtree(d, ignore_errors=True)
         # caller checks existence

@@ -38,8 +38,9 @@ MLG_RESEARCH_ROOT = _RES_ROOT / "phase9_18"
 PROTECTED_MANIFEST_PATH = REPO_ROOT / "docs" / "TRINETRA_V2_LOCAL_ARTIFACT_MANIFEST.json"
 UPI_DB_PATH = PROCESSED_ROOT / "unified_predictive_intelligence" / "trinetra_upi_v3.sqlite"
 P99_ROOT = _RES_ROOT / "phase9_9"
-P97_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_7")
-P971_ROOT = Path(r"D:\TRINETRA\research\v3\phase9_7_1")
+from shield_rca.v3.core.portable_paths import get_default_research_root
+P97_ROOT = get_default_research_root("phase9_7")
+P971_ROOT = get_default_research_root("phase9_7_1")
 
 # Distinct feature domain contracts (zero-padding strictly forbidden)
 FEATURE_CONTRACTS: dict[str, dict[str, object]] = {

@@ -1,0 +1,20 @@
+{
+  "model_id": "p97_M4_PCA_Reconstruction",
+  "feature_contract": "net_behaviour_v3",
+  "feature_names": [
+    "log_dur",
+    "log_pkts",
+    "log_bytes",
+    "bytes_per_pkt",
+    "pkts_per_sec",
+    "bytes_per_sec",
+    "is_tcp",
+    "is_udp"
+  ],
+  "input_dim": 8,
+  "output_dim": 8,
+  "context_len": 1,
+  "zero_padding_allowed": false,
+  "scaler_type": "RobustScaler",
+  "scaler_sha256": "b4580d57f506f0944874d08f169097b3279293bfe5c9cdea6b281afc7b91e974"
+}
