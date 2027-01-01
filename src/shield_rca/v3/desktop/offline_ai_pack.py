@@ -28,6 +28,7 @@ import json
 import os
 import shutil
 import time
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -357,4 +358,63 @@ class OfflineAIPackManager:
         prev = hist.pop()
         self.history_path.write_text(json.dumps(hist, indent=2), encoding="utf-8")
         self.registry_path.write_text(json.dumps(prev, indent=2), encoding="utf-8")
-        return {"status": "ROLLED_BACK", "restored_pack_id": prev.get("pack_id"), "restored_version": prev.get("pack_version")}
+        return {
+            "status": "ROLLED_BACK",
+            "restored_pack_id": prev.get("pack_id"),
+            "restored_version": prev.get("pack_version"),
+        }
+
+    def install_pack_from_zip(self, zip_path: Path | str, *, confirmed: bool = False) -> dict[str, Any]:
+        """Safely extract, validate, and atomically register an optional AI Pack ZIP archive."""
+        if not confirmed:
+            raise PermissionError("Explicit user confirmation (confirmed=True) is required to install an AI pack.")
+        zp = Path(zip_path).expanduser().resolve()
+        if not zp.is_file():
+            return {"status": "PACKAGE_MISSING", "errors": [f"Archive not found: {zp}"]}
+        if zp.suffix.lower() != ".zip":
+            return {"status": "INVALID_ARCHIVE", "errors": ["Only .zip AI pack archives are supported."]}
+
+        models_root = self.paths.subdir("models")
+        models_root.mkdir(parents=True, exist_ok=True)
+        stage_dir = models_root / f"_staging_{int(time.time() * 1000)}"
+        try:
+            with zipfile.ZipFile(str(zp), "r") as zf:
+                bad = zf.testzip()
+                if bad is not None:
+                    return {"status": "CORRUPTED_ARCHIVE", "errors": [f"CRC error on archive member: {bad}"]}
+                total_uncompressed = 0
+                for info in zf.infolist():
+                    name = info.filename.replace("\\", "/")
+                    if name.startswith("/") or ".." in Path(name).parts or ":" in name:
+                        return {"status": "UNSAFE_ARCHIVE_MEMBER", "errors": [f"Traversal member rejected: {name}"]}
+                    if Path(name).suffix.lower() in FORBIDDEN_EXTENSIONS:
+                        return {"status": "UNSAFE_ARCHIVE_MEMBER", "errors": [f"Forbidden member rejected: {name}"]}
+                    total_uncompressed += info.file_size
+                if total_uncompressed > 2 * 1024 * 1024 * 1024:
+                    return {"status": "ARCHIVE_TOO_LARGE", "errors": ["Uncompressed AI pack exceeds 2 GiB safety limit."]}
+                zf.extractall(str(stage_dir))
+
+            # Locate manifest.json (either at root or single wrapper folder TRINETRA-AI-Pack/)
+            if (stage_dir / "manifest.json").is_file():
+                extracted_root = stage_dir
+            else:
+                candidates = [c for c in stage_dir.iterdir() if c.is_dir() and (c / "manifest.json").is_file()]
+                if len(candidates) != 1:
+                    return {"status": "MANIFEST_MISSING", "errors": ["Archive must contain exactly one manifest.json at root or top folder."]}
+                extracted_root = candidates[0]
+
+            check = self.validate_pack(extracted_root)
+            if not check["valid"]:
+                return check
+
+            target_dir = models_root / f"TRINETRA-AI-Pack-{check['pack_version']}"
+            if target_dir.exists():
+                backup_dir = models_root / f"_backup_{check['pack_version']}_{int(time.time())}"
+                shutil.move(str(target_dir), str(backup_dir))
+            shutil.move(str(extracted_root), str(target_dir))
+            return self.register_pack(target_dir)
+        except zipfile.BadZipFile as exc:
+            return {"status": "CORRUPTED_ARCHIVE", "errors": [str(exc)]}
+        finally:
+            if stage_dir.exists():
+                shutil.rmtree(stage_dir, ignore_errors=True)

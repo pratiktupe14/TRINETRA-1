@@ -28,15 +28,26 @@ class SingleInstanceGuard:
         # Optional lockfile path (used directly in isolated tests so mutex names never collide)
         if self.lock_file is not None:
             self.lock_file.parent.mkdir(parents=True, exist_ok=True)
-            try:
-                fd = os.open(str(self.lock_file), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-                payload = json.dumps({"pid": os.getpid(), "app_id": self.app_id, "ts": time.time()})
-                os.write(fd, payload.encode("utf-8"))
-                self._lock_fd = fd
-                self.acquired = True
-                return True
-            except FileExistsError:
-                return False
+            for _attempt in range(2):
+                try:
+                    fd = os.open(str(self.lock_file), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                    payload = json.dumps({"pid": os.getpid(), "app_id": self.app_id, "ts": time.time()})
+                    os.write(fd, payload.encode("utf-8"))
+                    self._lock_fd = fd
+                    self.acquired = True
+                    return True
+                except FileExistsError:
+                    # Recover automatically ONLY if stored PID is demonstrably dead (stale lockfile)
+                    try:
+                        info = json.loads(self.lock_file.read_text(encoding="utf-8"))
+                        old_pid = int(info.get("pid", 0))
+                        if old_pid > 0 and old_pid != os.getpid() and not self._pid_alive(old_pid):
+                            self.lock_file.unlink(missing_ok=True)
+                            continue
+                    except Exception:
+                        pass
+                    return False
+            return False
 
         if os.name == "nt":
             kernel32 = ctypes.windll.kernel32
@@ -72,6 +83,18 @@ class SingleInstanceGuard:
                 pass
             self._mutex_handle = None
         self.acquired = False
+
+    @staticmethod
+    def _pid_alive(pid: int) -> bool:
+        try:
+            import psutil
+            return bool(psutil.pid_exists(pid))
+        except Exception:
+            try:
+                os.kill(pid, 0)
+                return True
+            except OSError:
+                return False
 
     def __enter__(self) -> "SingleInstanceGuard":
         if not self.acquire():

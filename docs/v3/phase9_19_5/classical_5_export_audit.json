@@ -1,0 +1,63 @@
+[
+  {
+    "model_id": "p97_M1_IsolationForest",
+    "physical_path": "D:\\TRINETRA\\research\\v3\\phase9_7\\candidate_models\\M1_IsolationForest.joblib",
+    "sha256": "411b4e6edcb4316c80d02ac67b5353210a3cb069581fb0fb0324ca84e0446dd7",
+    "size_bytes": 1219257,
+    "python_type": "sklearn.ensemble._iforest.IsolationForest",
+    "convertible_to_safe_json": false,
+    "classification": "LEGACY_MODEL_UNSUPPORTED_FOR_DISTRIBUTION"
+  },
+  {
+    "model_id": "p97_M2_LOF_Novelty",
+    "physical_path": "D:\\TRINETRA\\research\\v3\\phase9_7\\candidate_models\\M2_LOF_Novelty.joblib",
+    "sha256": "ab2e2a135f6f736068c2c582ad63935694895628b64602d4d2fa27ff50f4134a",
+    "size_bytes": 299642,
+    "python_type": "sklearn.neighbors._lof.LocalOutlierFactor",
+    "convertible_to_safe_json": false,
+    "classification": "LEGACY_MODEL_UNSUPPORTED_FOR_DISTRIBUTION"
+  },
+  {
+    "model_id": "p97_M3_OneClassSVM",
+    "physical_path": "D:\\TRINETRA\\research\\v3\\phase9_7\\candidate_models\\M3_OneClassSVM.joblib",
+    "sha256": "50b1f3db89283265c2463df24bac9aba26408389d456f471e5a7bbbfacfcbacb",
+    "size_bytes": 6431,
+    "python_type": "sklearn.svm._classes.OneClassSVM",
+    "convertible_to_safe_json": false,
+    "classification": "LEGACY_MODEL_UNSUPPORTED_FOR_DISTRIBUTION"
+  },
+  {
+    "model_id": "p97_M4_PCA_Reconstruction",
+    "physical_path": "D:\\TRINETRA\\research\\v3\\phase9_7\\candidate_models\\M4_PCA_Reconstruction.joblib",
+    "sha256": "75da83d2a3d1226cd0b91bb77f3027a7a01c35e47544dfd7fa5035dddb55dc08",
+    "size_bytes": 1159,
+    "python_type": "sklearn.decomposition._pca.PCA",
+    "convertible_to_safe_json": true,
+    "classification": "SAFE_JSON_EXPORTED_EQUIVALENCE_VERIFIED",
+    "components_shape": [
+      4,
+      8
+    ],
+    "max_abs_diff": 8.326672684688674e-16,
+    "safe_json_path": "C:\\Users\\prati\\.gemini\\antigravity\\brain\\417dad7f-df6b-46c9-917d-3cbc8539d668\\scratch\\safe_classical_exports\\p97_M4_PCA_Reconstruction.safe.json",
+    "safe_json_bytes": 935,
+    "safe_json_sha256": "a1497e1883316f7091a7798017a212099b27e8d58b5592c4ab218eb9d71c37f8"
+  },
+  {
+    "model_id": "p99bc_b6_ridge_residual_k1_cic17",
+    "physical_path": "D:\\TRINETRA\\research\\v3\\phase9_9\\candidate_models\\b6_ridge_residual_k1_cic17.joblib",
+    "sha256": "7147c248dc089e25180199965736111f245c2dfe7143bbd48098f38704a9c788",
+    "size_bytes": 315271,
+    "python_type": "sklearn.linear_model._ridge.Ridge",
+    "convertible_to_safe_json": true,
+    "classification": "SAFE_JSON_EXPORTED_EQUIVALENCE_VERIFIED",
+    "coef_shape": [
+      280,
+      280
+    ],
+    "max_abs_diff": 0.0,
+    "safe_json_path": "C:\\Users\\prati\\.gemini\\antigravity\\brain\\417dad7f-df6b-46c9-917d-3cbc8539d668\\scratch\\safe_classical_exports\\p99bc_b6_ridge_residual_k1_cic17.safe.json",
+    "safe_json_bytes": 952945,
+    "safe_json_sha256": "8e358b8665addf2c3efcea82b535830bc7a090b859f11a6515f9934a5ae451e3"
+  }
+]

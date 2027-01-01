@@ -1,0 +1,231 @@
+{
+  "zip_path": "D:\\TRINETRA\\releases\\v3\\phase9_19_5\\TRINETRA-AI-Pack-3.0.0-research-preview.zip",
+  "zip_bytes": 2838596,
+  "zip_sha256": "736c7063244c6d5c0b927fb045bca042058e05e1c17ca6ee6cdd02fc492287d4",
+  "model_count": 10,
+  "results": [
+    {
+      "model_id": "p99bc_b6_ridge_residual_k1_cic17",
+      "arch": "RIDGE_SAFE_JSON",
+      "latency_ms": 3.511,
+      "out": {
+        "output_shape": [
+          1,
+          280
+        ],
+        "delta_l2_norm": 14.97261,
+        "mean_abs_delta": 0.58543,
+        "max_abs_delta": 3.51016,
+        "sample_top5": [
+          0.13935,
+          0.24487,
+          0.20092,
+          1.83224,
+          1.4815
+        ]
+      }
+    },
+    {
+      "model_id": "p97_M4_PCA_Reconstruction",
+      "arch": "PCA_SAFE_JSON",
+      "latency_ms": 0.171,
+      "out": {
+        "output_shape": [
+          1,
+          8
+        ],
+        "reconstruction_mse": 0.453439,
+        "n_components": 4,
+        "score_note": "Raw MSE reconstruction error \u2014 NOT a calibrated attack probability."
+      }
+    },
+    {
+      "model_id": "wm_n1_residual_mlp_s42_huber_fcd2ac",
+      "arch": "WM_N1_RESIDUAL_MLP",
+      "latency_ms": 10.05,
+      "out": {
+        "output_shape": [
+          1,
+          4,
+          280
+        ],
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "k1_delta_l2_norm": 13.07551,
+        "k1_mean_abs_delta": 0.51188,
+        "sample_top5": [
+          -0.10147,
+          -1.65074,
+          0.71308,
+          -1.1571,
+          -1.67638
+        ]
+      }
+    },
+    {
+      "model_id": "wm_n2_gru_s42_huber_1815c1",
+      "arch": "WM_N2_GRU",
+      "latency_ms": 2.378,
+      "out": {
+        "output_shape": [
+          1,
+          4,
+          280
+        ],
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "k1_delta_l2_norm": 9.60555,
+        "k1_mean_abs_delta": 0.41146,
+        "sample_top5": [
+          0.79413,
+          -0.87402,
+          0.90967,
+          -0.89351,
+          -2.16058
+        ]
+      }
+    },
+    {
+      "model_id": "wm_n3_gru_attention_s42_huber_8124e5",
+      "arch": "WM_N3_GRU_ATTENTION",
+      "latency_ms": 1.002,
+      "out": {
+        "output_shape": [
+          1,
+          4,
+          280
+        ],
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "k1_delta_l2_norm": 7.33818,
+        "k1_mean_abs_delta": 0.32617,
+        "sample_top5": [
+          1.096,
+          -0.5118,
+          1.15881,
+          0.94973,
+          -0.97082
+        ]
+      }
+    },
+    {
+      "model_id": "wm_n4_lstm_s42_huber_3b18b8",
+      "arch": "WM_N4_LSTM",
+      "latency_ms": 2.738,
+      "out": {
+        "output_shape": [
+          1,
+          4,
+          280
+        ],
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "k1_delta_l2_norm": 6.17113,
+        "k1_mean_abs_delta": 0.2677,
+        "sample_top5": [
+          0.26673,
+          -1.05086,
+          0.60813,
+          0.11928,
+          -0.98223
+        ]
+      }
+    },
+    {
+      "model_id": "wm_n5_causal_tcn_s42_huber_7573eb",
+      "arch": "WM_N5_CAUSAL_TCN",
+      "latency_ms": 5.398,
+      "out": {
+        "output_shape": [
+          1,
+          4,
+          280
+        ],
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "k1_delta_l2_norm": 40.65332,
+        "k1_mean_abs_delta": 1.86419,
+        "sample_top5": [
+          -2.45535,
+          -3.73626,
+          -1.08505,
+          -3.52695,
+          -5.6703
+        ]
+      }
+    },
+    {
+      "model_id": "wm_n6_compact_transformer_s42_huber_b44471",
+      "arch": "WM_N6_COMPACT_TRANSFORMER",
+      "latency_ms": 2.068,
+      "out": {
+        "output_shape": [
+          1,
+          4,
+          280
+        ],
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "k1_delta_l2_norm": 14.6003,
+        "k1_mean_abs_delta": 0.56907,
+        "sample_top5": [
+          0.32418,
+          -1.26309,
+          0.90893,
+          2.12959,
+          -0.44484
+        ]
+      }
+    },
+    {
+      "model_id": "exp_m5_dense_ae_s42_3f3cb7eb",
+      "arch": "M5_DENSE_AE",
+      "latency_ms": 9.272,
+      "out": {
+        "output_shape": [
+          1,
+          280
+        ],
+        "reconstruction_mse": 0.872249,
+        "score_note": "Raw reconstruction error \u2014 NOT a calibrated attack probability."
+      }
+    },
+    {
+      "model_id": "exp_m10_vae_s42_8159b70a",
+      "arch": "M10_VAE",
+      "latency_ms": 3.251,
+      "out": {
+        "output_shape": [
+          1,
+          280
+        ],
+        "reconstruction_mse": 1.961946,
+        "score_note": "Raw reconstruction error \u2014 NOT a calibrated attack probability."
+      }
+    }
+  ]
+}

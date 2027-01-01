@@ -269,3 +269,86 @@ def mlg_ai_pack_unregister(request: Request):
         raise HTTPException(status_code=401, detail="Valid local operator token required.")
     from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
     return OfflineAIPackManager().unregister_pack(remove_files=False)
+
+
+# --- Phase 9.19.5: Resource-Aware Offline AI Inference Runtime ---
+
+_INF_RUNTIME = None
+
+
+def _get_inf_runtime():
+    global _INF_RUNTIME
+    if _INF_RUNTIME is None:
+        from shield_rca.v3.desktop.offline_inference_runtime import OfflineInferenceRuntime
+        _INF_RUNTIME = OfflineInferenceRuntime()
+    return _INF_RUNTIME
+
+
+class AIPackZipReq(BaseModel):
+    zip_path: str
+    confirmed: bool = False
+
+
+class ModelIdReq(BaseModel):
+    model_id: str
+
+
+class InferReq(BaseModel):
+    model_id: str
+    input_vector: list[float] | None = None
+    seed: int = 42
+
+
+@v3_mlg_router.post("/ai-pack/install-zip")
+def mlg_ai_pack_install_zip(body: AIPackZipReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    from shield_rca.v3.desktop.offline_ai_pack import OfflineAIPackManager
+    if not body.confirmed:
+        raise HTTPException(status_code=400, detail="Explicit confirmation (confirmed=true) required.")
+    res = OfflineAIPackManager().install_pack_from_zip(body.zip_path, confirmed=True)
+    if res.get("status") != "REGISTERED":
+        raise HTTPException(status_code=400, detail=res)
+    return res
+
+
+@v3_mlg_router.get("/ai-pack/runtime")
+def mlg_ai_runtime_status():
+    return _get_inf_runtime().get_runtime_status()
+
+
+@v3_mlg_router.get("/ai-pack/models")
+def mlg_ai_pack_models():
+    return _get_inf_runtime().list_models()
+
+
+@v3_mlg_router.get("/ai-pack/history")
+def mlg_ai_pack_history(limit: int = 30):
+    return {"items": _get_inf_runtime().get_history(limit=limit)}
+
+
+@v3_mlg_router.post("/ai-pack/load")
+def mlg_ai_pack_load(body: ModelIdReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _get_inf_runtime().load_model(body.model_id)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@v3_mlg_router.post("/ai-pack/unload")
+def mlg_ai_pack_unload(body: ModelIdReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    return _get_inf_runtime().unload_model(body.model_id)
+
+
+@v3_mlg_router.post("/ai-pack/infer")
+def mlg_ai_pack_infer(body: InferReq, request: Request):
+    if not verify_sensitive_operator_token(request.headers):
+        raise HTTPException(status_code=401, detail="Valid local operator token required.")
+    try:
+        return _get_inf_runtime().run_inference(body.model_id, input_vector=body.input_vector, seed=body.seed)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

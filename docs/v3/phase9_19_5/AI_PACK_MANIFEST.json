@@ -1,0 +1,221 @@
+{
+  "schema_version": "trinetra-ai-pack-v1",
+  "pack_id": "trinetra-offline-ai-research-pack",
+  "pack_version": "3.0.0-research-preview",
+  "publisher": "TRINETRA Research Team",
+  "min_trinetra_version": "3.0.0",
+  "max_trinetra_version": "3.99.99",
+  "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+  "promotion_status": "RESEARCH_ONLY",
+  "created_at_utc": "2027-01-01T05:14:45Z",
+  "models": [
+    {
+      "model_id": "p99bc_b6_ridge_residual_k1_cic17",
+      "model_version": "v3.9.9bc",
+      "architecture": "RIDGE_SAFE_JSON",
+      "format": "safe_json",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 1,
+      "relative_path": "models/p99bc_b6_ridge_residual_k1_cic17.safe.json",
+      "sha256": "8e358b8665addf2c3efcea82b535830bc7a090b859f11a6515f9934a5ae451e3",
+      "size_bytes": 952945,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "CIC-IDS2017 Wed: K1 +4.11%, K3 +12.85%, K5 +15.23%, K10 +16.80%; shifted/external degraded.",
+      "required_libraries": [
+        "numpy"
+      ]
+    },
+    {
+      "model_id": "p97_M4_PCA_Reconstruction",
+      "model_version": "v3.9.7",
+      "architecture": "PCA_SAFE_JSON",
+      "format": "safe_json",
+      "feature_contract": "ctu13_state_65d",
+      "input_dim": 65,
+      "output_dim": 65,
+      "context_len": 1,
+      "relative_path": "models/p97_M4_PCA_Reconstruction.safe.json",
+      "sha256": "a1497e1883316f7091a7798017a212099b27e8d58b5592c4ab218eb9d71c37f8",
+      "size_bytes": 935,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "CTU-13 reconstruction error baseline; NOT calibrated probability.",
+      "required_libraries": [
+        "numpy"
+      ]
+    },
+    {
+      "model_id": "wm_n1_residual_mlp_s42_huber_fcd2ac",
+      "model_version": "v3.0",
+      "architecture": "WM_N1_RESIDUAL_MLP",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 8,
+      "relative_path": "models/wm_n1_residual_mlp_s42_huber_fcd2ac.pt",
+      "sha256": "f3dce8119a0fa6d6030ac257a54ada20c4fbf0687cf75531012976aceb5ee8d6",
+      "size_bytes": 286537,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Multi-horizon H=(1,3,5,10) residual MLP; RESEARCH_ONLY.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "wm_n2_gru_s42_huber_1815c1",
+      "model_version": "v3.0",
+      "architecture": "WM_N2_GRU",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 8,
+      "relative_path": "models/wm_n2_gru_s42_huber_1815c1.pt",
+      "sha256": "90690479d1137f46eeb21789424ddab0de89cc46f9ca8324cf88b7879ac446ce",
+      "size_bytes": 413149,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Multi-horizon GRU forecaster; RESEARCH_ONLY.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "wm_n3_gru_attention_s42_huber_8124e5",
+      "model_version": "v3.0",
+      "architecture": "WM_N3_GRU_ATTENTION",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 8,
+      "relative_path": "models/wm_n3_gru_attention_s42_huber_8124e5.pt",
+      "sha256": "861fa80854a41bd87f6ad1dda2e17b68b7741ceec37feb2816589f641cae02b7",
+      "size_bytes": 629133,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Multi-horizon GRU + causal attention; RESEARCH_ONLY.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "wm_n4_lstm_s42_huber_3b18b8",
+      "model_version": "v3.0",
+      "architecture": "WM_N4_LSTM",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 8,
+      "relative_path": "models/wm_n4_lstm_s42_huber_3b18b8.pt",
+      "sha256": "752e357c41b9f4b737b92c524d96afafd3fbbe8e54065be59153e56cbc7f64ed",
+      "size_bytes": 476521,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Multi-horizon LSTM forecaster; RESEARCH_ONLY.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "wm_n5_causal_tcn_s42_huber_7573eb",
+      "model_version": "v3.0",
+      "architecture": "WM_N5_CAUSAL_TCN",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 8,
+      "relative_path": "models/wm_n5_causal_tcn_s42_huber_7573eb.pt",
+      "sha256": "3abf6f28492bf28d1dd28cfcdab1b5f79019fbe77a4fbcd351b14073cd2daa00",
+      "size_bytes": 412465,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Strict left-padded Causal TCN; RESEARCH_ONLY.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "wm_n6_compact_transformer_s42_huber_b44471",
+      "model_version": "v3.0",
+      "architecture": "WM_N6_COMPACT_TRANSFORMER",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 8,
+      "relative_path": "models/wm_n6_compact_transformer_s42_huber_b44471.pt",
+      "sha256": "e4dff37284bee77d2e6bc7031e98382f944a64b770e2e99f436a1d2c121b0591",
+      "size_bytes": 368858,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Causal-masked Compact Transformer; RESEARCH_ONLY.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "exp_m5_dense_ae_s42_3f3cb7eb",
+      "model_version": "v3.0",
+      "architecture": "M5_DENSE_AE",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 1,
+      "relative_path": "models/exp_m5_dense_ae_s42_3f3cb7eb.pt",
+      "sha256": "04056f83fcd437f187fa3e3bcfb2217e43c87f41241b6fa68b574dab88285125",
+      "size_bytes": 60701,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Dense autoencoder anomaly reconstruction; NOT calibrated probability.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    },
+    {
+      "model_id": "exp_m10_vae_s42_8159b70a",
+      "model_version": "v3.0",
+      "architecture": "M10_VAE",
+      "format": "pytorch_weights_only",
+      "feature_contract": "network_state_280d",
+      "input_dim": 280,
+      "output_dim": 280,
+      "context_len": 1,
+      "relative_path": "models/exp_m10_vae_s42_8159b70a.pt",
+      "sha256": "3d1c56281ffb38003785edcb4f1ae5bea43c24cc13ab0dc6a4a66c83c432ed4e",
+      "size_bytes": 61893,
+      "distribution_authorized": true,
+      "distribution_scope": "LOCAL_RESEARCH_PACK_ONLY",
+      "promotion_status": "RESEARCH_ONLY",
+      "known_limitations": "Compact VAE reconstruction error; NOT calibrated probability.",
+      "required_libraries": [
+        "numpy",
+        "torch"
+      ]
+    }
+  ]
+}

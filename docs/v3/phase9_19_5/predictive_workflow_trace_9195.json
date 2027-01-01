@@ -1,0 +1,45 @@
+{
+  "pipeline": "Observe->Understand->Predict->Explain->Act->Verify->Learn",
+  "safe_mode": true,
+  "stages": [
+    {
+      "stage": "OBSERVE",
+      "evidence_class": "OBSERVED_FIXTURE",
+      "input_contract": "network_state_280d",
+      "dim": 280,
+      "norm": 17.7317
+    },
+    {
+      "stage": "UNDERSTAND_PREDICT_EXPLAIN",
+      "evidence_class": "PREDICTED",
+      "status": "SUCCESS",
+      "model_sha256": "78ed7a009373e6460f7416fd645e2060513ac165f6cfad66244d4a519c2565a4",
+      "horizons": 3,
+      "trigger_decision": "NO_TRIGGER",
+      "latency_ms": 65.12,
+      "calibration_note": "Heuristic drift/risk indicators \u2014 NOT calibrated attack probabilities."
+    },
+    {
+      "stage": "GUARDIAN_ACT_SIMULATED",
+      "evidence_class": "SIMULATED",
+      "action_type": "MONITOR_TELEMETRY",
+      "safe_mode_enforced": true,
+      "host_remediation": "HOST_DISABLED"
+    },
+    {
+      "stage": "VERIFY",
+      "evidence_class": "VERIFIED_FIXTURE_RECOVERY",
+      "verification_status": "VERIFIED",
+      "trr": 0.7097,
+      "residual_risk": 0.18,
+      "recommended_action": "CLOSE_INCIDENT"
+    },
+    {
+      "stage": "LEARN",
+      "evidence_class": "DERIVED",
+      "auto_retrain_enabled": false,
+      "record_type": "RLM_ADVISORY_ONLY",
+      "summary": "Outcome recorded as research evidence; production promotion disabled."
+    }
+  ]
+}

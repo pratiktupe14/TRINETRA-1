@@ -1,0 +1,349 @@
+{
+  "cold_5": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "rc": 0,
+        "wall_ms": 25356.2,
+        "stderr": ""
+      },
+      {
+        "attempt": 2,
+        "rc": 0,
+        "wall_ms": 6650.9,
+        "stderr": ""
+      },
+      {
+        "attempt": 3,
+        "rc": 0,
+        "wall_ms": 12285.4,
+        "stderr": ""
+      },
+      {
+        "attempt": 4,
+        "rc": 0,
+        "wall_ms": 12595.6,
+        "stderr": ""
+      },
+      {
+        "attempt": 5,
+        "rc": 0,
+        "wall_ms": 11495.3,
+        "stderr": ""
+      }
+    ],
+    "failures": 0,
+    "stats": {
+      "count": 5,
+      "min_ms": 6650.9,
+      "median_ms": 12285.4,
+      "p95_ms": 25356.2,
+      "max_ms": 25356.2
+    }
+  },
+  "warm_20": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 12907.5,
+        "stderr": ""
+      },
+      {
+        "attempt": 2,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 14662.8,
+        "stderr": ""
+      },
+      {
+        "attempt": 3,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 14428.1,
+        "stderr": ""
+      },
+      {
+        "attempt": 4,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 19891.4,
+        "stderr": ""
+      },
+      {
+        "attempt": 5,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 23617.0,
+        "stderr": ""
+      },
+      {
+        "attempt": 6,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 27092.7,
+        "stderr": ""
+      },
+      {
+        "attempt": 7,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 25331.1,
+        "stderr": ""
+      },
+      {
+        "attempt": 8,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 18529.5,
+        "stderr": ""
+      },
+      {
+        "attempt": 9,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 11431.8,
+        "stderr": ""
+      },
+      {
+        "attempt": 10,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 11703.9,
+        "stderr": ""
+      },
+      {
+        "attempt": 11,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 11289.0,
+        "stderr": ""
+      },
+      {
+        "attempt": 12,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 11322.8,
+        "stderr": ""
+      },
+      {
+        "attempt": 13,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 15855.9,
+        "stderr": ""
+      },
+      {
+        "attempt": 14,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 13584.7,
+        "stderr": ""
+      },
+      {
+        "attempt": 15,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 12167.3,
+        "stderr": ""
+      },
+      {
+        "attempt": 16,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 10493.0,
+        "stderr": ""
+      },
+      {
+        "attempt": 17,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 10647.8,
+        "stderr": ""
+      },
+      {
+        "attempt": 18,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 13429.4,
+        "stderr": ""
+      },
+      {
+        "attempt": 19,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 10550.7,
+        "stderr": ""
+      },
+      {
+        "attempt": 20,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 10421.3,
+        "stderr": ""
+      }
+    ],
+    "failures": 0,
+    "stats": {
+      "count": 20,
+      "min_ms": 10421.3,
+      "median_ms": 13168.5,
+      "p95_ms": 25331.1,
+      "max_ms": 27092.7
+    }
+  },
+  "cycles_10": {
+    "attempts": [
+      {
+        "cycle": 1,
+        "rc": 0,
+        "wall_ms": 11476.3,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 2,
+        "rc": 0,
+        "wall_ms": 10382.9,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 3,
+        "rc": 0,
+        "wall_ms": 10795.7,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 4,
+        "rc": 0,
+        "wall_ms": 9385.6,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 5,
+        "rc": 0,
+        "wall_ms": 8270.3,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 6,
+        "rc": 0,
+        "wall_ms": 6972.7,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 7,
+        "rc": 0,
+        "wall_ms": 6418.7,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 8,
+        "rc": 0,
+        "wall_ms": 7636.4,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 9,
+        "rc": 0,
+        "wall_ms": 6137.8,
+        "orphans": 0,
+        "ok": true
+      },
+      {
+        "cycle": 10,
+        "rc": 0,
+        "wall_ms": 7059.8,
+        "orphans": 0,
+        "ok": true
+      }
+    ],
+    "failures": 0,
+    "stats": {
+      "count": 10,
+      "min_ms": 6137.8,
+      "median_ms": 7953.3,
+      "p95_ms": 11476.3,
+      "max_ms": 11476.3
+    },
+    "orphans_max": 0
+  },
+  "restarts_5": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 19076.9,
+        "backend_startup_ms": 11465.9,
+        "port": 59655,
+        "port_freed": true,
+        "orphans": 0,
+        "stderr": ""
+      },
+      {
+        "attempt": 2,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 15833.3,
+        "backend_startup_ms": 9154.6,
+        "port": 59671,
+        "port_freed": true,
+        "orphans": 0,
+        "stderr": ""
+      },
+      {
+        "attempt": 3,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 14265.9,
+        "backend_startup_ms": 8402.0,
+        "port": 59686,
+        "port_freed": true,
+        "orphans": 0,
+        "stderr": ""
+      },
+      {
+        "attempt": 4,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 18619.4,
+        "backend_startup_ms": 10663.0,
+        "port": 59700,
+        "port_freed": true,
+        "orphans": 0,
+        "stderr": ""
+      },
+      {
+        "attempt": 5,
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 17583.1,
+        "backend_startup_ms": 10655.0,
+        "port": 59714,
+        "port_freed": true,
+        "orphans": 0,
+        "stderr": ""
+      }
+    ],
+    "failures": 0,
+    "stats_be_ms": {
+      "count": 5,
+      "min_ms": 8402.0,
+      "median_ms": 10655.0,
+      "p95_ms": 11465.9,
+      "max_ms": 11465.9
+    },
+    "orphans_max": 0
+  },
+  "total_attempts": 40,
+  "total_failures": 0
+}

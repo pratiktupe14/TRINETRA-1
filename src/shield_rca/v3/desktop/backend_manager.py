@@ -76,7 +76,8 @@ class ManagedBackend:
 
         self._session_token: str = secrets.token_hex(24)
         self.port: int | None = None
-        self._proc: subprocess.Popen | None = None
+        self._proc = None
+        self._stderr_fh = None
         self.restart_count: int = 0
         self.started_at: float | None = None
         self.last_error: str | None = None
@@ -121,6 +122,8 @@ class ManagedBackend:
         env["TRINETRA_RLM_PATH"] = str(db_dir / "learning_records.jsonl")
         env["TRINETRA_PIPELINE_STATE_PATH"] = str(tmp_dir / "pipeline_state.json")
         env["TRINETRA_OPERATOR_TOKEN_PATH"] = str(cfg_dir_user / ".trinetra_operator_token")
+        env["TRINETRA_IOC_STORE_PATH"] = str(cfg_dir_user / "local_ioc_feed.json")
+        env["TRINETRA_ASSET_STORE_PATH"] = str(cfg_dir_user / "asset_registry.json")
         if self.paths.dataset_root:
             env["TRINETRA_DATASET_ROOT"] = str(self.paths.dataset_root)
         if self.paths.model_root:
@@ -179,18 +182,34 @@ class ManagedBackend:
         creationflags = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW (zero console flash!)
         self.started_at = time.time()
         self.last_error = None
+        log_dir = self.paths.subdir("logs")
+        log_dir.mkdir(parents=True, exist_ok=True)
+        err_log_path = log_dir / "backend_worker.log"
+        # Cap log size at 2 MB to avoid unbounded disk growth
+        if err_log_path.exists() and err_log_path.stat().st_size > 2 * 1024 * 1024:
+            err_log_path.write_text("", encoding="utf-8")
+        self._stderr_fh = open(err_log_path, "ab")
         self._proc = subprocess.Popen(
             cmd,
             cwd=str(self.paths.app_root),
             env=env,
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stderr=self._stderr_fh,
             creationflags=creationflags,
         )
         if not self.wait_until_ready():
             err = self.last_error or "Unknown startup failure"
+            tail = ""
+            try:
+                if self._stderr_fh:
+                    self._stderr_fh.flush()
+                if err_log_path.exists():
+                    tail = err_log_path.read_text(encoding="utf-8", errors="ignore")[-400:].strip()
+            except Exception:
+                pass
             self.stop()
-            raise RuntimeError(redact_secret_text(err, self._session_token))
+            msg = f"{err} | log_tail={tail}" if tail else err
+            raise RuntimeError(redact_secret_text(msg, self._session_token))
         return self.diagnostics()
 
     def restart_if_crashed(self) -> bool:
@@ -209,6 +228,12 @@ class ManagedBackend:
         proc = self._proc
         port = self.port
         self._proc = None
+        if getattr(self, "_stderr_fh", None) is not None:
+            try:
+                self._stderr_fh.close()
+            except Exception:
+                pass
+            self._stderr_fh = None
         if proc is not None and proc.poll() is None:
             try:
                 proc.terminate()

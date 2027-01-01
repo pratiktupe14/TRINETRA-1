@@ -1,0 +1,68 @@
+﻿[
+    {
+        "id":  "UP01",
+        "check":  "Fresh install (9.19.4 baseline)",
+        "status":  "PASS",
+        "note":  "rc=0 exe_sha=ef69833fac2f"
+    },
+    {
+        "id":  "UP02",
+        "check":  "Existing version detection",
+        "status":  "PASS",
+        "note":  "ver=3.0.0-research-preview loc=D:\\TRINETRA\\tmp\\p9195_upgrade_inst test"
+    },
+    {
+        "id":  "UP03",
+        "check":  "Upgrade install (9.19.4 -\u003e 9.19.5)",
+        "status":  "PASS",
+        "note":  "rc=0 exe_sha=e2a067d52174"
+    },
+    {
+        "id":  "UP04",
+        "check":  "Database preservation",
+        "status":  "PASS",
+        "note":  "sha_match=True"
+    },
+    {
+        "id":  "UP05",
+        "check":  "Model pack preservation",
+        "status":  "PASS",
+        "note":  "marker intact"
+    },
+    {
+        "id":  "UP06",
+        "check":  "Settings preservation",
+        "status":  "PASS",
+        "note":  "user_settings.json intact"
+    },
+    {
+        "id":  "UP07",
+        "check":  "Reports preservation",
+        "status":  "PASS",
+        "note":  "audit_keep.txt intact"
+    },
+    {
+        "id":  "UP15",
+        "check":  "Startup after upgrade (9.19.5)",
+        "status":  "PASS",
+        "note":  "rc=0"
+    },
+    {
+        "id":  "UP12",
+        "check":  "Rollback to previous release (9.19.4)",
+        "status":  "PASS",
+        "note":  "rc=0 exe_sha=ef69833fac2f"
+    },
+    {
+        "id":  "UP13",
+        "check":  "Uninstall after upgrade (data preserved)",
+        "status":  "PASS",
+        "note":  "rc=0 exe_gone=True report_kept=True"
+    },
+    {
+        "id":  "UP14",
+        "check":  "Reinstall (9.19.5) after uninstall",
+        "status":  "PASS",
+        "note":  "rc=0"
+    }
+]
