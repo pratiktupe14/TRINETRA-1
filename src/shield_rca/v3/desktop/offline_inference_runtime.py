@@ -242,8 +242,8 @@ class OfflineInferenceRuntime:
 
     def run_inference(self, model_id: str, input_vector: list[float] | None = None, *, seed: int = 42) -> dict[str, Any]:
         """Run deterministic CPU inference with strict schema validation and honest provenance."""
-        self.load_model(model_id)
         with self._lock:
+            self.load_model(model_id)
             item = self._cache[model_id]
             self._cache.move_to_end(model_id)
             obj = item["obj"]

@@ -104,30 +104,19 @@ if (-not $PythonExe) {
     Write-Log "Python executable not found. Install Python 3.10-3.12 or create .venv and run: pip install -r requirements.txt" "ERROR"
     exit 1
 }
-$pyVerOut = & $PythonExe -c "import sys; v=sys.version_info; print(f'{v.major}.{v.minor}.{v.micro}'); sys.exit(0 if (v.major==3 and v.minor in (10,11,12)) else 2)"
-if ($LASTEXITCODE -ne 0) {
+# 3 & 4. Combined single-process Python version + dependency check (importlib.util.find_spec
+# avoids redundant eager torch/sklearn/pandas DLL loads while keeping every requirement verified!)
+$pyVerOut = & $PythonExe -c "import importlib.util, sys; v=sys.version_info; ok_v=(v.major==3 and v.minor in (10,11,12)); mods=['fastapi','uvicorn','pydantic','starlette','torch','numpy','pandas','sklearn','joblib','psutil','websockets','langgraph','scapy','loguru']; missing=[m for m in mods if importlib.util.find_spec(m) is None]; print(f'{v.major}.{v.minor}.{v.micro}'); print('MISSING_PY:'+','.join(missing)) if missing else None; sys.exit(0 if (ok_v and not missing) else (2 if not ok_v else 3))"
+$pyCheckRc = $LASTEXITCODE
+if ($pyCheckRc -eq 2) {
     Write-Log "Unsupported Python version ($pyVerOut). Expected Python 3.10-3.12." "ERROR"
     exit 1
 }
-Write-Log "Python verified: $pyVerOut ($PythonExe)" "OK"
-
-# 4. Verify required Python packages without mutating system environment
-@'
-mods = ['fastapi','uvicorn','pydantic','starlette','torch','numpy','pandas','sklearn','joblib','psutil','websockets','langgraph','scapy','loguru']
-missing = []
-for m in mods:
-    try:
-        __import__(m)
-    except Exception:
-        missing.append(m)
-if missing:
-    print('MISSING_PY:' + ','.join(missing))
-    raise SystemExit(3)
-'@ | & $PythonExe -
-if ($LASTEXITCODE -ne 0) {
-    Write-Log "Missing required Python packages. Install in active env with: pip install -r requirements.txt" "ERROR"
+if ($pyCheckRc -ne 0) {
+    Write-Log "Missing required Python packages ($pyVerOut). Install in active env with: pip install -r requirements.txt" "ERROR"
     exit 1
 }
+Write-Log "Python verified: $pyVerOut ($PythonExe)" "OK"
 Write-Log "Core Python dependencies verified." "OK"
 
 # 5. Verify Node.js, npm, and frontend dependencies
@@ -178,29 +167,7 @@ foreach ($relPath in $ExpectedCheckpoints.Keys) {
 }
 Write-Log "All 4 protected model/scaler checkpoints SHA-256 verified bit-identical." "OK"
 
-# 7. Verify SQLite database connectivity & schema version >= 2
-$env:TRINETRA_CHECK_ROOT = $RepoRoot
-$dbCheckOut = @'
-import os, sys
-from pathlib import Path
-root = Path(os.environ['TRINETRA_CHECK_ROOT'])
-sys.path.insert(0, str(root / 'src'))
-from shield_rca.cyberheal_db import CyberHealDatabase
-db = CyberHealDatabase(root / 'artifacts' / 'incidents' / 'cyberheal.db')
-info = db.get_schema_info()
-ver = int(info.get('current_version', 0))
-if ver < 2:
-    raise SystemExit(4)
-chain = db.verify_audit_chain()
-print('DB_OK version=' + str(ver) + ' incidents=' + str(info['table_counts'].get('incidents', 0)) + ' tables=' + str(len(info['table_counts']) + 1) + ' chain_valid=' + str(chain['chain_valid']))
-'@ | & $PythonExe -
-if ($LASTEXITCODE -ne 0) {
-    Write-Log "SQLite database initialization or schema compatibility failed." "ERROR"
-    exit 1
-}
-Write-Log "Database verified: $dbCheckOut" "OK"
-
-# 7b. Verify baseline PCAP fixture & report external dataset availability
+# 7 & 7b. Verify baseline PCAP fixture, SQLite DB (schema >= 2 + audit chain), and dataset paths in ONE Python process
 $SynthPcap = Join-Path $RepoRoot "tests\fixtures\synthetic_trace.pcap"
 if (-not (Test-Path $SynthPcap)) {
     Write-Log "Required baseline demo fixture missing: tests\fixtures\synthetic_trace.pcap" "ERROR"
@@ -221,28 +188,40 @@ if (-not $env:TRINETRA_CTU13_DIR) {
         }
     }
 }
-$dsCheckOut = @'
-import os
+$env:TRINETRA_CHECK_ROOT = $RepoRoot
+$combinedCheck = @'
+import importlib.util, os, sys
 from pathlib import Path
-from shield_rca.config_paths import (
-    get_cicids2017_archive_path,
-    get_cicids2018_dir,
-    get_ctu13_dir,
-    get_ctu13_zip_path,
-)
-cic17 = get_cicids2017_archive_path()
-cic18 = get_cicids2018_dir()
-ctu_dir = get_ctu13_dir()
-ctu_zip = get_ctu13_zip_path()
+root = Path(os.environ['TRINETRA_CHECK_ROOT'])
+def _load_direct(mod_name, file_path):
+    spec = importlib.util.spec_from_file_location(mod_name, str(file_path))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+# Load cyberheal_db.py & config_paths.py directly to bypass eager shield_rca/__init__.py
+# (which otherwise imports torch/pandas/sklearn/scapy/langgraph just to run a DB check!)
+cdb = _load_direct('_trinetra_chk_cyberheal_db', root / 'src' / 'shield_rca' / 'cyberheal_db.py')
+db = cdb.CyberHealDatabase(root / 'artifacts' / 'incidents' / 'cyberheal.db')
+info = db.get_schema_info()
+ver = int(info.get('current_version', 0))
+if ver < 2:
+    raise SystemExit(4)
+chain = db.verify_audit_chain()
+print('DB_LINE:DB_OK version=' + str(ver) + ' incidents=' + str(info['table_counts'].get('incidents', 0)) + ' tables=' + str(len(info['table_counts']) + 1) + ' chain_valid=' + str(chain['chain_valid']))
+cp = _load_direct('_trinetra_chk_config_paths', root / 'src' / 'shield_rca' / 'config_paths.py')
 print(
-    f"synthetic_pcap=True cicids2017_zip={cic17.is_file()} "
-    f"cicids2018_dir={cic18.is_dir()} ctu13_dir={ctu_dir.is_dir()} ctu13_zip={ctu_zip.is_file()}"
+    f"DS_LINE:synthetic_pcap=True cicids2017_zip={cp.get_cicids2017_archive_path().is_file()} "
+    f"cicids2018_dir={cp.get_cicids2018_dir().is_dir()} ctu13_dir={cp.get_ctu13_dir().is_dir()} ctu13_zip={cp.get_ctu13_zip_path().is_file()}"
 )
 '@ | & $PythonExe -
 if ($LASTEXITCODE -ne 0) {
-    Write-Log "Dataset discovery check failed." "ERROR"
+    Write-Log "SQLite database or dataset discovery check failed." "ERROR"
     exit 1
 }
+$dbCheckOut = ($combinedCheck | Where-Object { $_ -like 'DB_LINE:*' } | Select-Object -First 1) -replace '^DB_LINE:', ''
+$dsCheckOut = ($combinedCheck | Where-Object { $_ -like 'DS_LINE:*' } | Select-Object -First 1) -replace '^DS_LINE:', ''
+Write-Log "Database verified: $dbCheckOut" "OK"
 Write-Log "Datasets checked: $dsCheckOut" "OK"
 
 # 8. Verify port availability (never terminate unrelated processes)

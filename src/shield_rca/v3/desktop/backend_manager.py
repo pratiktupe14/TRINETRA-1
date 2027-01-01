@@ -124,6 +124,16 @@ class ManagedBackend:
         env["TRINETRA_OPERATOR_TOKEN_PATH"] = str(cfg_dir_user / ".trinetra_operator_token")
         env["TRINETRA_IOC_STORE_PATH"] = str(cfg_dir_user / "local_ioc_feed.json")
         env["TRINETRA_ASSET_STORE_PATH"] = str(cfg_dir_user / "asset_registry.json")
+        # Isolate all 9 v2 SQLite stores (DEF-9196-03) strictly inside writable data_root/databases/
+        env["TRINETRA_ENDPOINT_DB_PATH"] = str(db_dir / "endpoint_telemetry.db")
+        env["TRINETRA_MALWARE_DB_PATH"] = str(db_dir / "malware_telemetry.db")
+        env["TRINETRA_FIREWALL_DB_PATH"] = str(db_dir / "firewall_telemetry.db")
+        env["TRINETRA_CODESEC_DB_PATH"] = str(db_dir / "code_security.db")
+        env["TRINETRA_RECOVERY_DB_PATH"] = str(db_dir / "system_recovery.db")
+        env["TRINETRA_AWM_DB_PATH"] = str(db_dir / "action_world_model.db")
+        env["TRINETRA_BACKUP_DB_PATH"] = str(db_dir / "backup_recovery.db")
+        env["TRINETRA_CONTAINMENT_DB_PATH"] = str(db_dir / "containment.db")
+        env["TRINETRA_CYBERHEAL_V2_DB_PATH"] = str(db_dir / "cyberheal_v2.db")
         if self.paths.dataset_root:
             env["TRINETRA_DATASET_ROOT"] = str(self.paths.dataset_root)
         if self.paths.model_root:

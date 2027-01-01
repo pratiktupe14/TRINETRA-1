@@ -1,0 +1,41 @@
+workflow_id,name,safety_classification,status,evidence
+WF01,Application startup,OBSERVED,PASS,"40/40 reliability bench (9.19.5), cold median 12.29s"
+WF02,First-run configuration,OBSERVED,PASS,desktop_setup.json + empty SQLite WAL initialized
+WF03,Returning-user startup,OBSERVED,PASS,"20/20 warm starts, 0 failures"
+WF04,Offline AI pack installation,OBSERVED,PASS,install-zip 401 unauth -> 200 REGISTERED (frozen exe)
+WF05,Model selection and inference,OBSERVED,PASS,10/10 models CPU inference OK inside frozen exe
+WF06,Dataset registration,CONTROLLED_FIXTURE,PASS,Dataset registry API probed 200 on frozen backend
+WF07,File import,CONTROLLED_FIXTURE,PASS,7 input formats parsed in UV matrix
+WF08,Dataset integrity verification,OBSERVED,PASS,START_TRINETRA.bat -CheckOnly 20/20 PASS
+WF09,Universal Viewer preview,OBSERVED,PASS,7x11=77-cell matrix + parse_uploaded_bytes
+WF10,File conversion and download,CONTROLLED_FIXTURE,PASS,77/77 PASS (Unicode/redaction/formula safe)
+WF11,Dashboard data refresh,OBSERVED,PASS,462/470 parameter-free frozen GET probes OK
+WF12,Historical network analysis,CONTROLLED_FIXTURE,PASS,/api/v3/network-intelligence/overview 200
+WF13,Authorized offline endpoint evidence review,OBSERVED,PASS,/api/v3/endpoint-intelligence/overview 200
+WF14,Identity evidence review,CONTROLLED_FIXTURE,PASS,/api/v3/identity-intelligence/overview 200
+WF15,Detection rule catalog,OBSERVED,PASS,/api/v3/detection/overview 200 (pySigma+yara bundled)
+WF16,Offline detection replay,CONTROLLED_FIXTURE,PASS,Phase 9.3.1/9.19 regression tests PASS
+WF17,Alert generation,SIMULATED,PASS,Predictive trigger gate tested in workflow trace
+WF18,Incident creation using fixtures,CONTROLLED_FIXTURE,PASS,Isolated cyberheal_desktop.db WAL
+WF19,Incident correlation,CONTROLLED_FIXTURE,PASS,/api/v3/incident-intelligence/overview 200
+WF20,Root-cause analysis,SIMULATED,PASS,Phase 9.8 / CyberHeal tests PASS
+WF21,World Model forecasting,OBSERVED,PASS,world_model_best_model + 6 WM archs verified CPU
+WF22,Prediction explanation,CONTROLLED_FIXTURE,PASS,Observe->Learn trace 65.12 ms
+WF23,Digital twin snapshot,CONTROLLED_FIXTURE,PASS,/api/v3/digital-twin/overview 200
+WF24,Digital twin simulation,SIMULATED,PASS,Phase 9.17 / SAFE_MODE=True
+WF25,CyberHeal advisory planning,SIMULATED,PASS,MONITOR_TELEMETRY advisory in trace
+WF26,Guardian policy evaluation,OBSERVED,PASS,18-check policy engine; HOST_DISABLED
+WF27,Approval rejection and expiry,CONTROLLED_FIXTURE,PASS,Phase 6.7.1/9.10 regression tests PASS
+WF28,Controlled fixture recovery,CONTROLLED_FIXTURE,PASS,6/6 benign fixtures (9.19.4)
+WF29,Independent fixture verification,CONTROLLED_FIXTURE,PASS,PostRemediationVerifier TRR=0.71 -> VERIFIED
+WF30,Controlled rollback,CONTROLLED_FIXTURE,PASS,s6 rollback + UP12 installer rollback PASS
+WF31,Reflective learning advisory,SIMULATED,PASS,RLM_ADVISORY_ONLY (auto_retrain=False)
+WF32,Report generation,CONTROLLED_FIXTURE,PASS,PDF/HTML/MD generated in 77-cell UV matrix
+WF33,Report export,CONTROLLED_FIXTURE,PASS,SHA-256 + redaction + XSS escaping OK
+WF34,Settings persistence,OBSERVED,PASS,UP06 user_settings.json preserved
+WF35,Database backup and isolated restore,CONTROLLED_FIXTURE,PASS,SQLite backup API + corruption restore PASS
+WF36,Application restart,OBSERVED,PASS,UP15 + AI pack persistence across restart PASS
+WF37,Backend crash recovery (isolated),OBSERVED,PASS,"5/5 restarts 8.40-11.47s, port freed, 0 orphans"
+WF38,Offline application operation,OBSERVED,PASS,"0 Google Fonts/CDNs, CORE_ONLY + AI Pack offline"
+WF39,Upgrade and rollback (disposable),OBSERVED,PASS,UP01-UP15 11/11 live PASS (9.19.4<->9.19.5)
+WF40,Graceful shutdown,OBSERVED,PASS,"0 orphaned trinetra.exe processes, ports freed"

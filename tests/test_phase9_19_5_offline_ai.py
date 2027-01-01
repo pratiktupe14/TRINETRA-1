@@ -144,8 +144,15 @@ def test_backend_manager_isolates_threat_intel_stores_blk05(tmp_path: Path):
     paths = get_portable_paths(mode="test", data_root=tmp_path / "data")
     env = ManagedBackend(paths=paths)._build_env()
     cfg_root = str(paths.subdir("config"))
+    db_root = str(paths.subdir("databases"))
     assert env["TRINETRA_IOC_STORE_PATH"].startswith(cfg_root)
     assert env["TRINETRA_ASSET_STORE_PATH"].startswith(cfg_root)
+    for k in (
+        "TRINETRA_ENDPOINT_DB_PATH", "TRINETRA_MALWARE_DB_PATH", "TRINETRA_FIREWALL_DB_PATH",
+        "TRINETRA_CODESEC_DB_PATH", "TRINETRA_RECOVERY_DB_PATH", "TRINETRA_AWM_DB_PATH",
+        "TRINETRA_BACKUP_DB_PATH", "TRINETRA_CONTAINMENT_DB_PATH", "TRINETRA_CYBERHEAL_V2_DB_PATH",
+    ):
+        assert env[k].startswith(db_root), f"{k}={env[k]} not in {db_root}"
 
 
 def test_runtime_core_only_when_no_pack(tmp_path: Path):
@@ -154,3 +161,17 @@ def test_runtime_core_only_when_no_pack(tmp_path: Path):
     assert rt.get_runtime_status()["runtime_mode"] == "CORE_ONLY"
     with pytest.raises(RuntimeError, match="MODEL_PACK_UNAVAILABLE"):
         rt.load_model("any_model")
+
+
+def test_runtime_concurrent_lru_no_eviction_race(tmp_path: Path):
+    """Regression test for Phase 9.19.6 concurrency fix: LRU eviction must never race run_inference."""
+    import concurrent.futures
+    paths = get_portable_paths(mode="test", data_root=tmp_path / "conc_data")
+    zp = _make_safe_ridge_zip(tmp_path / "pack.zip")
+    OfflineAIPackManager(paths).install_pack_from_zip(zp, confirmed=True)
+    rt = OfflineInferenceRuntime(paths, max_cached_models=1)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(rt.run_inference, "test_ridge_280d", [0.5] * 280) for _ in range(8)]
+        outs = [f.result() for f in futs]
+    assert all(o["status"] == "INFERENCE_OK" for o in outs)
+    assert len(rt.get_runtime_status()["loaded_models"]) <= 1

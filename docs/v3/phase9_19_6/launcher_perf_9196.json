@@ -1,0 +1,161 @@
+{
+  "root_cause": "shield_rca/__init__.py eagerly imported torch/pandas/sklearn/scapy/langgraph during DB check (58,021.1 ms vs 100.9 ms actual DB+DS check!)",
+  "previous_standalone_ms": 82500.0,
+  "previous_full_suite_timeout_ms": 90000.0,
+  "cold_5": {
+    "attempts": [
+      {
+        "label": "cold_1",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3851.5
+      },
+      {
+        "label": "cold_2",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 4130.5
+      },
+      {
+        "label": "cold_3",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 4202.5
+      },
+      {
+        "label": "cold_4",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3917.5
+      },
+      {
+        "label": "cold_5",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3544.7
+      }
+    ],
+    "stats": {
+      "count": 5,
+      "min_ms": 3544.7,
+      "median_ms": 3917.5,
+      "p95_ms": 4202.5,
+      "max_ms": 4202.5
+    },
+    "fails": 0
+  },
+  "warm_10": {
+    "attempts": [
+      {
+        "label": "warm_1",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3593.2
+      },
+      {
+        "label": "warm_2",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3467.3
+      },
+      {
+        "label": "warm_3",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 4170.3
+      },
+      {
+        "label": "warm_4",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 4438.5
+      },
+      {
+        "label": "warm_5",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3924.1
+      },
+      {
+        "label": "warm_6",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 3936.8
+      },
+      {
+        "label": "warm_7",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 8247.7
+      },
+      {
+        "label": "warm_8",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 6476.4
+      },
+      {
+        "label": "warm_9",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 5539.8
+      },
+      {
+        "label": "warm_10",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 7667.4
+      }
+    ],
+    "stats": {
+      "count": 10,
+      "min_ms": 3467.3,
+      "median_ms": 4304.4,
+      "p95_ms": 8247.7,
+      "max_ms": 8247.7
+    },
+    "fails": 0
+  },
+  "constrained_5": {
+    "attempts": [
+      {
+        "label": "constrained_1",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 4642.6
+      },
+      {
+        "label": "constrained_2",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 5868.3
+      },
+      {
+        "label": "constrained_3",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 5504.9
+      },
+      {
+        "label": "constrained_4",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 5700.3
+      },
+      {
+        "label": "constrained_5",
+        "rc": 0,
+        "ok": true,
+        "wall_ms": 4879.6
+      }
+    ],
+    "stats": {
+      "count": 5,
+      "min_ms": 4642.6,
+      "median_ms": 5504.9,
+      "p95_ms": 5868.3,
+      "max_ms": 5868.3
+    },
+    "fails": 0
+  }
+}

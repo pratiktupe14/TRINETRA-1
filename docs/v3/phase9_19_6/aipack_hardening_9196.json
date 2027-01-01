@@ -1,0 +1,57 @@
+[
+  {
+    "test": "missing_pack_reports_unavailable",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "fresh_install_from_zip",
+    "status": "PASS",
+    "note": "models=10"
+  },
+  {
+    "test": "reinstall_idempotent",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "persistence_after_restart",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "concurrent_8_inferences_ok",
+    "status": "PASS",
+    "note": "runs=8"
+  },
+  {
+    "test": "lru_cache_eviction_bounded_2",
+    "status": "PASS",
+    "note": "loaded=['wm_n1_residual_mlp_s42_huber_fcd2ac', 'wm_n2_gru_s42_huber_1815c1']"
+  },
+  {
+    "test": "unload_all_clears_cache",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "incompatible_version_rejected",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "bad_sha256_rejected",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "rollback_registration",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "test": "safe_removal_isolated",
+    "status": "PASS",
+    "note": ""
+  }
+]

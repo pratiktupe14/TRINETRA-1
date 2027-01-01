@@ -1,0 +1,9 @@
+defect_id,severity,status,summary,location,evidence
+DEF-9196-01,HIGH,FIXED,START_TRINETRA.bat -CheckOnly timed out >90s (82.5s standalone) due to eager shield_rca/__init__.py import (58s),start_trinetra.ps1,"21.1x speedup: 3.92s cold median, 20/20 PASS"
+DEF-9196-02,HIGH,FIXED,OfflineInferenceRuntime LRU eviction race under concurrent threads raised KeyError,offline_inference_runtime.py,Locked load_model+lookup atomically; 11/11 hardening PASS
+DEF-9196-03,MEDIUM,OPEN,9 v2 SQLite DB routes create DBs under _internal/artifacts/ when called in frozen runtime (without env overrides),v2/*/store.py + backend_manager.py,Recorded for Phase 9.20 env isolation
+DEF-9196-04,LOW,OPEN,Legacy /incidents returns HTTP 500 offline when Supabase is unconfigured,configs/api/routes.py,Expected offline cloud-disabled state; use /api/v1/incidents
+DEF-9196-05,LOW,OPEN,"4 GET routes timed out at 8s cold probe (/api/v1/endpoint/{connections,correlate,devices}, /api/v3/application-recovery/reconciliation)",endpoint/ar routers,Cold scan latency >8s
+DEF-9196-06,HIGH,OPEN,Clean Windows 11 guest VM unavailable (Home build 26200),Environment,CLEAN_WINDOWS_NOT_VERIFIED / GUEST_UNAVAILABLE
+DEF-9196-07,HIGH,OPEN,No Authenticode certificate (UNSIGNED_RESEARCH_PREVIEW),Release signing,SIGNING_PENDING
+DEF-9196-08,HIGH,OPEN,Formal legal review pending for pySigma/certifi/orjson & model weights,Legal,LICENSE_REVIEW_PENDING

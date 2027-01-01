@@ -1,0 +1,51 @@
+﻿{
+    "version":  "3.0.0-research-preview",
+    "core_models":  0,
+    "desktop_architecture":  "EDGE_APP_MODE",
+    "artifacts":  [
+                      {
+                          "path":  "dist/TRINETRA-Core/TRINETRA.exe",
+                          "sha256":  "e2a067d52174ecfe52be4bfd853e6e0d0c02b7c0cbaf422cb9ee28c019b4ea35",
+                          "size_bytes":  71571298
+                      },
+                      {
+                          "path":  "TRINETRA-3.0.0-research-preview-x64-Setup.exe",
+                          "sha256":  "136fd7b4378da1799fb280b30dbed825bfbf7d691b32b7465c5024ee3a308ab8",
+                          "size_bytes":  249811093
+                      },
+                      {
+                          "path":  "TRINETRA-3.0.0-research-preview-x64-Portable.zip",
+                          "sha256":  "c58d5f4638c8740141b0bbe96f927ffbe1fdf053187946c107d7feefcb8bd772",
+                          "size_bytes":  482741426
+                      },
+                      {
+                          "path":  "TRINETRA-AI-Pack-3.0.0-research-preview.zip",
+                          "sha256":  "736c7063244c6d5c0b927fb045bca042058e05e1c17ca6ee6cdd02fc492287d4",
+                          "size_bytes":  2838596
+                      },
+                      {
+                          "path":  "AI_PACK_MANIFEST.json",
+                          "sha256":  "26d81c16e2fe6a5552c63a53eca4564efaaa5925ef00b8e3ac813b411e277410",
+                          "size_bytes":  8334
+                      },
+                      {
+                          "path":  "MODEL_COMPATIBILITY.csv",
+                          "sha256":  "978d2822543a8380802fdfa526ae26407a2cbf35423d2ee22c81147a6bdc55a0",
+                          "size_bytes":  18356
+                      },
+                      {
+                          "path":  "sbom_cyclonedx.json",
+                          "sha256":  "ad6e3f654543b375bb446cc1db09dd215cb8923448f9e19a6bc1fa88b47d2011",
+                          "size_bytes":  41725
+                      },
+                      {
+                          "path":  "THIRD_PARTY_NOTICES.md",
+                          "sha256":  "8858e8cefa20ba46c22fbb2cb60a89c36a1ffc3a6105797bc744502fa5cf21d9",
+                          "size_bytes":  1027
+                      }
+                  ],
+    "signing_status":  "UNSIGNED_RESEARCH_PREVIEW",
+    "safe_mode":  true,
+    "ai_pack_models":  10,
+    "phase":  "9.19.5"
+}
