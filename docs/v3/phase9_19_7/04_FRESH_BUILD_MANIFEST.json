@@ -1,0 +1,55 @@
+{
+  "built_utc": "2027-01-01T12.05.25Z",
+  "version": "3.0.0-research-preview",
+  "fixes_included": [
+    "DEF-9196-01",
+    "DEF-9196-02",
+    "DEF-9196-03",
+    "OFFLINE_INCIDENTS_503"
+  ],
+  "signing_status": "UNSIGNED_RESEARCH_PREVIEW",
+  "artifacts": [
+    {
+      "path": "dist/TRINETRA-Core/TRINETRA.exe",
+      "sha256": "735ab2867543571ff716d565dc0c1d62b08534aff0d4ad3e1f9b0328c4fed3f9",
+      "size_bytes": 71571856
+    },
+    {
+      "path": "TRINETRA-3.0.0-research-preview-x64-Setup.exe",
+      "sha256": "b19ae40f9cc2f601e00b72a2549efef328c67fd855db7a3243c511fbe14b01db",
+      "size_bytes": 249815160
+    },
+    {
+      "path": "TRINETRA-3.0.0-research-preview-x64-Portable.zip",
+      "sha256": "936f7cc48e4d7e3166b927871bd89c9e94d06329f059228d6f092b110468cdb6",
+      "size_bytes": 482741618
+    },
+    {
+      "path": "TRINETRA-AI-Pack-3.0.0-research-preview.zip",
+      "sha256": "736c7063244c6d5c0b927fb045bca042058e05e1c17ca6ee6cdd02fc492287d4",
+      "size_bytes": 2838596
+    },
+    {
+      "path": "AI_PACK_MANIFEST.json",
+      "sha256": "26d81c16e2fe6a5552c63a53eca4564efaaa5925ef00b8e3ac813b411e277410",
+      "size_bytes": 8334
+    },
+    {
+      "path": "MODEL_COMPATIBILITY.csv",
+      "sha256": "978d2822543a8380802fdfa526ae26407a2cbf35423d2ee22c81147a6bdc55a0",
+      "size_bytes": 18356
+    },
+    {
+      "path": "sbom_cyclonedx.json",
+      "sha256": "ad6e3f654543b375bb446cc1db09dd215cb8923448f9e19a6bc1fa88b47d2011",
+      "size_bytes": 41725
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "8858e8cefa20ba46c22fbb2cb60a89c36a1ffc3a6105797bc744502fa5cf21d9",
+      "size_bytes": 1027
+    }
+  ],
+  "phase": "9.19.7",
+  "source_commit": "f540761276b9efe5ee9a86968eb20d7e0e8256b2"
+}

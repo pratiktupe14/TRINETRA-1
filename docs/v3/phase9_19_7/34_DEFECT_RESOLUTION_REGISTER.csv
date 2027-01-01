@@ -1,0 +1,9 @@
+defect_id,severity,component,status,evidence
+DEF-9196-01,HIGH,scripts/start_trinetra.ps1,RESOLVED_AND_VERIFIED,"Cold median 3,159.9 ms (vs 82,500 ms before; 26.1x faster), 20/20 PASS"
+DEF-9196-02,HIGH,offline_inference_runtime.py,RESOLVED_AND_PACKAGED_VERIFIED,Lock wraps load_model+lookup; 12/12 4-thread concurrent HTTP stress PASS inside fresh 9.19.7 exe
+DEF-9196-03,HIGH,backend_manager.py,RESOLVED_AND_PACKAGED_VERIFIED,11/11 SQLite DBs isolated under data_root/databases/; 0 files in _internal/artifacts/
+DEF-9197-00,MEDIUM,configs/api/routes.py,RESOLVED_AND_PACKAGED_VERIFIED,Offline Supabase endpoints return structured HTTP 503 OFFLINE_CLOUD_DISABLED (1.8 ms in frozen 9.19.7)
+DEF-9197-01,HIGH,TRINETRA-AI-Pack/p97_M4_PCA_Reconstruction,OPEN_FOR_9_20,Manifest/schema declare input_dim=65 (ctu13_state_65d) while safe.json payload has input_dim=8; runtime correctly refuses 65-D without zero-padding
+DEF-9197-02,MEDIUM,/api/v3/application-recovery/reconciliation,OPEN_FOR_9_20,Returns HTTP 500 when dev dataset root is absent in packaged offline mode
+DEF-9197-03,LOW,reports/download & rlm/similar,OPEN_FOR_9_20,Query parameter naming returns HTTP 422 on probed names
+DEF-9197-04,LOW,upgrade test script UP10/UP12,TEST_HARNESS_NOTE,Raw DB SHA compared post-UP08 smoke test instead of pre-smoke snapshot + SQLite row check

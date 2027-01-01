@@ -1,0 +1,11 @@
+model_id,arch,http,ok,latency_ms
+p99bc_b6_ridge_residual_k1_cic17,RIDGE_SAFE_JSON,200,True,33.4
+p97_M4_PCA_Reconstruction,PCA_SAFE_JSON,200,True,11.7
+wm_n1_residual_mlp_s42_huber_fcd2ac,WM_N1_RESIDUAL_MLP,200,True,67.4
+wm_n2_gru_s42_huber_1815c1,WM_N2_GRU,200,True,203.6
+wm_n3_gru_attention_s42_huber_8124e5,WM_N3_GRU_ATTENTION,200,True,200.4
+wm_n4_lstm_s42_huber_3b18b8,WM_N4_LSTM,200,True,199.9
+wm_n5_causal_tcn_s42_huber_7573eb,WM_N5_CAUSAL_TCN,200,True,199.4
+wm_n6_compact_transformer_s42_huber_b44471,WM_N6_COMPACT_TRANSFORMER,200,True,203.8
+exp_m5_dense_ae_s42_3f3cb7eb,M5_DENSE_AE,200,True,303.0
+exp_m10_vae_s42_8159b70a,M10_VAE,200,True,219.9

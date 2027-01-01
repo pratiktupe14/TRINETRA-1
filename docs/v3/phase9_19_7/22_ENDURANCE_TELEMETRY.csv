@@ -1,0 +1,2 @@
+minute,status,note
+0,NOT_RUN_60_MIN_CONTINUOUS,Bounded 40-run reliability + 20-run launcher + 340-page audit executed instead; continuous 60-min run deferred.

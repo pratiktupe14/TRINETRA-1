@@ -25,7 +25,7 @@ from .worker import execute_pipeline_task
 async def run_pipeline(background_tasks: BackgroundTasks, current_user = Depends(verify_supabase_token)):
     """Triggers the multi-agent pipeline and returns the new incident ID instantly. Requires Authentication."""
     if not supabase:
-        raise HTTPException(status_code=500, detail="Supabase client not initialized")
+        raise HTTPException(status_code=503, detail={"status": "OFFLINE_CLOUD_DISABLED", "message": "Optional Supabase mirror unconfigured in offline mode."})
 
     try:
         res = supabase.table("incidents").insert({
@@ -46,9 +46,15 @@ async def run_pipeline(background_tasks: BackgroundTasks, current_user = Depends
 
 @router.get("/incidents", response_model=List[IncidentResponse])
 async def get_incidents():
-    """Returns a list of all incidents."""
+    """Returns a list of all incidents (HTTP 503 when optional cloud Supabase mirror is offline)."""
     if not supabase:
-        raise HTTPException(status_code=500, detail="Supabase client not initialized")
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status": "OFFLINE_CLOUD_DISABLED",
+                "message": "Optional Supabase cloud mirror is unconfigured in offline mode. Use /api/v1/incidents for local SQLite incidents.",
+            },
+        )
         
     res = supabase.table("incidents").select("*").order("created_at", desc=True).execute()
     return res.data
@@ -57,7 +63,7 @@ async def get_incidents():
 async def get_incident_details(incident_id: str):
     """Returns full details of an incident including anomalies, root causes, and actions."""
     if not supabase:
-        raise HTTPException(status_code=500, detail="Supabase client not initialized")
+        raise HTTPException(status_code=503, detail={"status": "OFFLINE_CLOUD_DISABLED", "message": "Optional Supabase mirror unconfigured in offline mode."})
         
     incident_res = supabase.table("incidents").select("*").eq("id", incident_id).execute()
     if not incident_res.data:
@@ -80,7 +86,7 @@ async def get_incident_details(incident_id: str):
 async def get_logs(incident_id: str):
     """Returns only the logs for a specific incident."""
     if not supabase:
-        raise HTTPException(status_code=500, detail="Supabase client not initialized")
+        raise HTTPException(status_code=503, detail={"status": "OFFLINE_CLOUD_DISABLED", "message": "Optional Supabase mirror unconfigured in offline mode."})
         
     res = supabase.table("logs").select("*").eq("incident_id", incident_id).order("timestamp", desc=False).execute()
     return res.data

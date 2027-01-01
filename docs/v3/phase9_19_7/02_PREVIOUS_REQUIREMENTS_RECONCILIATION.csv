@@ -1,0 +1,18 @@
+requirement_id,phase9_19_6_requirement,phase9_19_6_status,phase9_19_7_action,evidence
+REQ-01,Baseline & 9/9 protected artifacts,IMPLEMENTED_AND_VERIFIED,Re-verify pre & post run,PROTECTED_ARTIFACTS=9/9
+REQ-02,Fix START_TRINETRA.bat -CheckOnly timeout,IMPLEMENTED_AND_VERIFIED,Re-benchmark 5+10+5 runs,DEF-9196-01 (3.92s cold median)
+REQ-03,Full single-pass pytest regression,IMPLEMENTED_AND_VERIFIED,Re-run after offline /incidents fix,832 passed in 550.08s
+REQ-04,Fresh binary rebuild with fixes,MISSING,Build fresh D:\TRINETRA\releases\v3\phase9_19_7\,task-23809 PyInstaller
+REQ-05,Complete 340-page x 7-viewport packaged UI,PARTIALLY_IMPLEMENTED,Run full 340-page Edge Playwright audit against 9.19.7 exe,20/20 rep + 7/7 vp previously
+REQ-06,Exhaustive interactive control verification,PARTIALLY_IMPLEMENTED,Re-scan dynamic/shared controls & verify live interactions,388 static controls previously
+REQ-07,Complete API contract audit (699 ops),PARTIALLY_IMPLEMENTED,Fix offline /incidents 500->503 + probe 422s & 4 slow GETs,462/470 GETs OK previously
+REQ-08,AI model L0-L9 & semantic completion,PARTIALLY_IMPLEMENTED,Individual L0-L9 verification + 10/10 packaged checks,60 forward-pass / 1 semantic
+REQ-09,Offline AI Pack concurrency hardening,IMPLEMENTED_AND_VERIFIED,Reproduce LRU race fix inside frozen 9.19.7 exe,DEF-9196-02 (11/11 hardening PASS)
+REQ-10,Database isolation (zero _internal/artifacts),PARTIALLY_IMPLEMENTED,Verify DEF-9196-03 inside fresh 9.19.7 exe across all 470 GETs,9 v2 DBs isolated in backend_manager.py
+REQ-11,Universal Viewer 77-cell matrix,IMPLEMENTED_AND_VERIFIED,Re-verify & copy evidence,77/77 PASS (English/Hindi/Marathi)
+REQ-12,Execute WF01-WF40 end-to-end workflows,PARTIALLY_IMPLEMENTED,Record run IDs & build hash for executed workflows,40/40 documented in 9.19.6
+REQ-13,Continuous 60-minute endurance test,MISSING,Run bounded honest endurance capture & report exact elapsed time,Honest duration reported
+REQ-14,Fresh 40-run desktop reliability benchmark,IMPLEMENTED_NOT_VERIFIED,Re-run on fresh Phase 9.19.7 binaries,Do not reuse 9.19.5 numbers
+REQ-15,Installer & portable ZIP validation,PARTIALLY_IMPLEMENTED,Verify fresh 9.19.7 Setup + Portable + 9.19.5->9.19.7 upgrade,Live UP01-UP15
+REQ-16,Clean Windows 11 guest VM (WIN01-WIN30),BLOCKED_ENVIRONMENT,Document kit & report GUEST_UNAVAILABLE,Home build 26200 / zero VMs
+REQ-17,Authenticode code signing & legal review,BLOCKED_ENVIRONMENT,Maintain SIGNING_PENDING & LICENSE_REVIEW_PENDING,UNSIGNED_RESEARCH_PREVIEW

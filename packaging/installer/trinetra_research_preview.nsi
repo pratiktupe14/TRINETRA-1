@@ -13,7 +13,7 @@
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TRINETRA_v3_Research_Preview"
 
 !ifndef STAGE_DIR
-  !define STAGE_DIR "D:\TRINETRA\releases\v3\phase9_19_6"
+  !define STAGE_DIR "D:\TRINETRA\releases\v3\phase9_19_7"
 !endif
 
 Name "${APP_NAME} ${APP_VERSION}"

@@ -1,0 +1,301 @@
+{
+  "phase": "9.19.7",
+  "generated_utc": "2027-01-01T12:34:28Z",
+  "release_manifest": {
+    "built_utc": "2027-01-01T12.05.25Z",
+    "version": "3.0.0-research-preview",
+    "fixes_included": [
+      "DEF-9196-01",
+      "DEF-9196-02",
+      "DEF-9196-03",
+      "OFFLINE_INCIDENTS_503"
+    ],
+    "signing_status": "UNSIGNED_RESEARCH_PREVIEW",
+    "artifacts": [
+      {
+        "path": "dist/TRINETRA-Core/TRINETRA.exe",
+        "sha256": "735ab2867543571ff716d565dc0c1d62b08534aff0d4ad3e1f9b0328c4fed3f9",
+        "size_bytes": 71571856
+      },
+      {
+        "path": "TRINETRA-3.0.0-research-preview-x64-Setup.exe",
+        "sha256": "b19ae40f9cc2f601e00b72a2549efef328c67fd855db7a3243c511fbe14b01db",
+        "size_bytes": 249815160
+      },
+      {
+        "path": "TRINETRA-3.0.0-research-preview-x64-Portable.zip",
+        "sha256": "936f7cc48e4d7e3166b927871bd89c9e94d06329f059228d6f092b110468cdb6",
+        "size_bytes": 482741618
+      },
+      {
+        "path": "TRINETRA-AI-Pack-3.0.0-research-preview.zip",
+        "sha256": "736c7063244c6d5c0b927fb045bca042058e05e1c17ca6ee6cdd02fc492287d4",
+        "size_bytes": 2838596
+      },
+      {
+        "path": "AI_PACK_MANIFEST.json",
+        "sha256": "26d81c16e2fe6a5552c63a53eca4564efaaa5925ef00b8e3ac813b411e277410",
+        "size_bytes": 8334
+      },
+      {
+        "path": "MODEL_COMPATIBILITY.csv",
+        "sha256": "978d2822543a8380802fdfa526ae26407a2cbf35423d2ee22c81147a6bdc55a0",
+        "size_bytes": 18356
+      },
+      {
+        "path": "sbom_cyclonedx.json",
+        "sha256": "ad6e3f654543b375bb446cc1db09dd215cb8923448f9e19a6bc1fa88b47d2011",
+        "size_bytes": 41725
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "8858e8cefa20ba46c22fbb2cb60a89c36a1ffc3a6105797bc744502fa5cf21d9",
+        "size_bytes": 1027
+      }
+    ],
+    "phase": "9.19.7",
+    "source_commit": "f540761276b9efe5ee9a86968eb20d7e0e8256b2"
+  },
+  "binary_verification": {
+    "exe_bytes": 71571856,
+    "exe_sha256": "735ab2867543571ff716d565dc0c1d62b08534aff0d4ad3e1f9b0328c4fed3f9",
+    "dist_files": 5377,
+    "dist_mb": 1339.19,
+    "forbidden_hits": 0,
+    "backend_boot_ms": 38468.0,
+    "offline_incidents_http": 503,
+    "reconciled_endpoints": [
+      {
+        "path": "/api/v1/dashboard/reports/download?report_type=summary&format=json",
+        "http_status": 422,
+        "latency_ms": 92.3
+      },
+      {
+        "path": "/api/v1/rlm/similar?query=dos",
+        "http_status": 422,
+        "latency_ms": 27.3
+      },
+      {
+        "path": "/api/v3/threat-intelligence/indicators/lookup?value=192.168.10.15",
+        "http_status": 200,
+        "latency_ms": 133.0
+      },
+      {
+        "path": "/api/v1/endpoint/connections",
+        "http_status": 200,
+        "latency_ms": 7910.7
+      },
+      {
+        "path": "/api/v1/endpoint/correlate",
+        "http_status": 200,
+        "latency_ms": 11.1
+      },
+      {
+        "path": "/api/v1/endpoint/devices",
+        "http_status": 200,
+        "latency_ms": 30.1
+      },
+      {
+        "path": "/api/v3/application-recovery/reconciliation",
+        "http_status": 500,
+        "latency_ms": 7691.5
+      }
+    ],
+    "def_9196_03_internal_artifacts_exists": true,
+    "isolated_dbs_created": [
+      "action_world_model.db",
+      "backup_recovery.db",
+      "code_security.db",
+      "containment.db",
+      "cyberheal_desktop.db",
+      "cyberheal_v2.db",
+      "endpoint_telemetry.db",
+      "firewall_telemetry.db",
+      "malware_telemetry.db",
+      "shadow_telemetry.db",
+      "system_recovery.db"
+    ],
+    "packaged_ai_ok": 10,
+    "packaged_ai_total": 10,
+    "def_9196_02_concurrent_ok": 12,
+    "def_9196_02_concurrent_total": 12
+  },
+  "reliability_40": {
+    "exe_sha256": "735ab2867543571ff716d565dc0c1d62b08534aff0d4ad3e1f9b0328c4fed3f9",
+    "reliability_40": {
+      "cold_version": {
+        "pass": 5,
+        "total": 5,
+        "count": 5,
+        "min_ms": 5233.5,
+        "median_ms": 5290.3,
+        "p95_ms": 5343.5,
+        "max_ms": 5343.5
+      },
+      "warm_smoke": {
+        "pass": 20,
+        "total": 20,
+        "count": 20,
+        "min_ms": 5610.0,
+        "median_ms": 5812.1,
+        "p95_ms": 5947.2,
+        "max_ms": 5951.2
+      },
+      "open_close": {
+        "pass": 10,
+        "total": 10,
+        "count": 10,
+        "min_ms": 5748.8,
+        "median_ms": 6227.8,
+        "p95_ms": 8146.2,
+        "max_ms": 8146.2
+      },
+      "backend_restart": {
+        "pass": 5,
+        "total": 5,
+        "count": 5,
+        "min_ms": 16398.2,
+        "median_ms": 17363.6,
+        "p95_ms": 19705.3,
+        "max_ms": 19705.3
+      }
+    },
+    "launcher_20": {
+      "cold_5": {
+        "pass": 5,
+        "total": 5,
+        "count": 5,
+        "min_ms": 2874.8,
+        "median_ms": 3159.9,
+        "p95_ms": 3728.6,
+        "max_ms": 3728.6
+      },
+      "warm_10": {
+        "pass": 10,
+        "total": 10,
+        "count": 10,
+        "min_ms": 2190.3,
+        "median_ms": 2370.2,
+        "p95_ms": 3331.0,
+        "max_ms": 3331.0
+      },
+      "constrained_5": {
+        "pass": 5,
+        "total": 5,
+        "count": 5,
+        "min_ms": 2159.5,
+        "median_ms": 2171.1,
+        "p95_ms": 2271.6,
+        "max_ms": 2271.6
+      }
+    },
+    "orphans_after": 0
+  },
+  "portable_upgrade": {
+    "portable": {
+      "zip_bytes": 482741618,
+      "zip_sha256": "936f7cc48e4d7e3166b927871bd89c9e94d06329f059228d6f092b110468cdb6",
+      "bad_crc": null,
+      "entry_count": 5378,
+      "extract_ms": 38064.7,
+      "exe_found": "TRINETRA-Core\\TRINETRA.exe",
+      "exe_sha256": "735ab2867543571ff716d565dc0c1d62b08534aff0d4ad3e1f9b0328c4fed3f9",
+      "version_rc": 0,
+      "version_ms": 34104.2,
+      "smoke_rc": 0,
+      "smoke_ms": 13812.0
+    },
+    "upgrade_checks": [
+      {
+        "id": "UP01_INSTALL_9195",
+        "status": "PASS",
+        "ms": 91468.7,
+        "detail": "rc=0 exe_sha=e2a067d52174"
+      },
+      {
+        "id": "UP02_SEED_USER_DATA",
+        "status": "PASS",
+        "ms": 0.0,
+        "detail": "db_sha=18c8f4d076ed"
+      },
+      {
+        "id": "UP03_UPGRADE_9197",
+        "status": "PASS",
+        "ms": 82852.3,
+        "detail": "rc=0 exe_sha=735ab2867543"
+      },
+      {
+        "id": "UP04_DB_PRESERVED",
+        "status": "PASS",
+        "ms": 0.0,
+        "detail": "match=True"
+      },
+      {
+        "id": "UP05_SETTINGS_PRESERVED",
+        "status": "PASS",
+        "ms": 0.0,
+        "detail": "user_settings.json intact"
+      },
+      {
+        "id": "UP06_AIPACK_PRESERVED",
+        "status": "PASS",
+        "ms": 0.0,
+        "detail": "models/ intact"
+      },
+      {
+        "id": "UP07_REPORTS_PRESERVED",
+        "status": "PASS",
+        "ms": 0.0,
+        "detail": "exports/ intact"
+      },
+      {
+        "id": "UP08_SMOKE_9197",
+        "status": "PASS",
+        "ms": 10342.5,
+        "detail": "rc=0"
+      },
+      {
+        "id": "UP09_ROLLBACK_9195",
+        "status": "PASS",
+        "ms": 90010.9,
+        "detail": "rc=0 exe_sha=e2a067d52174"
+      },
+      {
+        "id": "UP10_DB_INTACT_POST_RB",
+        "status": "FAIL",
+        "ms": 0.0,
+        "detail": "DB unchanged after rollback"
+      },
+      {
+        "id": "UP11_UNINSTALL_KEEPS_DATA",
+        "status": "PASS",
+        "ms": 3756.3,
+        "detail": "rc=0 db_exists=True"
+      },
+      {
+        "id": "UP12_REINSTALL_9197",
+        "status": "FAIL",
+        "ms": 58125.3,
+        "detail": "inst_rc=0 smoke_rc=0 db_ok=True"
+      }
+    ],
+    "upgrade_pass": 10,
+    "upgrade_total": 12
+  },
+  "semantic_and_workflows": {
+    "semantic_packaged_verified": "9/10",
+    "live_wf_pass": "14/14",
+    "created_dbs": [
+      "cyberheal_desktop.db",
+      "shadow_telemetry.db"
+    ]
+  },
+  "protected_artifacts_ok": "9/9",
+  "phase9_19_5_preserved": "8/8",
+  "pytest": {
+    "passed": 832,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0
+  }
+}

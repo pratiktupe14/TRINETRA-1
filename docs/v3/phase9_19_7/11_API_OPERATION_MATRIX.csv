@@ -1,0 +1,700 @@
+method,path,tags,summary,has_fe_consumer,classification
+GET,/,,Root,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/action-world-model/actions,Action World Model v2.0,List Actions,True,FRONTEND_CONSUMED
+POST,/api/v1/action-world-model/compare,Action World Model v2.0,Compare Actions,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/action-world-model/evaluations,Action World Model v2.0,List Evaluations,True,FRONTEND_CONSUMED
+GET,/api/v1/action-world-model/experience/schema,Action World Model v2.0,Get Experience Schema,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/action-world-model/experiences,Action World Model v2.0,List Experiences,True,FRONTEND_CONSUMED
+POST,/api/v1/action-world-model/lab/run,Action World Model v2.0,Run Lab,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/action-world-model/overview,Action World Model v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/action-world-model/scenarios,Action World Model v2.0,List Scenarios,True,FRONTEND_CONSUMED
+GET,/api/v1/action-world-model/twin/schema,Action World Model v2.0,Get Twin Schema,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/action-world-model/twins,Action World Model v2.0,List Twins,True,FRONTEND_CONSUMED
+GET,/api/v1/approvals/pending,Autonomous Incident Response & Human Approval,List pending human approvals,True,FRONTEND_CONSUMED
+GET,/api/v1/approvals/{approval_id},Autonomous Incident Response & Human Approval,Get approval request details,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/approvals/{approval_id}/approve,Autonomous Incident Response & Human Approval,Approve pending remediation plan,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/approvals/{approval_id}/audit,Autonomous Incident Response & Human Approval,Get approval audit history,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/approvals/{approval_id}/cancel,Autonomous Incident Response & Human Approval,Cancel pending approval request,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/approvals/{approval_id}/execute,CyberHeal Phase 4.2 Operations,Resume authorized simulation execution for an approved request,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/approvals/{approval_id}/reject,Autonomous Incident Response & Human Approval,Reject pending remediation plan,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/approvals/{approval_id}/revoke,Autonomous Incident Response & Human Approval,Revoke pending or pre-execution approval request,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/audit/verify,CyberHeal Phase 4.2 Operations,Verify SHA-256 hash-linked SQLite audit chain and local ledger,True,FRONTEND_CONSUMED
+POST,/api/v1/auth/operator-verify,Core,Verify Operator Session,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/backup-recovery/audit,Backup & Recovery v2.0,List Audit,True,FRONTEND_CONSUMED
+GET,/api/v1/backup-recovery/backups,Backup & Recovery v2.0,List Backups,True,FRONTEND_CONSUMED
+POST,/api/v1/backup-recovery/backups/run,Backup & Recovery v2.0,Run Backup,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/backup-recovery/overview,Backup & Recovery v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/backup-recovery/plans,Backup & Recovery v2.0,List Plans,True,FRONTEND_CONSUMED
+GET,/api/v1/backup-recovery/providers,Backup & Recovery v2.0,List Providers,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/backup-recovery/ransomware-assessments,Backup & Recovery v2.0,List Assessments,True,FRONTEND_CONSUMED
+POST,/api/v1/backup-recovery/ransomware/assess,Backup & Recovery v2.0,Assess Ransomware,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/backup-recovery/recovery-points,Backup & Recovery v2.0,List Recovery Points,True,FRONTEND_CONSUMED
+GET,/api/v1/backup-recovery/restorations,Backup & Recovery v2.0,List Restorations,True,FRONTEND_CONSUMED
+POST,/api/v1/backup-recovery/restore/execute,Backup & Recovery v2.0,Execute Restore,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/backup-recovery/scopes,Backup & Recovery v2.0,List Scopes,True,FRONTEND_CONSUMED
+POST,/api/v1/backup-recovery/scopes/register,Backup & Recovery v2.0,Register Scope,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/audit,Code Security v2.0,List Audit,True,FRONTEND_CONSUMED
+GET,/api/v1/code-security/dependencies,Code Security v2.0,List Dependencies,True,FRONTEND_CONSUMED
+GET,/api/v1/code-security/findings,Code Security v2.0,List Findings,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/findings/{finding_id},Code Security v2.0,Get Finding,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/overview,Code Security v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/code-security/patches,Code Security v2.0,List Patches,True,FRONTEND_CONSUMED
+POST,/api/v1/code-security/patches/propose,Code Security v2.0,Propose Patch,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/repairs,Code Security v2.0,List Repairs,True,FRONTEND_CONSUMED
+POST,/api/v1/code-security/repairs/validate-isolated,Code Security v2.0,Validate Patch Isolated,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/code-security/repairs/{patch_id}/rollback,Code Security v2.0,Rollback Repair,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/repositories,Code Security v2.0,List Repositories,True,FRONTEND_CONSUMED
+POST,/api/v1/code-security/repositories/register,Code Security v2.0,Register Repository,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/rollbacks,Code Security v2.0,List Rollbacks,True,FRONTEND_CONSUMED
+GET,/api/v1/code-security/sboms,Code Security v2.0,List Sboms,True,FRONTEND_CONSUMED
+POST,/api/v1/code-security/scan,Code Security v2.0,Scan Repository,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/scanners,Code Security v2.0,List Scanners,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/code-security/secrets,Code Security v2.0,List Secrets,True,FRONTEND_CONSUMED
+GET,/api/v1/containment/audit,Endpoint Containment v2.0,List Audit,True,FRONTEND_CONSUMED
+GET,/api/v1/containment/endpoints,Endpoint Containment v2.0,List Endpoints,True,FRONTEND_CONSUMED
+POST,/api/v1/containment/endpoints/enroll,Endpoint Containment v2.0,Enroll Endpoint,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/containment/endpoints/{ep_id}/revoke,Endpoint Containment v2.0,Revoke Endpoint,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/containment/lifecycle,Endpoint Containment v2.0,List Lifecycle,True,FRONTEND_CONSUMED
+GET,/api/v1/containment/overview,Endpoint Containment v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/containment/proposals,Endpoint Containment v2.0,List Proposals,True,FRONTEND_CONSUMED
+POST,/api/v1/containment/proposals,Endpoint Containment v2.0,Propose Containment,True,FRONTEND_CONSUMED
+GET,/api/v1/containment/providers,Endpoint Containment v2.0,List Providers,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/containment/providers/discover,Endpoint Containment v2.0,Force Discover,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/containment/recovery-assessments,Endpoint Containment v2.0,List Recovery Assessments,True,FRONTEND_CONSUMED
+POST,/api/v1/containment/recovery/assess,Endpoint Containment v2.0,Assess Recovery,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/containment/reintegrations,Endpoint Containment v2.0,List Reintegrations,True,FRONTEND_CONSUMED
+POST,/api/v1/containment/simulate,Endpoint Containment v2.0,Simulate Containment,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/containment/trust,Endpoint Containment v2.0,List Trust,True,FRONTEND_CONSUMED
+POST,/api/v1/containment/trust/assess,Endpoint Containment v2.0,Assess Trust,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/correlation/analyze,threat_correlation,On-demand multi-signal analysis of an endpoint observable,True,FRONTEND_CONSUMED
+GET,/api/v1/correlation/assets,threat_correlation,List registered Endpoint & Asset Context profiles,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/correlation/cases,threat_correlation,List active threat correlation cases,True,FRONTEND_CONSUMED
+GET,/api/v1/correlation/cases/{case_id},threat_correlation,Retrieve details of a specific threat case,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/correlation/events,threat_correlation,Correlate telemetry event across 6 independent signals,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/correlation/health,threat_correlation,Get correlation engine health and telemetry counts,True,FRONTEND_CONSUMED
+GET,/api/v1/correlation/iocs,threat_correlation,List local/offline Threat Intelligence IOC indicators,True,FRONTEND_CONSUMED
+GET,/api/v1/correlation/signals,threat_correlation,Get registry of 6 independent security signals,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/cyberheal-v2/audit,CyberHeal v2 Orchestration,List Audit,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/cyberheal-v2/capabilities,CyberHeal v2 Orchestration,Get Capabilities,True,FRONTEND_CONSUMED
+POST,/api/v1/cyberheal-v2/emergency-stop,CyberHeal v2 Orchestration,Set Emergency Stop,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/cyberheal-v2/incident-schema,CyberHeal v2 Orchestration,Get Inc Schema,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/cyberheal-v2/incidents,CyberHeal v2 Orchestration,List Incidents,True,FRONTEND_CONSUMED
+POST,/api/v1/cyberheal-v2/incidents,CyberHeal v2 Orchestration,Create Unified Incident,True,FRONTEND_CONSUMED
+GET,/api/v1/cyberheal-v2/learning,CyberHeal v2 Orchestration,List Learning,True,FRONTEND_CONSUMED
+GET,/api/v1/cyberheal-v2/overview,CyberHeal v2 Orchestration,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/cyberheal-v2/plan-schema,CyberHeal v2 Orchestration,Get Plan Schema,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/cyberheal-v2/scenarios,CyberHeal v2 Orchestration,Get Scenarios,True,FRONTEND_CONSUMED
+GET,/api/v1/cyberheal-v2/workflows,CyberHeal v2 Orchestration,List Workflows,True,FRONTEND_CONSUMED
+POST,/api/v1/cyberheal-v2/workflows/run,CyberHeal v2 Orchestration,Run Workflow,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/dashboard/agent-executions,CyberHeal Phase 4.2 Operations,Persisted per-agent execution timings and statuses from SQLite,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/agents,TRINETRA Dashboard Aggregation,"Discover real implemented CyberHeal agents, LangGraph workflow, and trace runs",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/analytics,TRINETRA Dashboard Aggregation,"Genuine benchmark evaluation metrics across Phase 2.9, 13, 3.4.2, and 4.1",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/approvals,TRINETRA Dashboard Aggregation,Full approval queue and historical decision log,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/datasets,TRINETRA Dashboard Aggregation,List verified local telemetry datasets & compatibility,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/events,TRINETRA Dashboard Aggregation,"Unified backend security event explorer (audit logs, monitoring, traces, blockch",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/guardian,TRINETRA Dashboard Aggregation,"Guardian safety policies, protected assets, blast-radius audits, and decisions",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/hosts,TRINETRA Dashboard Aggregation,"Unified Host Intelligence profiles across assets, cases, incidents, and flows",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/notifications,TRINETRA Dashboard Aggregation,List genuine backend-derived notifications with read state,True,FRONTEND_CONSUMED
+POST,/api/v1/dashboard/notifications/read-all,TRINETRA Dashboard Aggregation,Mark all current notifications as read,True,FRONTEND_CONSUMED
+POST,/api/v1/dashboard/notifications/{notif_id}/read,TRINETRA Dashboard Aggregation,Mark a notification as read,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/dashboard/overview,TRINETRA Dashboard Aggregation,Unified SOC Overview metrics from live stores & artifacts,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/reports,TRINETRA Dashboard Aggregation,"Catalog real audit, threat intel, world model, and CyberHeal reports",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/reports/download,TRINETRA Dashboard Aggregation,"Download or export genuine report in JSON, CSV, MD, or PDF format",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/simulations,CyberHeal Phase 4.2 Operations,Persisted simulation & isolated-lab executions and verification records,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/soc-overview,TRINETRA Dashboard Aggregation,Unified SOC Overview alias,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/dashboard/system-health,TRINETRA Dashboard Aggregation,"Detailed API, WebSocket, Checkpoint, Dataset, Replay & Guardian health",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/topology,TRINETRA Dashboard Aggregation,Interactive host-communication topology derived from real telemetry & assets,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/traffic,TRINETRA Dashboard Aggregation,"Live/replayed flows, protocol breakdown, and traffic volume series",True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/world-model,TRINETRA Dashboard Aggregation,"World Model 280-D schema, checkpoint status, live states & Phase 4.1 governance",True,FRONTEND_CONSUMED
+POST,/api/v1/dashboard/world-model/probe,TRINETRA Dashboard Aggregation,Run genuine multi-horizon World Model inference on observed state,True,FRONTEND_CONSUMED
+GET,/api/v1/dashboard/world-model/shadow,TRINETRA Dashboard Aggregation,"Read-only Shadow Mode comparison, queue telemetry & Phase 4.1 overhead",False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/anomalies,Endpoint Intelligence v2.0,List Anomalies,True,FRONTEND_CONSUMED
+POST,/api/v1/endpoint/collect-once,Endpoint Intelligence v2.0,Trigger Collect Once,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/connections,Endpoint Intelligence v2.0,List Connections,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/correlate,Endpoint Intelligence v2.0,Get Correlation,True,FRONTEND_CONSUMED
+GET,/api/v1/endpoint/devices,Endpoint Intelligence v2.0,List Devices,True,FRONTEND_CONSUMED
+GET,/api/v1/endpoint/events,Endpoint Intelligence v2.0,List Security Events,True,FRONTEND_CONSUMED
+GET,/api/v1/endpoint/fim/events,Endpoint Intelligence v2.0,List Fim Events,True,FRONTEND_CONSUMED
+GET,/api/v1/endpoint/fim/roots,Endpoint Intelligence v2.0,List Fim Roots,True,FRONTEND_CONSUMED
+POST,/api/v1/endpoint/fim/roots,Endpoint Intelligence v2.0,Register Fim Root,True,FRONTEND_CONSUMED
+POST,/api/v1/endpoint/fim/scan,Endpoint Intelligence v2.0,Trigger Fim Scan,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/overview,Endpoint Intelligence v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/endpoint/posture,Endpoint Intelligence v2.0,Get Security Posture,True,FRONTEND_CONSUMED
+GET,/api/v1/endpoint/processes,Endpoint Intelligence v2.0,List Processes,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/processes/tree,Endpoint Intelligence v2.0,Get Process Tree,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/resources,Endpoint Intelligence v2.0,Get Resources,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/services,Endpoint Intelligence v2.0,List Services,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/software,Endpoint Intelligence v2.0,List Software,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/endpoint/start,Endpoint Intelligence v2.0,Start Monitoring,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/endpoint/status,Endpoint Intelligence v2.0,Get Status,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/endpoint/stop,Endpoint Intelligence v2.0,Stop Monitoring,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/firewall/audit,Firewall Management v2.0,List Audit,True,FRONTEND_CONSUMED
+GET,/api/v1/firewall/baselines,Firewall Management v2.0,List Baselines,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/firewall/baselines/capture,Firewall Management v2.0,Capture Baseline,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/firewall/discover,Firewall Management v2.0,Force Discover,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/firewall/drift,Firewall Management v2.0,List Drift,True,FRONTEND_CONSUMED
+GET,/api/v1/firewall/managed-rules,Firewall Management v2.0,List Managed Rules,True,FRONTEND_CONSUMED
+POST,/api/v1/firewall/managed-rules/simulate,Firewall Management v2.0,Simulate Rule,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/firewall/managed-rules/{rule_id}/expire,Firewall Management v2.0,Expire Rule,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/firewall/managed-rules/{rule_id}/rollback,Firewall Management v2.0,Rollback Rule,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/firewall/overview,Firewall Management v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/firewall/profiles,Firewall Management v2.0,Get Profiles,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/firewall/recommendations,Firewall Management v2.0,List Recommendations,True,FRONTEND_CONSUMED
+POST,/api/v1/firewall/recommendations/propose,Firewall Management v2.0,Propose Recommendation,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/firewall/rollbacks,Firewall Management v2.0,List Rollbacks,True,FRONTEND_CONSUMED
+GET,/api/v1/firewall/rules,Firewall Management v2.0,List Rules,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/firewall/verifications,Firewall Management v2.0,List Verifications,True,FRONTEND_CONSUMED
+GET,/api/v1/health,Core,Api Health Probe,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents,Autonomous Incident Response & Human Approval,List all incidents,True,FRONTEND_CONSUMED
+POST,/api/v1/incidents,Autonomous Incident Response & Human Approval,Create a new incident,True,FRONTEND_CONSUMED
+POST,/api/v1/incidents/correlate,CyberHeal Phase 4.2 Operations,Correlate/deduplicate alert and run CyberHeal workflow,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/filter,CyberHeal Phase 4.2 Operations,Search and filter persisted incidents,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id},Autonomous Incident Response & Human Approval,Get incident details,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/audit,Autonomous Incident Response & Human Approval,Get incident audit history,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/dossier,CyberHeal Phase 4.2 Operations,Complete persisted 11-tab incident dossier bundle,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/evidence,CyberHeal Phase 4.2 Operations,Structured supporting/conflicting/missing evidence items,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/executions,CyberHeal Phase 4.2 Operations,Per-agent step executions and real timings,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/guardian,CyberHeal Phase 4.2 Operations,Authoritative Guardian checks and blast-radius decisions,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/proposals,CyberHeal Phase 4.2 Operations,Typed response proposals and alternative rejections,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/report,CyberHeal Phase 4.2 Operations,"Export persisted incident dossier in JSON, CSV, Markdown, or PDF",False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/incidents/{incident_id}/rollback,CyberHeal Phase 4.2 Operations,Execute simulated rollback on latest simulation execution,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/verification,CyberHeal Phase 4.2 Operations,Isolated simulation executions and before-vs-after verification,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/incidents/{incident_id}/workflow,Autonomous Incident Response & Human Approval,Get agent workflow execution status,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/lab/status,CyberHeal Phase 4.2 Operations,Host isolation capability audit & active disposable 127.0.0.1 laboratory telemet,True,FRONTEND_CONSUMED
+GET,/api/v1/malware/audit,Malware Protection v2.0,List Audit,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/correlate/{detection_id},Malware Protection v2.0,Get Correlation,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/detections,Malware Protection v2.0,List Detections,True,FRONTEND_CONSUMED
+POST,/api/v1/malware/detections/ingest,Malware Protection v2.0,Ingest Detections,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/detections/{detection_id},Malware Protection v2.0,Get Detection,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/incidents,Malware Protection v2.0,List Incidents,True,FRONTEND_CONSUMED
+GET,/api/v1/malware/overview,Malware Protection v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/malware/providers,Malware Protection v2.0,List Providers,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/malware/providers/discover,Malware Protection v2.0,Discover Providers,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/quarantine,Malware Protection v2.0,List Quarantine,True,FRONTEND_CONSUMED
+GET,/api/v1/malware/quarantine/{record_id},Malware Protection v2.0,Get Quarantine,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/recovery,Malware Protection v2.0,List Recoveries,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/malware/recovery/request,Malware Protection v2.0,Request Recovery,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/malware/responses/quarantine-sim,Malware Protection v2.0,Quarantine Sim,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/scans,Malware Protection v2.0,List Scans,True,FRONTEND_CONSUMED
+POST,/api/v1/malware/scans/request,Malware Protection v2.0,Request Scan,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/malware/verifications,Malware Protection v2.0,List Verifications,True,FRONTEND_CONSUMED
+GET,/api/v1/monitor/flows,Live Network Monitoring & Streaming,Get flow table statistics,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/monitor/health,Live Network Monitoring & Streaming,Get monitoring system health metrics,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/monitor/interfaces,Live Network Monitoring & Streaming,List available network interfaces,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/monitor/live/authorize,Live Network Monitoring & Streaming,Authorize bounded passive live interface observation (Operator Auth),True,FRONTEND_CONSUMED
+GET,/api/v1/monitor/live/export,Live Network Monitoring & Streaming,Authenticated metadata-only session flows & summary export (JSON/CSV),True,FRONTEND_CONSUMED
+POST,/api/v1/monitor/live/revoke,Live Network Monitoring & Streaming,Revoke live capture authorization and stop active live capture (Operator Auth),True,FRONTEND_CONSUMED
+GET,/api/v1/monitor/live/shadow/predictions,Live Network Monitoring & Streaming,Authenticated live_280d shadow telemetry observations,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/monitor/live/status,Live Network Monitoring & Streaming,"Combined live capture readiness, authorization, monitor health, and shadow statu",True,FRONTEND_CONSUMED
+POST,/api/v1/monitor/pause,Live Network Monitoring & Streaming,Pause continuous packet capture,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/monitor/predictions,Live Network Monitoring & Streaming,Get recent rolling predictions,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/monitor/readiness,Live Network Monitoring & Streaming,Windows/OS capture readiness diagnostics & resource gates,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/monitor/resume,Live Network Monitoring & Streaming,Resume paused packet capture,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/monitor/start,Live Network Monitoring & Streaming,Start continuous network monitoring,True,FRONTEND_CONSUMED
+GET,/api/v1/monitor/status,Live Network Monitoring & Streaming,Get active monitoring status,True,FRONTEND_CONSUMED
+POST,/api/v1/monitor/stop,Live Network Monitoring & Streaming,Stop continuous network monitoring,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/netflow/analyze,CyberHeal Phase 4.2 Operations,Analyze authorized offline Native NetFlow source,True,FRONTEND_CONSUMED
+GET,/api/v1/netflow/status,CyberHeal Phase 4.2 Operations,Authorized offline Argus/CTU-13 Native NetFlow source inventory & boundary,True,FRONTEND_CONSUMED
+POST,/api/v1/predict/csv,Predictive Intelligence,Upload NetFlow / CICFlowMeter CSV for predictive analysis,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/explain,Predictive Intelligence,Focused State Delta Attribution explainability,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/flow,Predictive Intelligence,Single 78-D NetFlow feature vector predictive analysis,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/forecast,Predictive Intelligence,Focused World Model state forecast (S_t -> S_hat_{t+k}),False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/predict/model-info,Predictive Intelligence,Get World Model metadata and checkpoint status,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/pcap,Predictive Intelligence,Upload PCAP file for end-to-end predictive analysis,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/risk,Predictive Intelligence,Focused risk estimation between current and predicted state,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/stage,Predictive Intelligence,Focused attack stage mapping,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/state,Predictive Intelligence,Direct 280-D Network State vector predictive analysis,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/predict/trigger,Predictive Intelligence,Focused Predictive Trigger Gate evaluation and incident handoff,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/research/ablations,Phase 4.3 Predictive Validation Research,Marginal contribution of World Model forecasts and signal channel ablations,True,FRONTEND_CONSUMED
+GET,/api/v1/research/baselines,Phase 4.3 Predictive Validation Research,Matched pre-onset predictions across Baselines A-H and Tree models,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/research/claims,Phase 4.3 Predictive Validation Research,Scientific Claims Registry and SIH26153 traceability matrix,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/research/events,Phase 4.3 Predictive Validation Research,Filterable causal attack event and onset registry,True,FRONTEND_CONSUMED
+GET,/api/v1/research/negative-controls,Phase 4.3 Predictive Validation Research,100-iteration empirical permutation & causal controls,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/research/predictive-validation,Phase 4.3 Predictive Validation Research,Complete Phase 4.3 pre-onset forecasting & scientific validation summary,True,FRONTEND_CONSUMED
+GET,/api/v1/research/warnings,Phase 4.3 Predictive Validation Research,"Pre-onset warning lead times, false warning rates & evidence cards",True,FRONTEND_CONSUMED
+GET,/api/v1/rlm/intelligence,CyberHeal Phase 4.2 Operations,"Governed incident experience inventory, effectiveness analytics, and advisory re",True,FRONTEND_CONSUMED
+POST,/api/v1/rlm/recommendations/{recommendation_id}/decide,CyberHeal Phase 4.2 Operations,"Approve, reject, or withdraw an advisory learning recommendation",False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/rlm/records,CyberHeal Phase 4.2 Operations,List offline RLM reflection records and governance flags,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/rlm/records/{record_id}/review,CyberHeal Phase 4.2 Operations,Update human governance review status for an RLM record,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/rlm/similar,CyberHeal Phase 4.2 Operations,Retrieve explainable similar historical incidents safely within compatible envir,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/shadow/calibration,Phase 6.5 Shadow Intelligence,"Probability calibration comparison (Brier, ECE, NLL, Reliability Bins)",True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/candidate-g-research,Phase 6.5 Shadow Intelligence,"Phase 6.8.2 Candidate G multi-domain training, benchmarks, calibration, OOD & ab",True,FRONTEND_CONSUMED
+POST,/api/v1/shadow/clear-emergency,Phase 6.5 Shadow Intelligence,Clear emergency shutdown lock (remains disabled until explicit enable),False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/shadow/comparisons,Phase 6.5 Shadow Intelligence,"Measured multi-model comparison, event KPIs & scientific provenance disclosures",True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/control-events,Phase 6.5 Shadow Intelligence,Hash-linked shadow enable/disable/shutdown & compatibility events,True,FRONTEND_CONSUMED
+POST,/api/v1/shadow/disable,Phase 6.5 Shadow Intelligence,Disable shadow intelligence (Operator Auth),False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/shadow/emergency-shutdown,Phase 6.5 Shadow Intelligence,Emergency shutdown unloading experimental models & locking shadow path,True,FRONTEND_CONSUMED
+POST,/api/v1/shadow/enable,Phase 6.5 Shadow Intelligence,Enable shadow intelligence for offline replay (Operator Auth),False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/shadow/evaluate,Phase 6.5 Shadow Intelligence,Run explicit isolated shadow prediction on a supplied telemetry window,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/shadow/export,Phase 6.5 Shadow Intelligence,Authenticated bounded export of shadow telemetry predictions (JSON or CSV),True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/health,Phase 6.5 Shadow Intelligence,"Shadow worker health, CPU/RAM/GPU headroom, queue & latency",True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/offline-simulations,Phase 6.5 Shadow Intelligence,Verified isolated offline CyberHeal decision simulations,True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/predictions,Phase 6.5 Shadow Intelligence,Paginated latest shadow research predictions,True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/registry,Phase 6.5 Shadow Intelligence,"Research model inventory, hashes, compatibility and promotion governance",True,FRONTEND_CONSUMED
+POST,/api/v1/shadow/replay-dataset,Phase 6.5 Shadow Intelligence,Replay bounded recorded benchmark windows through isolated shadow pipeline,True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/sessions,Phase 6.5 Shadow Intelligence,Shadow replay session summaries,True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/status,Phase 6.5 Shadow Intelligence,Shadow service status and production isolation flags,True,FRONTEND_CONSUMED
+GET,/api/v1/shadow/trajectories,Phase 6.5 Shadow Intelligence,"Chronological historical risk, uncertainty and disagreement trajectories",True,FRONTEND_CONSUMED
+GET,/api/v1/system-recovery/applications,System Recovery v2.0,List Applications,True,FRONTEND_CONSUMED
+POST,/api/v1/system-recovery/applications/register,System Recovery v2.0,Register App,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/system-recovery/audit,System Recovery v2.0,List Audit,True,FRONTEND_CONSUMED
+POST,/api/v1/system-recovery/collect,System Recovery v2.0,Collect Health,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/system-recovery/config-baselines,System Recovery v2.0,List Config Baselines,True,FRONTEND_CONSUMED
+POST,/api/v1/system-recovery/dependencies/check,System Recovery v2.0,Check Dependencies,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/system-recovery/diagnoses,System Recovery v2.0,List Diagnoses,True,FRONTEND_CONSUMED
+GET,/api/v1/system-recovery/executions,System Recovery v2.0,List Executions,True,FRONTEND_CONSUMED
+GET,/api/v1/system-recovery/observations,System Recovery v2.0,List Observations,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/system-recovery/os-adapters,System Recovery v2.0,List Os Adapters,True,FRONTEND_CONSUMED
+GET,/api/v1/system-recovery/overview,System Recovery v2.0,Get Overview,True,FRONTEND_CONSUMED
+GET,/api/v1/system-recovery/proposals,System Recovery v2.0,List Proposals,True,FRONTEND_CONSUMED
+POST,/api/v1/system-recovery/proposals,System Recovery v2.0,Propose Recovery,True,FRONTEND_CONSUMED
+GET,/api/v1/system-recovery/providers,System Recovery v2.0,List Providers,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/system-recovery/providers/discover,System Recovery v2.0,Force Discover,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v1/system-recovery/rca,System Recovery v2.0,Run Rca,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v1/system-recovery/service-findings,System Recovery v2.0,List Service Findings,True,FRONTEND_CONSUMED
+POST,/api/v1/system-recovery/simulate,System Recovery v2.0,Simulate Recovery,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/action-world-model/actions,V3 Action-Conditioned World Model & Recovery,Acwm Actions,True,FRONTEND_CONSUMED
+GET,/api/v3/action-world-model/actions/{action_id},V3 Action-Conditioned World Model & Recovery,Acwm Action Detail,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/action-world-model/advisory,V3 Action-Conditioned World Model & Recovery,Acwm Advisory,True,FRONTEND_CONSUMED
+GET,/api/v3/action-world-model/counterfactuals,V3 Action-Conditioned World Model & Recovery,Acwm Counterfactuals,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/action-world-model/digital-twin,V3 Action-Conditioned World Model & Recovery,Acwm Digital Twin,True,FRONTEND_CONSUMED
+POST,/api/v3/action-world-model/execute,V3 Action-Conditioned World Model & Recovery,Acwm Execute Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/action-world-model/experiments,V3 Action-Conditioned World Model & Recovery,Acwm Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/action-world-model/export-formats,V3 Action-Conditioned World Model & Recovery,Acwm Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/action-world-model/export/{fmt},V3 Action-Conditioned World Model & Recovery,Acwm Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/action-world-model/leaderboard,V3 Action-Conditioned World Model & Recovery,Acwm Leaderboard,True,FRONTEND_CONSUMED
+GET,/api/v3/action-world-model/overview,V3 Action-Conditioned World Model & Recovery,Acwm Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/action-world-model/recommendations,V3 Action-Conditioned World Model & Recovery,Acwm Recommendations,True,FRONTEND_CONSUMED
+GET,/api/v3/action-world-model/scenarios,V3 Action-Conditioned World Model & Recovery,Acwm Scenarios,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/advisories,V3 AI Anomaly Intelligence,Aii Advisories,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/audit,V3 AI Anomaly Intelligence,Aii Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/drift,V3 AI Anomaly Intelligence,Aii Drift,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/experiments,V3 AI Anomaly Intelligence,Aii Experiments,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/anomaly-intelligence/export-formats,V3 AI Anomaly Intelligence,Aii Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/anomaly-intelligence/feature-contracts,V3 AI Anomaly Intelligence,Aii Feature Contracts,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/hardware,V3 AI Anomaly Intelligence,Aii Hardware,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/models,V3 AI Anomaly Intelligence,Aii Models,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/neural-catalog,V3 AI Anomaly Intelligence,Aii Neural Catalog,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/overview,V3 AI Anomaly Intelligence,Aii Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/shadow-events,V3 AI Anomaly Intelligence,Aii Shadow Events,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/splits,V3 AI Anomaly Intelligence,Aii Splits,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/training/jobs,V3 AI Anomaly Intelligence,Aii Training Jobs,True,FRONTEND_CONSUMED
+GET,/api/v3/anomaly-intelligence/training/jobs/{job_id},V3 AI Anomaly Intelligence,Aii Training Job Detail,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/anomaly-intelligence/training/jobs/{job_id}/cancel,V3 AI Anomaly Intelligence,Aii Cancel Training Job,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/anomaly-intelligence/training/request,V3 AI Anomaly Intelligence,Aii Request Training,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/application-recovery/applications,V3 Application & Service Self-Healing,Ar Applications,True,FRONTEND_CONSUMED
+GET,/api/v3/application-recovery/dependencies,V3 Application & Service Self-Healing,Ar Dependencies,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/execute-host,V3 Application & Service Self-Healing,Ar Execute Host Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/application-recovery/export-formats,V3 Application & Service Self-Healing,Ar Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/application-recovery/export/{fmt},V3 Application & Service Self-Healing,Ar Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/application-recovery/interactive,V3 Application & Service Self-Healing,Ar Interactive State,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/approve,V3 Application & Service Self-Healing,Ar Interactive Approve,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/execute,V3 Application & Service Self-Healing,Ar Interactive Execute,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/guardian-review,V3 Application & Service Self-Healing,Ar Interactive Guardian,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/plan,V3 Application & Service Self-Healing,Ar Interactive Plan,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/register,V3 Application & Service Self-Healing,Ar Interactive Register,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/reject,V3 Application & Service Self-Healing,Ar Interactive Reject,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/interactive/rollback,V3 Application & Service Self-Healing,Ar Interactive Rollback,True,FRONTEND_CONSUMED
+GET,/api/v3/application-recovery/overview,V3 Application & Service Self-Healing,Ar Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/application-recovery/predictive-maintenance,V3 Application & Service Self-Healing,Ar Predictive,True,FRONTEND_CONSUMED
+GET,/api/v3/application-recovery/provisioning-guide,V3 Application & Service Self-Healing,Ar Provisioning Guide,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/application-recovery/reconciliation,V3 Application & Service Self-Healing,Ar Reconciliation,True,FRONTEND_CONSUMED
+GET,/api/v3/application-recovery/runtimes,V3 Application & Service Self-Healing,Ar Runtimes,True,FRONTEND_CONSUMED
+GET,/api/v3/application-recovery/scenarios,V3 Application & Service Self-Healing,Ar Scenarios,True,FRONTEND_CONSUMED
+POST,/api/v3/application-recovery/validate-config,V3 Application & Service Self-Healing,Ar Validate Config,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/audit,V3 Backup & Disaster Recovery,Bdr Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/backups,V3 Backup & Disaster Recovery,Bdr Backups,True,FRONTEND_CONSUMED
+POST,/api/v3/backup-recovery/backups/create,V3 Backup & Disaster Recovery,Bdr Create Backup,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/benchmarks,V3 Backup & Disaster Recovery,Bdr Benchmarks,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/capacity-forecast,V3 Backup & Disaster Recovery,Bdr Capacity Forecast,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/digital-twin,V3 Backup & Disaster Recovery,Bdr Digital Twin,True,FRONTEND_CONSUMED
+POST,/api/v3/backup-recovery/execute-host,V3 Backup & Disaster Recovery,Bdr Execute Host Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/backup-recovery/experiments,V3 Backup & Disaster Recovery,Bdr Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/export-formats,V3 Backup & Disaster Recovery,Bdr Export Formats,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/export/{fmt},V3 Backup & Disaster Recovery,Bdr Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/backup-recovery/overview,V3 Backup & Disaster Recovery,Bdr Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/readiness,V3 Backup & Disaster Recovery,Bdr Readiness,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/backup-recovery/repositories,V3 Backup & Disaster Recovery,Bdr Repositories,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/restore-requests,V3 Backup & Disaster Recovery,Bdr Restore Requests,True,FRONTEND_CONSUMED
+POST,/api/v3/backup-recovery/restore/request,V3 Backup & Disaster Recovery,Bdr Restore Request,True,FRONTEND_CONSUMED
+POST,/api/v3/backup-recovery/restore/{action},V3 Backup & Disaster Recovery,Bdr Restore Action,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/backup-recovery/retention-preview,V3 Backup & Disaster Recovery,Bdr Retention Preview,True,FRONTEND_CONSUMED
+GET,/api/v3/backup-recovery/sources,V3 Backup & Disaster Recovery,Bdr Sources,True,FRONTEND_CONSUMED
+POST,/api/v3/backup-recovery/sources/register,V3 Backup & Disaster Recovery,Bdr Register Source,True,FRONTEND_CONSUMED
+GET,/api/v3/cyberheal-orchestration/agents,V3 CyberHeal Multi-Agent Orchestration,Cho Agents,True,FRONTEND_CONSUMED
+POST,/api/v3/cyberheal-orchestration/execute-host,V3 CyberHeal Multi-Agent Orchestration,Cho Execute Host Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/cyberheal-orchestration/experiments,V3 CyberHeal Multi-Agent Orchestration,Cho Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/cyberheal-orchestration/export-formats,V3 CyberHeal Multi-Agent Orchestration,Cho Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/cyberheal-orchestration/export/{fmt},V3 CyberHeal Multi-Agent Orchestration,Cho Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/cyberheal-orchestration/interactive,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive List,True,FRONTEND_CONSUMED
+POST,/api/v3/cyberheal-orchestration/interactive/create,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive Create,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/approve,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive Approve,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/execute-fixture,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive Exec,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/reject,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive Reject,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/revoke,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive Revoke,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/cyberheal-orchestration/interactive/{wf_id}/rollback,V3 CyberHeal Multi-Agent Orchestration,Cho Interactive Rollback,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/cyberheal-orchestration/learning,V3 CyberHeal Multi-Agent Orchestration,Cho Learning,True,FRONTEND_CONSUMED
+GET,/api/v3/cyberheal-orchestration/messages,V3 CyberHeal Multi-Agent Orchestration,Cho Messages,True,FRONTEND_CONSUMED
+GET,/api/v3/cyberheal-orchestration/overview,V3 CyberHeal Multi-Agent Orchestration,Cho Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/cyberheal-orchestration/workflows,V3 CyberHeal Multi-Agent Orchestration,Cho Workflows,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/adapters,V3 Data Engineering,De Adapters,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/data-engineering/analytics/summary,V3 Data Engineering,De Analytics Summary,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/data-engineering/artifacts,V3 Data Engineering,De Artifacts,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/benchmarks/reconciliation,V3 Data Engineering,De Benchmarks Reconciliation,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/jobs,V3 Data Engineering,De Jobs,True,FRONTEND_CONSUMED
+POST,/api/v3/data-engineering/jobs/start,V3 Data Engineering,De Start Job,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/data-engineering/jobs/{job_id}/cancel,V3 Data Engineering,De Cancel Job,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/data-engineering/jobs/{job_id}/pause,V3 Data Engineering,De Pause Job,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/data-engineering/jobs/{job_id}/resume,V3 Data Engineering,De Resume Job,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/data-engineering/lineage,V3 Data Engineering,De Lineage,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/overview,V3 Data Engineering,De Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/provenance,V3 Data Engineering,De Provenance,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/quality,V3 Data Engineering,De Quality,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/relationships,V3 Data Engineering,De Relationships,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/data-engineering/resources,V3 Data Engineering,De Resources,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/schemas,V3 Data Engineering,De Schemas,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/semantic/overview,V3 Data Engineering,De Semantic Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/semantic/schemas,V3 Data Engineering,De Semantic Schemas,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/statistics,V3 Data Engineering,De Statistics,True,FRONTEND_CONSUMED
+GET,/api/v3/data-engineering/worker/jobs,V3 Data Engineering,De Worker Jobs,True,FRONTEND_CONSUMED
+POST,/api/v3/data-engineering/worker/jobs,V3 Data Engineering,De Worker Create Job,True,FRONTEND_CONSUMED
+POST,/api/v3/data-engineering/worker/jobs/{job_id}/transition,V3 Data Engineering,De Worker Transition Job,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/data-engineering/worker/status,V3 Data Engineering,De Worker Status,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/alerts,V3 Detection Engineering,De Alerts,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/alerts/{alert_id},V3 Detection Engineering,De Alert Detail,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/detection/alerts/{alert_id}/transition,V3 Detection Engineering,De Alert Transition,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/detection/catalog/rebuild,V3 Detection Engineering,De Catalog Rebuild,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/detection/correlation/groups,V3 Detection Engineering,De Correlation Groups,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/detection/coverage,V3 Detection Engineering,De Coverage,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/custom-rules,V3 Detection Engineering,De Custom Rules,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/detection/custom-rules/validate,V3 Detection Engineering,De Custom Rule Validate,True,FRONTEND_CONSUMED
+POST,/api/v3/detection/cyberheal/bridge,V3 Detection Engineering,De Cyberheal Bridge,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/detection/cyberheal/packets,V3 Detection Engineering,De Cyberheal Packets,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/event-adapters,V3 Detection Engineering,De Event Adapters,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/detection/events/sample,V3 Detection Engineering,De Events Sample,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/detection/overview,V3 Detection Engineering,De Overview,True,FRONTEND_CONSUMED
+POST,/api/v3/detection/replay/run,V3 Detection Engineering,De Replay Run,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/replay/runs,V3 Detection Engineering,De Replay Runs,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/rules,V3 Detection Engineering,De Rules,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/rules/{rule_uid},V3 Detection Engineering,De Rule Detail,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/detection/sources,V3 Detection Engineering,De Sources,True,FRONTEND_CONSUMED
+GET,/api/v3/detection/suppressions,V3 Detection Engineering,De Suppressions,True,FRONTEND_CONSUMED
+POST,/api/v3/detection/suppressions,V3 Detection Engineering,De Suppression Create,True,FRONTEND_CONSUMED
+DELETE,/api/v3/detection/suppressions/{suppression_id},V3 Detection Engineering,De Suppression Deactivate,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/detection/yara/fixture-test,V3 Detection Engineering,De Yara Fixture Test,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/audit,V3 Unified Cybersecurity Digital Twin,Udt Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/benchmarks,V3 Unified Cybersecurity Digital Twin,Udt Benchmarks,True,FRONTEND_CONSUMED
+POST,/api/v3/digital-twin/execute-host,V3 Unified Cybersecurity Digital Twin,Udt Execute Host Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/digital-twin/experiments,V3 Unified Cybersecurity Digital Twin,Udt Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/export-formats,V3 Unified Cybersecurity Digital Twin,Udt Export Formats,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/export/{fmt},V3 Unified Cybersecurity Digital Twin,Udt Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/digital-twin/overview,V3 Unified Cybersecurity Digital Twin,Udt Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/prediction-overlay,V3 Unified Cybersecurity Digital Twin,Udt Prediction Overlay,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/recovery-options,V3 Unified Cybersecurity Digital Twin,Udt Recovery Options,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/scenarios,V3 Unified Cybersecurity Digital Twin,Udt Scenarios,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/simulations,V3 Unified Cybersecurity Digital Twin,Udt Simulations,True,FRONTEND_CONSUMED
+POST,/api/v3/digital-twin/simulations/run,V3 Unified Cybersecurity Digital Twin,Udt Run Sim,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/snapshots,V3 Unified Cybersecurity Digital Twin,Udt Snapshots,True,FRONTEND_CONSUMED
+POST,/api/v3/digital-twin/snapshots/create,V3 Unified Cybersecurity Digital Twin,Udt Create Snapshot,True,FRONTEND_CONSUMED
+GET,/api/v3/digital-twin/topology,V3 Unified Cybersecurity Digital Twin,Udt Topology,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/anomalies,V3 Endpoint Intelligence,Epi Anomalies,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/applications,V3 Endpoint Intelligence,Epi Applications,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/audit,V3 Endpoint Intelligence,Epi Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/authorizations,V3 Endpoint Intelligence,Epi List Authorizations,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-intelligence/authorizations,V3 Endpoint Intelligence,Epi Create Authorization,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-intelligence/authorizations/{authorization_id}/transition,V3 Endpoint Intelligence,Epi Transition Authorization,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/capabilities,V3 Endpoint Intelligence,Epi Capabilities,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-intelligence/collect/snapshot,V3 Endpoint Intelligence,Epi Collect Snapshot,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/cyberheal-recommendations,V3 Endpoint Intelligence,Epi Cyberheal Recs,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/detection-compatibility,V3 Endpoint Intelligence,Epi Detection Compat,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/events/linux,V3 Endpoint Intelligence,Epi Linux Events,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/events/windows,V3 Endpoint Intelligence,Epi Windows Events,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/file-integrity,V3 Endpoint Intelligence,Epi File Integrity,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/inventory,V3 Endpoint Intelligence,Epi Inventory,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/knowledge-context,V3 Endpoint Intelligence,Epi Kg Context,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/overview,V3 Endpoint Intelligence,Epi Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/posture,V3 Endpoint Intelligence,Epi Posture,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/privacy,V3 Endpoint Intelligence,Epi Privacy,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/processes,V3 Endpoint Intelligence,Epi Processes,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/resources,V3 Endpoint Intelligence,Epi Resources,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/services,V3 Endpoint Intelligence,Epi Services,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/software,V3 Endpoint Intelligence,Epi Software,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-intelligence/timeline,V3 Endpoint Intelligence,Epi Timeline,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-intelligence/world-model-interface,V3 Endpoint Intelligence,Epi Wm Interface,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-protection/antivirus-health,V3 Endpoint Protection & Governed Containment,Epr Av Health,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-protection/audit,V3 Endpoint Protection & Governed Containment,Epr Audit,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-protection/execute-host,V3 Endpoint Protection & Governed Containment,Epr Execute Host Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-protection/experiments,V3 Endpoint Protection & Governed Containment,Epr Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/export-formats,V3 Endpoint Protection & Governed Containment,Epr Export Formats,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/export/{fmt},V3 Endpoint Protection & Governed Containment,Epr Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-protection/firewall-sim,V3 Endpoint Protection & Governed Containment,Epr Firewall Sim,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/isolation-sim,V3 Endpoint Protection & Governed Containment,Epr Isolation Sim,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/overview,V3 Endpoint Protection & Governed Containment,Epr Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/proposals,V3 Endpoint Protection & Governed Containment,Epr Proposals,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-protection/proposals/create,V3 Endpoint Protection & Governed Containment,Epr Create Proposal,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-protection/proposals/{action},V3 Endpoint Protection & Governed Containment,Epr Transition Proposal,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/endpoint-protection/providers,V3 Endpoint Protection & Governed Containment,Epr Providers,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/quarantine,V3 Endpoint Protection & Governed Containment,Epr Quarantine,True,FRONTEND_CONSUMED
+GET,/api/v3/endpoint-protection/reviews,V3 Endpoint Protection & Governed Containment,Epr Reviews,True,FRONTEND_CONSUMED
+POST,/api/v3/endpoint-protection/reviews/transition,V3 Endpoint Protection & Governed Containment,Epr Review Transition,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/capabilities,V3 Platform Foundation,Foundation Capabilities,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/foundation/config-summary,V3 Platform Foundation,Foundation Config Summary,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/datasets,V3 Platform Foundation,Foundation Datasets List,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/foundation/datasets/refresh,V3 Platform Foundation,Foundation Datasets Refresh,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/datasets/summary,V3 Platform Foundation,Foundation Datasets Summary,True,FRONTEND_CONSUMED
+POST,/api/v3/foundation/datasets/verify,V3 Platform Foundation,Foundation Datasets Verify,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/datasets/{dataset_id},V3 Platform Foundation,Foundation Dataset Detail,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/foundation/events,V3 Platform Foundation,Foundation Events,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/feature-flags,V3 Platform Foundation,Foundation Feature Flags,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/health,V3 Platform Foundation,Foundation Health,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/jobs,V3 Platform Foundation,Foundation Jobs List,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/jobs/{job_id},V3 Platform Foundation,Foundation Job Detail,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/foundation/jobs/{job_id}/cancel,V3 Platform Foundation,Foundation Job Cancel,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/foundation/resource-profiles,V3 Platform Foundation,Foundation Resource Profiles,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/resources,V3 Platform Foundation,Foundation Resources,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/storage,V3 Platform Foundation,Foundation Storage,True,FRONTEND_CONSUMED
+GET,/api/v3/foundation/version,V3 Platform Foundation,Foundation Version,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-governance/audit,V3 Enterprise Identity Protection & Governance,Igv Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-governance/campaigns,V3 Enterprise Identity Protection & Governance,Igv Campaigns,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-governance/campaigns/create,V3 Enterprise Identity Protection & Governance,Igv Create Campaign,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-governance/campaigns/decide,V3 Enterprise Identity Protection & Governance,Igv Decide Campaign,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-governance/digital-twin,V3 Enterprise Identity Protection & Governance,Igv Twin,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-governance/experiments,V3 Enterprise Identity Protection & Governance,Igv Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-governance/export-formats,V3 Enterprise Identity Protection & Governance,Igv Export Formats,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-governance/export/{fmt},V3 Enterprise Identity Protection & Governance,Igv Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-governance/identities,V3 Enterprise Identity Protection & Governance,Igv Identities,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-governance/import-synthetic,V3 Enterprise Identity Protection & Governance,Igv Import Synthetic,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-governance/mutate-account,V3 Enterprise Identity Protection & Governance,Igv Mutate Account Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-governance/overview,V3 Enterprise Identity Protection & Governance,Igv Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-governance/policy-evals,V3 Enterprise Identity Protection & Governance,Igv Policy Evals,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-governance/providers,V3 Enterprise Identity Protection & Governance,Igv Providers,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-governance/zero-trust/evaluate,V3 Enterprise Identity Protection & Governance,Igv Zt Eval,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/access-reviews,V3 Identity Intelligence,Idi Access Reviews,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/account-health,V3 Identity Intelligence,Idi Account Health,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/anomalies,V3 Identity Intelligence,Idi Anomalies,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/audit,V3 Identity Intelligence,Idi Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/auth-events,V3 Identity Intelligence,Idi Auth Events,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/auth-windows,V3 Identity Intelligence,Idi Auth Windows,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/authorizations,V3 Identity Intelligence,Idi List Auths,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-intelligence/authorizations,V3 Identity Intelligence,Idi Create Auth,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-intelligence/authorizations/{authorization_id}/transition,V3 Identity Intelligence,Idi Transition Auth,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-intelligence/baselines,V3 Identity Intelligence,Idi Baselines,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/correlations,V3 Identity Intelligence,Idi Correlations,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/cyberheal-advisories,V3 Identity Intelligence,Idi Cyberheal Advisories,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/detection-compatibility,V3 Identity Intelligence,Idi Detection Compat,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/digital-twin,V3 Identity Intelligence,Idi Digital Twin,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/exports,V3 Identity Intelligence,Idi Exports,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/graph,V3 Identity Intelligence,Idi Graph,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/identities,V3 Identity Intelligence,Idi Identities,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/overview,V3 Identity Intelligence,Idi Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/privacy,V3 Identity Intelligence,Idi Privacy,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/identity-intelligence/replay,V3 Identity Intelligence,Idi Replay,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-intelligence/replays,V3 Identity Intelligence,Idi Replays,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/risks,V3 Identity Intelligence,Idi Risks,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/sessions,V3 Identity Intelligence,Idi Sessions,True,FRONTEND_CONSUMED
+GET,/api/v3/identity-intelligence/sources,V3 Identity Intelligence,Idi Sources,True,FRONTEND_CONSUMED
+POST,/api/v3/identity-intelligence/sources/refresh,V3 Identity Intelligence,Idi Refresh Sources,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/identity-intelligence/viewer/data,V3 Identity Intelligence,Idi Viewer Data,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/identity-intelligence/viewer/export,V3 Identity Intelligence,Idi Viewer Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/incident-intelligence/audit,V3 Unified Incident Intelligence,Inci Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/capabilities,V3 Unified Incident Intelligence,Inci Capabilities,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/incident-intelligence/correlations,V3 Unified Incident Intelligence,Inci Correlations,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/cyberheal-roles,V3 Unified Incident Intelligence,Inci Cyberheal Roles,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/dedup-log,V3 Unified Incident Intelligence,Inci Dedup Log,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/digital-twin,V3 Unified Incident Intelligence,Inci Digital Twin,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/entity-associations,V3 Unified Incident Intelligence,Inci Entity Associations,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/evidence,V3 Unified Incident Intelligence,Inci Evidence,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/export-formats,V3 Unified Incident Intelligence,Inci Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/incident-intelligence/export/{fmt},V3 Unified Incident Intelligence,Inci Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/incident-intelligence/hypotheses,V3 Unified Incident Intelligence,Inci Hypotheses,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/incidents,V3 Unified Incident Intelligence,Inci Incidents,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/incidents/{incident_id},V3 Unified Incident Intelligence,Inci Incident Detail,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/incident-intelligence/incidents/{incident_id}/transition,V3 Unified Incident Intelligence,Inci Transition,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/incident-intelligence/overview,V3 Unified Incident Intelligence,Inci Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/reflective-learning,V3 Unified Incident Intelligence,Inci Rl List,True,FRONTEND_CONSUMED
+POST,/api/v3/incident-intelligence/reflective-learning,V3 Unified Incident Intelligence,Inci Rl Create,True,FRONTEND_CONSUMED
+POST,/api/v3/incident-intelligence/replay/ingest,V3 Unified Incident Intelligence,Inci Replay Ingest,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/incident-intelligence/replays,V3 Unified Incident Intelligence,Inci Replays,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/response-plans,V3 Unified Incident Intelligence,Inci Response Plans,True,FRONTEND_CONSUMED
+GET,/api/v3/incident-intelligence/sources,V3 Unified Incident Intelligence,Inci Sources,True,FRONTEND_CONSUMED
+GET,/api/v3/knowledge-graph/entities,V3 Security Knowledge Graph,Kg Entities,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/knowledge-graph/entity/{entity_id},V3 Security Knowledge Graph,Kg Entity Detail,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/knowledge-graph/neighborhood/{entity_id},V3 Security Knowledge Graph,Kg Neighborhood,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/knowledge-graph/overview,V3 Security Knowledge Graph,Kg Overview,True,FRONTEND_CONSUMED
+POST,/api/v3/knowledge-graph/rebuild,V3 Security Knowledge Graph,Kg Rebuild,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/knowledge-graph/snapshots,V3 Security Knowledge Graph,Kg Snapshots,True,FRONTEND_CONSUMED
+GET,/api/v3/knowledge-graph/validation,V3 Security Knowledge Graph,Kg Validation,True,FRONTEND_CONSUMED
+DELETE,/api/v3/model-governance/ai-pack,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Unregister,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/ai-pack/history,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack History,True,FRONTEND_CONSUMED
+POST,/api/v3/model-governance/ai-pack/infer,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Infer,True,FRONTEND_CONSUMED
+POST,/api/v3/model-governance/ai-pack/install-zip,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Install Zip,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/model-governance/ai-pack/load,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Load,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/ai-pack/models,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Models,True,FRONTEND_CONSUMED
+POST,/api/v3/model-governance/ai-pack/register,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Register,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/model-governance/ai-pack/rollback,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Rollback,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/ai-pack/runtime,V3 AI Model Governance & Continuous Learning,Mlg Ai Runtime Status,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/ai-pack/status,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Status,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/model-governance/ai-pack/unload,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Unload,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/model-governance/ai-pack/validate,V3 AI Model Governance & Continuous Learning,Mlg Ai Pack Validate,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/audit,V3 AI Model Governance & Continuous Learning,Mlg Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/datasets,V3 AI Model Governance & Continuous Learning,Mlg Datasets,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/download-binary/{model_id},V3 AI Model Governance & Continuous Learning,Mlg Block Binary,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/experiments,V3 AI Model Governance & Continuous Learning,Mlg Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/export-formats,V3 AI Model Governance & Continuous Learning,Mlg Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/export/{fmt},V3 AI Model Governance & Continuous Learning,Mlg Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/features,V3 AI Model Governance & Continuous Learning,Mlg Features,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/historical-p99,V3 AI Model Governance & Continuous Learning,Mlg Hist P99,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/interventions,V3 AI Model Governance & Continuous Learning,Mlg Interventions,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/model-cards,V3 AI Model Governance & Continuous Learning,Mlg Model Cards,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/models,V3 AI Model Governance & Continuous Learning,Mlg Models,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/overview,V3 AI Model Governance & Continuous Learning,Mlg Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/phase9-18-1,V3 AI Model Governance & Continuous Learning,Mlg P918 1,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/promotions,V3 AI Model Governance & Continuous Learning,Mlg Promotions,True,FRONTEND_CONSUMED
+POST,/api/v3/model-governance/promotions/evaluate,V3 AI Model Governance & Continuous Learning,Mlg Promote,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/proposals,V3 AI Model Governance & Continuous Learning,Mlg Proposals,True,FRONTEND_CONSUMED
+POST,/api/v3/model-governance/proposals/create,V3 AI Model Governance & Continuous Learning,Mlg Create Proposal,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/reconciliation-p9171,V3 AI Model Governance & Continuous Learning,Mlg Recon,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/resources,V3 AI Model Governance & Continuous Learning,Mlg Resources,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/model-governance/results,V3 AI Model Governance & Continuous Learning,Mlg Results,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/rollbacks,V3 AI Model Governance & Continuous Learning,Mlg Rollbacks,True,FRONTEND_CONSUMED
+POST,/api/v3/model-governance/rollbacks/execute,V3 AI Model Governance & Continuous Learning,Mlg Rollback Exec,True,FRONTEND_CONSUMED
+GET,/api/v3/model-governance/versions,V3 AI Model Governance & Continuous Learning,Mlg Versions,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/anomalies,V3 Network Intelligence,Neti Anomalies,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/audit,V3 Network Intelligence,Neti Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/authorizations,V3 Network Intelligence,Neti List Auths,True,FRONTEND_CONSUMED
+POST,/api/v3/network-intelligence/authorizations,V3 Network Intelligence,Neti Create Auth,True,FRONTEND_CONSUMED
+POST,/api/v3/network-intelligence/authorizations/{authorization_id}/transition,V3 Network Intelligence,Neti Transition Auth,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/baselines,V3 Network Intelligence,Neti Baselines,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/compatibility,V3 Network Intelligence,Neti Compatibility,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/compatibility/features,V3 Network Intelligence,Neti Compatibility Features,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/correlations,V3 Network Intelligence,Neti Correlations,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/cyberheal-advisories,V3 Network Intelligence,Neti Cyberheal Advisories,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/devices,V3 Network Intelligence,Neti Devices,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/digital-twin,V3 Network Intelligence,Neti Digital Twin,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/dns,V3 Network Intelligence,Neti Dns,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/exports,V3 Network Intelligence,Neti Exports,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/health,V3 Network Intelligence,Neti Health,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/overview,V3 Network Intelligence,Neti Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/privacy,V3 Network Intelligence,Neti Privacy,True,FRONTEND_CONSUMED
+POST,/api/v3/network-intelligence/replay,V3 Network Intelligence,Neti Run Replay,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/replays,V3 Network Intelligence,Neti Replays,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/risks,V3 Network Intelligence,Neti Risks,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/sources,V3 Network Intelligence,Neti Sources,True,FRONTEND_CONSUMED
+POST,/api/v3/network-intelligence/sources/refresh,V3 Network Intelligence,Neti Refresh Sources,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/topology,V3 Network Intelligence,Neti Topology,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/viewer/compare,V3 Network Intelligence,Neti Viewer Compare,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/viewer/data,V3 Network Intelligence,Neti Viewer Data,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/viewer/download/{export_id},V3 Network Intelligence,Neti Viewer Download,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/network-intelligence/viewer/export,V3 Network Intelligence,Neti Viewer Export,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/viewer/formats,V3 Network Intelligence,Neti Viewer Formats,True,FRONTEND_CONSUMED
+GET,/api/v3/network-intelligence/viewer/matrix,V3 Network Intelligence,Neti Viewer Matrix,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/network-intelligence/windows,V3 Network Intelligence,Neti Windows,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-intelligence/compatibility,V3 Unified Predictive Intelligence,Upi Compatibility,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-intelligence/decisions,V3 Unified Predictive Intelligence,Upi Decisions,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-intelligence/experiments,V3 Unified Predictive Intelligence,Upi Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-intelligence/export-formats,V3 Unified Predictive Intelligence,Upi Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-intelligence/export/{fmt},V3 Unified Predictive Intelligence,Upi Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-intelligence/models,V3 Unified Predictive Intelligence,Upi Models,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-intelligence/overview,V3 Unified Predictive Intelligence,Upi Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/datasets,V3 Predictive World Model Research,Pwm Datasets,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/export-formats,V3 Predictive World Model Research,Pwm Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-world-model/external-generalization,V3 Predictive World Model Research,Pwm External Gen,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/feature-contract,V3 Predictive World Model Research,Pwm Feature Contract,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/feature-errors,V3 Predictive World Model Research,Pwm Feature Errors,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/feature-quality,V3 Predictive World Model Research,Pwm Feature Quality,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/horizon-metrics,V3 Predictive World Model Research,Pwm Horizon Metrics,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/leakage,V3 Predictive World Model Research,Pwm Leakage,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-world-model/neural-readiness,V3 Predictive World Model Research,Pwm Neural Readiness,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-world-model/overview,V3 Predictive World Model Research,Pwm Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/phase9-9d/runs,V3 Predictive World Model Research,Pwm 99D Runs,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/phase9-9d/summary,V3 Predictive World Model Research,Pwm 99D Summary,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/phase9-9e/advisories,V3 Predictive World Model Research,Pwm 99E Advisories,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/phase9-9e/attribution,V3 Predictive World Model Research,Pwm 99E Attribution,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/phase9-9e/digital-twin,V3 Predictive World Model Research,Pwm 99E Digital Twin,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/phase9-9e/early-warnings,V3 Predictive World Model Research,Pwm 99E Early Warnings,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-world-model/phase9-9e/export/{fmt},V3 Predictive World Model Research,Pwm 99E Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-world-model/phase9-9e/summary,V3 Predictive World Model Research,Pwm 99E Summary,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/predictive-world-model/phase9-9e/uncertainty,V3 Predictive World Model Research,Pwm 99E Uncertainty,True,FRONTEND_CONSUMED
+GET,/api/v3/predictive-world-model/splits,V3 Predictive World Model Research,Pwm Splits,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/predictive-world-model/training/lock,V3 Predictive World Model Research,Pwm Training Lock,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/source-code-intelligence/advisories,V3 Source Code Intelligence & Governed Repair,Sci Advisories,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/audit,V3 Source Code Intelligence & Governed Repair,Sci Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/dependencies,V3 Source Code Intelligence & Governed Repair,Sci Dependencies,True,FRONTEND_CONSUMED
+POST,/api/v3/source-code-intelligence/execute-host,V3 Source Code Intelligence & Governed Repair,Sci Execute Host Blocked,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/source-code-intelligence/experiments,V3 Source Code Intelligence & Governed Repair,Sci Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/export-formats,V3 Source Code Intelligence & Governed Repair,Sci Export Formats,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/export/{fmt},V3 Source Code Intelligence & Governed Repair,Sci Export,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/source-code-intelligence/languages,V3 Source Code Intelligence & Governed Repair,Sci Languages,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/overview,V3 Source Code Intelligence & Governed Repair,Sci Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/projects,V3 Source Code Intelligence & Governed Repair,Sci Projects,True,FRONTEND_CONSUMED
+POST,/api/v3/source-code-intelligence/projects/register,V3 Source Code Intelligence & Governed Repair,Sci Register Project,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/repair-catalog,V3 Source Code Intelligence & Governed Repair,Sci Repair Catalog,True,FRONTEND_CONSUMED
+GET,/api/v3/source-code-intelligence/repair-plans,V3 Source Code Intelligence & Governed Repair,Sci Repair Plans,True,FRONTEND_CONSUMED
+POST,/api/v3/source-code-intelligence/repair-plans/propose,V3 Source Code Intelligence & Governed Repair,Sci Propose Repair,True,FRONTEND_CONSUMED
+POST,/api/v3/source-code-intelligence/repair-plans/{action},V3 Source Code Intelligence & Governed Repair,Sci Transition Plan,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/source-code-intelligence/sbom/{project_id},V3 Source Code Intelligence & Governed Repair,Sci Sbom,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/storage/analytics/summary,V3 Database & Storage,Storage Analytics Summary,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/backups,V3 Database & Storage,Storage Backups,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/connections,V3 Database & Storage,Storage Connections,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/health,V3 Database & Storage,Storage Health,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/integrity,V3 Database & Storage,Storage Integrity,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/legacy/summary,V3 Database & Storage,Storage Legacy Summary,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/storage/migrations,V3 Database & Storage,Storage Migrations,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/providers,V3 Database & Storage,Storage Providers,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/schema,V3 Database & Storage,Storage Schema,True,FRONTEND_CONSUMED
+GET,/api/v3/storage/statistics,V3 Database & Storage,Storage Statistics,True,FRONTEND_CONSUMED
+GET,/api/v3/threat-intelligence/attack,V3 Threat Intelligence,Ti Attack,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/threat-intelligence/bridge/preview,V3 Threat Intelligence,Ti Bridge Preview,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/threat-intelligence/capec,V3 Threat Intelligence,Ti Capec,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/threat-intelligence/confidence/assess,V3 Threat Intelligence,Ti Confidence Assess,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/threat-intelligence/d3fend,V3 Threat Intelligence,Ti D3Fend,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/threat-intelligence/defensive-coverage,V3 Threat Intelligence,Ti Defensive Coverage,True,FRONTEND_CONSUMED
+GET,/api/v3/threat-intelligence/indicators/lookup,V3 Threat Intelligence,Ti Indicator Lookup,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/threat-intelligence/malware-metadata,V3 Threat Intelligence,Ti Malware Metadata,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/threat-intelligence/overview,V3 Threat Intelligence,Ti Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/threat-intelligence/sources,V3 Threat Intelligence,Ti Sources,True,FRONTEND_CONSUMED
+GET,/api/v3/threat-intelligence/timeline,V3 Threat Intelligence,Ti Timeline,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/audit,V3 Isolated Validation & Recovery Lab,Lab Audit,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/benchmarks,V3 Isolated Validation & Recovery Lab,Lab Benchmarks,True,FRONTEND_CONSUMED
+POST,/api/v3/validation-lab/execute-guest,V3 Isolated Validation & Recovery Lab,Lab Block Guest,True,FRONTEND_CONSUMED
+POST,/api/v3/validation-lab/execute-host,V3 Isolated Validation & Recovery Lab,Lab Block Host,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/experiments,V3 Isolated Validation & Recovery Lab,Lab Experiments,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/export-formats,V3 Isolated Validation & Recovery Lab,Lab Export Formats,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/validation-lab/export/{fmt},V3 Isolated Validation & Recovery Lab,Lab Export,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/validation-lab/fixtures/run,V3 Isolated Validation & Recovery Lab,Lab Run Fixture,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/guests,V3 Isolated Validation & Recovery Lab,Lab Guests,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/overview,V3 Isolated Validation & Recovery Lab,Lab Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/providers,V3 Isolated Validation & Recovery Lab,Lab Providers,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/reconciliation-p9182,V3 Isolated Validation & Recovery Lab,Lab Recon,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/recoveries,V3 Isolated Validation & Recovery Lab,Lab Recoveries,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/reuse-matrix,V3 Isolated Validation & Recovery Lab,Lab Reuse,True,FRONTEND_CONSUMED
+GET,/api/v3/validation-lab/snapshots,V3 Isolated Validation & Recovery Lab,Lab Snapshots,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/advisories,V3 Vulnerability Intelligence,Vi Advisories,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/vulnerabilities/assess,V3 Vulnerability Intelligence,Vi Assess,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/assessments,V3 Vulnerability Intelligence,Vi Assessments,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/bridge,V3 Vulnerability Intelligence,Vi Bridge,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/cve/{cve_id},V3 Vulnerability Intelligence,Vi Cve Detail,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/cvss/summary,V3 Vulnerability Intelligence,Vi Cvss Summary,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/cwe,V3 Vulnerability Intelligence,Vi Cwe,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/epss/summary,V3 Vulnerability Intelligence,Vi Epss Summary,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/kev,V3 Vulnerability Intelligence,Vi Kev,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/overview,V3 Vulnerability Intelligence,Vi Overview,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/reviews,V3 Vulnerability Intelligence,Vi Reviews,True,FRONTEND_CONSUMED
+POST,/api/v3/vulnerabilities/reviews,V3 Vulnerability Intelligence,Vi Record Review,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/sboms,V3 Vulnerability Intelligence,Vi Sboms,True,FRONTEND_CONSUMED
+POST,/api/v3/vulnerabilities/sboms/import,V3 Vulnerability Intelligence,Vi Import Sbom,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/snapshot,V3 Vulnerability Intelligence,Vi Snapshot,False,INTERNAL_OR_OPTIONAL_API
+POST,/api/v3/vulnerabilities/snapshots/refresh,V3 Vulnerability Intelligence,Vi Refresh Snapshot,False,INTERNAL_OR_OPTIONAL_API
+GET,/api/v3/vulnerabilities/sources/coverage,V3 Vulnerability Intelligence,Vi Sources Coverage,True,FRONTEND_CONSUMED
+GET,/api/v3/vulnerabilities/vex,V3 Vulnerability Intelligence,Vi Vex,False,INTERNAL_OR_OPTIONAL_API
+GET,/health,Core,Health Probe,False,INTERNAL_OR_OPTIONAL_API
+GET,/incidents,,Get Incidents,False,INTERNAL_OR_OPTIONAL_API
+GET,/incidents/{incident_id},,Get Incident Details,False,INTERNAL_OR_OPTIONAL_API
+GET,/logs/{incident_id},,Get Logs,False,INTERNAL_OR_OPTIONAL_API
+POST,/run,,Run Pipeline,False,INTERNAL_OR_OPTIONAL_API
+POST,/simulate/bruteforce,,Sim Bruteforce,False,INTERNAL_OR_OPTIONAL_API
+POST,/simulate/edge-anomaly,,Sim Edge Anomaly,False,INTERNAL_OR_OPTIONAL_API
+POST,/simulate/service-down,,Sim Service Down,False,INTERNAL_OR_OPTIONAL_API
+GET,/trace/export/{incident_id},,Export Trace,False,INTERNAL_OR_OPTIONAL_API
+POST,/trace/replay,,Replay Trace,False,INTERNAL_OR_OPTIONAL_API
+POST,/webhook/security-event,,Webhook Security Event,False,INTERNAL_OR_OPTIONAL_API
